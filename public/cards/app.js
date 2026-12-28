@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=113';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=121';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=449';
+import { TableDrawerController } from '../table/drawer.js?v=450';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=341';
+import { TABLE_TOOLS } from '../table/tools.js?v=342';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=116';
-import { initShareSpread } from './share-spread.js?v=110';
+import { TableMats } from './render/table-mats.js?v=121';
+import { initShareSpread } from './share-spread.js?v=111';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=72';
-import { initWick } from '../table/wick.js?v=72';
+import { createCrowProp } from './render/crow-prop.js?v=73';
+import { initWick } from '../table/wick.js?v=73';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=341';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=342';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2400,42 +2400,25 @@ async function initTarotCards() {
     }
   } catch (_) {}
   setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'astrology', false);
-  // Arriving: the table comes up, the mat drops into place, then everything on it fades in.
-  const stillness = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (!stillness) {
-    const intro = { t: 0, landed: false };
-    let shown = false;
-    const showCloth = () => {
-      if (shown) return;
-      shown = true;
-      canvas.style.transition = 'opacity 0.4s ease';
-      canvas.style.opacity = '';
-    };
+  // Arriving: hold the table back until the mat is ready and the page has settled, then bring it all up in one soft fade.
+  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     canvas.style.opacity = '0';
     document.body.classList.add('table-intro');
-    renderer.introVeil = 1;
-    intro.begin = showCloth;
-    if (altarMat) renderer.mats.intro = intro;
-    else setTimeout(() => { intro.landed = true; }, 500);
-    const deadline = performance.now() + 4000; // never hold the table back for a slow picture
-    let since = 0, last = 0;
-    renderer.introStep = () => {
-      const now = performance.now();
-      if (!since) {
-        if (!altarMat) showCloth();
-        if (!intro.landed && (intro.t || now < deadline)) return; // once the drop starts, let it finish
-        showCloth();
-        renderer.mats.intro = null;
-        document.body.classList.remove('table-intro');
-        since = 1;
-      }
-      since += Math.min(34, now - (last || now)); last = now;
-      // Then everything on the mat drops in the way the mat did, only quicker.
-      const run = Math.min(1, since / 500), left = 1 - run, seen = Math.min(1, run * 1.6);
-      renderer.introVeil = 1 - seen;
-      renderer.introLift = left * left * left;
-      if (run >= 1) { renderer.introStep = null; renderer.introVeil = renderer.introLift = 0; canvas.style.transition = ''; }
+    const start = performance.now();
+    let last = start, calm = 0;
+    const wait = (now) => {
+      calm = now - last < 50 ? calm + 1 : 0;
+      last = now;
+      const mat = altarMat && renderer.mats.tex.get('altar:' + altarMat);
+      const matIn = !altarMat || (mat?.ready && now - mat.at > 400);
+      // never hold the table back for long on a slow picture or a slow phone
+      if (!(matIn && calm >= 8) && now - start < 3500) { requestAnimationFrame(wait); return; }
+      canvas.style.transition = 'opacity 0.9s ease';
+      canvas.style.opacity = '';
+      document.body.classList.remove('table-intro');
+      setTimeout(() => { canvas.style.transition = ''; }, 1100);
     };
+    requestAnimationFrame(wait);
   }
 
   function isOut(id) {

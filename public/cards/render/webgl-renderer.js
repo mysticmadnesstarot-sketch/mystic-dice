@@ -1915,51 +1915,6 @@ export class WebGLDeckRenderer {
   }
 
   render() {
-    this.introStep?.();
-    const flat = this.viewProj;
-    this._scene();
-    this.viewProj = flat; // taps and pointing always use the true view
-    if (this.introVeil > 0) this._drawBare(this.introVeil);
-  }
-
-  _keepBare() {
-    const gl = this.gl;
-    if (!this.bare) {
-      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-      const prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }'));
-      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float; uniform sampler2D t; uniform float a; varying vec2 v; void main(){ gl_FragColor = vec4(texture2D(t, v).rgb, a); }'));
-      gl.linkProgram(prog);
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const tex = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      this.bare = { prog, buf, tex, p: gl.getAttribLocation(prog, 'p'), a: gl.getUniformLocation(prog, 'a'), t: gl.getUniformLocation(prog, 't') };
-    }
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.bare.tex);
-    gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, 0);
-  }
-
-  _drawBare(alpha) {
-    const gl = this.gl, b = this.bare;
-    if (!b) return;
-    gl.useProgram(b.prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
-    gl.enableVertexAttribArray(b.p);
-    gl.vertexAttribPointer(b.p, 2, gl.FLOAT, false, 0, 0);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.tex);
-    gl.uniform1i(b.t, 0);
-    gl.uniform1f(b.a, alpha);
-    gl.disable(gl.DEPTH_TEST);
-    gl.depthMask(true);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.enable(gl.DEPTH_TEST);
-  }
-
-  _scene() {
     const gl = this.gl;
     gl.clearColor(0.05, 0.04, 0.08, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -2044,17 +1999,6 @@ export class WebGLDeckRenderer {
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
-    // Arriving: keep a copy of the bare table. While introVeil is above zero it is drawn over everything else,
-    // so the things on the table fade up through it. It is redrawn every frame, so it never goes stale.
-    if (this.introVeil > 0) this._keepBare();
-    // Still arriving: everything drawn from here on starts a little up and off the table, then settles like the mat.
-    if (this.introLift > 0) {
-      const lifted = new Float32Array(this.viewProj);
-      for (let i = 0; i < 4; i++) lifted[12 + i] += (this.viewProj[4 + i] * 0.34 + this.viewProj[8 + i] * 0.55) * this.introLift;
-      this.viewProj = lifted;
-      gl.useProgram(this.cardProg);
-      gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, lifted);
-    }
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 

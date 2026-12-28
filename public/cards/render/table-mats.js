@@ -137,23 +137,7 @@ export class TableMats {
     // The old mat stays until the new one has arrived, then its texture is let go.
     if (this.leaving && k >= 1 && (!next || next.ready)) { if (this.leaving !== this.altar) this._drop('altar:' + this.leaving); this.leaving = null; }
     if (this.leaving) { const old = this._altarTexture(this.leaving); if (old.ready) list.push([old.tex, CENTER.x, CENTER.y, MAT_SIDE, MAT_SIDE, -Math.PI / 4, next && !next.ready ? 1 : 1 - k]); }
-    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); // On a first visit the mat drops in and settles (this.intro); after that a new one fades in where it lies.
-      let show = this.since ? Math.min(k, still ? 1 : ease((now - next.at) / 380)) : 1, y = CENTER.y, size = s;
-      const intro = this.intro;
-      if (intro) {
-        // The clock counts drawn frames only, so a busy start can't skip the movement.
-        // It also waits for a few smooth frames, so the drop doesn't start while the page is still busy.
-        const gap = now - (intro.last || now - 16); intro.last = now;
-        intro.calm = gap < 50 ? (intro.calm || 0) + 1 : 0;
-        intro.first ||= now;
-        if (!intro.t && (intro.calm >= 6 || now - intro.first > 1200)) { intro.begin?.(); intro.t = 1; }
-        if (intro.t) intro.t += Math.min(34, gap);
-        const p = Math.min(1, Math.max(0, (intro.t - 300) / 800)), fall = 1 - ease(p);
-        show = Math.min(1, p * 1.6); y = CENTER.y + 0.34 * fall; size = MAT_SIDE * (1 + 0.055 * fall);
-        if (p >= 1) { intro.landed = true; this.intro = null; }
-      }
-      list.push([next.tex, CENTER.x, y, size, size, -Math.PI / 4, show]);
-    }
+    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, Math.min(k, still ? 1 : ease((now - next.at) / 380))]); }
     if (slots?.length) {
       const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;
       const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;
