@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=106';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=107';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=442';
+import { TableDrawerController } from '../table/drawer.js?v=443';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=334';
+import { TABLE_TOOLS } from '../table/tools.js?v=335';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=109';
-import { initShareSpread } from './share-spread.js?v=103';
+import { TableMats } from './render/table-mats.js?v=110';
+import { initShareSpread } from './share-spread.js?v=104';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=65';
-import { initWick } from '../table/wick.js?v=65';
+import { createCrowProp } from './render/crow-prop.js?v=66';
+import { initWick } from '../table/wick.js?v=66';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=334';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=335';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2413,25 +2413,26 @@ async function initTarotCards() {
     };
     canvas.style.opacity = '0';
     document.body.classList.add('table-intro');
-    renderer.introBare = true;
+    renderer.introVeil = 1;
     intro.begin = showCloth;
     if (altarMat) renderer.mats.intro = intro;
     else setTimeout(() => { intro.landed = true; }, 500);
     const deadline = performance.now() + 4000; // never hold the table back for a slow picture
-    renderer.introDone = () => {
-      if (!intro.landed && performance.now() < deadline) { if (!altarMat) showCloth(); return false; }
-      showCloth();
-      renderer.mats.intro = null;
-      // Lay a picture of the bare table over the finished one and let it fade, so the things on it appear softly.
-      const veil = document.createElement('canvas');
-      veil.width = canvas.width; veil.height = canvas.height;
-      veil.getContext('2d').drawImage(canvas, 0, 0);
-      const box = canvas.getBoundingClientRect(), host = canvas.offsetParent?.getBoundingClientRect() || { left: 0, top: 0 };
-      veil.style.cssText = `position:absolute;left:${box.left - host.left}px;top:${box.top - host.top}px;width:${box.width}px;height:${box.height}px;pointer-events:none;transition:opacity 0.7s ease`;
-      canvas.after(veil);
-      requestAnimationFrame(() => requestAnimationFrame(() => { veil.style.opacity = '0'; document.body.classList.remove('table-intro'); }));
-      setTimeout(() => { veil.remove(); canvas.style.transition = ''; }, 1200);
-      return true;
+    let since = 0, last = 0;
+    renderer.introStep = () => {
+      const now = performance.now();
+      if (!since) {
+        if (!altarMat) showCloth();
+        if (!intro.landed && (intro.t || now < deadline)) return; // once the drop starts, let it finish
+        showCloth();
+        renderer.mats.intro = null;
+        document.body.classList.remove('table-intro');
+        since = 1;
+      }
+      since += Math.min(34, now - (last || now)); last = now;
+      const t = Math.min(1, since / 800);
+      renderer.introVeil = 1 - t * t * (3 - 2 * t);
+      if (t >= 1) { renderer.introStep = null; canvas.style.transition = ''; }
     };
   }
 

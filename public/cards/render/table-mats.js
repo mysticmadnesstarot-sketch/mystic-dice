@@ -142,8 +142,12 @@ export class TableMats {
       const intro = this.intro;
       if (intro) {
         // The clock counts drawn frames only, so a busy start can't skip the movement.
-        if (!intro.t) intro.begin?.();
-        intro.t += Math.min(40, now - (intro.last || now - 16)); intro.last = now;
+        // It also waits for a few smooth frames, so the drop doesn't start while the page is still busy.
+        const gap = now - (intro.last || now - 16); intro.last = now;
+        intro.calm = gap < 50 ? (intro.calm || 0) + 1 : 0;
+        intro.first ||= now;
+        if (!intro.t && (intro.calm >= 6 || now - intro.first > 1200)) { intro.begin?.(); intro.t = 1; }
+        if (intro.t) intro.t += Math.min(34, gap);
         const p = Math.min(1, Math.max(0, (intro.t - 300) / 800)), fall = 1 - ease(p);
         show = Math.min(1, p * 1.6); y = CENTER.y + 0.34 * fall; size = MAT_SIDE * (1 + 0.055 * fall);
         if (p >= 1) { intro.landed = true; this.intro = null; }
