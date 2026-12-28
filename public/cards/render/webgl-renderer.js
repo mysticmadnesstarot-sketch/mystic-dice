@@ -1916,7 +1916,9 @@ export class WebGLDeckRenderer {
 
   render() {
     this.introStep?.();
+    const flat = this.viewProj;
     this._scene();
+    this.viewProj = flat; // taps and pointing always use the true view
     if (this.introVeil > 0) this._drawBare(this.introVeil);
   }
 
@@ -2045,6 +2047,14 @@ export class WebGLDeckRenderer {
     // Arriving: keep a copy of the bare table. While introVeil is above zero it is drawn over everything else,
     // so the things on the table fade up through it. It is redrawn every frame, so it never goes stale.
     if (this.introVeil > 0) this._keepBare();
+    // Still arriving: everything drawn from here on is held this far above the table, so it falls into place.
+    if (this.introLift > 0) {
+      const lifted = new Float32Array(this.viewProj);
+      for (let i = 0; i < 4; i++) lifted[12 + i] += this.viewProj[8 + i] * this.introLift;
+      this.viewProj = lifted;
+      gl.useProgram(this.cardProg);
+      gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, lifted);
+    }
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 
