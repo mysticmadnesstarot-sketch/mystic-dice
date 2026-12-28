@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=397';
+import { TableDrawerController } from '../table/drawer.js?v=398';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=278';
+import { TABLE_TOOLS } from '../table/tools.js?v=279';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=65';
-import { initShareSpread } from './share-spread.js?v=59';
+import { TableMats } from './render/table-mats.js?v=66';
+import { initShareSpread } from './share-spread.js?v=60';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=21';
-import { initWick } from '../table/wick.js?v=21';
+import { createCrowProp } from './render/crow-prop.js?v=22';
+import { initWick } from '../table/wick.js?v=22';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=278';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=279';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4251,7 +4251,7 @@ async function initTarotCards() {
         crow.home = () => {
           const r = renderer.canvas.getBoundingClientRect(), w = Math.min(r.width, 700);
           const z = Math.min(3, renderer.eyePos[2] * 0.4);
-          const p = renderer.screenToTable(r.right - w * 0.14, r.top + 92, z);
+          const p = renderer.screenToTable(r.right - w * 0.14, r.top + 150, z);
           return { x: p.x, y: p.y, z };
         };
         return {
@@ -4262,7 +4262,7 @@ async function initTarotCards() {
             const edge = sim.tableSurface;
             crow.lantern = { x: edge.maxX - 1.6, y: edge.maxY - 1.2 };
           },
-          sayTop() { return renderer.canvas.getBoundingClientRect().top - stageEl.getBoundingClientRect().top + 160; },
+          sayTop() { return renderer.canvas.getBoundingClientRect().top - stageEl.getBoundingClientRect().top + 218; },
           box() {
             if (!crow.visible || !crow.at) return null;
             const host = stageEl.getBoundingClientRect();
