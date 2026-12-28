@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=96" />
-    <link rel="stylesheet" href="/table/table.css?v=astro5" />
+    <link rel="stylesheet" href="/table/table.css?v=astro6" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -200,7 +200,7 @@
         <div class="settings-list">
           <div class="settings-card">
             <div class="settings-row" data-account-row hidden>
-              <span class="settings-who"><span class="settings-label" data-account-label>Account</span><small data-account-sub>Keep your Recent tools on any device</small></span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="settings-who"><span class="settings-label" data-account-label>Account</span><small data-account-sub>Keep your Recent tools on any device</small></span>
               <button type="button" class="util-btn" data-account-toggle>Sign in</button>
             </div>
             <div class="account-panel" data-account-panel hidden>
@@ -224,7 +224,7 @@
               <p class="settings-fine"><a href="/privacy/">Privacy</a></p>
             </div>
             <div class="settings-row" data-pay-row hidden>
-              <span class="settings-label" data-pay-label>Membership</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.400 9.4l6-.8z"/></svg><span class="settings-label" data-pay-label>Membership</span>
               <button type="button" class="util-btn" data-pay-toggle>View</button>
             </div>
             <div class="account-panel" data-pay-panel hidden>
@@ -240,11 +240,11 @@
           <h3>Yours</h3>
           <div class="settings-card">
             <div class="settings-row">
-              <span class="settings-label">Journal</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18M12 8h3"/></svg><span class="settings-label">Journal</span>
               <button type="button" class="util-btn" id="btn-journal" aria-haspopup="dialog" aria-label="Open your journal">Open</button>
             </div>
             <div class="settings-row" data-home-add hidden>
-              <span class="settings-label">Add to Home Screen</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span class="settings-label">Add to Home Screen</span>
               <button type="button" class="util-btn" data-home-add-btn>Add</button>
             </div>
           </div>
@@ -252,24 +252,24 @@
           <h3>Table</h3>
           <div class="settings-card">
             <div class="settings-row">
-              <span class="settings-label">Card sounds</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg><span class="settings-label">Card sounds</span>
               <button type="button" class="util-btn" id="btn-sound" aria-pressed="true">On</button>
             </div>
             <div class="settings-row">
-              <span class="settings-label">Shake to shuffle</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span class="settings-label">Shake to shuffle</span>
               <button type="button" class="util-btn" id="btn-motion" aria-pressed="false">Off</button>
             </div>
             <div class="settings-row">
-              <span class="settings-label">Animation</span>
+              <svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M5 18h5"/></svg><span class="settings-label">Animation</span>
               <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
             </div>
           </div>
 
           <h3>Help</h3>
           <div class="settings-card">
-            <button type="button" class="settings-link" id="btn-replay-guide">Replay the first-pull guide</button>
-            <button type="button" class="settings-link" id="btn-help" aria-expanded="false" aria-controls="gesture-help">Gestures and shortcuts</button>
-            <a class="settings-link" href="mailto:mysticmadnesstarot@gmail.com?subject=Divinary%20feedback">Something off? Email us</a>
+            <button type="button" class="settings-link" id="btn-replay-guide"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v4h4"/></svg><span>Replay the first-pull guide</span></button>
+            <button type="button" class="settings-link" id="btn-help" aria-expanded="false" aria-controls="gesture-help"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.500 1.500 0 0 1 3 0v5l5 1.200a2 2 0 0 1 1.500 2.300L17.500 20h-7L6 14.500a1.500 1.500 0 0 1 2.300-1.900L9 13.500"/></svg><span>Gestures and shortcuts</span></button>
+            <a class="settings-link" href="mailto:mysticmadnesstarot@gmail.com?subject=Divinary%20feedback"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Something off? Email us</span></a>
           </div>
         </div>
         <p class="beta-note">Divinary is in beta. What’s free today may change.</p>

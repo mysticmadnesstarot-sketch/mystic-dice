@@ -1681,3 +1681,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .settings-popover .beta-note { margin: 14px 4px 4px; }
 .settings-fine { margin: 4px; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
 .settings-fine a { color: inherit; }
+.set-icon { width: 18px; height: 18px; flex: none; margin-right: 10px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--text-muted); }
+.settings-card .settings-row > .settings-label, .settings-card .settings-who { flex: 1; min-width: 0; }
+.settings-link { justify-content: flex-start; }
+.settings-link::after { margin-left: auto; }
+.settings-card .settings-row { gap: 0; }
+.settings-card .settings-who { margin-right: 8px; }
