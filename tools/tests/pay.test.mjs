@@ -12,7 +12,7 @@ const token = 'a'.repeat(64), put = (k, v) => sql.prepare('INSERT OR REPLACE INT
 put('s:' + await hash(token), { u: 'U', id: '1' }); put('u:U', { id: '1', email: 'a@b.co' });
 let sent, reply = {};
 globalThis.fetch = async (url, o) => { sent = { url, body: new URLSearchParams(o.body || '') }; return new Response(JSON.stringify(reply[url.replace('https://api.stripe.com/v1/', '')] || { url: 'https://pay' })); };
-const env = { COUNTERS, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_x' };
+const env = { COUNTERS, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_x', SELL_SINGLES: '1' };
 const call = async (body, { cookie = 'mm_session=' + token, e = env, headers = {} } = {}) => {
   const h = { cookie, ...(body ? { 'content-type': 'application/json' } : {}), ...headers };
   const r = await onRequest({ env: e, request: new Request('https://t.dev/api/account/pay', body ? { method: 'POST', headers: h, body: typeof body === 'string' ? body : JSON.stringify(body) } : { headers: h }) });
@@ -20,6 +20,9 @@ const call = async (body, { cookie = 'mm_session=' + token, e = env, headers = {
 };
 const hook = (event, secret = 'whsec_x') => { const body = JSON.stringify(event), t = Math.floor(Date.now() / 1000); return call(body, { cookie: '', headers: { 'stripe-signature': `t=${t},v1=${createHmac('sha256', secret).update(t + '.' + body).digest('hex')}` } }); };
 assert((await call(null, { e: { COUNTERS } })).j.ready === false, 'hidden without key');
+const only = { ...env, SELL_SINGLES: undefined }, offered = (await call(null, { e: only })).j;
+assert(offered.catalog.every((x) => x.month) && offered.deckCents === 0 && offered.bundles.length === 0, 'membership only by default');
+assert((await call({ action: 'checkout', item: 'batch:sky' }, { e: only })).s === 400 && (await call({ action: 'checkout', item: 'deck:sola-busca' }, { e: only })).s === 400, 'singles and bundles refused');
 assert((await call(null, { e: { COUNTERS, STRIPE_SECRET_KEY: 'sk_live_x' } })).j.ready === false, 'live key refused until allowed');
 assert((await call({ action: 'checkout', item: 'member' }, { cookie: '' })).s === 401, 'needs sign-in');
 assert((await call({ action: 'checkout', item: 'constructor' })).s === 400, 'unknown item');

@@ -138,10 +138,12 @@ export default async (req) => {
     const r = await db.prepare('SELECT key, value FROM counters WHERE key >= ? AND key < ? AND expires > ?').bind(from, from + '~', now).all();
     return Object.fromEntries(r.results.map((x) => [x.key.slice(from.length), Number(x.value)]));
   };
-  const catalog = Object.entries(CATALOG).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
+  // Membership only for now (Matthew 12-28). SELL_SINGLES=1 puts single decks and bundles back on sale.
+  const singles = ENV.SELL_SINGLES === '1';
+  const catalog = Object.entries(CATALOG).filter(([, x]) => singles || x.month).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
   if (req.method === 'GET') {
     const sub = me && await get('sub:' + me.key);
-    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: DECK_CENTS, bundles: Object.entries(BUNDLES).map(([id, x]) => ({ id, name: x.name, cents: x.cents, decks: x.decks })), owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
+    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: singles ? DECK_CENTS : 0, bundles: Object.entries(singles ? BUNDLES : {}).map(([id, x]) => ({ id, name: x.name, cents: x.cents, decks: x.decks })), owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = new URL(req.url).origin;
@@ -159,7 +161,7 @@ export default async (req) => {
     const customer = await get('cust:' + me.key);
     if (b.action === 'checkout') {
       const item = forSale(b.item, b.name);
-      if (!item) return json({ error: 'That isn’t for sale.' }, 400);
+      if (!item || (!singles && !item.month)) return json({ error: 'That isn’t for sale.' }, 400);
       if (item.month && isMember(await get('sub:' + me.key))) return json({ error: 'You’re already a member.' }, 409);
       if (!item.month && (await owned(me.key)).includes(b.item)) return json({ error: 'You already own that.' }, 409);
       const metadata = { user: me.key, item: b.item };
