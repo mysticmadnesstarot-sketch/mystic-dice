@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=415';
+import { TableDrawerController } from '../table/drawer.js?v=416';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=296';
+import { TABLE_TOOLS } from '../table/tools.js?v=297';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=83';
-import { initShareSpread } from './share-spread.js?v=77';
+import { TableMats } from './render/table-mats.js?v=84';
+import { initShareSpread } from './share-spread.js?v=78';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=39';
-import { initWick } from '../table/wick.js?v=39';
+import { createCrowProp } from './render/crow-prop.js?v=40';
+import { initWick } from '../table/wick.js?v=40';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=296';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=297';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -667,6 +667,8 @@ async function initTarotCards() {
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
   const ALLOWED_DECK_IDS = new Set(DECK_CATALOG.filter((d) => !d.hiddenInDrawer).map((d) => d.id));
   let requestedDeckId = 'jtow-pocket';
+  // Dev copies, where the Pocket deck is limited: a first visit starts on the free 1909 deck instead.
+  if (/^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(window.location.hostname)) requestedDeckId = 'rws-1909';
   let deckOnTable = true;
   try {
     const qpDeck = new URLSearchParams(window.location.search).get('deck');

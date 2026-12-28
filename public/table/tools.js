@@ -1351,7 +1351,8 @@ export function getToolWorldSize(tool) {
  */
 export function getDefaultTableTools() {
   return [
-    { id: 'jtow-pocket', x: -1.75, y: 2.15 },
+    // Dev copies limit the Pocket deck, so a first visit there gets the free 1909 deck.
+    { id: /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(globalThis.location?.hostname || '') ? 'rws-1909' : 'jtow-pocket', x: -1.75, y: 2.15 },
     { id: 'tarot', x: 0.75, y: 2.15 },
   ];
 }
