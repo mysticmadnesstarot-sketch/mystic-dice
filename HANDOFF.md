@@ -47,3 +47,5 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 ## Reading traffic stats (2026-12-28)
 
 Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matthew asked for agents to check it themselves, and his Chrome holds the owner unlock there (lasts up to a year). Read only. Never ask for or store the owner pass or export key. divinary.app/stats.html was not unlocked on 2026-12-28.
+
+2026-12-28 (Claude): Matthew dropped single-deck and bundle sales for now (membership $4.99/month only; SELL_SINGLES=1 restores them) and OK'd the terms. Dev only. Next: his Stripe business verification, live keys (he adds them), then locks and membership on live with his push. Stats page on dev now counts accounts, photo-reading emails and browsers that drew or cast.
