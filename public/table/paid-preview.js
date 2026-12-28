@@ -75,6 +75,17 @@ export function offerDeck(item, featured, open) {
 if (mode) {
   // The card table asks here before a card leaves a deck.
   globalThis.mmDraws = {
+    // For the deck's info card: a buy button for a limited deck not yet owned, else nothing.
+    buyButton(id, name) {
+      if (!pay?.deckCents || !access(id)) return null;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'deck-buy';
+      button.textContent = 'Buy this deck · $' + (pay.deckCents / 100).toFixed(2);
+      button.addEventListener('click', (e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('mm:buy', { detail: { item: 'deck:' + id, name } })); });
+      for (const type of ['pointerdown', 'keydown']) button.addEventListener(type, (e) => e.stopPropagation());
+      return button;
+    },
     closed(manifest, quiet) {
       const a = access(manifest.id);
       if (!['used-up', 'sign-in'].includes(a?.state)) return false;

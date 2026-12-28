@@ -1712,3 +1712,4 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .top-bar .brand-cluster { position: relative; z-index: 10; }
 .top-bar .utility-cluster { position: relative; z-index: 65; }
 #settings-popover { z-index: 66; }
+.deck-buy { display: block; width: 100%; margin: 0 0 12px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: #f4ecdd; font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; }
