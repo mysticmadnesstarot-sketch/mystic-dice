@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=124';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=127';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=453';
+import { TableDrawerController } from '../table/drawer.js?v=456';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=345';
+import { TABLE_TOOLS } from '../table/tools.js?v=348';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=124';
-import { initShareSpread } from './share-spread.js?v=114';
+import { TableMats } from './render/table-mats.js?v=127';
+import { initShareSpread } from './share-spread.js?v=117';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=76';
-import { initWick } from '../table/wick.js?v=76';
+import { createCrowProp } from './render/crow-prop.js?v=79';
+import { initWick } from '../table/wick.js?v=79';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=345';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=348';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4314,7 +4314,16 @@ async function initTarotCards() {
         if (guideStep !== 'done' && guideStep !== 'tour') {
           const busy = !deckOnTable || tableDrawer?.isOpen || openTray || meaningState === 'expanded' || !readingBackdrop.hidden ||
             !settingsPopover.hidden || !helpPopover.hidden || document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])');
-          return busy || !guideSaying ? null : { guide: guideSaying };
+          if (busy || !guideSaying) return null;
+        // Where his beak should point: the thing this step is about
+        if (guideStep === 'start') positionCoachAnchor('deck');
+        const host = stageEl.getBoundingClientRect();
+        let at = { x: host.left + (coachAnchor._lastX ?? host.width / 2), y: host.top + (coachAnchor._lastY ?? host.height / 2) };
+        if (guideStep === 'gather') {
+          const r = document.getElementById('btn-gather').getBoundingClientRect();
+          at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+        return { guide: { ...guideSaying, at } };
         }
         if (guideStep !== 'done' || !deckOnTable || tableDrawer?.isOpen || sim.isInHand || sim.isInspectingCard ||
           meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||

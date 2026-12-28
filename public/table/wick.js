@@ -1,7 +1,7 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
-import { initParchment } from './parchment.js?v=57';
+import { initParchment } from './parchment.js?v=60';
 
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
@@ -256,11 +256,12 @@ export function initWick({ host, state, crow, spot }) {
       mem.nap = false; // a replayed guide wakes him
       if (guiding !== s.guide.id || say.hidden || leaving) { guiding = s.guide.id; step = null; pointing = null; speak(s.guide.text, 'card'); }
       hideAt = Infinity;
-      if (body) { body.crow.perched = true; said = performance.now(); }
+      if (body) { body.crow.perched = true; body.crow.point = s.guide.at; said = performance.now(); }
       return;
     }
     if (guiding) {
       guiding = null;
+      if (body) body.crow.point = null;
       root.classList.remove('is-guiding');
       host.classList.remove('crow-guides');
       rest();

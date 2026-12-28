@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=66';
+import { createLanternProp } from './lantern-prop.js?v=69';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -268,6 +268,16 @@ export function createCrowProp(renderer) {
     let seen = null;
     const watch = (e) => { seen = { x: e.clientX, y: e.clientY, at: performance.now() / 1000 }; };
     for (const type of ['pointermove', 'pointerdown']) addEventListener(type, watch, { capture: true, passive: true });
+    // Teaching: he aims his beak at the thing he is talking about, and keeps it there
+    let swing = 0, pointed = null;
+    // Worked out on the glass, so the beak lines up with what the reader sees. Level, his beak
+    // points down and to the left (147 degrees); turning and dipping walks it round to straight down.
+    const aimAt = () => {
+      const from = renderer.projectWorldToScreen(crow.at.x, crow.at.y, crow.at.z);
+      const bearing = Math.atan2(crow.point.y - from.y, crow.point.x - from.x) * 180 / Math.PI;
+      const t = Math.max(-0.35, Math.min(1, (147 - (bearing < -90 ? 180 : bearing)) / 53));
+      return [0.45 * t, 0.7 * t, 0];
+    };
     const lookAt = (time) => {
       if (!seen || time - seen.at > 2.5 || !crow.at) return null;
       const p = renderer.screenToTable(seen.x, seen.y, 0.5);
@@ -275,7 +285,7 @@ export function createCrowProp(renderer) {
       const turnBy = Math.atan2(Math.sin(Math.atan2(dy, dx) - crow.heading), Math.cos(Math.atan2(dy, dx) - crow.heading));
       if (Math.abs(turnBy) > 1.7) return null;
       const down = Math.atan2(crow.at.z - 0.5, Math.hypot(dx, dy)) - 0.45;
-      return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-0.6, Math.min(0.6, turnBy)), 0];
+      return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-0.3, Math.min(0.6, -turnBy)), 0];
     };
     const modelAt = (p, heading, roll, h) => {
       const s = SIZE * SHAPE.scale;
@@ -316,8 +326,18 @@ export function createCrowProp(renderer) {
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
         const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
-        const want = (!still && lookAt(time)) || glance;
+        const aim = crow.point && !out ? aimAt() : null;
+        // Pointing has a rhythm: lean in twice, hold, look about, then lean in twice again.
+        // A new thing to point at starts it over.
+        if (aim && (!pointed || Math.hypot(crow.point.x - pointed.x, crow.point.y - pointed.y) > 40)) pointed = { ...crow.point, at: time };
+        if (!aim) pointed = null;
+        const beat = aim && !still ? (time - pointed.at) % 5.2 : null;
+        const pulse = (from) => (beat !== null && beat >= from && beat < from + 0.42 ? Math.sin(((beat - from) / 0.42) * Math.PI) : 0);
+        const jab = pulse(0.25) + pulse(0.75);
+        const about = beat !== null && beat > 2.3 && beat < 4.4 ? (beat < 3.3 ? [-0.1, -0.2, -0.3] : [0.15, 0.75, 0.28]) : null;
+        const want = about || aim || (!still && lookAt(time)) || glance;
         head = head.map((v, i) => v + ((out ? 0 : want[i]) - v) * ease);
+        swing += ((aim ? -aim[1] * 0.2 : 0) - swing) * ease; // his shoulders follow a little
         // he only tucks his head once he's back by the light
         dozing = out && !crow.walking ? dozing + dt : 0;
         nap += ((dozing > 1.5 || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
@@ -327,6 +347,7 @@ export function createCrowProp(renderer) {
         add('Neck1', 0.07, 0, 0); add('Head', 0.02, 0, 0); // head held level, leaning in
         add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
         add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
+        add('Neck1', jab * 0.14, 0, 0); add('Neck2', jab * 0.08, 0, 0);
         add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
         pose(local);
         const since = time - hopAt;
@@ -334,11 +355,16 @@ export function createCrowProp(renderer) {
         const back = -lean;
         const step = crow.walking ? Math.abs(Math.sin((time / clips.Walk.length) * Math.PI * 2)) * 0.12 : 0;
         const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
+        if (jab) { // the lean goes toward the thing itself
+          const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
+          const dx = to.x - p[0], dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
+          p[0] += (dx / far) * jab * 0.42; p[1] += (dy / far) * jab * 0.42; p[2] -= jab * 0.15;
+        }
         const head_ = world[byName.Head];
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
-        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45, crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
+        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + swing * (1 - away), crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
         gl.uniform4fv(at.uBones, bones);
         gl.uniform3fv(at.uEye, renderer.eyePos);
         gl.uniform1f(at.uCut, away > 0.35 ? -1 : 0.135); // the whole bird once he's out in the open
