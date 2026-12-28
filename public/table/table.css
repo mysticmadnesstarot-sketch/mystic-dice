@@ -1642,14 +1642,14 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .deck-intro::backdrop { background: rgba(0, 0, 0, 0.3); }
 .deck-intro-fan { display: flex; justify-content: center; height: min(270px, 34dvh); margin-bottom: -56px; }
 .deck-intro-fan img { height: 100%; max-width: 37%; margin: 0 -34px; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55)); }
-/* The cards wait stacked behind the sheet, then rise and open one after another. */
-.deck-intro-fan img { opacity: 0; transform: translateY(70%) scale(0.9); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.25s ease; transition-delay: 0.2s; }
+/* The cards wait stacked behind the sheet, then rise and open together. */
+.deck-intro-fan img { opacity: 0; transform: translateY(70%) scale(0.9); transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.15s ease; transition-delay: 0.14s; }
 .deck-intro-fan img:nth-child(2) { position: relative; z-index: 1; }
 .deck-intro-fan.is-out img { opacity: 1; }
-.deck-intro-fan.is-out img:nth-child(1) { transform: rotate(-8deg); transition-delay: 0.3s; }
+.deck-intro-fan.is-out img:nth-child(1) { transform: rotate(-8deg); }
 .deck-intro-fan.is-out img:nth-child(2) { transform: translateY(-12px); }
-.deck-intro-fan.is-out img:nth-child(3) { transform: rotate(8deg); transition-delay: 0.4s; }
-.deck-intro-panel { animation: deck-intro-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.deck-intro-fan.is-out img:nth-child(3) { transform: rotate(8deg); }
+.deck-intro-panel { animation: deck-intro-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .deck-intro::backdrop { animation: deck-intro-fade 0.3s ease both; }
 @keyframes deck-intro-rise { from { transform: translateY(100%); } }
 @keyframes deck-intro-fade { from { opacity: 0; } }
