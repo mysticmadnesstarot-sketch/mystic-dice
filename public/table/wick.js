@@ -1,7 +1,7 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
-import { initParchment } from './parchment.js?v=47';
+import { initParchment } from './parchment.js?v=48';
 
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
@@ -75,6 +75,8 @@ const CSS = `
 #wick button{pointer-events:auto;border:0;cursor:pointer;color:#fff;font-family:Figtree,system-ui,sans-serif}
 #wick .wick-bird{width:66px;height:60px;padding:0;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
 #wick .wick-bird svg{width:100%;height:100%}
+/* The drawn bird never shows: it is only there to be placed over the real crow as his tap target. */
+#wick:not(.is-3d) .wick-bird{display:none}
 #wick .wick-say{display:flex;align-items:flex-start;gap:4px;max-width:min(250px,calc(100vw - 100px));margin-bottom:30px;padding:10px 6px 10px 14px;border-radius:16px 16px 16px 4px;background:rgba(12,13,19,.9);box-shadow:inset 1px 1px 1px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);pointer-events:auto}
 #wick .wick-say p{margin:0;font:500 14px/1.4 Figtree,system-ui,sans-serif;color:#fff}
 #wick .wick-ask{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
