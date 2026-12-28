@@ -52,6 +52,21 @@ export function planRoom(items, movedIds, { surface, view = surface, keepClear =
   return moves;
 }
 
+/** An open fan stays on its deck; whatever it covers goes straight up the cloth, off the screen if it must. */
+export function planLift(items, { surface, fixed }) {
+  const settled = fixed.map((f) => ({ ...f, fan: true })), moves = [];
+  for (const item of [...items].sort((a, b) => a.y - b.y)) {
+    const top = surface.maxY - item.box.t;
+    let y = item.y, hit;
+    while (y < top && (hit = settled.find((o) => overlap(item.box, item.x, y, o.box, o.x, o.y, o.fan ? GAP : 0) > 0.02))) {
+      y = Math.min(top, Math.max(y + 0.05, hit.y + hit.box.t + item.box.b + GAP));
+    }
+    if (y - item.y > MOVED) moves.push({ id: item.id, x: item.x, y });
+    settled.push({ ...item, y });
+  }
+  return moves;
+}
+
 /**
  * Watches the table and slides things apart once a hand is off it.
  * `read()` returns { items, surface, view, keepClear }, or null while the table is busy.
@@ -96,7 +111,7 @@ export function initMakeRoom({ read, move, done, reducedMotion = () => false }) 
       last = spots;
       let moves;
       if (key) {
-        moves = planRoom(table.items, [], table);
+        moves = planLift(table.items, table);
         for (const m of moves) aside.set(m.id, { from: aside.get(m.id)?.from || { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: m });
       } else {
         // the fan is closed: go back, unless someone has since moved them

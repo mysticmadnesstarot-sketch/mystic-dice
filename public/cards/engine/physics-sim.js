@@ -1302,13 +1302,13 @@ export class DeckPhysicsSim {
     const { halfW, halfH, isPortrait } = this.bounds;
     // Generous, sweeping magician's ribbon fan across the reading velvet
     const usableW = Math.max(3.4, (halfW - CARD_W * 0.36) * 2.24);
-    // With other things on the cloth the fan opens lower and flatter, leaving them a clear strip above it.
+    // With other things on the cloth the fan opens flatter; they are the ones that move out of its way.
     const low = Boolean(this.fanLow);
     const maxAngle = isPortrait ? (low ? 0.70 : 0.80) : (low ? 0.72 : 0.90);
     const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 3.2, isPortrait ? 5.3 : 7.9);
     // the fan opens from wherever the deck is sitting: its middle card stays over the deck
     const centerX = this.bounds.deckHomeX;
-    const apex = low ? Math.min(this.bounds.deckHomeY, this.bounds.maxY - 3.45) : this.bounds.deckHomeY;
+    const apex = this.bounds.deckHomeY;
     const centerY = apex - arcRadius;
     return { usableW, maxAngle, arcRadius, centerX, centerY };
   }
