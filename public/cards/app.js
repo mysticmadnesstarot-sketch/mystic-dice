@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=438';
+import { TableDrawerController } from '../table/drawer.js?v=440';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=330';
+import { TABLE_TOOLS } from '../table/tools.js?v=332';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=105';
-import { initShareSpread } from './share-spread.js?v=99';
+import { TableMats } from './render/table-mats.js?v=107';
+import { initShareSpread } from './share-spread.js?v=101';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=61';
-import { initWick } from '../table/wick.js?v=61';
+import { createCrowProp } from './render/crow-prop.js?v=63';
+import { initWick } from '../table/wick.js?v=63';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=330';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=332';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2398,6 +2398,18 @@ async function initTarotCards() {
     }
   } catch (_) {}
   setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'astrology', false);
+  // Hold the table back until its mat has arrived, then bring everything in together.
+  let revealed = false;
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    canvas.style.opacity = '';
+    setTimeout(() => { canvas.style.transition = ''; }, 1000);
+  };
+  canvas.style.opacity = '0';
+  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) canvas.style.transition = 'opacity 0.8s ease';
+  if (altarMat) renderer.mats.onFirst = reveal;
+  setTimeout(reveal, altarMat ? 2500 : 150); // never leave the table hidden if the mat is slow
 
   function isOut(id) {
     if (getToolById(id)?.mat) return getToolById(id).mat === altarMat;

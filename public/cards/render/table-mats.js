@@ -137,7 +137,10 @@ export class TableMats {
     // The old mat stays until the new one has arrived, then its texture is let go.
     if (this.leaving && k >= 1 && (!next || next.ready)) { if (this.leaving !== this.altar) this._drop('altar:' + this.leaving); this.leaving = null; }
     if (this.leaving) { const old = this._altarTexture(this.leaving); if (old.ready) list.push([old.tex, CENTER.x, CENTER.y, MAT_SIDE, MAT_SIDE, -Math.PI / 4, next && !next.ready ? 1 : 1 - k]); }
-    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, Math.min(k, still ? 1 : ease((now - next.at) / 380))]); }
+    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); // The first mat of a visit is simply there: the whole table fades in with it (see onFirst).
+      list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, this.since ? Math.min(k, still ? 1 : ease((now - next.at) / 380)) : 1]);
+      if (this.onFirst) { const first = this.onFirst; this.onFirst = null; requestAnimationFrame(first); }
+    }
     if (slots?.length) {
       const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;
       const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;

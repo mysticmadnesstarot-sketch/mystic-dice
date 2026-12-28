@@ -34,6 +34,10 @@
     <link rel="stylesheet" href="/cards/styles.css?v=96" />
     <link rel="stylesheet" href="/table/table.css?v=buy3" />
     <script>
+      // Ask for the altar mat early, so it is ready when the table is.
+      try { var m = localStorage.getItem('mm_altar_mat') || 'astrology'; if (m !== 'none') new Image().src = '/table/mats/' + m + '.webp?v=15'; } catch (_) {}
+    </script>
+    <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       // Dev copies read through the account, so a free account gets its daily readings.
       window.mmtcReadingUrl = /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname) ? '/api/account/reading' : '/api/reading';
@@ -720,7 +724,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9613a"></script>
+    <script type="module" src="/cards/app.js?v=9615a"></script>
     <script type="module">
       import { initObservatory } from "/sky/observatory.js?v=flip2";
       import { initVolvelle } from "/sky/volvelle.js?v=flip1";
