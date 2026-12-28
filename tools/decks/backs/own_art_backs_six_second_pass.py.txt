@@ -1,0 +1,212 @@
+exec(open('draw.py').read().split('for n in (sys.argv[1:]')[0])
+OLD=list(B); B.clear()
+
+@back
+def halloween_cards():
+    c=C('halloween-cards',(30,20,44)); x,y=c.cx,c.cy
+    rays(c,x,y,60,620,48,(48,30,62),.008)
+    c.circ(x,y,206,fill=(250,214,124)); c.circ(x,y,188,out=(232,182,88),w=3); c.circ(x,y,170,out=(240,196,100),w=1)
+    # bare branches from the corners
+    random.seed(9)
+    def br(l,px,py,a,ln,wd):
+        if wd<1: return
+        qx,qy=px+ln*math.cos(a),py+ln*math.sin(a); l.line([(px,py),((px+qx)/2+random.uniform(-8,8),(py+qy)/2+random.uniform(-8,8)),(qx,qy)],(12,8,20),wd)
+        for d_ in (-.6,.55): br(l,qx,qy,a+d_+random.uniform(-.2,.2),ln*.7,wd*.6)
+    t=c.layer(); br(t,30,30,.75,92,13); br(t,c.W-30,30,2.45,70,10); c.add(t)
+    # the postcard's own lantern, head to head
+    a=np.array(frac(card('halloween-cards','hw-16'),.1,.25,.73,.6)); hsv=cv2.cvtColor(a,cv2.COLOR_RGB2HSV); h_,w_=a.shape[:2]
+    m=np.zeros((h_,w_),np.uint8)
+    cv2.ellipse(m,(int(w_*.522),int(h_*.478)),(int(w_*.407),int(h_*.375)),0,0,360,255,-1)
+    cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(a,cs,-1,(92,38,18),max(3,w_//70),cv2.LINE_AA)
+    hs=cv2.cvtColor(a,cv2.COLOR_RGB2HSV); bad=(((hs[...,1]<120)&(hs[...,2]>150)&(m>0)).astype(np.uint8))*255
+    a=cv2.inpaint(a,cv2.dilate(bad,np.ones((5,5),np.uint8)),7,cv2.INPAINT_TELEA)
+    pk=Image.fromarray(np.dstack([a,cv2.GaussianBlur(m,(3,3),0)])); pk=pk.crop(pk.getbbox())
+    t=c.layer(); t.poly([(x-12,y-330),(x-6,y-366),(x+20,y-372),(x+14,y-328)],fill=(90,108,54),out=(40,50,24),w=3); t.paste(pk,x,y-244,w=250,h=212)
+    def bat(l,bx,by,s):
+        pts=[(0,-6),(5,-14),(8,-6),(22,-16),(44,-12),(62,6),(46,2),(38,12),(28,3),(16,16),(8,6),(0,14)]
+        l.poly([(bx+px*s,by+py*s) for px,py in pts]+[(bx-px*s,by+py*s) for px,py in pts[::-1]],fill=(30,20,44))
+    bat(t,x-52,y-84,1.15)
+    for bx,by,s in ((x-190,y-200,.55),(x+200,y-240,.7)): 
+        t.poly([(bx+px*s,by+py*s) for px,py in [(0,-6),(8,-6),(22,-16),(44,-12),(62,6),(38,12),(16,16),(0,14),(-16,16),(-38,12),(-62,6),(-44,-12),(-22,-16),(-8,-6)]],fill=(232,150,66))
+    for k in range(16): t.star(random.choice((random.uniform(45,x-160),random.uniform(x+160,c.W-45))),random.uniform(120,y-120),random.uniform(4,8),CR,n=4,inner=.25)
+    c.add(t)
+    c.circ(x,y,44,fill=(30,20,44),out=(232,182,88),w=4); c.star(x,y,30,(250,214,124),n=8)
+    c.frame((226,118,34),(250,214,124)); c.save()
+
+@back
+def ladies_oracle():
+    c=C('ladies-oracle',(238,230,204)); x,y=c.cx,c.cy; ink_=(46,40,44)
+    # the deck's night-sky engraving hand: fine ruled rays under a hand-tinted wash
+    random.seed(2)
+    for r,col in ((520,(196,214,222)),(330,(226,222,176)),(230,(246,216,112)),(150,(250,232,150))): c.circ(x,y,r,fill=col)
+    for k in range(240):
+        a=k*math.pi/120; r0=random.uniform(72,92); r1=random.choice((190,250,330,470,600))*random.uniform(.85,1.1)
+        c.line([(x+r0*math.sin(a),y-r0*math.cos(a)),(x+r1*math.sin(a),y-r1*math.cos(a))],ink_,.9 if k%4 else 1.8)
+    t=c.layer()
+    def cloud(cx_,cy_,col,n,r):
+        random.seed(int(cx_*7+cy_))
+        pts=[(cx_+random.uniform(-n,n),cy_+random.uniform(-18,18),random.uniform(r*.6,r)) for _ in range(16)]
+        for px,py,rr in pts: t.circ(px,py,rr+2.5,fill=ink_)
+        for px,py,rr in pts: t.circ(px,py,rr,fill=col)
+        for px,py,rr in pts:
+            for j in range(3):
+                q=rr-6-j*6
+                if q>6: t.g.arc([(px-q)*S,(py-q)*S,(px+q)*S,(py+q)*S],20,160,fill=(110,120,110),width=S)
+    cloud(x-150,92,(150,176,132),120,44); cloud(x+160,108,(150,176,132),100,40); cloud(x,70,(176,196,150),150,36)
+    c.add(t)
+    for r,col in ((74,ink_),(70,(250,214,90)),(52,ink_),(49,(255,240,170))): c.circ(x,y,r,fill=col)
+    rays(c,x,y,8,44,16,(214,150,44),.03); c.circ(x,y,13,fill=(196,70,50),out=ink_,w=2)
+    for dx,dy,r in ((-150,-190,15),(152,-236,11),(-196,-10,10)):
+        for sx in (1,-1): c.star(x+sx*dx,y+sx*dy,r+3,ink_,n=6); c.star(x+sx*dx,y+sx*dy,r,(212,72,50),n=6)
+    for r_ in ((0,0,c.W,32),(0,c.H-32,c.W,c.H),(0,0,32,c.H),(c.W-32,0,c.W,c.H)): c.rect(*r_,fill=(238,230,204))
+    c.rect(32,32,c.W-32,c.H-32,out=ink_,w=2); c.frame((158,52,52),ink_,inset=12); c.save()
+
+@back
+def lambspring():
+    c=C('lambspring',(24,56,60)); x,y=c.cx,c.cy; ink_=(16,30,32); foam=(98,142,134)
+    for j,gy in enumerate(range(20,c.H+30,24)):
+        for gx in range(-10+(j%2)*28,c.W+40,56):
+            for r in (30,21,12): c.circ(gx,gy,r,fill=(24,56,60) if r==30 else None,out=foam,w=1.5)
+    c.circ(x,y,240,fill=(234,224,192),out=G,w=7)
+    for r,w in ((224,1.5),(188,1.5)): c.circ(x,y,r,out=ink_,w=w)
+    for k in range(15): a=k*2*math.pi/15; c.star(x+206*math.sin(a),y-206*math.cos(a),11,(150,108,50),n=6)
+    c.circ(x,y,186,fill=(52,104,108))
+    for r in range(30,186,14):
+        for k in range(0,360,30):
+            c.g.arc([(x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S],k+r,k+r+18,fill=(96,148,144),width=2*S)
+    def fish(l,base,shade,belly):
+        R=108; N=80
+        sp=[(math.radians(-78+i*156/N),i/N) for i in range(N+1)]
+        P_=lambda a,o:(x+(R+o)*math.sin(a),y-(R+o)*math.cos(a))
+        W_=lambda u:5+46*math.sin(math.pi*(.04+u*.92))**.75*(.35+.65*u)
+        ta=sp[0][0]
+        l.poly([P_(ta,0),P_(ta-.55,46),P_(ta-.30,6),P_(ta-.55,-40)],fill=shade,out=ink_,w=3)
+        for f,o in ((-.30,46),(-.5,30),(-.42,-24)): l.line([P_(ta-.1,0),P_(ta+f,o)],ink_,1.5)
+        for a0,o0 in ((-.25,1),(.2,-1)):
+            l.poly([P_(a0,o0*30),P_(a0-.34,o0*74),P_(a0+.05,o0*62),P_(a0+.3,o0*36)],fill=shade,out=ink_,w=2.5)
+            for j in range(4): l.line([P_(a0+j*.08,o0*34),P_(a0-.3+j*.1,o0*66)],ink_,1)
+        l.poly([P_(a,W_(u)) for a,u in sp]+[P_(a,-W_(u)) for a,u in sp[::-1]],fill=base,out=ink_,w=3.5)
+        l.poly([P_(a,-W_(u)*.96) for a,u in sp[6:66]]+[P_(a,-W_(u)*.45) for a,u in sp[6:66][::-1]],fill=belly)
+        for i in range(8,60,5):
+            a,u=sp[i]; w_=W_(u)
+            for j,o in enumerate((-.62,-.2,.22,.64)):
+                px,py=P_(a+(j%2)*.035,o*w_); r=w_*.24
+                l.g.arc([(px-r)*S,(py-r)*S,(px+r)*S,(py+r)*S],math.degrees(a)+90,math.degrees(a)+270,fill=ink_,width=int(1.6*S))
+        a,u=sp[63]; l.line([P_(a+d_,o) for d_,o in ((0,-44),(.07,-22),(.09,2),(.06,26),(-.01,46))],ink_,3)
+        a,u=sp[72]; l.circ(*P_(a,14),11,fill=CR,out=ink_,w=2.5); l.circ(*P_(a,14),5,fill=ink_)
+        a,u=sp[-1]; l.line([P_(a+.05,-2),P_(a-.1,-12)],ink_,2.5)
+    a_=c.layer(); fish(a_,(190,146,70),(160,108,46),(232,206,140)); c.im.alpha_composite(a_.im)
+    b_=c.layer(); fish(b_,(170,184,176),(116,138,136),(226,230,214)); c.im.alpha_composite(b_.im.rotate(180)); c.g=ImageDraw.Draw(c.im)
+    c.circ(x,y,22,fill=(234,224,192),out=ink_,w=3); c.star(x,y,17,(150,108,50))
+    c.frame(G,(234,224,192)); c.save()
+
+@back
+def petit_oracle():
+    c=C('petit-oracle',(84,66,40)); x,y=c.cx,c.cy; cream=(236,222,188); W,H=c.W,c.H; m=36; ink_=(50,36,26)
+    def quad(pts,col,draw_):
+        t=c.layer(); t.poly(pts,fill=col); draw_(t)
+        mask=Image.new('L',c.im.size,0); ImageDraw.Draw(mask).polygon(c.P(pts),fill=255)
+        t.im.putalpha(ImageChops.multiply(t.im.getchannel('A'),mask)); c.im.alpha_composite(t.im); c.g=ImageDraw.Draw(c.im)
+    def air(t):
+        for j,yy in enumerate(range(70,int(y),44)):
+            for gx in range(40+(j%2)*46,W,92):
+                t.line(bez((gx-36,yy+8),(gx-10,yy-24),(gx+30,yy-6),(gx+12,yy+8),24)+bez((gx+12,yy+8),(gx-2,yy+16),(gx-8,yy),(gx+6,yy-1),12),(238,222,170),2.5)
+    def earth(t):
+        for k in range(9):
+            base=y+70+k*52
+            t.poly([(m,H)]+[(px,base-30*abs(math.sin(px/58+k*1.9))) for px in range(m,W-m+1,8)]+[(W-m,H)],fill=(98+k*3,116-k*5,66-k*2),out=(206,206,140),w=1.8)
+    def fire(t):
+        for k in range(-7,8):
+            yy=y+k*56
+            for dx,s,col in ((0,1,(214,116,48)),(0,.62,(236,170,66)),(0,.3,(250,218,120))):
+                t.poly([(W-m,yy-24*s)]+bez((W-m,yy-24*s),(W-m-60*s,yy-26*s),(W-m-70*s,yy+14*s),(W-m-138*s,yy-10*s),20)+bez((W-m-138*s,yy-10*s),(W-m-80*s,yy+34*s),(W-m-46*s,yy+10*s),(W-m,yy+24*s),20),fill=col)
+    def water(t):
+        for k,gx in enumerate(range(m+14,int(x),24)):
+            t.line([(gx+9*math.sin(yy/24+k*.7),yy) for yy in range(m,H-m,6)],(166,200,210),2.2)
+    quad([(m,m),(W-m,m),(x,y)],(178,150,88),air); quad([(W-m,m),(W-m,H-m),(x,y)],(160,62,40),fire)
+    quad([(W-m,H-m),(m,H-m),(x,y)],(98,116,66),earth); quad([(m,H-m),(m,m),(x,y)],(54,92,126),water)
+    for p in ((m,m),(W-m,m),(m,H-m),(W-m,H-m)): c.line([p,(x,y)],cream,4)
+    def tri(px,py,r,up,bar):
+        f=1 if up else -1; c.circ(px,py,r*1.18,fill=ink_,out=cream,w=3)
+        c.poly([(px,py-f*r*.82),(px+r*.74,py+f*r*.49),(px-r*.74,py+f*r*.49)],out=cream,w=4)
+        if bar: c.line([(px-r*.8,py),(px+r*.8,py)],cream,4)
+    tri(x,y-246,44,True,True); tri(x,y+246,44,False,True); tri(x+192,y,40,True,False); tri(x-192,y,40,False,False)
+    rays(c,x,y,96,140,40,cream,.008); c.circ(x,y,118,fill=cream,out=ink_,w=3); c.circ(x,y,106,fill=(40,50,82),out=ink_,w=3)
+    random.seed(12)
+    for i in range(30):
+        a=random.uniform(0,6.28); r=random.uniform(40,96); c.star(x+r*math.sin(a),y-r*math.cos(a),random.uniform(3,7),(246,226,150),n=4,inner=.3)
+    c.star(x,y,40,(246,226,150)); c.star(x,y,20,(214,150,60),a0=math.pi/8)
+    c.frame(cream,(212,170,90)); c.save()
+
+@back
+def prophets_sibyls():
+    c=C('prophets-sibyls',(96,60,42)); x,y=c.cx,c.cy; ink_=(48,30,22); gold=(196,152,80); ivory=(238,224,188); W,H=c.W,c.H
+    random.seed(6)
+    for i in range(46):
+        px,py=random.uniform(30,W-30),random.uniform(30,H-30); pts=[(px,py)]
+        for k in range(6): px+=random.uniform(-6,34); py+=random.uniform(-30,30); pts.append((px,py))
+        c.line(pts,(112,74,52),1.5)
+    c.rect(36,36,W-36,H-36,10,out=gold,w=3); c.rect(46,46,W-46,H-46,6,out=(150,112,62),w=1)
+    t=c.layer(); hx,hy=x,y-78; R=228
+    def rim(a): return (hx+R*math.cos(a),hy-R*.98*math.sin(a))
+    n=13; a0,a1=math.radians(2),math.radians(178)
+    for i in range(n):
+        p,q=a0+(a1-a0)*i/n,a0+(a1-a0)*(i+1)/n; mid=(p+q)/2
+        bulge=(hx+(R+30)*math.cos(mid),hy-(R+30)*.98*math.sin(mid))
+        lobe=bez(rim(p),((rim(p)[0]+bulge[0])/2+6*math.cos(mid),(rim(p)[1]+bulge[1])/2-6*math.sin(mid)),bulge,rim(q),18)
+        shade=int(18*math.cos(mid))
+        t.poly([(hx,hy)]+lobe,fill=(214+shade,188+shade,132+shade),out=ink_,w=2.5)
+        for f,col,wd in ((.34,(166,128,76),7),(.5,ivory,3),(.66,(166,128,76),2)):
+            ang=p+(q-p)*f; t.line([(hx+40*math.cos(ang),hy-40*math.sin(ang)),(hx+(R-4)*math.cos(ang),hy-(R-4)*.98*math.sin(ang))],col,wd)
+    for r in (R*.82,R*.86): t.g.arc([(hx-r)*S,(hy-r*.98)*S,(hx+r)*S,(hy+r*.98)*S],182,358,fill=ink_,width=int(1.5*S))
+    for sx in (-1,1): t.poly([(hx,hy),(hx+sx*96,hy+4),(hx+sx*78,hy+30),(hx+sx*24,hy+20)],fill=gold,out=ink_,w=2.5)
+    t.g.pieslice([(hx-46)*S,(hy-42)*S,(hx+46)*S,(hy+42)*S],180,360,fill=gold,outline=ink_,width=3*S)
+    for k in range(1,6): a=math.pi*k/6; t.line([(hx,hy),(hx+44*math.cos(a),hy-40*math.sin(a))],ink_,1.5)
+    for k in range(9): t.circ(hx-160+k*40,hy+46,6 if k%2 else 9,fill=ivory,out=ink_,w=2)
+    c.add(t)
+    up=bez((x-240,y+26),(x-110,y-70),(x+110,y+70),(x+240,y-26),90)
+    for sx,p in ((-1,up[0]),(1,up[-1])):
+        c.poly([(p[0]-sx*4,p[1]-26),(p[0]+sx*30,p[1]-44),(p[0]+sx*12,p[1]-6),(p[0]+sx*34,p[1]+26),(p[0]-sx*4,p[1]+26)],fill=gold,out=ink_,w=2.5)
+    c.poly([(px,py-28) for px,py in up]+[(px,py+28) for px,py in up[::-1]],fill=ivory,out=ink_,w=3)
+    for o in (-18,18): c.line([(px,py+o) for px,py in up],(160,60,46),2)
+    c.circ(x,y,42,fill=(160,60,46),out=ink_,w=3); rays(c,x,y,10,38,16,ivory,.03); c.circ(x,y,11,fill=gold,out=ink_,w=2)
+    c.frame(gold,ivory); c.save()
+
+@back
+def spirit_photographs():
+    c=C('spirit-photographs',(196,172,134)); x,y=c.cx,c.cy; ink_=(56,38,28); lt=(230,214,180); W,H=c.W,c.H
+    c.rect(34,34,W-34,H-34,12,fill=(58,40,30))
+    rays(c,x,y,150,250,72,(92,68,48),.004)
+    # the veiled sitter from the deck's own plate, come through twice
+    im=card('spirit-photographs','sp-04'); a=np.array(im); w_,h_=im.size
+    poly_=[(138,122),(168,135),(190,170),(168,232),(214,375),(240,540),(258,650),(205,668),(125,688),(80,668),(6,642),(22,605),(22,470),(32,380),(58,270),(78,195),(108,138)]
+    pm=np.zeros((h_,w_),np.uint8); cv2.fillPoly(pm,[np.array([(int(px/500*w_),int(py/750*h_)) for px,py in poly_])],255)
+    g=cv2.cvtColor(a,cv2.COLOR_RGB2GRAY).astype(np.float32); lo,hi=np.percentile(g[pm>0],1),np.percentile(g[pm>0],99.6)
+    lum=np.clip((g-lo)/(hi-lo),0,1); al=(cv2.GaussianBlur(pm,(0,0),w_/120)/255.0)*np.clip(.62+lum*.5,0,.97)
+    col=np.array((92,70,52))+(np.array((250,240,214))-np.array((92,70,52)))*lum[...,None]
+    fig=Image.fromarray(np.dstack([col,al*255]).astype(np.uint8))
+    fig=fig.crop((0,int(.15*h_),int(.53*w_),int(.93*h_)))
+    fig.save('fig.png'); print('fig',fig.size)
+    t=c.layer(); t.paste(fig,x-78,y-188,h=420); c.add(t)
+    for r,cl in ((96,lt),(86,ink_),(74,(166,128,74)),(66,ink_),(52,(120,92,58)),(45,(26,22,26))): c.circ(x+100,y-205,r*.62,fill=cl); c.circ(x-100,y+205,r*.62,fill=cl)
+    for lx,ly in ((x+100,y-205),(x-100,y+205)):
+        for k in range(20): a_=k*math.pi/10; c.circ(lx+50*math.sin(a_),ly-50*math.cos(a_),1.8,fill=(208,172,100))
+        for d_,r in ((-12,5),(11,2.5)): c.circ(lx+d_,ly+d_,r,fill=(236,232,218))
+    t=c.layer()
+    for sx in (-1,1):
+        ox,oy=x+sx*(W/2-54),y-(H/2-54)
+        Q=lambda u,v:(ox-sx*u,oy+v)
+        for pts in (bez(Q(0,170),Q(0,46),Q(46,0),Q(170,0),50), bez(Q(12,118),Q(20,52),Q(52,20),Q(118,12),40)): t.line(pts,lt,2.5)
+        for u0,v0,d1 in ((0,170,1),(170,0,-1)):
+            pts=[Q(u0+(10-8*i/40)*math.cos(i/40*7)*d1*1.0+10, v0+(10-8*i/40)*math.sin(i/40*7)+4) if d1>0 else Q(u0+4+(10-8*i/40)*math.sin(i/40*7),v0+10+(10-8*i/40)*math.cos(i/40*7)) for i in range(41)]
+            t.line(pts,lt,2)
+        t.circ(*Q(30,30),13,out=lt,w=2.5); t.star(*Q(30,30),10,lt,n=6)
+    c.add(t)
+    c.frame(ink_,(166,128,74)); c.save()
+
+for n in B: B[n]()
+ims=[Image.open(n+'.png') for n in B]
+sh=Image.new('RGB',(3*440,2*680),(40,36,36))
+for i,im in enumerate(ims):
+    im.thumbnail((420,660)); sh.paste(im,(i%3*440+10+(420-im.width)//2,i//3*680+10+(660-im.height)//2))
+sh.save('sheet2.jpg',quality=90)
