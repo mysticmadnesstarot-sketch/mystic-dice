@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=245';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=246';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -792,7 +792,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Monsters',
     subtitle: 'Woodcuts, 1642',
     dimensionsMm: { width: 70, height: 94, depth: 20 },
-    thumbUrl: '/cards/decks/aldrovandi-monsters/back-v5.webp',
+    thumbUrl: '/cards/decks/aldrovandi-monsters/back-v6.webp',
     edgeColor: '#5b2b22',
     shopId: null,
   },

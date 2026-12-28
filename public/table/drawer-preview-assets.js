@@ -262,7 +262,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/urania-mirror/cards/pegasus.webp": "/table/previews/urania-mirror/pegasus.3e6041809a400fd5.webp",
   "/cards/decks/urania-mirror/cards/andromeda.webp": "/table/previews/urania-mirror/andromeda.b0997e42bea9e819.webp",
   "/cards/decks/aesop-fables/back-vector-emblem.webp": "/table/previews/aesop-fables/back-vector-emblem.2006bc2826698fa5.webp",
-  "/cards/decks/aldrovandi-monsters/back-v5.webp": "/table/previews/aldrovandi-monsters/back-v5.a8ea6f7b277368e5.webp",
+  "/cards/decks/aldrovandi-monsters/back-v6.webp": "/table/previews/aldrovandi-monsters/back-v6.a455ca9142720535.webp",
   "/cards/decks/animal-arcana/pile4.webp": "/table/previews/animal-arcana/pile4.0cf3c4caccdf8009.webp",
   "/cards/decks/atalanta-fugiens/back-v1.webp": "/table/previews/atalanta-fugiens/back-v1.1652ff35ce7f5f46.webp",
   "/cards/decks/audubon-birds/back-v1.webp": "/table/previews/audubon-birds/back-v1.1bef31bc68f04ea0.webp",
