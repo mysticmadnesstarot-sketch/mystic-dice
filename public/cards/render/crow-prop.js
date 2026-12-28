@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=69';
+import { createLanternProp } from './lantern-prop.js?v=70';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -331,10 +331,10 @@ export function createCrowProp(renderer) {
         // A new thing to point at starts it over.
         if (aim && (!pointed || Math.hypot(crow.point.x - pointed.x, crow.point.y - pointed.y) > 40)) pointed = { ...crow.point, at: time };
         if (!aim) pointed = null;
-        const beat = aim && !still ? (time - pointed.at) % 5.2 : null;
-        const pulse = (from) => (beat !== null && beat >= from && beat < from + 0.42 ? Math.sin(((beat - from) / 0.42) * Math.PI) : 0);
-        const jab = pulse(0.25) + pulse(0.75);
-        const about = beat !== null && beat > 2.3 && beat < 4.4 ? (beat < 3.3 ? [-0.1, -0.2, -0.3] : [0.15, 0.75, 0.28]) : null;
+        const beat = aim && !still ? (time - pointed.at) % 7 : null;
+        const pulse = (from) => (beat !== null && beat >= from && beat < from + 0.6 ? Math.sin(((beat - from) / 0.6) * Math.PI) ** 2 : 0);
+        const jab = pulse(0.3) + pulse(1);
+        const about = beat !== null && beat > 3 && beat < 5.6 ? (beat < 4.3 ? [-0.05, -0.1, -0.14] : [0.1, 0.4, 0.12]) : null;
         const want = about || aim || (!still && lookAt(time)) || glance;
         head = head.map((v, i) => v + ((out ? 0 : want[i]) - v) * ease);
         swing += ((aim ? -aim[1] * 0.2 : 0) - swing) * ease; // his shoulders follow a little
@@ -347,7 +347,7 @@ export function createCrowProp(renderer) {
         add('Neck1', 0.07, 0, 0); add('Head', 0.02, 0, 0); // head held level, leaning in
         add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
         add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
-        add('Neck1', jab * 0.14, 0, 0); add('Neck2', jab * 0.08, 0, 0);
+        add('Neck1', jab * 0.05, 0, 0); add('Neck2', jab * 0.03, 0, 0);
         add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
         pose(local);
         const since = time - hopAt;
@@ -358,7 +358,7 @@ export function createCrowProp(renderer) {
         if (jab) { // the lean goes toward the thing itself
           const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
           const dx = to.x - p[0], dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
-          p[0] += (dx / far) * jab * 0.42; p[1] += (dy / far) * jab * 0.42; p[2] -= jab * 0.15;
+          p[0] += (dx / far) * jab * 0.16; p[1] += (dy / far) * jab * 0.16; p[2] -= jab * 0.05;
         }
         const head_ = world[byName.Head];
 
