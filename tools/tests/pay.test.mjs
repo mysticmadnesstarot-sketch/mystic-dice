@@ -79,3 +79,11 @@ assert((await remove()) === 200, 'delete once cancelled');
 const { readFileSync } = await import('node:fs');
 const list = (f, name) => new RegExp('const ' + name + ' = new Set\\((\\[.*?\\])\\)').exec(readFileSync(new URL(f, import.meta.url), 'utf8'))[1];
 if (list('../pay.src.mjs', 'FREE_DECKS') !== list('../../public/table/paid-preview.js', 'FREE')) throw new Error('free deck lists differ');
+
+// Bundles never hold a free deck, a deck twice, or a deck that isn't in the library.
+const { existsSync } = await import('node:fs');
+const src = readFileSync(new URL('../pay.src.mjs', import.meta.url), 'utf8');
+const inBundles = [...src.matchAll(/'batch:[a-z-]+': \{[^\n]*?decks: \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/'([\w-]+)'/g)].map((x) => x[1]));
+const freeDecks = list('../pay.src.mjs', 'FREE_DECKS');
+for (const [i, id] of inBundles.entries()) if (inBundles.indexOf(id) !== i || freeDecks.includes(`'${id}'`) || !existsSync(new URL(`../../public/cards/decks/${id}/manifest.json`, import.meta.url))) throw new Error('bad bundle deck ' + id);
+if (!inBundles.length) throw new Error('no bundles found');

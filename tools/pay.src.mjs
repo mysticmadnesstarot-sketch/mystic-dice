@@ -10,7 +10,21 @@ const CATALOG = {
 // Decks sold together, offered under the single-deck price on each deck they hold.
 // DRAFT: the grouping and price are stand-ins until Matthew approves them.
 const BUNDLES = {
-  'batch:sky': { name: 'Sky charts bundle', decks: ['leiden-aratea', 'cellarius-harmonia', 'hevelius-sky'], cents: 699, tax: 'txcd_10505001' },
+  'batch:sky': { name: 'Sky charts bundle', decks: ['leiden-aratea', 'cellarius-harmonia', 'hevelius-sky', 'urania-mirror'], cents: 899, tax: 'txcd_10505001' },
+  'batch:renaissance': { name: 'Renaissance Italy bundle', decks: ['visconti-sforza', 'cary-yale', 'sola-busca', 'mantegna-tarocchi', 'caraglio-gods', 'prophets-sibyls'], cents: 1299, tax: 'txcd_10505001' },
+  'batch:early-cards': { name: 'Early playing cards bundle', decks: ['hofamterspiel-1455', 'cloisters-1475', 'besancon-renault'], cents: 699, tax: 'txcd_10505001' },
+  'batch:paris-occult': { name: 'Occult Paris bundle', decks: ['etteilla-ii-1890', 'etteilla-iii-1865', 'falconnier-1896', 'papus-1909'], cents: 899, tax: 'txcd_10505001' },
+  'batch:alchemy': { name: 'Alchemy and grimoires bundle', decks: ['atalanta-fugiens', 'lambspring', 'splendor-solis', 'seals-and-spirits', 'infernal-dictionary'], cents: 999, tax: 'txcd_10505001' },
+  'batch:ghosts': { name: 'Ghosts and monsters bundle', decks: ['yoshitoshi-ghosts', 'night-parade', 'spirit-photographs', 'aldrovandi-monsters', 'fearsome-creatures'], cents: 999, tax: 'txcd_10505001' },
+  'batch:japan': { name: 'Japanese woodblocks bundle', decks: ['hokusai-fuji', 'hiroshige-provinces', 'koson-animals', 'yoshitoshi-moon'], cents: 899, tax: 'txcd_10505001' },
+  'batch:storybook': { name: 'Storybooks bundle', decks: ['aesop-fables', 'bauer-folklore', 'dulac-tales', 'lilac-fairy', 'rackham-tales', 'rackham-ink', 'wonder-clock', 'harry-clarke'], cents: 1499, tax: 'txcd_10505001' },
+  'batch:nature': { name: 'Natural history bundle', decks: ['audubon-birds', 'bloch-fishes', 'merian-insects', 'haeckel-forms'], cents: 899, tax: 'txcd_10505001' },
+  'batch:flowers': { name: 'Flowers bundle', decks: ['redoute-lilies', 'redoute-roses', 'temple-flora', 'grandville-flowers'], cents: 899, tax: 'txcd_10505001' },
+  'batch:manuscripts': { name: 'Illuminated manuscripts bundle', decks: ['bamberg-apocalypse', 'tres-riches-heures', 'book-of-wonders'], cents: 699, tax: 'txcd_10505001' },
+  'batch:visionaries': { name: 'Visionary artists bundle', decks: ['blake-dante', 'blake-job', 'dore-bible', 'dore-comedy', 'hilma-af-klint', 'simeon-solomon', 'sascha-schneider', 'thought-forms', 'mucha-panels'], cents: 1499, tax: 'txcd_10505001' },
+  'batch:street': { name: 'Festivals and street prints bundle', decks: ['halloween-cards', 'svyatki-oracle', 'posada-street', 'dance-of-death'], cents: 899, tax: 'txcd_10505001' },
+  'batch:traditions': { name: 'Signs and traditions bundle', decks: ['iching', 'elder-futhark', 'ogham', 'geomancy', 'aztec-daysigns', 'borbonicus', 'tsakli', 'ravi-varma'], cents: 1499, tax: 'txcd_10505001' },
+  'batch:mmtc': { name: 'Mystic Madness originals bundle', decks: ['jtow-2e', 'animal-arcana', 'celestial-tiles'], cents: 699, tax: 'txcd_10505001' },
 };
 // One deck bought on its own, kept for good. Same draft price for every deck until Matthew sets it.
 const DECK_CENTS = 299;
