@@ -68,6 +68,10 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
       img.alt = '';
       fan.append(img);
     }
+    // Fan them out once they can be drawn, so none pops in halfway.
+    Promise.all([...fan.children].map((img) => img.decode().catch(() => {}))).then(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.add('is-out')));
+    });
     byline.textContent = [all.length ? `${all.length} cards` : '', deck.about?.byline].filter(Boolean).join(' · ');
     for (const text of deck.about?.history || []) story.append(el('p', '', text));
   }).catch(() => {});
