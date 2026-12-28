@@ -25,10 +25,10 @@ assert((await call({ action: 'checkout', item: 'member' }, { cookie: '' })).s ==
 assert((await call({ action: 'checkout', item: 'constructor' })).s === 400, 'unknown item');
 assert((await call({ action: 'checkout', item: 'member' })).j.url === 'https://pay', 'checkout');
 assert(sent.body.get('mode') === 'subscription' && sent.body.get('line_items[0][price_data][unit_amount]') === '499' && sent.body.get('managed_payments[enabled]') === 'true' && sent.body.get('subscription_data[metadata][user]') === 'U', 'checkout fields');
-const bought = { type: 'checkout.session.completed', data: { object: { id: 'cs_1', status: 'complete', mode: 'payment', payment_status: 'paid', payment_intent: 'pi_1', customer: 'cus_1', metadata: { user: 'U', item: 'batch:sample' } } } };
+const bought = { type: 'checkout.session.completed', data: { object: { id: 'cs_1', status: 'complete', mode: 'payment', payment_status: 'paid', payment_intent: 'pi_1', customer: 'cus_1', metadata: { user: 'U', item: 'batch:sky' } } } };
 assert((await hook(bought, 'wrong')).s === 400, 'bad signature');
-assert((await hook(bought)).s === 200 && (await call(null)).j.owned.join() === 'batch:sample', 'grants');
-assert((await call({ action: 'checkout', item: 'batch:sample' })).s === 409, 'no double buy');
+assert((await hook(bought)).s === 200 && (await call(null)).j.owned.join() === 'batch:sky', 'grants');
+assert((await call({ action: 'checkout', item: 'batch:sky' })).s === 409, 'no double buy');
 await hook({ type: 'charge.refunded', data: { object: { refunded: true, payment_intent: 'pi_1' } } });
 assert((await call(null)).j.owned.length === 0, 'refund removes');
 await hook(bought);

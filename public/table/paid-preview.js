@@ -20,10 +20,17 @@ const mode = (() => {
 const access = (id, featured = today) => {
   if (!mode || mode === '0' || !pay?.ready) return null;
   const used = mode === 'empty' ? { week: weekOf(), decks: { [id]: WEEKLY_FREE_DRAWS } } : { week: pay.week, decks: pay.draws || {} };
-  const owned = (pay.owned || []).filter((x) => x.startsWith('deck:')).map((x) => x.slice(5));
+  const bought = pay.owned || [];
+  const owned = [...bought.filter((x) => x.startsWith('deck:')).map((x) => x.slice(5)), ...(pay.bundles || []).filter((b) => bought.includes(b.id)).flatMap((b) => b.decks)];
   const a = accessFor(id, { premium: FREE.has(id) ? [] : [id], member: pay.member, owned, featured, used, signedIn: pay.signedIn });
   return ['free', 'member', 'owned'].includes(a.state) ? null : a;
 };
+
+const money = (cents) => '$' + (cents / 100).toFixed(2);
+const offers = (id, name) => (pay?.deckCents ? [
+  { label: 'Buy this deck · ' + money(pay.deckCents), detail: { item: 'deck:' + id, name } },
+  ...(pay.bundles || []).filter((b) => b.decks.includes(id)).map((b) => ({ label: b.name + ' · ' + b.decks.length + ' decks · ' + money(b.cents), detail: { item: b.id } })),
+] : []).map(({ label, detail }) => ({ label, run: () => window.dispatchEvent(new CustomEvent('mm:buy', { detail })) }));
 
 // The line under a deck's name: what's left this week, or when it comes back.
 function paint(tile) {
@@ -58,8 +65,7 @@ function lockSheet(id, name, open) {
     note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';
     actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   }
-  const price = '$' + ((pay.deckCents || 0) / 100).toFixed(2);
-  if (pay.deckCents) actions.push({ label: 'Buy this deck · ' + price, run: () => window.dispatchEvent(new CustomEvent('mm:buy', { detail: { item: 'deck:' + id, name } })) });
+  actions.push(...offers(id, name));
   if (open) actions.push({ label: 'Look at deck info', run: open });
   showDeckIntro({ id, name, note, actions });
 }
@@ -78,13 +84,17 @@ if (mode) {
     // For the deck's info card: a buy button for a limited deck not yet owned, else nothing.
     buyButton(id, name) {
       if (!pay?.deckCents || !access(id)) return null;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'deck-buy';
-      button.textContent = 'Buy this deck · $' + (pay.deckCents / 100).toFixed(2);
-      button.addEventListener('click', (e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('mm:buy', { detail: { item: 'deck:' + id, name } })); });
-      for (const type of ['pointerdown', 'keydown']) button.addEventListener(type, (e) => e.stopPropagation());
-      return button;
+      const set = document.createElement('div');
+      set.className = 'deck-buy';
+      for (const { label, run } of offers(id, name)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', (e) => { e.stopPropagation(); run(); });
+        set.append(button);
+      }
+      for (const type of ['pointerdown', 'keydown']) set.addEventListener(type, (e) => e.stopPropagation());
+      return set;
     },
     closed(manifest, quiet) {
       const a = access(manifest.id);

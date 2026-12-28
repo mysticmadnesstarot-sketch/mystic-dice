@@ -44,7 +44,11 @@ const getStore = ({ name }) => {
 // DRAFT: names and prices are placeholders until Matthew approves them.
 const CATALOG = {
   member: { name: 'Divinary membership', blurb: 'Everything in Divinary, for as long as you’re a member.', cents: 499, month: true, tax: 'txcd_10103000' },
-  'batch:sample': { name: 'Sample batch', blurb: 'A stand-in while we choose what goes in each batch.', cents: 499, tax: 'txcd_10505001' },
+};
+// Decks sold together, offered under the single-deck price on each deck they hold.
+// DRAFT: the grouping and price are stand-ins until Matthew approves them.
+const BUNDLES = {
+  'batch:sky': { name: 'Sky charts bundle', decks: ['leiden-aratea', 'cellarius-harmonia', 'hevelius-sky'], cents: 699, tax: 'txcd_10505001' },
 };
 // One deck bought on its own, kept for good. Same draft price for every deck until Matthew sets it.
 const DECK_CENTS = 299;
@@ -53,6 +57,7 @@ const FREE_DECKS = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 
 // label only names the line on the buyer's own receipt; the price never comes from the app.
 const forSale = (id, label) => {
   if (Object.hasOwn(CATALOG, id)) return CATALOG[id];
+  if (Object.hasOwn(BUNDLES, id)) return BUNDLES[id];
   const deck = /^deck:([a-z0-9-]{1,40})$/.exec(id || '')?.[1];
   if (!deck || FREE_DECKS.has(deck)) return null;
   return { name: 'Divinary deck: ' + (String(label || '').replace(/[^\p{L}\p{N} .,:;'’&()-]/gu, '').slice(0, 80) || deck), cents: DECK_CENTS, tax: 'txcd_10505001' };
@@ -160,7 +165,7 @@ return async (req) => {
   const catalog = Object.entries(CATALOG).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
   if (req.method === 'GET') {
     const sub = me && await get('sub:' + me.key);
-    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: DECK_CENTS, owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
+    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: DECK_CENTS, bundles: Object.entries(BUNDLES).map(([id, x]) => ({ id, name: x.name, cents: x.cents, decks: x.decks })), owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = new URL(req.url).origin;
