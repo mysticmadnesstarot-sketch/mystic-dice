@@ -1,0 +1,96 @@
+import math,random,json
+from PIL import Image,ImageDraw,ImageFont
+exec(open('/tmp/q/bk/make.py').read().split('# Fishes')[0])
+S=2; G=(214,174,92); C=(240,226,192)
+def plate(d,i): return Image.open(R+d+'/cards/'+i+'.webp').convert('RGB')
+def paste(cv,fig,cx,cy): l=Image.new('RGBA',cv.size,(0,0,0,0)); l.paste(fig,(int(cx-fig.width/2),int(cy-fig.height/2)),fig); cv.alpha_composite(l)
+def disk(im,size):
+    im=im.resize((size,size),Image.LANCZOS).convert('RGBA'); m=Image.new('L',(size*2,size*2),0); ImageDraw.Draw(m).ellipse((0,0,size*2-1,size*2-1),fill=255)
+    im.putalpha(m.resize((size,size),Image.LANCZOS)); return im
+def frame(d,W,H,c,c2):
+    d.rounded_rectangle((12*S,12*S,W-12*S,H-12*S),24*S,outline=c,width=6*S); d.rounded_rectangle((26*S,26*S,W-26*S,H-26*S),15*S,outline=c2,width=2*S)
+def circ(d,x,y,r,**k): d.ellipse((x-r,y-r,x+r,y+r),**k)
+def poly(d,x,y,r0,r1,a,w,c): d.polygon([(x+r0*math.sin(a-w),y-r0*math.cos(a-w)),(x+r1*math.sin(a),y-r1*math.cos(a)),(x+r0*math.sin(a+w),y-r0*math.cos(a+w))],fill=c)
+def save(cv,n,size): cv.convert('RGB').resize(size,Image.LANCZOS).save(n+'.png')
+
+# Etteilla: its first card's sun, ringed by the zodiac, with the cup pyramid above and below
+W,H=500*S,876*S; cx,cy=W//2,H//2; bg=(62,38,62); cv=Image.new('RGBA',(W,H),bg+(255,)); d=ImageDraw.Draw(cv)
+for k in range(96):
+    a=k*math.pi/48; poly(d,cx,cy,150*S,(560 if k%2 else 600)*S,a,.014,(86,56,84))
+for r,c,w in ((190,G,3),(148,G,2),(140,(120,86,110),1)): circ(d,cx,cy,r*S,outline=c,width=w*S,fill=bg if r==190 else None)
+F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',30*S)
+for k,g in enumerate('♈♉♊♋♌♍♎♏♐♑♒♓'):
+    a=k*math.pi/6; d.text((cx+169*S*math.sin(a),cy-169*S*math.cos(a)),g+'\ufe0e',font=F,fill=C,anchor='mm')
+for k in range(32): poly(d,cx,cy,100*S,(138 if k%2==0 else 122)*S,k*math.pi/16,.07,G)
+s=plate('etteilla','et-01'); w,h=s.size
+sun=s.crop((int(.5*w-.29*w),int(.365*h-.29*w),int(.5*w+.29*w),int(.365*h+.29*w)))
+paste(cv,disk(sun,212*S),cx,cy); circ(d,cx,cy,106*S,outline=G,width=4*S)
+def chalice():   # drawn after the deck's gilt cups
+    U=S; im=Image.new('RGBA',(56*U,56*U),(0,0,0,0)); g=ImageDraw.Draw(im); O=(70,44,24); Au=(190,140,52); Hi=(238,206,120)
+    P=lambda pts:[(x*U,y*U) for x,y in pts]
+    g.polygon(P([(8,9),(48,9),(44,22),(37,29),(31,31),(30,42),(38,48),(40,52),(16,52),(18,48),(26,42),(25,31),(19,29),(12,22)]),fill=Au,outline=O,width=2*U)
+    g.ellipse((8*U,5*U,48*U,13*U),fill=Hi,outline=O,width=2*U); g.line(P([(16,15),(19,23),(24,27)]),fill=Hi,width=3*U)
+    g.ellipse((23*U,34*U,33*U,41*U),fill=Hi,outline=O,width=2*U); g.line(P([(19,50),(37,50)]),fill=Hi,width=2*U)
+    return im
+one=chalice()
+half=Image.new('RGBA',(W,H),(0,0,0,0)); q=ImageDraw.Draw(half)
+q.pieslice((cx-175*S,52*S,cx+175*S,402*S),180,360,fill=(222,206,170),outline=G,width=4*S); q.rectangle((cx-175*S,226*S,cx+175*S,232*S),fill=G)
+for row,n in enumerate((1,2,3)):
+    for i in range(n): paste(half,one,cx+(i-(n-1)/2)*70*S,(90+row*50)*S)
+cv.alpha_composite(half); cv.alpha_composite(half.rotate(180)); d=ImageDraw.Draw(cv)
+for y in (cy-228*S,cy+228*S):
+    for x,r in ((cx,17),(cx-120*S,10),(cx+120*S,10)): star(d,x,y+(34*S if y<cy else -34*S),r*S,G)
+frame(d,W,H,G,G); save(cv,'etteilla',(500,876))
+
+# Aztec: all twenty day signs on one calendar stone around Movement
+W=H=500*S; c=W//2; bg=(120,38,30); cv=Image.new('RGBA',(W,H),bg+(255,)); d=ImageDraw.Draw(cv)
+TQ=(36,110,108); DK=(34,26,22); CR=(242,231,200)
+def sign(i,size):
+    im=plate('aztec-daysigns','dy-%02d'%i); a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    paper=np.median(np.concatenate([lab[4],lab[-5],lab[:,4],lab[:,-5]]),0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>24).astype(np.uint8)*255
+    cs,_=cv2.findContours(cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    m=np.zeros(fg.shape,np.uint8); cv2.drawContours(m,[k for k in cs if cv2.contourArea(k)>150],-1,255,-1)
+    out=Image.fromarray(np.dstack([a,m])); out=out.crop(out.getbbox()); return fit(out,size,size)
+circ(d,c,c,222*S,fill=CR,outline=DK,width=4*S); circ(d,c,c,156*S,outline=TQ,width=8*S); circ(d,c,c,148*S,outline=DK,width=2*S); circ(d,c,c,213*S,outline=DK,width=2*S)
+for k in range(20):
+    a=k*math.pi/10; b=a+math.pi/20
+    d.line((c+156*S*math.sin(b),c-156*S*math.cos(b),c+213*S*math.sin(b),c-213*S*math.cos(b)),fill=DK,width=2*S)
+    paste(cv,sign(k+1,46*S),c+185*S*math.sin(a),c-185*S*math.cos(a))
+for k in range(8): poly(d,c,c,100*S,145*S,k*math.pi/4,.2,TQ)
+for k in range(8): poly(d,c,c,100*S,130*S,k*math.pi/4+math.pi/8,.14,(196,70,44))
+circ(d,c,c,104*S,fill=CR,outline=DK,width=5*S); circ(d,c,c,92*S,outline=(196,70,44),width=4*S)
+paste(cv,sign(17,142*S),c,c)
+def step(x,y,sx,sy):
+    u=13*S
+    for i,n in enumerate((4,3,2,1)):
+        d.rectangle(sorted([x,x+sx*n*u])[0:1]+[min(y+sy*i*u,y+sy*(i+1)*u),max(x,x+sx*n*u),max(y+sy*i*u,y+sy*(i+1)*u)],fill=TQ,outline=DK,width=2*S)
+for x,sx in ((34*S,1),(W-34*S,-1)):
+    for y,sy in ((34*S,1),(H-34*S,-1)): step(x,y,sx,sy)
+frame(d,W,H,CR,TQ); save(cv,'aztec-daysigns',(500,500))
+
+# Minchiate: a lattice of its batons, two of its centaurs, one coin at the crossing
+W,H=500*S,828*S; cx,cy=W//2,H//2; red=(150,40,36); cv=Image.new('RGBA',(W,H),red+(255,)); d=ImageDraw.Draw(cv)
+step_=44*S
+for k in range(-30,40):
+    d.line((k*step_,0,k*step_+H,H),fill=(172,58,46),width=3*S); d.line((k*step_,0,k*step_-H,H),fill=(172,58,46),width=3*S)
+for x in range(0,W,step_):
+    for y in range(0,H,step_): circ(d,x,y,3*S,fill=(214,174,92))
+for x in range(34*S,W-33*S,11*S):
+    for y in (36*S,48*S,H-48*S,H-36*S): circ(d,x,y,2*S,fill=C)
+for y in range(60*S,H-59*S,11*S):
+    for x in (36*S,48*S,W-48*S,W-36*S): circ(d,x,y,2*S,fill=C)
+s=plate('minchiate','mi-53'); w,h=s.size
+kn=cutopen(s.crop((int(.07*w),int(.05*h),int(.93*w),int(.845*h))),26); kn=fit(kn,w=300*S,h=285*S)
+top=Image.new('RGBA',(W,H),(0,0,0,0)); q=ImageDraw.Draw(top)
+q.rounded_rectangle((cx-165*S,66*S,cx+165*S,370*S),165*S,fill=C,outline=G,width=5*S); q.rounded_rectangle((cx-155*S,76*S,cx+155*S,360*S),155*S,outline=(52,86,150),width=3*S)
+paste(top,kn,cx,222*S); cv.alpha_composite(top); cv.alpha_composite(top.rotate(180)); d=ImageDraw.Draw(cv)
+for k in range(24): poly(d,cx,cy,58*S,(100 if k%2==0 else 82)*S,k*math.pi/12,.09,G)
+s=plate('minchiate','mi-57'); w,h=s.size
+coin=s.crop((int(.5*w-.19*w),int(.305*h-.19*w),int(.5*w+.19*w),int(.305*h+.19*w)))
+paste(cv,disk(coin,128*S),cx,cy); circ(d,cx,cy,64*S,outline=(52,32,20),width=3*S)
+frame(d,W,H,G,C); save(cv,'minchiate',(500,828))
+ims=[Image.open(n+'.png') for n in ('etteilla','aztec-daysigns','minchiate')]
+sh=Image.new('RGB',(1580,916),(38,30,30)); x=20
+for im in ims: sh.paste(im,(x,(916-im.height)//2)); x+=im.width+20
+sh.save('three_backs.png')

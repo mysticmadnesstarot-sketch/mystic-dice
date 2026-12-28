@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=249';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=250';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -454,7 +454,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Grand Lenormand',
     subtitle: 'Myth & stars · 1845',
     dimensionsMm: { width: 70, height: 99, depth: 17 },
-    thumbUrl: '/cards/decks/grand-lenormand/back-v3.webp',
+    thumbUrl: '/cards/decks/grand-lenormand/back-v4.webp',
     edgeColor: '#1f3a5f',
     shopId: null,
   },

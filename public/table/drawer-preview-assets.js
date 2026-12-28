@@ -295,7 +295,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/french-bonne-aventure/back-v1.webp": "/table/previews/french-bonne-aventure/back-v1.b9cdcf12b4268864.webp",
   "/cards/decks/game-of-hope-1799/back-v2.webp": "/table/previews/game-of-hope-1799/back-v2.f351491f10be855e.webp",
   "/cards/decks/geomancy/back-v1.webp": "/table/previews/geomancy/back-v1.278eb16ec233fa55.webp",
-  "/cards/decks/grand-lenormand/back-v3.webp": "/table/previews/grand-lenormand/back-v3.bb9c6107f6f27d23.webp",
+  "/cards/decks/grand-lenormand/back-v4.webp": "/table/previews/grand-lenormand/back-v4.444982fcd1e9ad49.webp",
   "/cards/decks/grandville-flowers/back-v1.webp": "/table/previews/grandville-flowers/back-v1.64e20a0936418e18.webp",
   "/cards/decks/haeckel-forms/back-v3.webp": "/table/previews/haeckel-forms/back-v3.96b45cad0a8007ea.webp",
   "/cards/decks/halloween-cards/back-v2.webp": "/table/previews/halloween-cards/back-v2.08667db858e5d952.webp",

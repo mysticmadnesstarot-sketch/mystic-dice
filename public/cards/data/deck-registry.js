@@ -444,7 +444,7 @@ export const DECK_CATALOG = [
     fullName: 'Grand Jeu de Mlle Lenormand',
     manifestUrl: `${DECKS_ROOT}grand-lenormand/manifest.json`,
     baseUrl: `${DECKS_ROOT}grand-lenormand/`,
-    thumbUrl: `${DECKS_ROOT}grand-lenormand/back-v3.webp`,
+    thumbUrl: `${DECKS_ROOT}grand-lenormand/back-v4.webp`,
     aspect: 500 / 708,
     edgeColor: '#1f3a5f',
   },

@@ -1,0 +1,84 @@
+import math,random
+from PIL import Image,ImageDraw
+exec(open('/tmp/q/bk/make.py').read().split('# Fishes')[0])
+S=3; NIGHT=(22,40,72); G=(214,174,92); C=(240,226,192)
+im=Image.new('RGBA',(600*S,850*S),NIGHT+(255,)); d=ImageDraw.Draw(im); cx,cy=300*S,425*S
+def P(x,y): return (x*S,y*S)
+def ring(r,col,w=1): d.ellipse((cx-r*S,cy-r*S,cx+r*S,cy+r*S),outline=col,width=max(1,int(w*S)))
+def st(x,y,r,col,n=8):
+    p=[(x*S+(r if k%2==0 else r*.36)*S*math.sin(k*math.pi/n),y*S-(r if k%2==0 else r*.36)*S*math.cos(k*math.pi/n)) for k in range(2*n)]; d.polygon(p,fill=col)
+def both_pts(fn):
+    fn(lambda x,y:(x,y)); fn(lambda x,y:(600-x,850-y))
+# armillary rings and degree ticks behind everything
+for r,w in ((262,1.2),(252,.6),(150,1),(92,1.4),(84,.6)): ring(r,(96,122,160),w)
+for k in range(120):
+    a=k*math.pi/60; r0=252; r1=262 if k%5 else 270
+    d.line((cx+r0*S*math.sin(a),cy-r0*S*math.cos(a),cx+r1*S*math.sin(a),cy-r1*S*math.cos(a)),fill=(96,122,160),width=S)
+# star figures, as on the tops of the cards
+def charts(t):
+    for fig in ([(62,70),(104,96),(150,74),(178,120),(222,104)],[(62,70),(80,138),(128,160),(178,120)],[(540,82),(498,112),(520,164),(466,182),(430,142),(498,112)],[(58,262),(96,292),(70,336),(112,352)],[(540,268),(512,312),(546,356)]):
+        pts=[P(*t(*q)) for q in fig]; d.line(pts,fill=(110,136,172),width=S)
+        for i,q in enumerate(fig): x,y=t(*q); st(x,y,7 if i%3==0 else 4.5,C if i%2 else G,6 if i%2 else 8)
+both_pts(charts)
+random.seed(7)
+def dust(t):
+    for _ in range(150):
+        x,y=t(random.uniform(40,560),random.uniform(40,425)); r=random.choice((1,1,1.4,2))
+        d.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=(150,170,200))
+both_pts(dust)
+# eagle, cut from its card
+src=load('grand-lenormand','gl-36')
+bird=cutopen(frac(src,.10,.215,.90,.385),38) if 'cutopen' in globals() else None
+im.alpha_composite
+def put_at(cv,fig,x,y):
+    l=Image.new('RGBA',cv.size,(0,0,0,0)); l.paste(fig,(int(x*S-fig.width/2),int(y*S-fig.height/2)),fig); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+# the card's eagle, redrawn crisp: feather by feather
+def bez(p0,p1,p2,p3,n=24):
+    return [tuple((1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*e for a,b,c,e in zip(p0,p1,p2,p3)) for t in (i/n for i in range(n+1))]
+def eagle(lay):
+    q=ImageDraw.Draw(lay); DKG=(120,80,34); MID=(184,134,58); LIT=(232,196,112)
+    X=lambda x,y,f:(( 300+f*x)*S,y*S)
+    def shape(pts,f,fill,line=NIGHT,w=1.6):
+        p=[X(x,y,f) for x,y in pts]; q.polygon(p,fill=fill); q.line(p+[p[0]],fill=line,width=int(w*S),joint='curve')
+    def feather(x,y,ang,ln,wd,f,fill):
+        a=math.radians(ang); ux,uy=math.cos(a),math.sin(a); nx,ny=-uy,ux
+        tip=(x+ux*ln,y+uy*ln)
+        pts=bez((x+nx*wd/2,y+ny*wd/2),(x+ux*ln*.55+nx*wd*.75,y+uy*ln*.55+ny*wd*.75),(tip[0]+nx*wd*.2,tip[1]+ny*wd*.2),tip)+bez(tip,(tip[0]-nx*wd*.35,tip[1]-ny*wd*.35),(x+ux*ln*.55-nx*wd*.6,y+uy*ln*.55-ny*wd*.6),(x-nx*wd/2,y-ny*wd/2))
+        shape(pts,f,fill,NIGHT,1.3); q.line([X(x+ux*4,y+uy*4,f),X(x+ux*ln*.82,y+uy*ln*.82,f)],fill=DKG,width=int(1*S))
+    for f in (-1,1):
+        top=bez((18,196),(62,132),(130,112),(204,128))
+        for i in range(8):  # primaries fanning from the wing tip
+            x,y=top[-1-i*1]; feather(x-i*7,y+2+i*5,-22+i*13,78-i*3,19,f,MID if i%2 else LIT)
+        for i in range(10):  # secondaries along the trailing edge
+            t=i/9; feather(168-t*138,150+t*48,62+t*26,72-t*14,19,f,LIT if i%2 else MID)
+        shape(top+bez((204,128),(176,174),(100,196),(22,238)),f,DKG)
+        for row,(n_,dy,ln) in enumerate(((11,12,30),(10,30,26))):
+            for i in range(n_):
+                t=i/(n_-1); pt=top[int(20-t*19)]; feather(pt[0]-6,pt[1]+dy+t*6,58+t*30,ln,15,f,MID if row else LIT)
+        shape(top+bez((204,128),(150,138),(90,152),(20,214)),f,MID)
+    for i,ang in enumerate((62,76,90,104,118)):
+        feather(-14+i*7,262,ang,62-abs(i-2)*6,19,1,LIT if i%2==0 else MID)
+    shape(bez((0,168),(34,176),(40,240),(14,276))+bez((14,276),(4,282),(-4,282),(-14,276))+bez((-14,276),(-40,240),(-34,176),(0,168)),1,MID)
+    for row in range(6):
+        for k in range(-2+row%2//1,3):
+            x=k*11+(row%2)*5.5; y=196+row*13
+            if abs(x)<26-max(0,row-3)*5: q.arc([X(x-7,y-7,1),X(x+7,y+7,1)],20,160,fill=NIGHT,width=int(1.6*S))
+    head=bez((-16,184),(-22,150),(-14,122),(8,120))+bez((8,120),(24,118),(32,128),(34,138))+bez((34,138),(22,148),(16,166),(18,184))
+    shape(head,1,LIT)
+    shape(bez((28,128),(46,126),(60,136),(58,156))+bez((58,156),(52,144),(44,142),(30,143)),1,(246,224,160))
+    q.line([X(32,138,1),X(52,140,1)],fill=NIGHT,width=int(1.2*S))
+    q.ellipse([X(10,128,1),X(21,139,1)],fill=NIGHT); q.ellipse([X(16,130,1),X(19,133,1)],fill=C)
+    for i in range(4): q.line([X(-12+i*3,150+i*9,1),X(2+i*4,160+i*9,1)],fill=DKG,width=int(1.4*S))
+lay=Image.new('RGBA',im.size,(0,0,0,0)); eagle(lay)
+box=lay.getbbox(); cr=lay.crop(box); sc=min(500*S/cr.width,255*S/cr.height); cr=cr.resize((int(cr.width*sc),int(cr.height*sc)),Image.LANCZOS)
+l=Image.new('RGBA',im.size,(0,0,0,0)); l.paste(cr,(int(300*S-cr.width/2),int(52*S)),cr); im.alpha_composite(l); im.alpha_composite(l.rotate(180))
+d=ImageDraw.Draw(im)
+# compass rose at the hinge
+for r,n,off,col in ((78,4,0,G),(56,4,math.pi/4,C),(40,8,math.pi/8,G)):
+    for k in range(n):
+        a=off+k*2*math.pi/n; tip=(cx+r*S*math.sin(a),cy-r*S*math.cos(a)); s=12 if r>50 else 8
+        l=(cx+s*S*math.sin(a-math.pi/2),cy-s*S*math.cos(a-math.pi/2)); rr=(cx+s*S*math.sin(a+math.pi/2),cy-s*S*math.cos(a+math.pi/2))
+        d.polygon([tip,l,(cx,cy)],fill=col); d.polygon([tip,rr,(cx,cy)],fill=(150,116,56))
+d.ellipse((cx-14*S,cy-14*S,cx+14*S,cy+14*S),fill=NIGHT,outline=G,width=3*S); st(300,425,9,C)
+d.rounded_rectangle((14*S,14*S,586*S,836*S),26*S,outline=G,width=7*S); d.rounded_rectangle((28*S,28*S,572*S,822*S),16*S,outline=G,width=2*S)
+im.convert('RGB').resize((600,850),Image.LANCZOS).save('/tmp/q/bk5/gl706.png')
