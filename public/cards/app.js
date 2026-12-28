@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=129';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=130';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=458';
+import { TableDrawerController } from '../table/drawer.js?v=459';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=350';
+import { TABLE_TOOLS } from '../table/tools.js?v=351';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=129';
-import { initShareSpread } from './share-spread.js?v=119';
+import { TableMats } from './render/table-mats.js?v=130';
+import { initShareSpread } from './share-spread.js?v=120';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=81';
-import { initWick } from '../table/wick.js?v=81';
+import { createCrowProp } from './render/crow-prop.js?v=82';
+import { initWick } from '../table/wick.js?v=82';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=350';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=351';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -74,6 +74,8 @@ async function initTarotCards() {
   const btnReset = document.getElementById('btn-reset');
   const btnGatherAll = document.getElementById('btn-gather-all');
   let restingSettleUntil = 0; // resting decks are only stepped while their cards fly home
+  // The sweep: how high the decks are being held, and how far a flick has carried them off
+  const sweep = { want: 0, up: 0, away: 0, dir: null, then: null };
   const btnSettings = document.getElementById('btn-settings');
   const btnSettingsClose = document.getElementById('btn-settings-close');
   const settingsPopover = document.getElementById('settings-popover');
@@ -3150,6 +3152,60 @@ async function initTarotCards() {
     };
     window.addEventListener('pointerup', lift, true);
     window.addEventListener('pointercancel', lift, true);
+
+    // Hold the bare cloth and every deck lifts; flick up and they all go back to the drawer.
+    let hold = null;
+    const setDown = () => {
+      if (!hold) return;
+      clearTimeout(hold.timer);
+      if (hold.lifted) { sweep.want = 0; audio.playDeckPickOrSet(true); }
+      hold = null;
+    };
+    const fling = () => {
+      hold = null;
+      const h = canvas.getBoundingClientRect(), x = h.left + h.width / 2;
+      const low = renderer.screenToTable(x, h.top + h.height * 0.7, 0), high = renderer.screenToTable(x, h.top + h.height * 0.3, 0);
+      const far = Math.hypot(high.x - low.x, high.y - low.y) || 1;
+      sweep.dir = { x: (high.x - low.x) / far, y: (high.y - low.y) / far };
+      sweep.then = () => {
+        const out = [...parked.keys(), ...(deckOnTable ? [activeDeckId] : [])];
+        for (const id of out) putAwayTool(id);
+        syncResting();
+      };
+      audio.playFanSweep(false);
+      if (reducedMotion) sweep.away = 99;
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      if (hold) { setDown(); return; } // a second finger means something else
+      if (!e.isPrimary || e.button !== 0 || sweep.then || guideStep !== 'done' || gestures.selectOnly) return;
+      if (!allDecks().length || document.body.classList.contains('deck-up') || sim.isInHand || sim.isInspectingCard) return;
+      if (renderer.hitTestCard(e.clientX, e.clientY) || deckAt(e.clientX, e.clientY)) return;
+      hold = { id: e.pointerId, x: e.clientX, y: e.clientY, lifted: false };
+      hold.timer = setTimeout(() => {
+        if (!hold) return;
+        hold.lifted = true;
+        hold.y = hold.lastY ?? hold.y;
+        gestures.gesture = null; // this finger no longer pans or taps the table
+        sweep.want = 1;
+        audio.playDeckPickOrSet(false);
+        try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
+        showToast('Flick up to put the decks away', 2200);
+      }, 600);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      hold.lastY = e.clientY;
+      if (!hold.lifted) {
+        if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) setDown();
+      } else if (hold.y - e.clientY > 70) fling();
+    }, true);
+    const release = (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      if (hold.lifted && e.type === 'pointerup' && hold.y - e.clientY > 40) fling();
+      else setDown();
+    };
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
   }
 
   bindHoldTrayFab({
@@ -4721,7 +4777,26 @@ async function initTarotCards() {
     makeRoom(now);
     btnGatherAll.hidden = true; // Gather itself takes back every deck now
     if (now < restingSettleUntil) for (const d of parked.values()) d.sim.step(Math.min(dt, 1 / 30));
+    // Held or flung decks are only drawn out of place; the cards themselves never move.
+    const held = [];
+    if (sweep.want || sweep.up > 0.002 || sweep.then) {
+      sweep.up += (sweep.want - sweep.up) * (1 - Math.exp(-Math.min(dt, 0.05) * 9));
+      if (sweep.then) sweep.away += Math.min(dt, 0.05) * (8 + sweep.away * 9);
+      for (const d of allDecks()) {
+        for (const b of d.sim.bodies.values()) {
+          held.push([b, b.x, b.y, b.z]);
+          b.z += sweep.up * 1.1;
+          if (sweep.dir) { b.x += sweep.dir.x * sweep.away; b.y += sweep.dir.y * sweep.away; }
+        }
+      }
+    }
     renderer.render();
+    for (const [b, x, y, z] of held) { b.x = x; b.y = y; b.z = z; }
+    if (sweep.then && sweep.away > 16) {
+      const then = sweep.then;
+      Object.assign(sweep, { want: 0, up: 0, away: 0, dir: null, then: null });
+      then();
+    }
     dispatchEvent(new Event('mm:frame')); // for things drawn over the table with the same camera
     updateDesktopCardControls();
 
