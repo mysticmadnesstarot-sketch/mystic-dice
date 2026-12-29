@@ -4,7 +4,7 @@
 // meaning (writeSheet), and lands on the day's page. Readings land there by themselves (watch).
 // Nothing in this file makes a request: entries are kept on the device (store.js) and, once someone signs in, with
 // their account (sync.js). No tracking calls.
-import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber } from './store.js?v=3';
+import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
@@ -62,7 +62,7 @@ const moonDraw = (angle) => {
   return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#3b3047"/><path transform="scale(${angle < 180 ? 1 : -1} 1)" d="M0 -10A10 10 0 0 1 0 10A${rx} 10 0 0 ${k > 0 ? 0 : 1} 0 -10Z" fill="#fbf3dd"/><circle r="10" fill="none" stroke="#6b4423" stroke-width="1"/></svg>`;
 };
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/day.js?v=1')]).then(async ([m, d]) => ({ m, d, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=1')]).then(async ([m, t]) => ({ m, t, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -70,15 +70,16 @@ async function moonOn(at) {
     return { angle, name: m.phaseNameFromAngle(angle), sign: m.SIGNS[m.signIndex(m.bodyLongitude(A, 'Moon', t))].name };
   } catch { return null; }
 }
-/** That day's sky for the left page. Days that are over never change, so they are only worked out once. */
-const skies = new Map();
-async function skyOn(day) {
-  const natal = loadNatal(), key = `${day}|${JSON.stringify(natal)}`;
-  if (skies.has(key)) return skies.get(key);
-  const { d, A } = await skyTables(), found = d.daySky(A, day, { natal });
-  if (!found.today) skies.set(key, found);
-  return found;
+/** A day, read (sky/today.js). Kept once worked out: the same day with the same birth details never changes. */
+const dayKey = (day) => `${day}|${JSON.stringify(loadNatal())}`;
+const daysRead = new Map();
+async function readDay(day) {
+  const key = dayKey(day);
+  if (!daysRead.has(key)) { const { t, A } = await skyTables(); daysRead.set(key, t.dayPage(A, day, { natal: loadNatal() })); }
+  return daysRead.get(key);
 }
+/** Straight away if it is already known, a moment later if not. */
+const withDay = (day, fill, fail = () => {}) => { const got = daysRead.get(dayKey(day)); if (got) fill(got); else readDay(day).then(fill, fail); };
 const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // painted by tools/art/quill.py
 const POT = '<svg viewBox="0 0 120 120"><defs><radialGradient id="jqg" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#6472b4"/><stop offset=".5" stop-color="#2a3266"/><stop offset="1" stop-color="#121631"/></radialGradient><linearGradient id="jqb" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fbe9c0"/><stop offset=".35" stop-color="#c99b5c"/><stop offset=".7" stop-color="#7f5628"/><stop offset="1" stop-color="#c39257"/></linearGradient><radialGradient id="jqk" cx=".62" cy=".68" r=".8"><stop offset="0" stop-color="#20264f"/><stop offset=".6" stop-color="#0a0c1c"/><stop offset="1" stop-color="#030409"/></radialGradient></defs><path fill="#141a38" d="M111.7 81.4L81.4 111.7 75.7 97.9 97.9 75.7z"/><path fill="#10142c" d="M81.4 111.7L38.6 111.7 44.3 97.9 75.7 97.9z"/><path fill="#161c3e" d="M38.6 111.7L8.3 81.4 22.1 75.7 44.3 97.9z"/><path fill="#2b3466" d="M8.3 81.4L8.3 38.6 22.1 44.3 22.1 75.7z"/><path fill="#5a68a8" d="M8.3 38.6L38.6 8.3 44.3 22.1 22.1 44.3z"/><path fill="#7d8cc8" d="M38.6 8.3L81.4 8.3 75.7 22.1 44.3 22.1z"/><path fill="#46528e" d="M81.4 8.3L111.7 38.6 97.9 44.3 75.7 22.1z"/><path fill="#222a56" d="M111.7 38.6L111.7 81.4 97.9 75.7 97.9 44.3z"/><path fill="url(#jqg)" d="M97.9 75.7L75.7 97.9L44.3 97.9L22.1 75.7L22.1 44.3L44.3 22.1L75.7 22.1L97.9 44.3z"/><path fill="none" stroke="rgba(205,214,255,.4)" stroke-width="1.2" stroke-linejoin="round" d="M111.7 81.4L81.4 111.7L38.6 111.7L8.3 81.4L8.3 38.6L38.6 8.3L81.4 8.3L111.7 38.6z"/><path fill="none" stroke="rgba(205,214,255,.3)" d="M97.9 75.7L75.7 97.9L44.3 97.9L22.1 75.7L22.1 44.3L44.3 22.1L75.7 22.1L97.9 44.3z"/><path fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-linecap="round" d="M25 44A38 38 0 0 1 41 27"/><circle cx="60" cy="60" r="30" fill="rgba(3,4,12,.55)"/><circle cx="60" cy="60" r="28" fill="url(#jqb)"/><circle cx="60" cy="60" r="27.2" fill="none" stroke="rgba(255,244,214,.55)" stroke-width="1"/><circle cx="60" cy="60" r="21.5" fill="#3a2410"/><circle cx="60" cy="60" r="20" fill="url(#jqk)"/><path fill="none" stroke="rgba(0,0,0,.75)" stroke-width="4" d="M42 57A18 18 0 0 1 68 44"/><path fill="none" stroke="rgba(178,192,255,.6)" stroke-width="1.8" stroke-linecap="round" d="M58 75.5A16 16 0 0 0 74 66"/></svg>';
 /** The ink and quill on the wood above the journal, seen from above like the journal is. The well stays put; the quill is taken out of it to write. */
@@ -406,26 +407,71 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   const read = async () => { try { return await journal.all(); } catch { return null; } };
 
   // ---------- The two pages of a day ----------
-  /** Left: the day itself. Filled in before they write a word. */
+  const dots = (a) => { const d = el('span', { className: `day-dots is-${a.band}` }, ...[1, 2, 3, 4, 5].map((n) => el('i', { className: n <= a.level ? 'on' : '' }))); d.setAttribute('aria-hidden', 'true'); return d; };
+  const list = (title, kids, className) => el('div', { className }, el('h3', { textContent: title }), el('ul', {}, ...kids.map((k) => el('li', { textContent: k }))));
+  const lost = 'The sky can’t be worked out just now.';
+  const dateLine = (at, opts) => new Date(at).toLocaleDateString(undefined, opts);
+
+  /** Left: the day itself, with everything behind it. Filled in before they write a word. */
   function skyPage(day) {
     const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
     const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' });
-    const lines = el('div', { className: 'journal-stars' });
-    const line = (what, { text, more }) => el('button', { type: 'button', className: 'journal-star', onclick: () => openSky(what, day) }, el('span', { textContent: text }), more ? el('small', { textContent: more }) : '');
-    const part = (title, kids) => el('section', {}, el('h3', { textContent: title }), ...kids);
-    skyOn(day).then((s) => {
-      moon.innerHTML = moonDraw(s.moon.angle);
-      phase.textContent = `${s.moon.name}, in ${s.moon.sign}`;
-      const quiet = el('p', { className: 'journal-quiet', textContent: 'A quiet sky.' });
-      const you = s.you === null
-        ? [el('button', { type: 'button', className: 'journal-invite', textContent: 'Add your birth details', onclick: () => openSky('you', day) }), el('p', { className: 'journal-quiet', textContent: 'and see how each day meets your chart.' })]
-        : s.you.length ? s.you.map((x) => line('you', x)) : [el('p', { className: 'journal-quiet', textContent: 'Nothing pressing on your chart.' })];
-      lines.replaceChildren(part('In the sky', s.sky.length ? s.sky.map((x) => line(/Moon|eclipse/.test(x.text) ? 'moon' : 'sky', x)) : [quiet]), part('For you', you));
-    }).catch(() => { phase.textContent = ''; lines.replaceChildren(el('p', { className: 'journal-quiet', textContent: 'The sky can’t be worked out just now.' })); });
-    const date = new Date(noon);
-    return [el('div', { className: 'journal-scroll' }, moon,
-      el('h2', { className: 'journal-date', tabIndex: -1 }, el('small', { textContent: isToday ? `Today, ${date.toLocaleDateString(undefined, { weekday: 'long' })}` : date.toLocaleDateString(undefined, { weekday: 'long' }) }), date.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })),
-      phase, el('div', { className: 'journal-rule', innerHTML: RULE }), lines)];
+    const page = el('div', { className: 'day' });
+    const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
+    withDay(day, (d) => {
+      moon.innerHTML = moonDraw(d.moon.angle);
+      phase.textContent = `${d.moon.name} in ${d.moon.sign}`;
+      const rows = el('section', { className: 'day-rows' }, el('h3', { textContent: isToday ? 'In the sky' : 'In the sky that day' }));
+      const soon = el('section', { className: 'day-rows' });
+      page.replaceChildren(el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
+        el('section', { className: 'day-areas' }, ...d.areas.map((a) => { const box = el('article', { className: 'day-area' }, el('header', {}, el('h3', { textContent: a.name }), dots(a), el('span', { className: 'day-word', textContent: a.word })), el('p', { textContent: a.line }), el('p', { className: 'day-because' }, a.why, a.exact ? ' ' : '', a.exact ? el('span', { textContent: `${a.exact}.` }) : '')); box.dataset.area = a.name; return box; })),
+        el('section', { className: 'day-lists' }, list('Do', d.dos, 'day-do'), list('Don’t', d.donts, 'day-dont')),
+        d.personal ? '' : el('section', { className: 'day-yours' }, el('p', { textContent: 'This is everyone’s sky. Add when and where you were born and it’s about you.' }), button('Add birth details', () => openSky('you', day))),
+        rows, soon);
+      // The dates take a little longer to find, so they come in after the page is up
+      setTimeout(async () => {
+        try {
+          const { t, A } = await skyTables(), k = t.skyDates(A, day), short = { weekday: 'short', month: 'short', day: 'numeric' }, until = k.moon.until;
+          rows.append(...(d.standout ? [row(isToday ? 'Today' : 'That day', d.standout.text, d.standout.more, /Moon|eclipse/.test(d.standout.text) ? 'moon' : 'sky')] : []),
+            row('Moon', `In ${k.moon.sign}`, until ? `Until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}, then ${k.moon.next}` : '', 'moon'),
+            row('Moonlight', `${k.lit}% lit`, k.waxing ? 'Growing' : 'Shrinking', 'moon'),
+            ...[['New Moon', k.newMoon], ['Full Moon', k.fullMoon]].filter(([, x]) => x).sort((a, b) => a[1] - b[1]).map(([n, x]) => row(n, dateLine(x, short), '', 'moon')),
+            row('Retrograde', k.back.length ? k.back.map((b) => b.name).join(', ') : 'Nothing', k.back.length ? k.back.filter((b) => b.until).map((b) => `${b.name} until ${dateLine(b.until, { month: 'short', day: 'numeric' })}`).join(', ') : 'Enjoy it.', 'sky'));
+          if (!isToday) return;
+          const next = t.comingUp(A, day);
+          if (next.length) soon.append(el('h3', { textContent: 'Coming up' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text)));
+        } catch { rows.append(el('p', { className: 'journal-quiet', textContent: lost })); }
+      }, 60);
+    }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
+    return [el('div', { className: 'journal-scroll' }, el('div', { className: 'day-top' }, moon,
+      el('div', {}, el('h2', { className: 'journal-date', tabIndex: -1 }, el('small', { textContent: isToday ? `Today, ${dateLine(noon, { weekday: 'long' })}` : dateLine(noon, { weekday: 'long' }) }), dateLine(noon, { month: 'long', day: 'numeric', year: new Date(noon).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })), phase)), page)];
+  }
+
+  // ---------- The same day at a glance, on the two open pages in the drawer ----------
+  function glanceLeft(day, nav, open) {
+    const page = el('div', { className: 'glance' });
+    withDay(day, (d) => {
+      const orb = el('span', { className: 'glance-orb', innerHTML: moonDraw(d.moon.angle) });
+      page.replaceChildren(el('p', { className: 'glance-moon' }, orb, el('span', { textContent: `Moon in ${d.moon.sign}` })), el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'glance-why', textContent: d.plain || d.mood }),
+        el('ul', { className: 'glance-areas' }, ...d.areas.map((a) => { const b = el('button', { type: 'button', onclick: () => open('sky', a.name) }, el('span', { textContent: a.name }), dots(a), el('small', { textContent: a.line })); b.setAttribute('aria-label', `${a.name}: ${a.word}. ${a.line}`); return el('li', {}, b); })),
+        el('button', { type: 'button', className: 'glance-more', textContent: 'See why', onclick: () => open('sky') }));
+    }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
+    return [nav, page];
+  }
+  function glanceRight(day, all, open) {
+    const isToday = day === today(), kept = entriesOn(all, day), cards = kept.flatMap((e) => e.cards), said = kept.findLast?.((e) => e.note)?.note.split('\n')[0] || '';
+    const lists = el('div', { className: 'glance-lists' }), keeps = isToday ? patterns(all)[0] : null;
+    withDay(day, (d) => lists.replaceChildren(list('Do', d.dos, 'day-do'), list('Don’t', d.donts, 'day-dont')));
+    const yours = el('button', { type: 'button', className: 'glance-yours', onclick: () => open('yours') }, el('h3', { textContent: isToday ? 'Your day' : 'That day' }),
+      cards.length ? el('span', { className: 'glance-cards' }, ...cards.slice(-4).map((c) => picture(c))) : '',
+      el('span', { className: 'glance-said', textContent: said || (cards.length ? `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}. What did you see?` : isToday ? 'Nothing yet. Turn a card, or write.' : 'Nothing kept.') }));
+    return [el('div', { className: 'glance' }, lists, yours, keeps ? el('p', { className: 'glance-pattern' }, el('b', { textContent: `${keeps.text}.` }), ` ${keeps.more}`) : '')];
+  }
+
+  /** What keeps coming up, from their own pages. */
+  function lately(all) {
+    const found = patterns(all).slice(0, 4), n = all.length;
+    return el('section', { className: 'day-lately' }, el('h3', { textContent: 'Lately' }), ...(found.length ? found.map((x) => el('p', {}, el('b', { textContent: x.text }), el('small', { textContent: x.more }))) : [el('p', {}, el('small', { textContent: n ? `Patterns show up after a few readings. You’ve kept ${n}.` : 'Keep a few days here and your patterns show up: cards that repeat, suits that follow you around, when you come here.' }))]));
   }
 
   /** Right: theirs. Every reading and note from the day, and room for more. */
@@ -461,7 +507,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const n = dayNumber(all, day);
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }),
       ...list.flatMap((e, i) => (i ? [el('div', { className: 'journal-rule', innerHTML: RULE }), item(e)] : [item(e)])),
-      list.length ? '' : el('p', { className: 'journal-empty', textContent: isToday ? 'Nothing here yet. Cards you turn over land on this page on their own.' : 'Nothing kept from this day.' }), add, ask),
+      list.length ? '' : el('p', { className: 'journal-empty', textContent: isToday ? 'Nothing here yet. Cards you turn over land on this page on their own.' : 'Nothing kept from this day.' }), add, isToday ? lately(all) : '', ask),
     el('span', { className: 'journal-n', textContent: n || '' })];
   }
   let confirming = null;
@@ -480,51 +526,47 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   // ---------- Lying open in the drawer ----------
-  /** A working miniature of the book. Swipe or use the arrows to go through the days, tap a page to bring it up. */
+  /** The journal open at a day, filling the drawer: the day on the left, theirs on the right. Swipe or use the arrows for other days, tap a page for all of it. */
   let miniGone = null;
   function mini(host) {
     miniGone?.abort(); miniGone = new AbortController(); // the drawer lays its pages out again now and then
     const { signal } = miniGone;
     let day = today(), all = [], busyTurn = 0;
     const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
+    left.setAttribute('aria-label', 'The day'); right.setAttribute('aria-label', 'Your page');
     const book = el('div', { className: 'journal-book is-mini' }, left, right, el('span', { className: 'journal-fold' }));
     const stand = el('div', { className: 'journal-stand' }, book);
-    const label = el('p', { className: 'journal-when' });
-    label.setAttribute('role', 'status');
-    const earlier = icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => go(-1)), later = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => go(1));
-    const write = el('button', { type: 'button', className: 'journal-write', textContent: 'Write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId() }) }) });
-    host.replaceChildren(inkAndQuill(), stand, el('div', { className: 'journal-under' }, earlier, label, later), write);
-    stand.tabIndex = 0; stand.setAttribute('role', 'button');
-    left.inert = right.inert = true; // a picture of the pages until it is picked up
-    const caption = () => {
-      const d = new Date(momentOn(day)), t = today();
-      label.textContent = day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-      stand.setAttribute('aria-label', `Open your journal at ${longDate(d)}`);
+    const write = el('button', { type: 'button', className: 'journal-write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId() }) }) });
+    write.innerHTML = PEN; write.append('Write');
+    host.replaceChildren(inkAndQuill(), stand, write);
+    const nav = () => {
+      const t = today(), d = momentOn(day);
+      const label = el('p', { className: 'glance-day' }, el('b', { textContent: day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(d, { weekday: 'long' }) }), el('small', { textContent: dateLine(d, { month: 'short', day: 'numeric' }) }));
+      const later = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.500 6.500"/></svg>'.replaceAll('.500', '.5'), () => go(1));
       later.disabled = day >= t;
+      return el('div', { className: 'glance-nav' }, icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.500L8 12l6.500 6.500"/></svg>'.replaceAll('.500', '.5'), () => go(-1)), label, later);
     };
-    const pages = () => ({ left: skyPage(day), right: yourPage(day, all) });
-    function go(n) {
+    const open = (side, area = '') => { if (!moved) openBook({ opener: stand, day, side, area }); };
+    const pages = () => ({ left: glanceLeft(day, nav(), open), right: glanceRight(day, all, open) });
+    async function go(n) {
       const to = dayFrom(day, n);
       if (to > today() || performance.now() < busyTurn) return;
-      busyTurn = performance.now() + 640;
-      day = to; caption();
+      busyTurn = performance.now() + 700;
+      await readDay(to).catch(() => {}); // the page has to be written before it turns
+      if (signal.aborted) return;
+      day = to;
       turnLeaf(book, left, right, pages(), n < 0);
+      setTimeout(() => readDay(dayFrom(day, -1)).catch(() => {}), 900);
     }
     const paint = async (id) => {
       all = (await read()) || [];
       const e = id && all.find((x) => x.id === id);
       if (e) day = dayOf(e.at);
-      const p = pages(); left.replaceChildren(...p.left); right.replaceChildren(...p.right); caption();
+      const p = pages(); left.replaceChildren(...p.left); right.replaceChildren(...p.right);
+      setTimeout(() => readDay(dayFrom(day, -1)).catch(() => {}), 1500);
     };
-    // The pages are full-size ones shrunk to fit, so the miniature always matches
-    const fit = () => {
-      const w = host.clientWidth;
-      if (!w) return;
-      const k = Math.min(w / 660, Math.max(0.36, (Math.min(innerHeight * 0.54, 430) - (innerHeight < 680 ? 122 : 172)) / 434)); // room for the ink and quill above it, and the day and Write under it (side by side on a short screen)
-      book.style.transform = `scale(${k})`;
-      host.style.setProperty('--wide', `${Math.round(660 * k)}px`); // the vial and quill keep their size against the book
-      stand.style.width = `${Math.round(660 * k)}px`; stand.style.height = `${Math.round(434 * k)}px`;
-    };
+    // The vial and quill keep their size against the book
+    const fit = () => { const w = stand.clientWidth; if (w) host.style.setProperty('--wide', `${Math.min(w, 560)}px`); };
     if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); signal.addEventListener('abort', () => seen.disconnect()); }
     addEventListener('resize', fit, { signal });
     fit();
@@ -539,9 +581,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
     }, { signal });
     addEventListener('pointercancel', () => { from = null; }, { signal });
-    const open = (side) => openBook({ opener: stand, day, side });
-    stand.addEventListener('click', (e) => { if (moved) { moved = false; return; } const r = stand.getBoundingClientRect(); open(e.clientX < r.left + r.width / 2 ? 'sky' : 'yours'); });
-    stand.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('yours'); } });
+    // Anywhere on a page that isn't already a button brings that page up
+    stand.addEventListener('click', (e) => { if (moved) { moved = false; e.stopPropagation(); return; } if (e.target.closest('button')) return; const r = stand.getBoundingClientRect(); open(e.clientX < r.left + r.width / 2 ? 'sky' : 'yours'); });
     refresh.mini = (id) => paint(id);
     refresh.miniDay = (d) => { if (d !== day) { day = d; paint(); } };
     paint();
@@ -550,7 +591,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   // ---------- Picked up ----------
-  async function openBook({ opener = null, day = today(), side = 'yours' } = {}) {
+  async function openBook({ opener = null, day = today(), side = 'yours', area = '' } = {}) {
     if (sheet) return;
     await keepNote?.flush();
     if (sheet) return;
@@ -695,6 +736,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     await load();
     if (!sheet) return;
     showDay(day, side);
+    if (area) setTimeout(() => { const at = left.querySelector(`[data-area="${area}"]`); at?.scrollIntoView?.({ block: 'center' }); at?.classList.add('is-asked'); }, 80); // they pressed one part of the day: go to it
     (side === 'sky' && !wide.matches ? left : right).querySelector('h2')?.focus({ preventScroll: true });
   }
   let shutBook = null;

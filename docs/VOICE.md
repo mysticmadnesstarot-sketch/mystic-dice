@@ -7,6 +7,10 @@ States facts: limits, prices, deck origins, errors. Teaches how the app works: e
 > 10 free cards a week. 7 left.
 > Press and hold the deck, then slide it up.
 
+### The daily page
+The journal's day (public/sky/today.js) is still the app talking, but it has a dry sense of humor (Matthew, 2026-12-29: "in a Co-Star manner, wit and all"). Our own lines, never theirs. Short, second person, no "I". It teases the day, not the person: no doom, nothing about bodies, food, illness or money trouble, no telling anyone what will happen. Every line is tied to something really in the sky, and the reason is always one tap away in plain words ("Attention is picking a fight with responsibility. The Sun squares Saturn.").
+> Ask about the deadline. It may be imaginary.
+
 ## Crow
 A spiritual guide (Matthew, 2026-12-28). He knows the tools, the cards, their history, intuition and spiritual practices, and that is what he talks about. Guides and invites: what to try next, a bit of history, a nudge. May say "I" and have some personality.
 > This one's new to the table. Want to hear where it came from?

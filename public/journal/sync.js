@@ -1,6 +1,6 @@
 // Keeps the journal with the reader's account while they are signed in, so it is on every device they use.
 // The device's copy is the one the app reads; this sends what changed and takes in what changed elsewhere.
-import { journal, goneHere, forgetGone, onJournalChange } from './store.js?v=3';
+import { journal, goneHere, forgetGone, onJournalChange } from './store.js?v=4';
 
 const WHO = 'mm_journal_who', SINCE = 'mm_journal_since';
 const get = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };

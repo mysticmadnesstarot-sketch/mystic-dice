@@ -85,6 +85,33 @@ export function dayNumber(entries, day) {
   return Math.round((noon(day) - noon(first)) / 864e5) + 1;
 }
 /** Whether the same cards were asked something new, or read again: that is its own entry, not a change to the last one. */
+const SUITS = [[/ of (Pentacles|Coins|Disks|Discs)$/i, 'Pentacles', 'Money, work, body, home.'], [/ of Cups$/i, 'Cups', 'Feelings, and the people attached to them.'], [/ of Swords$/i, 'Swords', 'Thoughts, words, hard talks.'], [/ of (Wands|Batons|Staves|Rods)$/i, 'Wands', 'Drive, and wanting things.']];
+const TIMES = ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times'];
+/** What keeps happening across the last 30 days, most telling first: { text, more }. Empty until there is something to say. */
+export function patterns(entries, now = Date.now()) {
+  const since = now - 30 * 864e5, kept = entries.filter((e) => e.at > since && e.at <= now).sort((a, b) => b.at - a.at), out = [];
+  const seen = new Set(), draws = [];
+  for (const e of kept) for (const c of e.cards) { const k = c.drawn ? drawKey(c) : `${e.id}/${c.deck}/${c.id}`; if (!seen.has(k)) { seen.add(k); draws.push({ ...c, at: e.at }); } }
+  const count = new Map();
+  for (const d of draws) { const k = plain(d.name); if (!count.has(k)) count.set(k, []); count.get(k).push(d); }
+  const again = [...count.values()].filter((l) => l.length > 1).sort((a, b) => b.length - a.length || b[0].at - a[0].at)[0];
+  if (again) {
+    const days = Math.max(1, Math.round((again[0].at - again.at(-1).at) / 864e5));
+    out.push({ text: `${again[0].name}, ${TIMES[again.length] || `${again.length} times`}`, more: `${days === 1 ? 'In a day' : `In ${days} days`}. It’s not being subtle.` });
+  }
+  const suited = draws.map((d) => SUITS.find(([re]) => re.test(d.name))).filter(Boolean);
+  if (suited.length >= 5) for (const s of SUITS) { const n = suited.filter((x) => x === s).length; if (n / draws.length >= 0.4) { out.push({ text: `Mostly ${s[1]} lately`, more: `${n} of your last ${draws.length}. ${s[2]}` }); break; } }
+  const turned = draws.filter((d) => d.reversed).length;
+  if (draws.length >= 6 && turned / draws.length >= 0.5) out.push({ text: 'A lot of cards upside down', more: `${turned} of your last ${draws.length}. Look at what’s stuck, not what’s wrong.` });
+  const days = new Set(entries.map((e) => dayOf(e.at)));
+  let run = 0, d = dayOf(now); if (!days.has(d)) d = dayFrom(d, -1);
+  while (days.has(d)) { run += 1; d = dayFrom(d, -1); }
+  if (run >= 3) out.push({ text: `${run} days in a row`, more: 'That’s a habit. Don’t tell anyone, you’ll jinx it.' });
+  const late = kept.filter((e) => { const h = new Date(e.at).getHours(); return h >= 21 || h < 4; }).length;
+  if (kept.length >= 5 && late / kept.length >= 0.6) out.push({ text: 'You come here at night', more: `${late} of your last ${kept.length}, after 9 PM.` });
+  return out;
+}
+
 export const isNewAsk = (old, draft) => Boolean((old.reading && draft.question && old.question !== draft.question)
   || (old.reading && draft.reading && JSON.stringify(old.reading) !== JSON.stringify(draft.reading)));
 

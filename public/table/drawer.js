@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=371';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=372';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=15';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=265';
+import { showDeckIntro } from './deck-intro.js?v=16';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=266';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=82';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=83';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -619,6 +619,7 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     const category = this.pages[this.pageIndex].category;
+    if (this.drawerEl?.dataset) this.drawerEl.dataset.page = category; // the journal asks for a taller drawer (table.css)
     this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
     if (!this.isOpen) return;
     this.lastSection = category;
