@@ -98,7 +98,7 @@ export function options(s, more = false) {
   const look = s.toured ? ['decks', 'Look through the decks'] : ['tour', 'A quick look at the drawer and tools'];
   if (more) return { text: 'What kind?', ask: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...talk('Talk a spread through')] };
   if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Write about these cards'], ['more', 'Start a new reading'], look] };
-  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['lantern', 'I’m good for now'], ['walk', 'Show me how the table works']] };
+  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['lantern', 'I’m good for now']] };
 }
 
 /** How many cards each of his readings uses. */

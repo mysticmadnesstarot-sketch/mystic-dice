@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=33';
-import { askCrow, cardsFor } from './talk.js?v=31';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=31';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=34';
+import { askCrow, cardsFor } from './talk.js?v=32';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=32';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -286,7 +286,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
-    if (what === 'lantern') { quiet = false; gone = true; getUp('I’ll be over by my lantern if you want me.'); return; }
+    if (what === 'lantern') { quiet = false; gone = true; getUp('Ring the bell if you need me. I’m not far.'); pointing = 'crow'; return; }
     if (what === 'tour' && sit?.kind === 'welcome') { mem.later.three ||= 1; mem.laterAt = mem.finished; }
     if (['welcome', 'one', 'three', 'book', 'talk', 'tour'].includes(what)) { if (sit) mark(sit.kind); sitWith(what); return; }
     const reading = ['one', 'three', 'book', 'talk'].includes(sit?.kind);
@@ -469,7 +469,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     // he aims his beak at what he is talking about
     if (body) {
       const h = host.getBoundingClientRect();
-      body.crow.point = (sit || hint) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
+      body.crow.point = (sit || hint || (gone && pointing === 'crow')) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
     }
     if (sit) return;
     if (hideAt && now > hideAt) rest();
