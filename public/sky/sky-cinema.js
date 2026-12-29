@@ -4,7 +4,7 @@ import {
   RAD, DAY_MS, norm, wrap, skySnapshot,
 } from './ephemeris.js?v=2';
 import { searchPlaces } from './natal.js?v=5';
-import { isReducedMotion } from './sky-date.js?v=24';
+import { isReducedMotion } from './sky-date.js?v=25';
 
 const PLACE_KEY = 'mmtc-sky-place-v1';
 

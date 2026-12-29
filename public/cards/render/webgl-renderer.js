@@ -1,12 +1,12 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=114';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=115';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=86';
+import { CARD_ZONES } from '../engine/deck-model.js?v=87';
 import { getDiceBoxCanvases } from '../../table/wood.js?v=76';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
