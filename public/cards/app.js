@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=64';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=92';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=133';
-import { DeckGestureController } from './input/gesture-controller.js?v=98';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=134';
+import { DeckGestureController } from './input/gesture-controller.js?v=99';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=462';
+import { TableDrawerController } from '../table/drawer.js?v=463';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=354';
+import { TABLE_TOOLS } from '../table/tools.js?v=355';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=133';
-import { initShareSpread } from './share-spread.js?v=123';
-import { initJournal } from '../journal/journal.js?v=2';
-import { createCrowProp } from './render/crow-prop.js?v=85';
-import { initWick } from '../table/wick.js?v=85';
+import { TableMats } from './render/table-mats.js?v=134';
+import { initShareSpread } from './share-spread.js?v=124';
+import { initJournal } from '../journal/journal.js?v=3';
+import { createCrowProp } from './render/crow-prop.js?v=86';
+import { initWick } from '../table/wick.js?v=86';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=354';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=355';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -82,7 +82,6 @@ async function initTarotCards() {
   const btnSound = document.getElementById('btn-sound');
   const btnMotion = document.getElementById('btn-motion');
   const btnReducedMotion = document.getElementById('btn-reduced-motion');
-  const btnReplayGuide = document.getElementById('btn-replay-guide');
   const btnHelp = document.getElementById('btn-help');
   const btnHelpClose = document.getElementById('btn-help-close');
   const helpPopover = document.getElementById('gesture-help');
@@ -1491,7 +1490,7 @@ async function initTarotCards() {
   }
   function drawFromEvery() {
     if (sim.isInHand || !parked.size) { actions.drawTopCard(); return; }
-    if (guideStep !== 'done' || wick?.sitting) { actions.drawTopCard(); return; } // a sitting is with one deck
+    if (guideStep !== 'done' || (wick?.sitting && wick.sitting !== 'talk')) { actions.drawTopCard(); return; } // these are with one deck
     const mine = sim.reservedSlots;
     const laidBy = (other) => allDecks().filter((d) => d.sim !== other).flatMap((d) => d.model.tableIds.map((id) => d.sim.bodies.get(id))
       .filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY }))); // so one deck's card never lands on another's
@@ -1551,7 +1550,7 @@ async function initTarotCards() {
     moveDeck(clientX, clientY) {
       const pt = renderer.screenToTable(clientX, clientY, 0.36);
       if (pt) sim.setDeckDrawerDrag(true, pt.x, pt.y);
-      if (tableDrawer && guideStep !== 'arrange-deck') tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
+      if (tableDrawer && guideStep !== 'arrange-deck' && wick?.sitting !== 'welcome') tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
     endDeckMove(_clientX, clientY, cancelled = false) {
       sim.setDeckDrawerDrag(false);
@@ -1570,7 +1569,8 @@ async function initTarotCards() {
         const c = clampToCloth(activeDeckId, pt.x, pt.y);
         sim.setDeckHome(c.x, c.y, false);
       }
-      if (!arranging && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
+      deckMoves += 1;
+      if (!arranging && wick?.sitting !== 'welcome' && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
         putAwayTool(activeDeckId);
         return;
       }
@@ -1764,7 +1764,7 @@ async function initTarotCards() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
-      const maxJumpers = wick?.sitting === 'one' ? (model.tableIds.length ? 0 : 1)
+      const maxJumpers = ['one', 'welcome'].includes(wick?.sitting) ? (model.tableIds.length ? 0 : 1)
         : guideStep === 'shuffle' ? (guideJumperId ? 0 : 1)
         : guideStep === 'setdown' ? 0 : fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
       const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
@@ -2371,6 +2371,19 @@ async function initTarotCards() {
     const y = typeof bd.minY === 'number' ? (bd.minY + bd.maxY) / 2 + 0.35 : 0.5;
     return clampToCloth(id, 0, y);
   }
+  // The crow looks in from the side the candle isn't on: 1 from the right, -1 from the left. Settled once
+  // a visit, so he never changes sides mid-sentence. A first visit finds the candle at the upper right.
+  var crowSide = 0; // var: decks are placed while the table is still being set up
+  function crowFrom() {
+    if (crowSide) return crowSide;
+    let c = null, first = false;
+    try {
+      c = JSON.parse(localStorage.getItem('mm_candle_v1') || 'null');
+      first = !c && !localStorage.getItem('mm_table_tools_v1') && !new URLSearchParams(window.location.search).get('set');
+    } catch (_) { /* no storage: treat it as any other table */ }
+    crowSide = first || c?.x > 0 ? -1 : 1;
+    return crowSide;
+  }
   // Mixed decks rest in a row across the top of the cloth, clear of the spread positions.
   function deckColumn(id) {
     const cw = getToolWorldSize(getToolById(id)).w;
@@ -2379,7 +2392,7 @@ async function initTarotCards() {
     const rightEdge = renderer.screenToTable(edge.right - 8, edge.top + edge.height * 0.25, 0)?.x ?? cw * 1.7;
     const w = Math.min(cw * 1.12, Math.max(cw * (cw > 1.8 ? 0.45 : 0.9), rightEdge - cw * 0.55)); // wide decks sit closer in
     const top = (sim.bounds?.maxY ?? 2.6) - getToolWorldSize(getToolById(id)).h * 0.75; // visible edge, below the header
-    const spots = [-1, 1, 0].map((i) => clampToCloth(id, i * w, top));
+    const spots = [-1, 1, 0].map((i) => clampToCloth(id, i * crowFrom() * w, top)); // away from the crow first
     const used = occupied().filter((o) => o.id !== id);
     return spots.find((s) => !used.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < w * 0.8)) || spots[0];
   }
@@ -2582,6 +2595,7 @@ async function initTarotCards() {
     }
     const tool = getToolById(id);
     if (!tool) return;
+    if (tool.kind !== 'deck') dispatchEvent(new CustomEvent('mm:did', { detail: 'dice' }));
     // Swapping decks on the day's spread stays on it, card drawn or not. Read before the old deck
     // is put away, which resets the spread.
     // The featured slot is never the day's spread: it opens the deck to be explored.
@@ -2592,7 +2606,7 @@ async function initTarotCards() {
       tableTools = [];
     } else if (tool.kind === 'deck' && parked.size + (deckOnTable ? 1 : 0) >= MAX_DECKS) {
       showToast('Three decks is the limit. Put one away first.', 2600);
-      wick?.help('full', 'Table’s full. Drag a deck up to the top to put it away, then bring in the new one.', 'deck');
+      wick?.tried('full');
       return false;
     }
     const at = tablePointFor(id, opts);
@@ -2749,8 +2763,9 @@ async function initTarotCards() {
     // A first visit finds an unlit candle beside the deck. Put it away and it stays away.
     if (!saved && !qp.get('set')) tableCandle?.then((c) => {
       if (c.state) return;
-      // On a wide screen it stands across from the deck, leaving the middle of the cloth for the cards.
-      const spot = innerWidth >= 700 ? { x: 2.9, y: sim.getDeckHome?.().y ?? 0 } : candleSpot();
+      // Off the mat at the upper right, out of the way of the cards. The crow comes in from the other side.
+      const r = renderer.canvas.getBoundingClientRect();
+      const spot = innerWidth >= 700 ? { x: 3.6, y: 3 } : renderer.screenToTable(r.right - 70, r.top + 200);
       c.place(spot.x, spot.y, 'Release', true);
     });
     let deferDeckAway = false;
@@ -2784,7 +2799,7 @@ async function initTarotCards() {
     }
     if (MIXED && deckOnTable && getToolById(activeDeckId) && sim.setDeckHome) {
       tableTools = tableTools.filter((t) => getToolById(t.id).kind !== 'deck');
-      const c = deckColumn(activeDeckId);
+      const c = firstSit ? centerSpot(activeDeckId) : deckColumn(activeDeckId); // his first lesson is moving it out of the middle
       sim.setDeckHome(c.x, c.y, true);
     }
     syncProps();
@@ -3365,16 +3380,23 @@ async function initTarotCards() {
     syncReducedMotion();
   });
 
-  btnReplayGuide.addEventListener('click', () => {
+  // Guided readings and the tour, from Settings. They need a deck out.
+  async function sitFromSettings(kind) {
     setSettingsOpen(false);
     setHelpOpen(false);
     closeCardMeaning();
     closeTableReading();
+    if (sim.isInHand) sim.setViewMode('table');
+    if (!deckOnTable) {
+      placeTool(activeDeckId);
+      for (let i = 0; i < 50 && (!deckOnTable || deckLoading); i++) await new Promise((ok) => setTimeout(ok, 150));
+    }
     renderer.resetCamera();
-    wick?.sit('one', true);
     hideToast();
     updateHud();
-  });
+    wick?.sit(kind, { full: true });
+  }
+  for (const b of document.querySelectorAll('[data-sit]')) b.addEventListener('click', () => sitFromSettings(b.dataset.sit));
 
   // ---------- Tactile Peeking Meaning Card (free, no AI, no limit) ----------
   var deckDetour = false; // reading about the deck, by way of the link on a card's meaning (var: the HUD can update before this line)
@@ -3391,6 +3413,7 @@ async function initTarotCards() {
     // Folding the sheet away ends the look at the deck: what peeks is the card again.
     if (deckDetour && nextState !== 'expanded') { deckDetour = false; renderCardMeaningView(); }
     meaningState = nextState;
+    if (nextState === 'expanded' && (sheetMode === 'deck' || deckDetour)) dispatchEvent(new CustomEvent('mm:did', { detail: 'info' }));
     const deckPeek = sheetMode === 'deck' && nextState !== 'hidden';
     stageEl.classList.toggle('deck-info-peek', deckPeek);
     if (deckPeek) stageEl.style.setProperty('--deck-peek-h', (meaningHandleEl.offsetHeight || 88) + 'px');
@@ -4317,8 +4340,15 @@ async function initTarotCards() {
 
   // The crow stays out of the way of anything being read or chosen
   let wickCandle = null;
+  let deckMoves = 0; // times a deck has been carried across the cloth
+  // Every card on the cloth, whichever deck it came from, in the order they were drawn
+  const tableCards = () => [{ manifest: deckManifest, model, sim }, ...parked.values()]
+    .flatMap((d) => d.model.tableIds.map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '' })))
+    .filter((t) => t.card && t.body).sort((a, b) => (a.card.drawnAt || 0) - (b.card.drawnAt || 0));
   // 'card' is the last one laid; 'card:0' the first, and so on
-  const cardNamed = (name) => sim.bodies.get(model.tableIds[name === 'card' ? model.tableIds.length - 1 : Number(name.slice(5))]);
+  const cardNamed = (name) => { const all = tableCards(); return all[name === 'card' ? all.length - 1 : Number(name.slice(5))]?.body; };
+  // Where the deck goes in his first lesson: up out of the way, between the candle and the crow
+  const upTop = () => { const r = renderer.canvas.getBoundingClientRect(); return renderer.isPortrait ? renderer.screenToTable(r.left + r.width * (crowFrom() > 0 ? 0.44 : 0.54), r.top + 165) : renderer.screenToTable(r.left + r.width / 2, r.top + 120); };
   // Bringing a card closer while he talks about it. Moving the view by hand always wins.
   const leaning = { to: null, back: 0 };
   for (const name of ['zoomBy', 'setTargetZoom', 'panByScreenDelta', 'togglePrimaryTableZoom', 'resetCamera', 'frameSpread']) {
@@ -4326,9 +4356,13 @@ async function initTarotCards() {
     renderer[name] = (...args) => { leaning.to = null; leaning.back = 0; return move(...args); };
   }
   // The candle stands behind the cards of a sitting, never in front of the art
-  let aside = null;
+  // Any other time it only gives way to a card that has just been drawn, so it stays where someone puts it.
+  let aside = null, dealt = 0, dealtAt = -1e9;
   function stepAside(dt) {
-    const c = wick?.sitting && candleApi?.state;
+    const now = performance.now();
+    if (model.tableIds.length > dealt) dealtAt = now;
+    dealt = model.tableIds.length;
+    const c = (wick?.sitting || aside || now - dealtAt < 2000) && candleApi?.state;
     if (!c) { aside = null; return; }
     if (!aside) {
       const under = model.tableIds.map((id) => sim.bodies.get(id)).filter((b) => b && Math.abs(b.tableX - c.x) < CARD_W / 2 + 0.75 && c.y - 0.75 < b.tableY + CARD_H / 2 && c.y + 4 > b.tableY - CARD_H / 2);
@@ -4354,7 +4388,7 @@ async function initTarotCards() {
       return;
     }
     const r = renderer.canvas.getBoundingClientRect(), up = renderer.isPortrait;
-    const p = renderer.screenToTable(r.left + r.width * (up ? 0.42 : 0.5), r.top + r.height * 0.37);
+    const p = renderer.screenToTable(r.left + r.width * (up ? 0.5 - 0.09 * crowFrom() : 0.5), r.top + r.height * 0.37); // the card sits away from him
     cam.targetZoom += ((up ? Math.min(1.75, Math.max(1.25, r.height / 415)) : 1.4) - cam.targetZoom) * k; // short screens lean in less
     cam.targetPanX += (b.tableX - p.x) * k;
     cam.targetPanY += (b.tableY - p.y) * k;
@@ -4374,6 +4408,7 @@ async function initTarotCards() {
             const b = deckOnTable && sim.bodies.get(model.deckIds[0]);
             return b ? { x: b.x, y: b.y, rz: b.rz, w: CARD_W, h: CARD_H } : null;
           }
+          if (name === 'spot') { const p = upTop(); return { x: p.x, y: p.y, rz: 0, w: CARD_W, h: CARD_H, soft: 0.4 }; }
           const c = name === 'candle' && wickCandle?.state;
           return c ? { x: c.x, y: c.y, rz: 0, w: 1.3, h: 1.3 } : null;
         };
@@ -4382,18 +4417,39 @@ async function initTarotCards() {
         if (!name && leaning.to) leaning.back = 1;
         leaning.to = name;
       },
-      // A sitting starts from a clear cloth. Until they've done one, every card comes out the right way up.
+      canTalk: Boolean(window.mmDev), // the AI conversation: dev copies only for now
+      // Sets the cloth for a sitting. Until they've done one, every card comes out the right way up.
       begin(kind, first) {
         firstSit = false;
-        if (sim.isInspectingCard) sim.setInspectedCard(null);
-        if (cardsOnTable()) actions.gatherAll();
-        if (kind === 'three' && activeSpreadId !== 'free') actions.selectSpread('free');
-        model.upright = first;
-        if (first) for (const id of model.deckIds) model.getCard(id).reversed = false;
         saveGuideDone();
+        if (sim.isInspectingCard) sim.setInspectedCard(null);
+        if (kind === 'book') return false;
+        const down = cardsOnTable();
+        if (kind === 'talk' && down) { model.upright = false; return false; }
+        if (down) actions.gatherAll();
+        if (activeSpreadId !== 'free') actions.selectSpread('free');
+        if (kind === 'welcome') { renderer.resetCamera(); const c = centerSpot(activeDeckId); sim.setDeckHome(c.x, c.y, false); }
+        model.upright = first && kind !== 'talk';
+        if (model.upright) for (const id of model.deckIds) model.getCard(id).reversed = false;
+        return true;
       },
       ended() { model.upright = false; updateHud(); },
-      keep() { readingJournal.write(); },
+      act: {
+        decks() { tableDrawer?.open(); tableDrawer?.showDecksPage(); },
+        sheet: () => openTableReading(),
+        // A talk goes into the journal with what each of them said
+        keep(sit) {
+          const turns = [];
+          for (const t of sit?.kind === 'talk' ? sit.said : []) { if (turns.at(-1)?.who === t.who) turns.at(-1).text += ` ${t.text}`; else turns.push({ ...t }); }
+          readingJournal.write(turns.length ? {
+            title: 'Talked through with the crow', question: sit.question,
+            sections: turns.map((t, i) => ({ id: `t${i}`, title: t.who === 'crow' ? 'The crow' : 'You', plain: '' })), texts: Object.fromEntries(turns.map((t, i) => [`t${i}`, t.text])),
+          } : null);
+        },
+        left: (j) => paintBudget(j),
+        // Limits are always the app's own voice, never the crow's (docs/VOICE.md)
+        limit: (j) => showToast(j.reason !== 'limit' ? 'The reading service isn’t answering right now.' : j.signin ? 'That was your free AI reading. Sign in for more every day.' : 'That’s today’s AI readings. More tomorrow.', 5200),
+      },
       // where the card or candle is on screen, for his pointing
       spot(name) {
         const host = stageEl.getBoundingClientRect();
@@ -4415,23 +4471,29 @@ async function initTarotCards() {
       },
       crow: createCrowProp(renderer).then((crow) => {
         renderer.crow = crow;
-        // He looks in from the upper right of whatever the reader is looking at, below the settings button
+        // He looks in from an upper corner of whatever the reader is looking at, below the settings button
+        let low = false;
+        const side = crow.side = crowFrom();
         crow.home = () => {
           const r = renderer.canvas.getBoundingClientRect(), w = Math.min(r.width, 700);
           const z = Math.min(3, renderer.eyePos[2] * 0.4);
           // Leaning in brings the card closer, not him: he keeps his size and gives the art some room
           crow.size = Math.min(1, Math.max(1, renderer.camera.zoom) ** -1.2);
           const near = Math.min(1, Math.max(0, (renderer.camera.zoom - 1) / 0.6));
-          const p = renderer.screenToTable(r.right - w * (0.14 - 0.06 * near), r.top + 150 - 20 * near, z);
+          // He comes in low, by his words, then walks up to his usual place
+          const paper = low && document.querySelector('#wick .wick-say:not([hidden])')?.getBoundingClientRect();
+          const y = low ? (paper?.top || r.bottom - 215) - 62 : r.top + 150 - 20 * near;
+          const p = renderer.screenToTable((side > 0 ? r.right : r.left) - side * w * (low ? 0.2 : 0.14 - 0.06 * near), y, z);
           return { x: p.x, y: p.y, z };
         };
         return {
           crow,
+          place(isLow) { low = isLow; },
           show() {
             crow.visible = true;
-            // His lantern stands out in the far upper right corner of the table, as far as the view will wander
+            // His lantern stands out in the far upper corner of the table on his side, as far as the view will wander
             const edge = sim.tableSurface;
-            crow.lantern = { x: edge.maxX - 1.6, y: edge.maxY - 1.2 };
+            crow.lantern = { x: side > 0 ? edge.maxX - 1.6 : edge.minX + 1.6, y: edge.maxY - 1.2 };
           },
           sayTop() { return renderer.canvas.getBoundingClientRect().top - stageEl.getBoundingClientRect().top + 218; },
           box() {
@@ -4448,15 +4510,14 @@ async function initTarotCards() {
         if (!deckOnTable || deckLoading || tableDrawer?.isOpen || sim.isInspectingCard ||
           meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
           document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])')) return null;
-        const cards = model.tableIds.map((id) => model.getCard(id)).filter(Boolean);
-        const up = cards.filter((c) => c.faceUp);
+        const laid = tableCards(), cards = laid.map((t) => t.card), up = cards.filter((c) => c.faceUp), several = new Set(laid.map((t) => t.deck)).size > 1;
+        const c = wickCandle?.state;
         return {
-          deck: activeDeckId, inHand: sim.isInHand, shuffles: model.shuffleCount,
-          cards: cards.map((c) => ({ name: c.name, faceUp: c.faceUp, reversed: c.reversed, jumped: c.jumperOrigin, meaning: getCardMeaning(c) })),
-          onTable: cards.length, faceUp: up.length, reversed: up.filter((c) => c.reversed).length,
-          decks: allDecks().length, touch: !desktopInput,
-          fanned: model.isFanned, candleUnlit: Boolean(wickCandle?.state && !wickCandle.state.lit),
-          readings: readingLensEl.classList.contains('is-complete') ? 1 : 0,
+          deck: activeDeckId, deckName: deckManifest?.name || '', inHand: sim.isInHand, shuffles: model.shuffleCount, moves: deckMoves,
+          cards: laid.map(({ card, deck }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '' })),
+          onTable: cards.length, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
+          decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,
+          candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit),
         };
       },
     });
@@ -4467,7 +4528,7 @@ async function initTarotCards() {
         if (!deckOnTable || deckLoading || document.body.classList.contains('table-arriving') || document.body.classList.contains('table-intro')) return;
         clearInterval(wait);
         if (cardsOnTable()) { firstSit = false; saveGuideDone(); return; }
-        wick.sit('one');
+        wick.sit('welcome');
       }, 300);
     }
   }, 0);
@@ -4687,8 +4748,8 @@ async function initTarotCards() {
     requestCardReading();
   });
 
-  // With cards down, Read opens the reading. On an empty cloth the crow comes and sits with them.
-  btnRead.addEventListener('click', () => { if (wick && !cardsOnTable()) wick.sit(); else openTableReading(); });
+  // On an empty cloth, Read calls the crow over. With cards down it opens the reading (on dev, he offers to talk it through).
+  btnRead.addEventListener('click', () => { if (wick && (window.mmDev || !cardsOnTable())) wick.sit(); else openTableReading(); });
   btnReadingClose.addEventListener('click', () => closeTableReading());
   readingBackdrop.addEventListener('click', (e) => {
     if (e.target === readingBackdrop) closeTableReading();
@@ -4715,7 +4776,7 @@ async function initTarotCards() {
   initMembership();
   initAccount(TABLE_TOOLS);
   btnSettingsClose.addEventListener('click', () => setSettingsOpen(false));
-  btnHelp.addEventListener('click', () => setHelpOpen(helpPopover.hidden));
+  btnHelp.addEventListener('click', () => { if (helpPopover.hidden) wick?.tried('lost'); setHelpOpen(helpPopover.hidden); });
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {

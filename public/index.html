@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=96" />
-    <link rel="stylesheet" href="/table/table.css?v=sit1" />
+    <link rel="stylesheet" href="/table/table.css?v=sit2" />
     <script>
       // Dev copies only: /?new opens the table as a first-time visitor would find it.
       // Keeps the journal, favorites, birth charts, sign-in and reading counts.
@@ -43,6 +43,16 @@
             'mm_mix_zoom_tip', 'mm_drawer_tip', 'mm_drawer_opened', 'mm_drawer_section', 'mm_altar_mat', 'mm_altar_mat_default', 'mm_daily_v1', 'mm_daily_card_v1',
             'mm_recent_at', 'mm_recent_tools_v1', 'mm_candle_v1', 'mm_candle_bell_v1', 'mm_coins_v1', 'mm_moon_v1', 'mm_match_scrapes_v1', 'mmtc-q', 'mmtc-card-frame',
           ].forEach(function (k) { localStorage.removeItem(k); });
+        } catch (_) {}
+        history.replaceState(null, '', '/');
+      }
+      // /?week: as if they had last been here eight days ago, for trying what the crow says to someone settled in
+      if (window.mmDev && /[?&]week\b/.test(location.search)) {
+        try {
+          var w = JSON.parse(localStorage.getItem('mm_wick_v1') || '{}'), back = 8 * 864e5;
+          w.since = (w.since || Date.now()) - back; w.tipped = {}; w.seen = [];
+          for (var g in w.used || {}) w.used[g] -= back;
+          localStorage.setItem('mm_wick_v1', JSON.stringify(w));
         } catch (_) {}
         history.replaceState(null, '', '/');
       }
@@ -285,11 +295,19 @@
             </div>
           </div>
 
+          <h3>Guided readings</h3>
+          <div class="settings-card">
+            <button type="button" class="settings-link" data-sit="one"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.500" width="10" height="17" rx="1.500"/></svg><span>One card, with the guidebook</span></button>
+            <button type="button" class="settings-link" data-sit="three"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="7" width="5.500" height="10" rx="1"/><rect x="9.250" y="7" width="5.500" height="10" rx="1"/><rect x="16" y="7" width="5.500" height="10" rx="1"/></svg><span>Three, from the pictures</span></button>
+            <button type="button" class="settings-link" id="sit-talk" data-sit="talk"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span>Talk a spread through</span></button>
+          </div>
+
           <h3>Help</h3>
           <div class="settings-card">
-            <button type="button" class="settings-link" id="btn-replay-guide"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v4h4"/></svg><span>Sit with the crow</span></button>
+            <button type="button" class="settings-link" data-sit="welcome"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v4h4"/></svg><span>Show me around the table</span></button>
             <a class="settings-link" id="dev-new" href="/?new"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Start as a new visitor (dev only)</span></a>
-            <script>if (!window.mmDev) document.getElementById('dev-new').remove();</script>
+            <a class="settings-link" id="dev-week" href="/?week"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><span>Skip ahead a week (dev only)</span></a>
+            <script>if (!window.mmDev) ['dev-new', 'dev-week', 'sit-talk'].forEach(function (id) { document.getElementById(id).remove(); });</script>
             <button type="button" class="settings-link" id="btn-help" aria-expanded="false" aria-controls="gesture-help"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.500 1.500 0 0 1 3 0v5l5 1.200a2 2 0 0 1 1.500 2.300L17.500 20h-7L6 14.500a1.500 1.500 0 0 1 2.300-1.900L9 13.500"/></svg><span>Gestures and shortcuts</span></button>
             <a class="settings-link" href="mailto:mysticmadnesstarot@gmail.com?subject=Divinary%20feedback"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Something off? Email us</span></a>
           </div>
@@ -740,7 +758,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9637a"></script>
+    <script type="module" src="/cards/app.js?v=9638a"></script>
     <script type="module">
       import { initObservatory } from "/sky/observatory.js?v=flip2";
       import { initVolvelle } from "/sky/volvelle.js?v=flip1";

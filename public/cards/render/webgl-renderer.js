@@ -1900,7 +1900,7 @@ export class WebGLDeckRenderer {
     gl.uniform1f(this.glowLocs.uRotZ, at.rz || 0);
     gl.uniform2f(this.glowLocs.uCard, at.w, at.h);
     gl.uniform2f(this.glowLocs.uQuad, w, h);
-    gl.uniform1f(this.glowLocs.uAmount, this.sim.reducedMotion ? 1 : 0.8 + 0.35 * Math.sin(t * 4.2));
+    gl.uniform1f(this.glowLocs.uAmount, (at.soft || 1) * (this.sim.reducedMotion ? 1 : 0.8 + 0.35 * Math.sin(t * 4.2)));
     gl.uniform1f(this.glowLocs.uTime, t);
     gl.depthMask(false);
     gl.drawArrays(gl.TRIANGLES, 0, 6);

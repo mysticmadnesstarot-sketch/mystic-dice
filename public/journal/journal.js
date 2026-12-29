@@ -135,6 +135,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     if (sheet) return;
     await keepNote?.flush();
     if (sheet) return;
+    dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
     const title = el('h2', { className: 'sheet-title', id: 'journal-title', textContent: 'Your journal', tabIndex: -1 });
     const back = el('button', { type: 'button', className: 'meaning-back', hidden: true, onclick: () => showList(true) });
     back.setAttribute('aria-label', 'Back to your journal');
@@ -265,9 +266,10 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     if (e && sheet) { showEntry(e); page.querySelector('textarea')?.focus({ preventScroll: true }); }
   }
 
-  /** Keeps the cards on the table and opens their page, ready for the reader's own words. */
-  async function write() {
-    const d = draft();
+  /** Keeps the cards on the table, with what was said about them if anything, and opens their page for the reader's own words. */
+  async function write(parts) {
+    const { entries, spread } = collect();
+    const d = parts ? makeEntry({ entries, spread, question: parts.question, reading: readingFrom(parts), id: newId(), imageOf }) : draft();
     if (!d.cards.length) return;
     let id = d.id;
     try {

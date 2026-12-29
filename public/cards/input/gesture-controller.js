@@ -1558,6 +1558,8 @@ export class DeckGestureController {
         return;
       }
 
+      // Sideways across a face-down card, but too slow to turn it
+      if (distTotal > 32 && elapsed < 800 && Math.abs(dxTotal) > Math.abs(dyTotal) * 1.5 && !this.model.getCard(g.cardId)?.faceUp) dispatchEvent(new CustomEvent('mm:tried', { detail: 'flip' }));
       if (g.dragging && this.model.heldCardId === g.cardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
         if (this._isOverDeckArea(dropPt) || this._isOverCutPileArea(dropPt)) {

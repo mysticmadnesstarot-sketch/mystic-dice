@@ -1,92 +1,20 @@
-// Wick, the table's crow. Two jobs: he sits down with the reader for a reading (sitting.js), and
-// otherwise he stays quiet but for one short line when it helps. Plain rules, no AI, nothing sent anywhere.
+// Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
+// conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=66';
-import { sitDown, whereAt } from './sitting.js?v=1';
+import { initParchment } from './parchment.js?v=67';
+import { sitDown, whereAt, talkLines } from './sitting.js?v=2';
+import { askCrow, cardsFor } from './talk.js?v=1';
+import { STUCK, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=1';
 
 const KEY = 'mm_wick_v1';
-const GAP_MS = 25000, SHOWN_MS = 9000;
-
-const star = (x, y, r) => `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
-const PROPS = {
-  card: '<g transform="rotate(14 90 44)"><rect x="83" y="39" width="13" height="20" rx="2" fill="#fbf1dc" stroke="#1f2d5c" stroke-width="1.6"/><path d="' + star(89.5, 49, 4.4) + '" fill="#c96a9a"/></g>',
-  die: '<g transform="rotate(-10 90 46)"><rect x="83" y="40" width="14" height="14" rx="3" fill="#fbf1dc" stroke="#1f2d5c" stroke-width="1.6"/><g fill="#1f2d5c"><circle cx="86.6" cy="43.6" r="1.5"/><circle cx="90" cy="47" r="1.5"/><circle cx="93.4" cy="50.4" r="1.5"/></g></g>',
-  match: '<path d="M78 46L99 35" stroke="#d8b98a" stroke-width="3" stroke-linecap="round"/><ellipse cx="99" cy="34.6" rx="3.6" ry="3" fill="#ee7f78"/>',
-  feather: '<path d="M80 45C90 40 99 45 99 58C90 58 83 53 80 45Z" fill="#3a4170" stroke="#aab4e6" stroke-width="1"/><path d="M80 45L96 55" stroke="#aab4e6" stroke-width="1"/>',
-};
-
-const TAIL = `<g stroke-linecap="round" fill="none" stroke-width="5.4">
-  <path d="M27 62L6 70" stroke="#171a2b"/><path d="M28 66L10 80" stroke="#171a2b"/>
-  <path d="M27 58L18 60" stroke="#c96a9a"/><path d="M18 60L12 61.5" stroke="#ee7f78"/><path d="M12 61.5L7 62.8" stroke="#f2a65e"/><path d="M7 62.8L4 63.5" stroke="#f6cf6a"/></g>`;
-
-const AWAKE = `<svg viewBox="0 0 104 92" aria-hidden="true">${TAIL}
-  <path d="M42 76v9m0 0l-6 3m6-3l5 3M57 76v9m0 0l-6 3m6-3l5 3" stroke="#f2a65e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="46" cy="58" rx="25" ry="20" transform="rotate(-18 46 58)" fill="#171a2b" stroke="#8793c9" stroke-width="1.4"/>
-  <circle cx="62" cy="34" r="18" fill="#171a2b" stroke="#8793c9" stroke-width="1.4"/>
-  <ellipse cx="54" cy="50" rx="13" ry="12" fill="#171a2b"/>
-  <path d="M27 53C38 48 54 55 57 68C44 72 30 66 27 53Z" fill="#252a47" stroke="#8793c9" stroke-width="1.1"/>
-  <path d="M77 29C86 31 93 36 96 41C89 42 82 42 76 41Z" fill="#3b3f55" stroke="#aab4e6" stroke-width="1"/>
-  <circle cx="67" cy="31" r="4.6" fill="#fbf1dc"/><circle cx="68" cy="32" r="2.5" fill="#0b0c14"/>
-  <path d="M61.6 30.4Q67 28.6 72.4 30.4L72.4 26L61.6 26Z" fill="#171a2b"/><path d="M61.8 30.4Q67 28.8 72.2 30.4" stroke="#8793c9" stroke-width="1" fill="none"/>
-  <path class="wick-star" d="${star(86, 16, 8)}" fill="#8fd3c6"/></svg>`;
-
-const ASLEEP = `<svg viewBox="0 0 104 92" aria-hidden="true">${TAIL}
-  <ellipse cx="47" cy="64" rx="27" ry="21" fill="#171a2b" stroke="#8793c9" stroke-width="1.4"/>
-  <circle cx="60" cy="54" r="16" fill="#171a2b" stroke="#8793c9" stroke-width="1.4"/>
-  <path d="M30 62C42 52 62 58 68 72C52 80 36 76 30 62Z" fill="#252a47" stroke="#8793c9" stroke-width="1.1"/>
-  <path d="M62 55q5 3 10 0" stroke="#aab4e6" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <text x="78" y="34" fill="#8fd3c6" font="700 15px Figtree,sans-serif" style="font:700 15px Figtree,sans-serif">z</text>
-  <text x="89" y="22" fill="#8fd3c6" style="font:700 11px Figtree,sans-serif">z</text></svg>`;
-
-// In order of usefulness. `when` reads the table as it is; each line is said once, and one of them a visit at most.
-export const TIPS = [
-  { id: 'reversed', point: 'card', idle: 2500, prop: 'card', when: (s) => s.reversed > 0, text: 'That one’s upside down. Reading reversals is your call.' },
-  { id: 'candle', point: 'candle', idle: 9000, prop: 'match', when: (s) => s.candleUnlit && s.gathers >= 1, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
-  { id: 'decks', point: 'drawer', idle: 8000, prop: 'card', when: (s) => s.sameDeck >= 5, text: 'You’ve been with this deck a while. There are others in the drawer if you want a change.' },
-  { id: 'dice', point: 'drawer', idle: 16000, prop: 'die', when: (s) => s.gathers >= 2, text: 'There are dice in that drawer too. Tap a box and cast.' },
-  { id: 'journal', idle: 2500, when: (s) => s.readings >= 1, text: 'Want to remember that one? Keep it in your journal from the reading panel.' },
-];
-
-// Table gestures. One the reader hasn't used for a week gets a reminder: one per visit, when the table is quiet.
-const WEEK = 7 * 24 * 3600 * 1000, QUIET_MS = 15000;
-export const GESTURES = [
-  { id: 'sweep', when: (s) => s.decks > 0, text: 'Hold the bare cloth until the decks lift, then flick up. They all go back to the drawer.' },
-  { id: 'fan', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Swipe sideways across the deck to fan it out.' },
-  { id: 'move', point: 'deck', when: (s) => s.decks > 0, text: 'Press and hold the deck to move it.' },
-  { id: 'zoom', when: () => true, text: 'Double-tap the bare cloth to zoom out, and again to come back.' },
-  { id: 'rub', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Rub the deck back and forth to shuffle it.' },
-  { id: 'flip', point: 'card', touch: true, when: (s) => s.onTable > s.faceUp, text: 'Swipe side to side across a card to turn it over.' },
-  { id: 'spin', point: 'card', touch: true, when: (s) => s.onTable > 0, text: 'Swipe up or down on a card to turn it the other way up.' },
-  { id: 'gatherOne', point: 'deck', touch: true, when: (s) => s.onTable > 0 || s.decks > 1, text: 'Tap a deck with two fingers to take back just its cards.' },
-  { id: 'bridge', point: 'deck', when: (s) => s.decks > 0, text: 'Double-tap the deck for a bridge shuffle.' },
-  { id: 'hold', point: 'shuffle', when: (s) => s.decks > 0, text: 'Press and hold Draw, Shuffle or Gather for more.' },
-  { id: 'away', point: 'deck', when: (s) => s.decks > 0, text: 'Drag a deck up to the top to put it away.' },
-  { id: 'pickup', point: 'deck', when: (s) => s.decks > 0, text: 'Tap the deck to pick it up.' },
-];
-
-/** The gesture most in need of a reminder, or null. Untouched ones come first, in the order above. */
-export function nextGesture(s, used, tipped, now) {
-  const last = (g) => Math.max(used[g.id] || 0, tipped[g.id] || 0);
-  return GESTURES.filter((g) => (!g.touch || s.touch) && g.when(s) && now - last(g) > WEEK).sort((a, b) => last(a) - last(b))[0] || null;
-}
-
-const load = () => {
-  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.seen)) return v; } catch {}
-  return { seen: [], nap: false };
-};
-
-/** The next line worth saying, or null. */
-export function nextTip(s, seen) {
-  return TIPS.find((t) => !seen.includes(t.id) && s.idle >= t.idle && t.when(s)) || null;
-}
+const SHOWN_MS = 9000;
 
 const CSS = `
 #wick{position:absolute;left:8px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px);z-index:14;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 #wick[hidden],#wick .wick-say[hidden]{display:none}
 #wick button{pointer-events:auto;border:0;cursor:pointer;color:#fff;font-family:Figtree,system-ui,sans-serif}
 #wick .wick-bird{width:66px;height:60px;padding:0;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
-#wick .wick-bird svg{width:100%;height:100%}
-/* The drawn bird never shows: it is only there to be placed over the real crow as his tap target. */
+/* Placed over the real crow as his tap target */
 #wick:not(.is-3d) .wick-bird{display:none}
 #wick .wick-say{display:flex;align-items:flex-start;gap:4px;max-width:min(250px,calc(100vw - 100px));margin-bottom:30px;padding:10px 6px 10px 14px;border-radius:16px 16px 16px 4px;background:rgba(12,13,19,.9);box-shadow:inset 1px 1px 1px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);pointer-events:auto}
 #wick .wick-say p{margin:0;font:500 14px/1.4 Figtree,system-ui,sans-serif;color:#fff}
@@ -113,7 +41,7 @@ const CSS = `
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
 #wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}
-/* Sitting with the reader: low and clear of the cards, with the buttons still in reach under him. */
+/* His words always sit low and clear of the cards, with the buttons still in reach under him. */
 #wick.is-sitting .wick-say{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)!important;right:16px!important;left:16px!important;margin:0 auto!important;max-width:360px}
 #wick.is-sitting .wick-say p{font-size:16px;line-height:1.42}
 #wick.is-sitting .wick-words{flex:1;min-width:0}
@@ -126,16 +54,29 @@ const CSS = `
 #wick .wick-on::after{content:"";width:7px;height:7px;margin-left:7px;border:solid #c96a9a;border-width:2px 2px 0 0;transform:rotate(45deg);animation:wickOn 1.6s ease-in-out infinite}
 #wick .wick-on span:empty+*{margin-left:0}
 @keyframes wickOn{50%{transform:translateX(3px) rotate(45deg)}}
-@media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}
+#wick.is-sitting .wick-say{transform:translateY(calc(-1px * var(--kb,0)))}
+.crow-talks .toast-hint{bottom:auto;top:66px;max-width:calc(100vw - 120px)}
+#wick .wick-form{display:none}
+#wick.can-write .wick-form{display:block;margin:10px 0 -4px}
+#wick .wick-form textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid #8a7550;border-radius:10px;background:#fbf2dd;color:#1f2d5c;font:500 16px/1.35 Figtree,system-ui,sans-serif;resize:none;pointer-events:auto}
+#wick .wick-form div{display:flex;align-items:center;gap:4px 14px;margin-top:4px}
+#wick .wick-form button{min-height:44px;background:none;color:#1f2d5c;font-size:15px;font-weight:600}
+#wick .wick-form .wick-tell{padding:0 18px;border-radius:999px;background:#1f2d5c;color:#f7ecd6}
+#wick .wick-form .wick-tell:disabled{display:none}
+#wick .wick-form .wick-pass{padding:0 6px 0 0}
+#wick button:focus-visible,#wick textarea:focus-visible{outline:2px solid #2f7f74;outline-offset:2px}
+#wick.is-thinking .wick-say p::after{content:"...";animation:wickThink 1.2s ease-in-out infinite}
+@keyframes wickThink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#wick.is-thinking .wick-say p::after{animation:none}}`;
 
-/** state(): what is on the table now, or null while Wick should stay out of sight. */
+
 /**
- * lean(name): bring the thing he is talking about closer, or null to sit back.
- * begin(kind): clear the cloth for a sitting. ended(kind): it is over. keep(): put the cards in the journal.
+ * state(): what is on the table now, or null while he should stay out of sight.
+ * lean(name): bring the thing he is talking about closer, or null to sit back. begin(kind, first): set the cloth.
+ * act: what his other choices do in the app: { decks, sheet, keep, limit, left }.
  */
-export function initWick({ host, state, crow, spot, under, lean, begin, ended, keep }) {
-  let said = -1e9;
-  let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
+export function initWick({ host, state, crow, spot, under, lean, begin, ended, act = {}, canTalk = false }) {
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
   style.textContent = CSS;
@@ -143,71 +84,78 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, k
   const root = document.createElement('div');
   root.id = 'wick';
   root.hidden = true;
-  root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p><div class="wick-ask"></div><button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div></div>';
+  root.innerHTML = '<button type="button" class="wick-bird" aria-label="Sit with the crow"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p><div class="wick-ask"></div>'
+    + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell him</button><button type="button" class="wick-pass"></button></div></form>'
+    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div></div>';
   host.appendChild(root);
-  const bird = root.querySelector('.wick-bird'), say = root.querySelector('.wick-say'), line = say.querySelector('p'), ask = say.querySelector('.wick-ask'), on = say.querySelector('.wick-on');
-  const helped = new Set();
+  const $ = (q) => root.querySelector(q);
+  const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
+  const form = $('.wick-form'), box = form.querySelector('textarea'), tellBtn = $('.wick-tell'), passBtn = $('.wick-pass');
   const sheet = initParchment(say);
-  let leaving = false;
-  const mem = load();
-  mem.used ||= {};
-  mem.tipped ||= {};
-  let reminded = false, reminding = null; // one gesture reminder per visit
+  const mem = remember((() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })(), Date.now());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
-    let sit = null, saying = null, owed = null; // the sitting, its line on the paper, and a hint waiting for a clear table
-  let touched = performance.now(), spoke = -GAP_MS, hideAt = 0, pose = '', gathers = 0, had = 0;
+  save();
+  let body = null;       // the 3D crow, once he has loaded
+  let sit = null;        // the sitting, when there is one
+  let saying = null;     // the line on the paper, when it belongs to a conversation
+  let hint = null;       // the hint on the paper, when it is one
+  let stuck = null;      // something they need a hand with, once their hands are off the table
+  let quiet = false;     // sent away: no more suggestions this visit
+  let suggested = false; // his one suggestion of the visit
+  let finishedAt = 0;    // when a reading last ended
+  let leaving = false, hideAt = 0, said = -1e9, touched = performance.now(), down = 0;
+  let had = { onTable: 0, faceUp: 0 }, mixed = 0, mixing = 0; // the cloth at the last look, and when a shuffle began and last moved
+  const helped = new Set(), tries = counting();
 
-  const draw = (name) => {
-    if (pose === name) return;
-    pose = name;
-    bird.innerHTML = name === 'asleep' ? ASLEEP : AWAKE.replace('</svg>', (PROPS[name] || '') + '</svg>');
-    if (name === 'awake') bird.querySelector('.wick-star').style.display = 'none';
-    bird.setAttribute('aria-label', name === 'asleep' ? 'The crow is napping. Tap to wake' : 'Sit with the crow');
-  };
-  const done = (...ids) => { mem.seen.push(...ids.filter((id) => !mem.seen.includes(id))); save(); };
-  // Whatever he's talking about gets a slow pulse of light round it
+  // ---------- Light and aim: whatever he is talking about glows, and he points at it ----------
   const glow = document.createElement('div');
   glow.className = 'wick-glow';
   glow.hidden = true;
   glow.setAttribute('aria-hidden', 'true');
   host.appendChild(glow);
-  let pointing = null, aimBox = null, lit = null;
-  const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-shuffle', gather: 'btn-gather', drawer: 'drawer-handle' };
-  const shine = () => {
-    let box = null;
+  let pointing = null, lightAt = null, aimBox = null, lit = null;
+  const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-fab-actions', gather: 'btn-gather', drawer: 'drawer-handle' };
+  setInterval(() => {
+    let at = null;
     if (pointing && !say.hidden && !root.hidden) {
       const el = BUTTONS[pointing] && document.getElementById(BUTTONS[pointing]);
       if (el) {
         const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
         // a round button glows round its circle, not its caption
         const size = pointing === 'drawer' ? null : Math.min(r.width, r.height);
-        box = { left: r.left - h.left + (size ? (r.width - size) / 2 : 0), top: r.top - h.top, width: size || r.width, height: size || r.height, round: '999px' };
-      } else box = spot?.(pointing) || null;
+        at = { left: r.left - h.left + (size ? (r.width - size) / 2 : 0), top: r.top - h.top, width: size || r.width, height: size || r.height, round: '999px' };
+      } else at = spot?.(pointing) || null;
     }
-    aimBox = box;
+    aimBox = at;
     // Things on the cloth are lit from underneath; only the flat round buttons get a ring
-    const onCloth = box && !BUTTONS[pointing] ? pointing : null;
+    const onCloth = at && !BUTTONS[pointing] ? lightAt || pointing : null;
     if (onCloth !== lit) under?.(lit = onCloth);
-    if (onCloth) box = null;
-    glow.hidden = !box;
-    if (box) Object.assign(glow.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', borderRadius: box.round || '12px' });
-  };
-  setInterval(shine, 150);
+    if (onCloth) at = null;
+    glow.hidden = !at;
+    if (at) Object.assign(glow.style, { left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px', borderRadius: at.round || '12px' });
+  }, 150);
   addEventListener('mm:gesture', (e) => {
     mem.used[e.detail] = Date.now();
     save();
-    if (reminding === e.detail) rest(); // they've got it
+    if (e.detail === 'flip') api.solved('flip');
+    if (hint?.id === e.detail) rest(); // they've got it
   });
-  const rest = () => {
-    reminding = saying = null;
-    if (body) body.crow.point = null;
-    if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; root.classList.remove('is-sitting', 'can-tap'); }); }
-    pointing = null;
+  addEventListener('mm:did', (e) => {
+    if (!mem.did[e.detail]) { mem.did[e.detail] = Date.now(); save(); }
+    if (hint?.id === e.detail) rest();
+  });
+
+  addEventListener('mm:tried', (e) => api.tried(e.detail));
+
+  // ---------- Speaking ----------
+  const MODES = ['is-sitting', 'can-tap', 'can-write', 'is-thinking'];
+  function rest() {
+    saying = hint = pointing = lightAt = null;
     hideAt = 0;
-    root.classList.remove('is-talking');
-    draw(mem.nap ? 'asleep' : 'awake');
-  };
-  // The words arrive a letter at a time once the paper is open; the unread rest holds its place
+    if (body) body.crow.point = null;
+    if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; root.classList.remove(...MODES); host.classList.remove('crow-talks'); }); }
+  }
+  // The words arrive a letter at a time; the unread rest holds its place
   let typing = 0, typed = null; // typed(): show the rest of the line now
   const type = (text) => {
     clearInterval(typing);
@@ -219,8 +167,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, k
     const from = performance.now(); // by the clock, so a slow phone types no slower
     if (typed) typing = setInterval(() => { n = Math.max(n, Math.min(text.length, Math.floor((performance.now() - from) / 18))); show(); }, 18);
   };
-  /** Says a line. In a sitting the paper stays open and only the words change, so it reads as one conversation. */
-  const speak = (text, prop, choices = [], onward = '') => {
+  /**
+   * Says a line. choices: [id, label] answers. tap: a tap moves on (true, or the words for it). input: { hint, pass } to write back.
+   * In a conversation the paper stays open and only the words change.
+   */
+  function speak(text, { choices = [], tap = false, input = null, thinking = false } = {}) {
     ask.replaceChildren(...choices.map(([id, label]) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -229,11 +180,19 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, k
       return b;
     }));
     const open = !say.hidden && !leaving && saying;
-    if (!open || sit || choices.length) root.classList.toggle('is-sitting', Boolean(sit || choices.length)); // a goodbye stays where he was talking
-    root.classList.toggle('can-tap', Boolean(onward));
-    on.firstChild.textContent = onward && onward !== true ? onward : 'Go on';
-    pose = '';
-    draw(prop || 'talk');
+    root.classList.add('is-sitting');
+    host.classList.add('crow-talks'); // the app's own messages move up out of his way
+    root.classList.toggle('can-tap', Boolean(tap));
+    root.classList.toggle('can-write', Boolean(input));
+    root.classList.toggle('is-thinking', thinking);
+    on.firstChild.textContent = tap && tap !== true ? tap : 'Go on';
+    if (input) {
+      box.value = '';
+      box.placeholder = input.hint;
+      box.setAttribute('aria-label', text);
+      tellBtn.disabled = true;
+      passBtn.textContent = input.pass;
+    } else if (document.activeElement === box) box.blur();
     type(text);
     leaving = false;
     say.hidden = false;
@@ -244,102 +203,168 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, k
       root.classList.add('is-talking');
       body?.crow.hop();
     }
-    said = spoke = performance.now();
-    if (body) { body.crow.perched = !mem.nap; follow(); }
-    hideAt = choices.length || sit ? Infinity : spoke + SHOWN_MS; // a question waits for its answer
-  };
-  const tell = (tip) => {
-    done(tip.id);
-    reminded = true;
-    pointing = tip.point || null;
-    speak((matchMedia('(hover: hover) and (pointer: fine)').matches && tip.desk) || tip.text, tip.prop);
-  };
-
-  // ---------- Sitting with the reader ----------
-  const sitWith = (kind) => {
-    mem.nap = false;
-    const first = kind === 'book' ? false : !(mem.sat ||= {})[kind];
-    save();
-    if (kind !== 'book') begin?.(kind, first);
-    const s = state();
-    sit = sitDown(kind, first, s?.shuffles);
-    saying ||= say.hidden ? null : { line: null }; // an open paper stays open
-    tick();
-  };
-  const getUp = (words) => {
-    const kind = sit?.kind;
-    sit = null;
-    pointing = null;
-    lean?.(null);
-    if (kind) ended?.(kind);
-    if (words) { speak(words, 'card'); hideAt = performance.now() + 4200; } else rest();
-    root.classList.remove('can-tap');
-  };
-  // What a tap on one of his questions does
-  const choose = (id) => {
-    if (id === 'one' || id === 'three' || id === 'book') sitWith(id);
-    else if (id === 'keep') { getUp(); keep?.(); }
-    else getUp('Good sitting with you. Tap Read on an empty table and I’ll come back.');
-  };
-  const goOn = () => {
-    if (!sit || !saying?.line) return;
-    if (typed) { typed(); return; }
-    if (saying.line.tap || saying.line.auto) { sit.i += 1; tick(); }
-  };
-  const talk = (s, now) => {
-    const at = whereAt(sit, s);
-    if (sit.laid && s.faceUp > 0 && !mem.sat[sit.kind]) { mem.sat[sit.kind] = Date.now(); save(); } // they've done one now
-    if (!at) { getUp(); return; }
-    const { line, text, point } = at;
-    if (saying?.line !== line || saying.text !== text) {
-      speak(text, 'card', line.ask, line.tap);
-      saying = { line, text };
-      pointing = point;
-      lean?.(point && point.startsWith('card:') && s.faceUp > 0 && (line.tap || line.ask) ? point : null);
-    } else if (line.auto && !typed && now - spoke > line.auto) { sit.i += 1; talk(s, now); }
-  };
-
-  const invite = () => {
-    mem.nap = false;
-    save();
-    speak('Want to sit together?', 'card', [['one', 'One card, with the guidebook'], ['three', 'Three cards, your own story'], ['end', 'Not right now']]);
-    saying = { line: null };
-  };
-  bird.addEventListener('click', () => {
-    if (sit) { goOn(); return; }
-    invite();
-  });
-  say.addEventListener('click', (e) => { if (!e.target.closest('.wick-hush,.wick-ask')) goOn(); });
-  say.querySelector('.wick-hush').addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (sit) { (mem.sat ||= {})[sit.kind] ||= Date.now(); save(); getUp('The table’s yours, then. Tap Read on an empty table if you want me.'); return; }
-    if (saying) { getUp(); return; }
-    mem.nap = true; save(); rest();
-  });
-  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, (e) => { if (!root.contains(e.target)) touched = performance.now(); }, { capture: true, passive: true });
-
-  // His words and the tap target follow where he stands on the table
-  const follow = () => {
-    if (!body) return;
-    body.crow.asleep = mem.nap;
-    // at the table while he has something to say (and a moment after), otherwise home by the lantern
-    if (!say.hidden) said = performance.now();
-    body.crow.perched = !mem.nap && performance.now() - said < 7000;
-    say.style.right = '8px';
-    say.style.top = body.sayTop() + 'px';
-    const box = body.box();
-    if (!box) return;
-    root.classList.add('is-3d');
-    Object.assign(bird.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' });
-  };
-  // No cartoon flash while the real one loads; it only comes out if he can't
-  if (crow) {
-    bird.style.visibility = 'hidden';
-    crow.then((b) => { body = b; bird.style.visibility = ''; }).catch((e) => { console.warn(e.message); bird.style.visibility = ''; });
+    said = performance.now();
+    if (body) follow();
+    hideAt = choices.length || sit ? Infinity : said + Math.max(SHOWN_MS, text.length * 110); // a question waits for its answer
+  }
+  function giveHint(h, s) {
+    hint = h;
+    pointing = h.point || null;
+    speak(typeof h.text === 'function' ? h.text(s) : h.text, { choices: h.ask });
+    if (h.ask) saying = { line: null };
   }
 
-  rest();
-  const tick = () => {
+  // ---------- Sitting with the reader ----------
+  function sitWith(kind, { full = false } = {}) {
+    quiet = false;
+    hint = stuck = null;
+    const first = kind !== 'book' && (full || !mem.sat[kind]);
+    const laying = begin?.(kind, first) !== false; // false: the cards for it are already down
+    const s = state() || {};
+    if (!say.hidden && !leaving) saying = { line: null }; // an open paper stays open
+    sit = sitDown(kind, { first, laying, pictures: !mem.sat.three && (mem.later.three || 0) < 2, shuffles: s.shuffles, moves: s.moves, had: s.onTable });
+    had = { onTable: s.onTable || 0, faceUp: s.faceUp || 0, fanned: s.fanned, shuffles: s.shuffles };
+    tick();
+  }
+  function getUp(words) {
+    const kind = sit?.kind;
+    sit = null;
+    pointing = lightAt = null;
+    body?.place?.(false);
+    lean?.(null);
+    if (kind) ended?.(kind);
+    if (words) { speak(words); hideAt = performance.now() + Math.max(5000, words.length * 90); hint = saying = null; } else rest();
+  }
+  const mark = (kind) => { if (kind !== 'book' && !mem.sat[kind]) { mem.sat[kind] = Date.now(); save(); } };
+  // What a tap on one of his questions does
+  function choose(id) {
+    const [what, which] = id.split(':');
+    if (what === 'answer') { sit.answer = which; next(); return; }
+    if (hint?.ask && !mem.seen.includes(hint.id)) { mem.seen.push(hint.id); save(); }
+    if (what === 'later') {
+      mem.later[which] = (mem.later[which] || 0) + 1;
+      mem.laterAt = mem.finished;
+      save();
+      getUp(mem.later[which] > 1 ? 'Alright. It’s in Settings if you change your mind.' : 'No problem. It’s in Settings under Guided readings, whenever you like.');
+      return;
+    }
+    if (['welcome', 'one', 'three', 'book', 'talk'].includes(what)) { if (sit) mark(sit.kind); sitWith(what); return; }
+    if (what === 'decks') { mark('welcome'); mem.later.three ||= 1; mem.laterAt = mem.finished; save(); }
+    if (act[what]) { const was = sit; getUp(); act[what](was); return; }
+    const told = mem.toldRead, sat = Boolean(sit);
+    if (sat) { mem.toldRead = true; save(); }
+    getUp(!sat ? '' : told ? 'Good sitting with you.' : 'Good sitting with you. Tap Read on an empty table and I’ll come back.');
+  }
+  function next() {
+    if (saying?.line?.tap && saying.tap === true && sit.kind === 'talk' || saying?.line?.input === 'said') sit.said.push({ who: 'crow', text: saying.text });
+    sit.i += 1;
+    tick();
+  }
+  function goOn() {
+    if (!sit || !saying?.line) return;
+    if (typed) { typed(); return; }
+    if (saying.tap) next();
+  }
+  function converse(s) {
+    const at = whereAt(sit, s);
+    if (sit.laid && s.faceUp > 0 && sit.kind !== 'welcome') mark(sit.kind); // they've done one now
+    if (!at) { getUp(); return; }
+    const { line: l, text, point, tap } = at;
+    if (saying?.line === l && saying.text === text && saying.tap === tap) { pointing = point; return; }
+    body?.place?.(Boolean(l.low));
+    const input = l.input ? { hint: l.hint, pass: l.pass } : null;
+    speak(text, { choices: l.ask, tap: !input && tap, input, thinking: Boolean(l.wait) });
+    saying = { line: l, text, tap };
+    pointing = point;
+    lightAt = l.spot ? 'spot' : null;
+    lean?.(point?.startsWith('card:') && s.faceUp > 0 && (tap || input || l.ask || l.wait) ? point : null);
+    if (l.wait) fetchTalk(l, s);
+  }
+  async function fetchTalk(l, s) {
+    const mine = sit, starting = l.wait === 'start';
+    if (starting) mine.cards = cardsFor(s.cards);
+    const j = await askCrow({ step: l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
+    if (sit !== mine) return; // they left while he was thinking
+    if (Number.isFinite(j.left)) act.left?.(j);
+    if (j.mode === 'talk') {
+      if (starting) { mem.did.ai ||= Date.now(); save(); }
+      mine.talkId = j.id;
+      mine.lines.splice(mine.i, Infinity, ...talkLines(j.talk, { canReply: j.turns > 0, from: { point: l.point, card: l.card, whole: l.whole } }));
+    } else if (starting) {
+      act.limit?.(j);
+      mine.lines.splice(mine.i, Infinity, { text: 'I can’t talk this one through right now. The guidebook still can.', ask: [['book', 'What does the book say?'], ['end', 'Done']] });
+    } else mine.lines.splice(mine.i, 1, { text: 'I lost my thread there. Let’s carry on.', tap: true });
+    tick();
+  }
+  // What they wrote back
+  function tellHim() {
+    const text = box.value.replace(/\s+/g, ' ').trim(), l = saying?.line;
+    if (!text || !sit || !l?.input) return;
+    box.blur();
+    if (l.input === 'question') { sit.question = text; next(); return; }
+    sit.said.push({ who: 'crow', text: saying.text }, { who: 'reader', text });
+    sit.lines.splice(sit.i, 1, { wait: 'reply', at: l.whole ? sit.cards.length : l.card || 0, text: 'Give me a second.', point: l.point, card: l.card, whole: l.whole });
+    tick();
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); tellHim(); });
+  box.addEventListener('input', () => { tellBtn.disabled = !box.value.trim(); });
+  box.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); tellHim(); } });
+  passBtn.addEventListener('click', () => { if (sit && saying?.line?.input) { box.blur(); next(); } });
+  // The phone's keyboard comes up over the page: lift the paper clear of it
+  const vv = window.visualViewport;
+  const lift = () => {
+    const covered = document.activeElement === box && vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    root.style.setProperty('--kb', String(Math.max(0, Math.round(covered - 100))));
+  };
+  vv?.addEventListener('resize', lift);
+  vv?.addEventListener('scroll', lift);
+  box.addEventListener('blur', lift);
+
+  function invite() {
+    const s = state();
+    quiet = false;
+    hint = null;
+    if (canTalk && s?.onTable > 0) speak('Want to talk these through, or just have the reading?', { choices: [['talk', 'Talk it through'], ['sheet', 'Just the reading']] });
+    else speak('Want to sit together?', { choices: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...(canTalk ? [['talk', 'Talk a spread through']] : []), ['end', 'Not right now']] });
+    saying = { line: null };
+  }
+  bird.addEventListener('click', () => { if (sit) goOn(); else invite(); });
+  say.addEventListener('click', (e) => { if (!e.target.closest('.wick-hush,.wick-ask,.wick-form')) goOn(); });
+  $('.wick-hush').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (sit) {
+      const told = mem.toldRead;
+      mem.toldRead = true;
+      mark(sit.kind);
+      save();
+      getUp(told ? '' : 'The table’s yours, then. Tap Read on an empty table if you want me.');
+      return;
+    }
+    if (hint) { if (!mem.seen.includes(hint.id)) mem.seen.push(hint.id); save(); quiet = true; }
+    getUp();
+  });
+  const outside = (e) => !root.contains(e.target);
+  addEventListener('pointerdown', (e) => { if (outside(e)) { down += 1; touched = performance.now(); } }, { capture: true, passive: true });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = Math.max(0, down - 1); touched = performance.now(); }, { capture: true, passive: true });
+  for (const t of ['keydown', 'wheel']) addEventListener(t, (e) => { if (outside(e)) touched = performance.now(); }, { capture: true, passive: true });
+
+  // His words and the tap target follow where he stands on the table
+  function follow() {
+    if (!body) return;
+    if (!say.hidden) said = performance.now();
+    // at the table while he has something to say (and a moment after), otherwise home by the lantern
+    body.crow.perched = Boolean(sit) || performance.now() - said < 7000;
+    body.crow.asleep = quiet && !body.crow.perched;
+    say.style.right = '8px';
+    say.style.top = body.sayTop() + 'px';
+    const at = body.box();
+    if (!at) return;
+    root.classList.add('is-3d');
+    Object.assign(bird.style, { left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px' });
+  }
+  crow?.then((b) => { body = b; }).catch((e) => console.warn(e.message));
+
+  function tick() {
     if (body) { body.show(); follow(); }
     const now = performance.now();
     let s = state();
@@ -347,51 +372,79 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, k
     if (!s) { // something else has the reader's attention
       root.hidden = true;
       if (hideAt && !sit) rest();
-      touched = now;
       return;
     }
     root.hidden = false;
-    if (had > 0 && s.onTable === 0) {
-      gathers += 1;
-      if (mem.deck?.id !== s.deck) mem.deck = { id: s.deck, n: 0 };
+    // What has just happened on the cloth
+    if (had.onTable > 0 && s.onTable === 0) {
+      if (mem.deck?.id !== s.deck) { if (mem.deck) mem.did.decks = Date.now(); mem.deck = { id: s.deck, n: 0 }; }
       mem.deck.n += 1;
+      if (had.faceUp > 0 && sit?.kind !== 'welcome') {
+        mem.finished += 1;
+        finishedAt = now;
+        if (had.onTable === 3) mem.threes += 1;
+        api.solved('unturned');
+      } else if (!sit) api.tried('unturned');
       save();
     }
-    had = s.onTable;
-    s.sameDeck = mem.deck?.id === s.deck ? mem.deck.n : 0;
-    if (sit) talk(s, now);
+    if (s.onTable > had.onTable) { api.solved('fan'); api.solved('jumper'); }
+    else if (had.fanned && !s.fanned && s.onTable === had.onTable) api.tried('fan'); // opened, closed, nothing taken
+    // Shuffling counts by the burst, or every second and a half of a long one
+    if (s.cards.some((c) => c.jumped)) mem.did.jumper ||= Date.now();
+    if (s.shuffles !== had.shuffles && had.shuffles !== undefined) { mixed ||= now; mixing = now; }
+    if (mixed && (now - mixing > 450 || now - mixed > 1500)) { mixed = 0; if (!mem.did.jumper) api.tried('jumper'); }
+    if (s.candleLit && !mem.did.candle) { mem.did.candle = Date.now(); save(); }
+    had = { onTable: s.onTable, faceUp: s.faceUp, fanned: s.fanned, shuffles: s.shuffles };
+    Object.assign(s, { sameDeck: mem.deck?.id === s.deck ? mem.deck.n : 0, canTalk });
+    if (sit) converse(s);
     // he aims his beak at what he is talking about
-    if (body && (sit || reminding)) {
+    if (body) {
       const h = host.getBoundingClientRect();
-      body.crow.point = pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
+      body.crow.point = (sit || hint) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
     }
     if (sit) return;
     if (hideAt && now > hideAt) rest();
-    if (owed && !hideAt) { const o = owed; owed = null; pointing = o.point || null; speak(o.text, 'card'); reminding = 'help'; return; }
-    if (mem.nap || reminded || hideAt || now - spoke < GAP_MS) return;
-    const tip = nextTip({ ...s, idle: now - touched, gathers }, mem.seen);
-    if (tip) { tell(tip); return; }
-    if (now - touched < QUIET_MS) return;
-    const g = nextGesture(s, mem.used, mem.tipped, Date.now());
-    if (!g) return;
-    reminded = true;
-    mem.tipped[g.id] = Date.now();
+    if (hideAt || down > 0) return;
+    const still = now - touched;
+    if (stuck && still > PAUSE_MS) {
+      const id = stuck;
+      stuck = null;
+      helped.add(id);
+      giveHint({ id: `stuck-${id}`, ...STUCK[id] }, s);
+      return;
+    }
+    if (stuck || quiet) return;
+    if (s.reversed > 0 && still > 2500 && !mem.seen.includes('reversed')) {
+      mem.seen.push('reversed');
+      save();
+      giveHint({ id: 'reversed', point: 'card', text: 'That one’s upside down. Reading reversals is your call.' }, s);
+      return;
+    }
+    if (suggested) return;
+    if (finishedAt && now - finishedAt < 8000 && still > PAUSE_MS) {
+      const back = comeback(mem);
+      if (back) { suggested = true; giveHint(back, s); return; }
+    }
+    if (still < QUIET_MS) return;
+    const h = suggestion(s, mem, Date.now());
+    if (!h) return;
+    suggested = true;
+    if (h.gesture) mem.tipped[h.id] = Date.now(); else if (!mem.seen.includes(h.id)) mem.seen.push(h.id);
     save();
-    pointing = g.point || null;
-    speak(g.text, 'card');
-    reminding = g.id;
+    giveHint(h, s);
+  }
+
+  const api = {
+    /** Starts a sitting, or with no kind asks which one they would like. full: explain everything, as if it were their first. */
+    sit(kind, opts) { if (kind) sitWith(kind, opts); else if (!sit) invite(); },
+    get sitting() { return sit?.kind || null; },
+    /** They tried something and it didn't do what they wanted. Enough of those in a row and he comes over. */
+    tried(id) {
+      if (sit || helped.has(id) || mem.seen.includes(`stuck-${id}`)) return;
+      stuck = tries.add(id, performance.now()) || stuck;
+    },
+    solved(id) { tries.solved(id); if (stuck === id) stuck = null; },
   };
   setInterval(tick, 200);
-
-  return {
-    /** Starts a sitting, or with no kind asks which one they would like. fresh: as if it were their first. */
-    sit(kind, fresh) { if (fresh) mem.sat = {}; if (kind) sitWith(kind); else invite(); },
-    get sitting() { return sit?.kind || null; },
-    /** A hand when something on the table isn't working out. Waits for the table to be clear; once a visit each. */
-    help(id, text, point) {
-      if (mem.nap || sit || helped.has(id)) return;
-      helped.add(id);
-      owed = { text, point };
-    },
-  };
+  return api;
 }

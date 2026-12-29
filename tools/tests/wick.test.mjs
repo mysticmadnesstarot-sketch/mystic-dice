@@ -1,48 +1,93 @@
-// Run from repo root: node tools/tests/wick.test.mjs
-import { TIPS, nextTip } from '../../public/table/wick.js';
-import { sitDown, whereAt, guidebook } from '../../public/table/sitting.js';
+// Run from repo root: node tools/tests/wick.test.mjs  (what the crow says, and when)
+import { sitDown, whereAt, guidebook, talkLines } from '../../public/table/sitting.js';
+import { suggestion, comeback, remember, counting, STUCK, NEVER, GESTURES, WEEK } from '../../public/table/hints.js';
 
 const assert = (c, m) => { if (!c) throw Error(m); };
-const table = { onTable: 0, faceUp: 0, reversed: 0, fanned: false, candleUnlit: true, readings: 0, gathers: 0, idle: 0, sameDeck: 0 };
-assert(nextTip({ ...table, idle: 20000 }, []) === null, 'nothing to say to an untouched table');
-assert(nextTip({ ...table, idle: 20000, sameDeck: 5 }, []).id === 'decks', 'other decks after a while with one');
-assert(nextTip({ ...table, idle: 20000, sameDeck: 5 }, TIPS.map((t) => t.id)) === null, 'each line is said once');
-
-// Walks a sitting the way a reader would, collecting what he says
 const star = { name: 'The Star', meaning: { keywordsUp: ['Hope', 'Manifestation', 'Renewal'], keywordsRev: ['Doubt'], upright: 'Hope returns. The Star is quiet guidance.', reversed: 'Tend your spirit.', advice: 'Move gently.' } };
-const at = (n, up, over = {}) => ({ ...table, touch: true, inHand: false, shuffles: 0, onTable: n, faceUp: up, cards: Array.from({ length: n }, (_, i) => ({ ...star, faceUp: i < up, reversed: false })), ...over });
+const at = (n, up, over = {}) => ({ touch: true, inHand: false, shuffles: 0, moves: 0, decks: 1, fanned: false, reversed: 0, sameDeck: 0, onTable: n, faceUp: up, cards: Array.from({ length: n }, (_, i) => ({ ...star, faceUp: i < up, reversed: false })), ...over });
 const says = (sit, s) => whereAt(sit, s)?.text;
+const heard = (sit, s) => { const all = []; for (let l; (l = whereAt(sit, s)); sit.i += 1) all.push(l); return all; };
+const everything = [];
 
-let sit = sitDown('one', true, 4);
+// The way in: each step waits for its own gesture
+let sit = sitDown('welcome', {});
+let l = whereAt(sit, at(0, 0));
+assert(l.line.low && l.tap, 'he starts low, and waits for a tap');
+sit.i += 1;
+assert(/make some room/.test(says(sit, at(0, 0))), 'then moving the deck');
+{ const eager = sitDown('welcome', {}); eager.i = 1; assert(/Tap Draw/.test(says(eager, at(0, 0, { shuffles: 1 }))), 'someone who just starts shuffling is not held up'); }
+assert(/Now shuffle/.test(says(sit, at(0, 0, { moves: 1 }))), 'then a shuffle');
+assert(/Tap Draw/.test(says(sit, at(0, 0, { moves: 1, shuffles: 2 }))), 'then a card');
+assert(/Swipe across/.test(says(sit, at(1, 0, { moves: 1, shuffles: 2 }))), 'then turning it');
+assert(/Gather/.test(says(sit, at(1, 1, { moves: 1, shuffles: 2 }))), 'then gathering');
+l = whereAt(sit, at(0, 0, { moves: 1, shuffles: 2 }));
+assert(l.line.ask.map(([id]) => id).join() === 'one,decks', 'and then one choice, by what they want');
+
+// One card
+sit = sitDown('one', { first: true, pictures: true, shuffles: 4 });
 let s = at(0, 0, { shuffles: 4 });
-assert(/take away from the cards/.test(says(sit, s)), 'opens on their intention');
-sit.i += 3;
+for (let i = 0; i < 3; i++) { assert(whereAt(sit, s).tap, 'nothing moves on by itself'); sit.i += 1; }
 assert(/shuffle/i.test(says(sit, s)), 'then asks for a shuffle');
-s = at(0, 0, { shuffles: 5, inHand: true });
-assert(/set it down/.test(says(sit, s)), 'lets them take their time in hand');
-s = at(0, 0, { shuffles: 5 });
-assert(/draw one/.test(says(sit, s)), 'then one card');
+assert(/set it down/.test(says(sit, at(0, 0, { shuffles: 5, inHand: true }))), 'lets them take their time in hand');
+assert(/draw one/.test(says(sit, at(0, 0, { shuffles: 5 }))), 'then one card');
 assert(/Turn it over/.test(says(sit, at(1, 0, { shuffles: 5 }))), 'then turns it');
 s = at(1, 1, { shuffles: 5 });
 const first = says(sit, s);
 assert(/The Star\. The guidebook’s words for it are hope and renewal\./.test(first), 'reads the card from the guidebook: ' + first);
-let heard = [];
-for (let l; (l = whereAt(sit, s)); sit.i += 1) heard.push(l);
-assert(heard.some((l) => l.text === 'Move gently.'), 'with its advice');
-assert(heard.at(-1).line.ask.some(([id]) => id === 'three'), 'and offers three cards');
-assert(whereAt(sitDown('one', true, 0), at(1, 0, { shuffles: 1 })).text.includes('Turn it over'), 'skips the opening for someone who just starts');
-sit = sitDown('one', false, 0); whereAt(sit, at(1, 1));
+let all = heard(sit, s);
+everything.push(...all);
+assert(all.some((x) => x.text === 'Move gently.'), 'with its advice');
+assert(all.at(-2).line.ask[0][0] === 'answer:yes' && all.at(-1).line.ask.map(([id]) => id).join() === 'three,later:three', 'asks about picture reading, then offers it');
+sit.i -= 1; sit.answer = 'yes';
+assert(/you know the feeling/.test(says(sit, s)), 'and their answer changes how he offers');
+assert(whereAt(sitDown('one', { first: true }), at(1, 0, { shuffles: 1 })).text.includes('Turn it over'), 'skips the opening for someone who just starts');
+sit = sitDown('one', {}); whereAt(sit, at(1, 1));
 assert(whereAt(sit, at(0, 0)) === null, 'steps back when the cards are gathered');
 
-sit = sitDown('three', true, 0);
+// Three, from the pictures
+sit = sitDown('three', { first: true });
 whereAt(sit, at(0, 0));
 assert(says(sit, at(0, 0, { shuffles: 1 })) === 'Now draw three.' && says(sit, at(1, 0)) === 'Two more.' && says(sit, at(2, 0)) === 'One more.', 'counts them out');
-s = at(3, 3);
-heard = [];
-for (let l; (l = whereAt(sit, s)); sit.i += 1) heard.push(l);
-assert(heard.slice(0, 3).map((l) => l.point).join() === 'card:0,card:1,card:2', 'goes card to card');
-assert(!heard.some((l) => /hope/i.test(l.text)), 'and never says a meaning during the story');
+all = heard(sit, at(3, 3));
+everything.push(...all);
+assert(all.slice(0, 3).map((x) => x.point).join() === 'card:0,card:1,card:2', 'goes card to card');
+assert(!all.some((x) => /hope/i.test(x.text)), 'and never says a meaning during the story');
+
+// Talking it through
+sit = sitDown('talk', { laying: true });
+assert(/shuffle/.test(says(sit, at(0, 0))), 'lays cards first');
+assert(!whereAt(sit, at(2, 1, { shuffles: 1 })).tap && whereAt(sit, at(2, 2)).tap, 'and waits until they are all face up');
+sit = sitDown('talk', { laying: false });
+assert(whereAt(sit, at(2, 2)).line.input === 'question', 'or starts from the cards already there');
+const plan = { care: '', reply: [], cards: [{ card: 1, lines: ['a', 'b'], ask: 'c?' }, { card: 2, lines: ['d'], ask: '' }], close: { lines: ['e'], ask: 'f?' } };
+let lines = talkLines(plan, { canReply: true });
+assert(lines.map((x) => x.point || '-').join() === 'card:0,card:0,card:0,card:1,-,-,-', 'points at each card in turn');
+assert(lines[2].input && lines[5].input && lines.at(-1).ask.length === 2, 'they can answer, and there is an end');
+assert(!talkLines(plan, { canReply: false }).some((x) => x.input), 'no asking once the replies are used');
+assert(talkLines({ ...plan, care: 'x' }, { canReply: true }).length === 1, 'care comes alone');
+
+// Hints: stuck
+const tries = counting();
+assert(!tries.add('fan', 0) && !tries.add('fan', 5000) && tries.add('fan', 9000) === 'fan', 'three goes at the fan');
+assert(!tries.add('flip', 0) && !tries.add('flip', 1000) && !tries.add('flip', 40000), 'but not spread out');
+tries.solved('flip'); tries.add('flip', 41000);
+assert(!tries.add('flip', 42000), 'and doing it clears the count');
+// Hints: never tried, a week in, one that fits
+const now = 100 * WEEK, m = remember(null, now);
+assert(suggestion(at(0, 0, { sameDeck: 9 }), m, now + 1000) === null, 'leaves a new visitor alone');
+assert(suggestion(at(0, 0, { sameDeck: 3 }), m, now + WEEK + 1).id === 'info', 'a week in, the story of the deck they always use');
+assert(suggestion(at(3, 3, { canTalk: true }), m, now + WEEK + 1).id === 'talk', 'or talking through what is laid out');
+assert(suggestion(at(0, 0), m, now + WEEK + 1).gesture, 'or a gesture');
+assert(remember({ seen: ['x'], nap: true, sat: { one: 1 } }, now).since === now - WEEK, 'someone he already knew counts as settled in');
+// Hints: maybe later
+Object.assign(m, { later: { three: 1 }, laterAt: 4, finished: 5 });
+assert(!comeback(m), 'not straight after they said it');
+m.finished = 6;
+assert(comeback(m).ask[0][0] === 'three', 'once, after another reading');
+m.later.three = 2;
+assert(!comeback(m), 'and then he drops it');
+
+const words = [...everything.map((x) => x.text), ...guidebook(star), ...[...NEVER, ...GESTURES, ...Object.values(STUCK)].map((x) => (typeof x.text === 'function' ? x.text({ touch: true }) : x.text))];
 assert(guidebook({ ...star, reversed: true })[0].startsWith('The Star, upside down.'), 'reads an upside-down card as one');
-const voice = [...TIPS.map((t) => t.text), ...heard.map((l) => l.text), ...guidebook(star)];
-assert(!voice.some((t) => /\bAI\b|manifest/i.test(t)), 'voice rules');
-console.log('PASS: the crow sits with them, waits for them, and otherwise keeps quiet');
+assert(!words.some((t) => /\bAI\b|manifest|—/i.test(t)), 'voice rules');
+console.log('PASS: the crow waits for them, goes at their pace, helps when they are stuck, and otherwise keeps quiet');

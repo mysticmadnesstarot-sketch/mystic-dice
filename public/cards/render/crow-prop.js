@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=75';
+import { createLanternProp } from './lantern-prop.js?v=76';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -274,14 +274,14 @@ export function createCrowProp(renderer) {
     // points down and to the left (147 degrees); turning and dipping walks it round to straight down.
     const aimAt = () => {
       const from = renderer.projectWorldToScreen(crow.at.x, crow.at.y, crow.at.z);
-      const bearing = Math.atan2(crow.point.y - from.y, crow.point.x - from.x) * 180 / Math.PI;
+      const bearing = Math.atan2(crow.point.y - from.y, (crow.point.x - from.x) * crow.side) * 180 / Math.PI;
       const t = Math.max(-0.35, Math.min(1, (147 - (bearing < -90 ? 180 : bearing)) / 53));
       return [0.45 * t, 0.7 * t, 0];
     };
     const lookAt = (time) => {
       if (!seen || time - seen.at > 2.5 || !crow.at) return null;
       const p = renderer.screenToTable(seen.x, seen.y, 0.5);
-      const dx = p.x - crow.at.x, dy = p.y - crow.at.y;
+      const dx = (p.x - crow.at.x) * crow.side, dy = p.y - crow.at.y;
       const turnBy = Math.atan2(Math.sin(Math.atan2(dy, dx) - crow.heading), Math.cos(Math.atan2(dy, dx) - crow.heading));
       if (Math.abs(turnBy) > 1.7) return null;
       const down = Math.atan2(crow.at.z - 0.5, Math.hypot(dx, dy)) - 0.45;
@@ -293,12 +293,15 @@ export function createCrowProp(renderer) {
       const up = [side[0] * Math.sin(roll), side[1] * Math.sin(roll), Math.cos(roll)];
       const right = [up[1] * f[2] - up[2] * f[1], up[2] * f[0] - up[0] * f[2], up[0] * f[1] - up[1] * f[0]];
       const at_ = p.map((v, i) => v - s * (right[i] * h[0] + up[i] * h[1] + f[i] * h[2]));
-      return new Float32Array([...right.map((v) => v * s), 0, ...up.map((v) => v * s), 0, ...f.map((v) => v * s), 0, ...at_, 1]);
+      const m = new Float32Array([...right.map((v) => v * s), 0, ...up.map((v) => v * s), 0, ...f.map((v) => v * s), 0, ...at_, 1]);
+      // From the left he is his own mirror image, turned over where his head is
+      if (crow.side < 0) { for (const i of [0, 4, 8]) m[i] = -m[i]; m[12] = 2 * crow.at.x - m[12]; }
+      return m;
     };
 
     const crow = {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
-      at: null, home: null, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
+      at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
@@ -315,7 +318,7 @@ export function createCrowProp(renderer) {
         const still = renderer.sim.reducedMotion;
         // When the view moves he walks after its edge rather than being left in the middle of it
         const out = !crow.perched || crow.asleep;
-        const seat = { x: crow.lantern.x - 0.9, y: crow.lantern.y - 3.7, z: SIZE * SHAPE.scale * 0.3 };
+        const seat = { x: crow.lantern.x - 0.9 * crow.side, y: crow.lantern.y - 3.7, z: SIZE * SHAPE.scale * 0.3 };
         const goal = out ? seat : crow.home();
         if (!crow.at) crow.at = { ...seat };
         if (still) crow.at = { ...goal };
@@ -357,7 +360,7 @@ export function createCrowProp(renderer) {
         const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
         if (jab) { // the lean goes toward the thing itself
           const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
-          const dx = to.x - p[0], dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
+          const dx = (to.x - p[0]) * crow.side, dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
           p[0] += (dx / far) * jab * 0.16; p[1] += (dy / far) * jab * 0.16; p[2] -= jab * 0.05;
         }
         const head_ = world[byName.Head];

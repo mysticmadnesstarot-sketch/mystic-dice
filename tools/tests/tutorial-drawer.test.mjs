@@ -102,6 +102,7 @@ console.log('PASS: first visit, returning state, explicit links, timed reveal, a
 // Exercise the real app action callbacks in isolation; no substitute tutorial-only drag.
 {
   let guideStep='arrange-card', guideJumperId='jumper', guideDeckMoveStart=null, finalCalls=0;
+  let wick=null, deckMoves=0;
   let home={x:0,y:0}, carried=false;
   const stageEl={classList:{contains:()=>guideStep!=='done'}};
   const bodies=new Map([['jumper',{tableX:0,tableY:0}]]);
