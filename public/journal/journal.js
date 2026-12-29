@@ -78,9 +78,6 @@ async function readDay(day) {
 /** Straight away if it is already known, a moment later if not. */
 const withDay = (day, fill, fail = () => {}) => { const got = daysRead.get(dayKey(day)); if (got) fill(got); else readDay(day).then(fill, fail); };
 const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // painted by tools/art/quill.py
-const POT = '<img src="/journal/ink.webp" alt="" draggable="false">';
-/** The ink and quill on the wood above the journal, seen from above like the journal is. The well stays put; the quill is taken out of it to write. */
-const inkAndQuill = () => { const q = el('div', { className: 'quill-rest' }, el('span', { className: 'quill-home', innerHTML: FEATHER }), el('span', { className: 'quill-pot', innerHTML: POT })); q.setAttribute('aria-hidden', 'true'); return q; };
 /**
  * The quill at work, behind the edge of the bottom drawer. It is not tied to the keys: it comes out of the ink and
  * starts writing when they do, keeps going through the small pauses, holds still a second after they stop, and if
@@ -174,7 +171,7 @@ function trap(e, box) {
  * keeping() says whose account it is being kept with, if any, and whether signing in is on offer; signIn() opens that.
  * openSky(what, day) opens the sky tool behind a line on the left page: 'moon', 'sky' or 'you'.
  */
-export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null, showJournal = () => {} }) {
+export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null, beforeOpen = () => {} }) {
   let reading = null; // the last finished reading, with the table it was written for
   let turn = 0, keepNote = null, noteFor = '', busy = false;
 
@@ -284,7 +281,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const said = el('p', { className: 'jq-said', textContent: broken });
     said.setAttribute('role', 'status');
     const save = el('button', { type: 'button', className: 'jq-save', textContent: 'Save to journal', onclick: keepIt });
-    const book = entry || opener?.closest?.('.journal-lying') ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openBook({ opener }); } });
+    const book = entry || opener?.closest?.('.journal-sheet') ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openBook({ opener }); } });
     if (book) { book.innerHTML = BOOK; book.setAttribute('aria-label', 'Open your journal'); book.title = 'Open your journal'; }
     const strip = cards.length ? el('div', { className: 'jq-cards' }, ...cards.slice(0, 12).map((c) => picture(c))) : '';
     const sheet = el('section', { className: 'meaning-card jq' }, el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, title, close), when), el('div', { className: 'meaning-card-body' }, strip, area, said, el('div', { className: 'jq-foot' }, book, save)));
@@ -310,7 +307,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
         shut(true);
         refresh.mini?.(kept?.id);
-        if (!opener?.closest?.('.journal-lying')) notify(keeping().offered ? 'Saved on this device. Sign in to keep it with you.' : 'Saved to your journal.');
+        if (!opener?.closest?.('.journal-sheet')) notify(keeping().offered ? 'Saved on this device. Sign in to keep it with you.' : 'Saved to your journal.');
         if (!layer.hidden) { noteFor = '?'; sync(); }
       } catch (err) { said.textContent = trouble(err); save.disabled = false; }
     }
@@ -475,19 +472,22 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     };
     // Signed out, the page says plainly where this is being kept (the app's voice, docs/VOICE.md)
     const ask = keeping().offered && (isToday || list.length) ? el('div', { className: 'journal-signin tile' }, el('p', { textContent: 'Sign in to keep your journal. Until then it’s only on this device, and it can be lost.' }), button('Sign in', () => signIn())) : '';
-    const c = cardOf(day, all), cardTile = isToday || c ? el(isToday ? 'button' : 'div', { className: 'day-card tile', ...(isToday ? { type: 'button', onclick: pullCard } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Tap to pull') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
+    const c = cardOf(day, all), cardTile = isToday || c ? el(isToday ? 'button' : 'div', { className: 'day-card tile', ...(isToday ? { type: 'button', onclick: () => { desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Pull today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }), cardTile, add, ...list.map(item).reverse(),
       list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
   }
   let confirming = null;
 
-  // ---------- In the drawer ----------
-  // The whole journal lives here: one day at a time (its sky, then your page), with every kept day behind the list button.
+  // ---------- The journal: a sheet that comes up from the bottom ----------
+  // One day at a time (its sky, then your page), with every kept day behind the list button.
   let desk = null;
-  function mini(host) {
-    desk?.gone.abort();
-    const gone = new AbortController(); // the drawer lays its pages out again now and then
-    let day = today(), all = [], turned = 0, wait = 0;
+  async function openBook({ opener = null, day: at = today() } = {}) {
+    if (desk) { if (opener?.id === 'btn-fab-journal') desk.shut(); else desk.show(at); return; }
+    await keepNote?.flush();
+    if (desk) return;
+    dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
+    beforeOpen();
+    let day = at, all = [], turned = 0, wait = 0;
     const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
     left.setAttribute('aria-label', 'The day'); right.setAttribute('aria-label', 'Your page');
 
@@ -509,10 +509,13 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const label = el('p', { className: 'glance-title' });
     const body = el('div', { className: 'journal-body' }, left, right, contents);
     const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, list, back, label, on), body);
-    const write = el('button', { type: 'button', className: 'journal-write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }) });
-    write.innerHTML = PEN; write.setAttribute('aria-label', 'Write in your journal'); write.title = 'Write';
-    host.replaceChildren(inkAndQuill(), el('div', { className: 'journal-stand' }, book), write);
-
+    const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
+    close.setAttribute('aria-label', 'Close journal');
+    const write = el('button', { type: 'button', className: 'jq-save', textContent: 'Write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }) });
+    const top = el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, el('h2', { className: 'meaning-card-title', id: 'journal-title', textContent: 'Journal' }), close));
+    const sheet = el('section', { className: 'meaning-card journal-sheet' }, top, book, el('div', { className: 'journal-footer' }, write));
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'journal-title');
+    const back_ = el('div', { className: 'sheet-backdrop journal-back' }, sheet);
     const heading = () => {
       const t = today();
       label.textContent = book.dataset.at === 'contents' ? 'Every day' : day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(momentOn(day), { weekday: 'short', month: 'short', day: 'numeric' });
@@ -572,11 +575,6 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       about.textContent = !got ? 'This browser isn’t letting Divinary use its storage, so nothing can be kept here. Private windows often do this, and so can a full device.'
         : keeping().who ? 'Kept with your account, on every device you sign in on. You can download a copy any time.' : 'Kept only on this device, in this browser. Clearing your browser data removes it.';
     }
-    // The vial and quill keep their size against the book
-    const stand = book.parentElement;
-    const fit = () => { const w = stand.clientWidth; if (w) host.style.setProperty('--wide', `${Math.min(w, 560)}px`); };
-    if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); gone.signal.addEventListener('abort', () => seen.disconnect()); }
-    fit();
     // A sideways swipe turns to the day before or after
     let from = null;
     body.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; });
@@ -593,19 +591,39 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const e = id && all.find((x) => x.id === id);
       showDay(e ? dayOf(e.at) : day, e ? id : '', !id);
     };
-    desk = { gone, paint, show: async (on) => { await load(); showDay(on); } };
+    const keys = (e) => {
+      if (writing) return; // the writing sheet is on top and has its own keys
+      if (e.key === 'Escape') {
+        e.stopPropagation(); e.preventDefault();
+        if (confirming) confirming(); else if (book.dataset.at === 'contents') showDay(day); else shut();
+        return;
+      }
+      if (e.key === 'Tab') trap(e, sheet);
+    };
+    function shut() {
+      if (desk !== mine) return;
+      desk = null; refresh.mini = null; confirming = null;
+      document.removeEventListener('keydown', keys, true);
+      sheet.dataset.state = 'hidden';
+      back_.classList.add('is-leaving');
+      setTimeout(() => back_.remove(), 340);
+      opener?.focus?.({ preventScroll: true });
+      if (!layer.hidden) { noteFor = '?'; sync(); } // the entry may have changed or gone, so its note is laid out again
+    }
+    // Pull the top of the sheet down to put it away, like the others
+    let pull = null;
+    top.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) { pull = e.clientY; top.setPointerCapture?.(e.pointerId); } });
+    top.addEventListener('pointerup', (e) => { if (pull !== null && e.clientY - pull > 50) shut(); pull = null; });
+    back_.addEventListener('keydown', (e) => e.stopPropagation()); // letters typed here aren't table shortcuts
+    back_.addEventListener('click', (e) => { if (e.target === back_) shut(); });
+    document.addEventListener('keydown', keys, true);
+    const mine = desk = { shut, show: async (on) => { await load(); showDay(on); } };
     refresh.mini = paint;
-    desk.show(day);
-    /** Each time the drawer opens it is at today again. */
-    return () => { desk.show(today()); };
-  }
-
-  /** Brings the journal up: the drawer, at its Journal tab. */
-  async function openBook({ day = '', opener = null } = {}) {
-    await keepNote?.flush();
-    dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
-    showJournal(opener);
-    if (day) desk?.show(day);
+    document.body.append(back_);
+    sheet.dataset.state = 'hidden';
+    void sheet.offsetWidth;
+    sheet.dataset.state = 'expanded';
+    await desk?.show(at);
   }
 
   /** Opens the writing sheet on the cards on the table, with what was said about them if anything. */
@@ -620,12 +638,10 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     watch,
     /** The table is about to be cleared: anything still waiting lands now. */
     settle: () => { if (landing) land(); },
-    /** Lays the book open in the drawer. Returns what to call each time the drawer opens. */
-    mini,
     /** A new entry, about whatever is on the table. */
     note: (opener) => writeSheet({ opener }),
     open: (opener) => openBook({ opener }),
-    close: () => {},
+    close: () => desk?.shut(),
     /** Something arrived from the account, or they signed in or out. */
     refresh: () => { refresh.mini?.(); if (!layer.hidden) sync(); },
     /** Remembers a finished reading and the cards it was written for. */

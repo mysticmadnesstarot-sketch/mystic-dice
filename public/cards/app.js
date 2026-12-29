@@ -1,35 +1,35 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=273';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=275';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=82';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=110';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=84';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=112';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=158';
-import { DeckGestureController } from './input/gesture-controller.js?v=117';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=160';
+import { DeckGestureController } from './input/gesture-controller.js?v=119';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=487';
+import { TableDrawerController } from '../table/drawer.js?v=489';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=379';
+import { TABLE_TOOLS } from '../table/tools.js?v=381';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=158';
-import { initShareSpread } from './share-spread.js?v=148';
-import { initJournal } from '../journal/journal.js?v=21';
+import { TableMats } from './render/table-mats.js?v=160';
+import { initShareSpread } from './share-spread.js?v=150';
+import { initJournal } from '../journal/journal.js?v=23';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=20';
-import { createCrowProp } from './render/crow-prop.js?v=110';
-import { LIMITS } from '../table/sitting.js?v=21';
-import { initWick } from '../table/wick.js?v=110';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=22';
+import { createCrowProp } from './render/crow-prop.js?v=112';
+import { LIMITS } from '../table/sitting.js?v=23';
+import { initWick } from '../table/wick.js?v=112';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=379';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=381';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -851,7 +851,7 @@ async function initTarotCards() {
     if (activeSpreadId === 'daily') dayWanted = true;
   }
 
-  var journalReady = false, whenJournal = null; // var: the table starts up before the journal does
+  var journalReady = false; // var: the table starts up before the journal does
   function updateHud() {
     if (guideStep !== 'done') guideWatch();
     keepDayCard();
@@ -914,12 +914,13 @@ async function initTarotCards() {
     fabCluster.classList.toggle('has-reading', showRead);
 
     if (!deckOnTable) {
-      fabCluster.hidden = true;
       spreadCounterEl.hidden = true;
       btnActiveSpread.hidden = true;
-    } else {
-      fabCluster.hidden = false;
     }
+    fabCluster.hidden = false;
+    fabCluster.classList.toggle('is-empty', !deckOnTable); // the journal stays in reach on a clear table
+    // The journal is where today’s sky and card are waiting: a dot until the card is pulled
+    document.getElementById('btn-fab-journal')?.classList.toggle('has-new', !dayCard()?.seen);
 
     btnDraw.setAttribute(
       'aria-label',
@@ -2162,7 +2163,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=39').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=41').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2304,14 +2305,6 @@ async function initTarotCards() {
       ghostEl: document.getElementById('drawer-drag-ghost'),
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
-      layJournal: (host) => {
-        // The drawer is built before the journal is, so the book is laid out as soon as there is one
-        let lay = null;
-        const open = () => { if (lay) lay(); else if (journalReady) lay = readingJournal.mini(host); };
-        whenJournal = open;
-        open();
-        return open;
-      },
       onPlaceTool: (id, opts) => {
         if (guideLocksDrawer()) return false;
         if (isOut(id)) { putAwayTool(id); return; }
@@ -3948,13 +3941,11 @@ async function initTarotCards() {
     findImage: async (deckId, cardId) => (await loadDeckManifest(deckId)).cards.find((c) => c.id === cardId)?.imageUrl || '',
     openers: [document.getElementById('btn-journal'), document.getElementById('btn-fab-journal')],
     notify: (text) => showToast(text, 2800),
-    showJournal(from) {
-      // The Journal button also puts it away again
-      if (from?.id === 'btn-fab-journal' && tableDrawer?.isOpen && tableDrawer.pages[tableDrawer.pageIndex]?.category === 'journal') { tableDrawer.close(); return; }
+    // The sheet comes up over the table, so whatever else is up goes away first
+    beforeOpen() {
       if (!readingBackdrop.hidden) closeTableReading();
       setSettingsOpen(false);
-      tableDrawer?.open();
-      tableDrawer?.showPage('journal');
+      if (tableDrawer?.isOpen) tableDrawer.close();
     },
     keeping: () => ({ who: journalSync.state.who, offered: Boolean(account?.offered) }),
     dayCard: () => { const c = dayCard(); return c && { ...c, image: c.image ? `/cards/decks/${c.deck}/${c.image}` : '' }; },
@@ -3969,7 +3960,6 @@ async function initTarotCards() {
     },
   });
   journalReady = true;
-  whenJournal?.();
   document.getElementById('btn-crow')?.addEventListener('click', () => wick?.call());
 
   // One clear way to start over once a reading is done. An unsaved one asks for a second tap.

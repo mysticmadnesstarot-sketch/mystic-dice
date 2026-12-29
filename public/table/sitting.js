@@ -87,10 +87,9 @@ const AROUND = [
 
 // The drawer is open the whole way through, and he looks up into it from the bottom corner. It ends with it open on the decks.
 const TOUR = [
-  { do: ['drawer', 'journal'], text: 'This is your drawer, and the book in it is your journal. It already knows today’s sky, and your readings land beside it. In time you’ll see your own patterns.' },
-  { do: ['drawer', 'tools'], text: 'These are the other ways to ask. People have cast dice, coins and tiles for guidance for thousands of years, and they’ve always looked up at the sky.' },
+  { do: ['drawer', 'tools'], text: 'This is your drawer. In here are other ways to ask. People have cast dice, coins and tiles for guidance for thousands of years, and they’ve always looked up at the sky.' },
   { do: ['drawer', 'cards'], text: 'Then the cards. Tarot started as a game in Italy, almost six hundred years ago. Every deck in here has its own story and its own way of speaking.' },
-  { tap: 'Start exploring', text: 'That’s plenty to explore, so I’ll let you get to it. Take out anything that calls to you.' },
+  { tap: 'Start exploring', text: 'Your journal is the little book at the bottom of the table. It knows today’s sky, and your readings land beside it. Take out anything that calls to you.' },
 ].map((l) => ({ point: 'shelf', low: true, tap: true, ...l }));
 
 /** What he offers when someone taps him. more: they asked for a reading, so which kind. */

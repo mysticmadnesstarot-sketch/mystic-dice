@@ -3,9 +3,9 @@ import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerColu
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
-assert(pages.map(p=>p.category).join()==='journal,cards,tools','three tabs: Journal, Cards, Tools');
-const cardsPage=pages[1], toolsPage=pages[2];
-const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[1];
+assert(pages.map(p=>p.category).join()==='cards,tools','two tabs: Cards, Tools');
+const cardsPage=pages[0], toolsPage=pages[1];
+const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[0];
 assert(starred.label==='Favorites' && starred.favorites.map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
 const listed=pages.flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'every tool is listed once');

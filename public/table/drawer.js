@@ -1,23 +1,23 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=379';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=381';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=23';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=273';
+import { showDeckIntro } from './deck-intro.js?v=25';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=275';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=90';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=92';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=2';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
 /**
- * The top drawer: Journal, Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
+ * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
  * inside: the journal turns its days with them, and the deck names slide along.
  * Cards opens first, with the day's pull and the featured deck over one long list of decks.
  *
  * Interactions:
  * - Tap the header drawer handle or pull down from the top header -> open drawer
- * - Tap scrim, tap handle, or swipe up on drawer -> close drawer
+ * - Tap scrim or tap handle -> close drawer (no swipe closes it)
  * - Tap an occupied tool cubby -> preview; tap again -> place on table
  * - Tap another cubby to preview it instead; tap outside the cubby to dismiss
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
@@ -50,7 +50,7 @@ const YEAR_AT_END = / (1[4-9]|20)\d\ds?$/;
 const yearLine = item => item.shortLabel?.match(YEAR_AT_END)?.[0].trim() || (yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? yearOf(item) : '');
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
-export const CATEGORIES = [['journal', 'Journal'], ['cards', 'Cards'], ['tools', 'Tools'], ['bundles', 'Bundles']];
+export const CATEGORIES = [['cards', 'Cards'], ['tools', 'Tools'], ['bundles', 'Bundles']];
 // The tabs people had before, and where those things are now
 const MOVED = { today: 'cards', sky: 'tools', other: 'tools' };
 const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
@@ -96,7 +96,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   // Each bundle is its own short run of rows under its name and price.
   const sets = bundles.map(b => ({ name: b.name, cents: b.cents, rows: fit(b.decks.map(id => byId.get(id)).filter(Boolean)) }));
   const shop = sets.length ? [Object.assign(sets.flatMap(set => set.rows), { category: 'bundles', sets })] : [];
-  return [Object.assign([], { category: 'journal' }), cards, tools, ...shop];
+  return [cards, tools, ...shop];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -151,7 +151,6 @@ export class TableDrawerController {
     onPutAwayDeck,
     onPlaceTool,
     onPutAwayTool,
-    layJournal,
   }) {
     this.headerEl = headerEl;
     this.handleEl = handleEl;
@@ -164,7 +163,6 @@ export class TableDrawerController {
     this.onPlaceDeck = onPlaceTool || onPlaceDeck;
     this.onPutAwayDeck = onPutAwayDeck;
     this.onPutAwayTool = onPutAwayTool;
-    this.layJournal = layJournal; // (host) => lays the journal open there; answers what to call each time the drawer opens
     this.onTable = new Set();
 
     this.isOpen = false;
@@ -272,7 +270,6 @@ export class TableDrawerController {
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
     this._warmCurrentPage();
-    this.openJournalToday?.();
   }
 
   close() {
@@ -425,13 +422,6 @@ export class TableDrawerController {
       if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow, showcase);
       else if (rows.sets) this._shelves(pageEl, rows.sets.map(set => ({ ...set, name: `${set.name.replace(/ bundle$/, '')} · ${set.rows.flat().length} decks · $${(set.cents / 100).toFixed(2)}` })), addRow);
       else if (rows.shelves) this._shelves(pageEl, rows.shelves, addRow);
-      else if (rows.category === 'journal') {
-        pageEl.classList.add('is-journal');
-        this.journalEl = document.createElement('div');
-        this.journalEl.className = 'journal-lying';
-        pageEl.appendChild(this.journalEl);
-        this.openJournalToday = this.layJournal?.(this.journalEl);
-      }
       this.trackEl.appendChild(pageEl);
     }
     // Named tabs stand where the page dots were.
@@ -640,7 +630,7 @@ export class TableDrawerController {
     this._finishCarousel = () => { drag = null; this._positionCarousel(); };
     this.drawerEl.addEventListener('pointerdown', e => {
       if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
-          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip, .journal-stand')) return; // the journal scrolls itself
+          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip')) return;
       globalThis.cancelAnimationFrame?.(coasting);
       const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
       if (!page || page.scrollHeight <= page.clientHeight + 4) return;
@@ -1018,7 +1008,7 @@ export class TableDrawerController {
   }
 
   _bindEvents() {
-    // Tap or pull-down on header handle to open/close drawer 1:1
+    // Tap the header handle to open or close the drawer; pulling down on it opens it too
     let handleDrag = null;
 
     this.handleEl.addEventListener('pointerdown', (e) => {
@@ -1044,7 +1034,7 @@ export class TableDrawerController {
         this.drawerEl.classList.add('is-dragging');
         this.scrimEl.classList.add('is-open');
       }
-      if (handleDrag.moved) {
+      if (handleDrag.moved && !handleDrag.wasOpen) {
         const h = handleDrag.height;
         const baseY = handleDrag.wasOpen ? 0 : -h;
         const nextY = Math.max(-h, Math.min(0, baseY + dy));
@@ -1063,10 +1053,8 @@ export class TableDrawerController {
         return;
       }
       const dy = e.clientY - st.startY;
-      if (st.wasOpen) {
-        if (dy < -36) this.close();
-        else this.open();
-      } else {
+      if (st.wasOpen) this.open(); // swiping up doesn't close it; a tap does
+      else {
         if (dy > 36) this.open();
         else this.close();
       }
@@ -1074,51 +1062,6 @@ export class TableDrawerController {
 
     this.handleEl.addEventListener('pointerup', finishHandleDrag);
     this.handleEl.addEventListener('pointercancel', finishHandleDrag);
-
-    // Swipe up on bottom grip or empty area of drawer to close
-    let drawerSwipe = null;
-    this.drawerEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.drawer-item, button:not(.drawer-tab), .journal-stand')) return;
-      const page = e.target.closest?.('.drawer-carousel-page');
-      if (page && page.scrollHeight > page.clientHeight + 4) return; // an upward swipe here scrolls the list
-      drawerSwipe = {
-        pointerId: e.pointerId,
-        startY: e.clientY,
-        startX: e.clientX,
-        height: this.drawerEl.offsetHeight || 220,
-        moved: false,
-        horizontal: false,
-      };
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!drawerSwipe || e.pointerId !== drawerSwipe.pointerId) return;
-      if (e.buttons === 0) { if (drawerSwipe.moved) this.open(); drawerSwipe = null; this.drawerEl.classList.remove('is-dragging'); return; }
-      const dy = e.clientY - drawerSwipe.startY;
-      const dx = e.clientX - drawerSwipe.startX;
-      if (!drawerSwipe.moved && Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.05) drawerSwipe.horizontal=true;
-      if (!drawerSwipe.horizontal && dy < -8 && Math.abs(dy)>Math.abs(dx)*1.05) {
-        drawerSwipe.moved = true;
-        this.drawerEl.classList.add('is-dragging');
-        const nextY = Math.max(-drawerSwipe.height, Math.min(0, dy));
-        this.drawerEl.style.transform = `translate3d(0, ${Math.round(nextY)}px, 0)`;
-      }
-    });
-    window.addEventListener('pointerup', (e) => {
-      if (!drawerSwipe || e.pointerId !== drawerSwipe.pointerId) return;
-      const dy = e.clientY - drawerSwipe.startY;
-      const moved = drawerSwipe.moved;
-      drawerSwipe = null;
-      this.drawerEl.classList.remove('is-dragging');
-      if (moved) {
-        if (dy < -36) this.close();
-        else this.open();
-      }
-    });
-
-    window.addEventListener('pointercancel', () => {
-      if (drawerSwipe?.moved) this.open();
-      drawerSwipe = null;
-    });
 
     // Outside taps dismiss the fan without closing the drawer. Another cubby
     // switches the preview; explicit drawer controls still close the drawer.
