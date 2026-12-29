@@ -120,6 +120,24 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
+<style>
+/* Opened from the table: the box sits in the middle of the mat at full size, and everything you type or read
+   comes up from a charcoal drawer under it */
+.embed .qbox input,.embed .lsel select,.embed #phEmail,.embed #bonusEmail,.embed .photo-edit-fields select{background:#2f2f2f!important;border:1px solid rgb(255 255 255/.1)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:#ececec!important}
+.embed #cue{left:2%;right:2%;bottom:2.5%;font-size:12.5px}
+@media(min-width:700px){.embed .lens{grid-template-columns:minmax(232px,1fr) 1fr}}
+.embed #readBtn{background:#ececec!important;border:0!important;color:#171717!important;box-shadow:none!important}
+.embed .pcard{background:#2f2f2f;border:1px solid rgb(255 255 255/.1);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.embed #story,.embed #photoEdit,.embed .realc:not(.has-email){background:#2a2a2a;border-color:rgb(255 255 255/.1)}
+@media not all and (orientation:landscape) and (pointer:coarse){
+ .embed .app{--box:min(calc(100vw - 16px),calc(62vh * var(--ar,1.3036)));--gap:max(54px,calc((100vh - var(--box) / var(--ar,1.3036) - 170px) / 2))}
+ .embed .fig{width:var(--box);margin:var(--gap) auto 0;border-radius:8px}
+ .embed .side{position:relative;margin-top:max(16px,calc(var(--gap) - 40px));min-height:60vh;padding-top:22px;background:#212121;border:1px solid rgb(255 255 255/.1);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.45)}
+ .embed .side::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgb(255 255 255/.22)}
+ .embed body:not(.has-reading) .shop{margin-top:45vh}
+ .embed .shop{margin-bottom:-40px}
+}
+</style>
 <header class="sitebar"><a class="sb-logo" href="/" aria-label="Divinary home"><picture><source media="(max-width:640px)" srcset="/logo-mark.svg?v=tile1"><img src="/logo.svg?v=tile1" alt="Divinary"></picture></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane Dice</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot Dice</span></a><a class="set" id="setZodiac" href="?set=zodiac"><span class="lg">Zodiac Dice</span><span class="sm">Zodiac Dice</span></a><a class="set cards" id="setCards" href="/cards/"><span class="lg">Tarot Cards</span><span class="sm">Tarot Cards</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
@@ -1100,7 +1118,7 @@ function showRecast(){howto.classList.add('rc');showHow(true);}
 function recast(){if(window.clearPhotoEdit)window.clearPhotoEdit();showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
-showHow(true); // every visit opens on the how-to // float above the reading overlay
+if(!EMBED)showHow(true); // on its own page a visit opens on the how-to; from the table the lid simply comes off
 const resetOut=()=>{dice.forEach(o=>{o.outside=false;});if(OUT.l||OUT.r||OUT.t||OUT.b){OUT={l:0,r:0,t:0,b:0};fit();}};
 const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
  document.body.classList.remove('has-reading','asked');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
@@ -1129,8 +1147,30 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 // tester trace: what happened around a photo upload, kept across reloads, shown under the photo button for the aaa pass
 function T(x){try{const a=JSON.parse(localStorage.getItem('mmtc-trace')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+x);localStorage.setItem('mmtc-trace',JSON.stringify(a.slice(-14)));}catch(e){}if(window.paintTrace)paintTrace();}
 T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
-const freshStart=()=>{if(window.clearPhotoEdit)window.clearPhotoEdit();T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+const freshStart=()=>{if(window.clearPhotoEdit)window.clearPhotoEdit();T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;if(EMBED){showHow(false);cue(true);}else showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
+
+// ---------- From the table: the closed box is what you tapped, so its lid lifts and slides away ----------
+let lidPlay=null;
+if(EMBED){
+ import('/table/wood.js?v=76').then(({getDiceBoxCanvases})=>{
+  const art=getDiceBoxCanvases(SETID),top=new THREE.CanvasTexture(art.lidCanvas),edge=new THREE.CanvasTexture(art.wallCanvas);
+  top.anisotropy=8;art.onUpdate(()=>{top.needsUpdate=true;});
+  const side=new THREE.MeshStandardMaterial({map:edge,roughness:.8,transparent:true}),face=new THREE.MeshStandardMaterial({map:top,roughness:.7,transparent:true});
+  const lid=new THREE.Mesh(new THREE.BoxGeometry(1,.24,1),[side,side,face,side,side,side]);lid.castShadow=true;scene.add(lid);
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,WAIT=520,DUR=calm?1:950;
+  let t0=0;
+  const draw=now=>{const k=Math.min(1,Math.max(0,(now-t0-(calm?0:WAIT))/DUR)),up=1-Math.pow(1-Math.min(1,k/.45),3),away=k<.3?0:Math.pow((k-.3)/.7,2),fade=1-Math.max(0,(k-.78)/.22);
+   lid.scale.set(OW,1,OD);lid.position.set(0,WALL+.13+up*.8,-away*OD*1.08);lid.rotation.x=up*.07-away*.12;face.opacity=side.opacity=fade;lid.visible=k<1;
+   dice.forEach(o=>{if(!o.inWorld)o.mesh.visible=false;});
+   if(k<1)requestAnimationFrame(draw);else{lidPlay.busy=false;cue(true);}};
+  lidPlay={busy:false,run(){if(this.busy)return;this.busy=true;cue(false);t0=performance.now();draw(t0);}};
+  const root=document.documentElement,go=()=>{if(root.classList.contains('boxReady')){lidPlay.run();return true;}return false;};
+  if(!go()){const seen=new MutationObserver(()=>{if(go())seen.disconnect();});seen.observe(root,{attributes:true,attributeFilter:['class']});}
+  // opened again with nothing cast: the lid comes off again. A cast stays as it landed.
+  window.mmOpenBox=()=>{if(!castDone&&!rolling&&!lastStory)lidPlay.run();};
+ }).catch(()=>{cue(true);});
+}
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
 const PATS=[

@@ -2,6 +2,11 @@
 
 Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone QA before any live push.
 
+## 2026-12-29 (Claude): dice box cleanup on test
+- The box stays on the mat until the open view is ready, then its lid lifts off. Open view: large box on the mat, charcoal drawer under it. Wide screens set the box down beside the deck, clear of the candle.
+- Casting is still dice.html in an iframe over the table (physics not ported into the table renderer).
+- Checked in software-rendered Chromium (390x750, 1190x640), all three boxes. NOT checked on a real phone, Safari, or landscape; the reading text itself needs the API.
+
 ## 2026-12-29 (Claude): journal restyle on test
 - Matthew's brief was a UI STYLE only (polished 3D adventure journal, family-film warm, a touch of cute; quirky Co-Star-like day lines). No layout or UX changes.
 - New art in public/journal/ (cover, moon strip, charms, ink) from tools/art/journal3d/things.py. Bree Serif replaces Fraunces.

@@ -1,12 +1,12 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=123';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=130';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=95';
+import { CARD_ZONES } from '../engine/deck-model.js?v=102';
 import { getDiceBoxCanvases } from '../../table/wood.js?v=76';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
@@ -2028,7 +2028,7 @@ export class WebGLDeckRenderer {
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.clearedFrame = !!this.clearTable;
-    if (this.clearTable) return; // a box in focus: just the cloth behind it
+    if (this.clearTable) { this.mats?.draw(null); return; } // a box in focus: just the mat under it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
