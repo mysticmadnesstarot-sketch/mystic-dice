@@ -38,7 +38,7 @@
 
 /* ---------- Lying open in the drawer ---------- */
 .drawer-carousel-page.is-journal { justify-content: flex-start; padding: 0 var(--drawer-gutter, 14px) 9px; overflow: hidden; }
-.journal-lying { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: min(100%, 620px); height: 100%; min-height: 0; margin: 0 auto; container-type: size; }
+.journal-lying { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: min(100%, 900px); height: 100%; min-height: 0; margin: 0 auto; container-type: size; }
 .journal-lying > .quill-rest { --wide: inherit; height: clamp(40px, calc(var(--wide) * .096), 54px); margin-bottom: 4px; }
 .journal-lying .quill-pot { width: 40px; left: 2%; bottom: 2px; }
 .journal-lying .quill-home { left: calc(2% + 20px); bottom: 21px; }
@@ -79,6 +79,31 @@
 @container (max-height: 335px) { .glance-entry:nth-child(n+2) { display: none; } .glance-list:has(.glance-entry:nth-child(2)) .glance-entry:first-child { width: calc(100% - 44px); } .is-mini .day-head { font-size: 16px; } }
 @container (min-height: 400px) { .is-mini .day-head { font-size: 18px; } .glance-sky > .moon-pic { flex-basis: 128px; } .is-mini .day-story { display: block; } }
 @container (min-width: 520px) { .is-mini .journal-leaf { padding: 8px 24px 16px; } .is-mini .day-head { font-size: 21px; } .glance-entry { font-size: 13.5px; } .area-pill { font-size: 13.5px; } .journal-write { right: 14px; bottom: 14px; } }
+
+/* ---------- The journal in the drawer: the day, then your page ---------- */
+.journal-book.is-desk { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 11px; border-radius: 20px; }
+.desk-bar { display: grid; grid-template-columns: 36px 36px minmax(0, 1fr) 36px; align-items: center; flex: none; height: 36px; padding: 0 6px; border-radius: 14px 14px 0 0; background: #fff6df; box-shadow: inset 0 -1px 0 rgba(150,96,46,.2); }
+.desk-bar .journal-icon.is-list { position: static; }
+.desk-bar .journal-icon { width: 34px; height: 34px; color: var(--ink); }
+.journal-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; padding: 12px 14px 70px; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; border-radius: 0 0 14px 14px; background: radial-gradient(130% 60% at 50% 0, #fffaea, var(--page) 60%, #f9e3b8); }
+.journal-body > * { flex: none; }
+.journal-body::-webkit-scrollbar, .journal-body .journal-leaf::-webkit-scrollbar { display: none; }
+/* One column: the day's line, then your page, then the rest of the sky */
+.journal-body :is(.journal-leaf, .journal-scroll, .day) { display: contents; }
+.journal-body .day-top { order: 1; } .journal-body .day > :is(.day-head, .day-story, .day-behind) { order: 2; margin: 0; }
+.journal-body .is-yours .journal-scroll > * { order: 3; } .journal-body .day > * { order: 4; }
+.journal-body .day-top .journal-orb { width: 64px; height: 64px; margin: 0 0 6px; }
+.journal-body .day > .day-head { font-size: 22px; } .journal-body .day-story { display: block; }
+.journal-body .is-yours .journal-title { display: none; }
+.is-desk[data-at="day"] .is-contents, .is-desk[data-at="contents"] :is(.is-sky, .is-yours) { display: none !important; }
+/* With room to spare: the sky on the left, yours on the right */
+@container (min-width: 640px) {
+  .is-desk[data-at="day"] .journal-body { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-block: 0; overflow: hidden; }
+  .is-desk[data-at="day"] .journal-body > .journal-leaf { display: block; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; background: none; box-shadow: none; border-radius: 0; }
+  .is-desk[data-at="day"] .journal-leaf::after { content: none; }
+  .journal-body .journal-scroll { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; margin: 0; padding: 10px 2px 64px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .is-desk[data-at="day"] .journal-body .journal-scroll { display: grid; }
+}
 
 /* Soft, raised things you can press */
 .journal-book :is(.area-pill, .glance-entry, .tile, .day-area, .day-lists > div, .journal-search, .chart-add, .journal-invite) { box-shadow: var(--lift); }

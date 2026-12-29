@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=378';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=379';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=22';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=272';
+import { showDeckIntro } from './deck-intro.js?v=23';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=273';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=89';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=90';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=2';
@@ -640,7 +640,7 @@ export class TableDrawerController {
     this._finishCarousel = () => { drag = null; this._positionCarousel(); };
     this.drawerEl.addEventListener('pointerdown', e => {
       if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
-          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip, .journal-stand')) return;
+          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip, .journal-stand')) return; // the journal scrolls itself
       globalThis.cancelAnimationFrame?.(coasting);
       const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
       if (!page || page.scrollHeight <= page.clientHeight + 4) return;
@@ -1078,7 +1078,7 @@ export class TableDrawerController {
     // Swipe up on bottom grip or empty area of drawer to close
     let drawerSwipe = null;
     this.drawerEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.drawer-item, button:not(.drawer-tab)')) return;
+      if (e.target.closest('.drawer-item, button:not(.drawer-tab), .journal-stand')) return;
       const page = e.target.closest?.('.drawer-carousel-page');
       if (page && page.scrollHeight > page.clientHeight + 4) return; // an upward swipe here scrolls the list
       drawerSwipe = {

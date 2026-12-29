@@ -174,7 +174,7 @@ function trap(e, box) {
  * keeping() says whose account it is being kept with, if any, and whether signing in is on offer; signIn() opens that.
  * openSky(what, day) opens the sky tool behind a line on the left page: 'moon', 'sky' or 'you'.
  */
-export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null }) {
+export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null, showJournal = () => {} }) {
   let reading = null; // the last finished reading, with the table it was written for
   let turn = 0, keepNote = null, noteFor = '', busy = false;
 
@@ -238,7 +238,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   // ---------- Readings land by themselves ----------
   // One table, from the first card turned until it is cleared, is one entry that grows as they go.
   let table = { id: '', key: '', gone: false }, landing = 0, waitingFor = '';
-  const landed = () => { refresh.mini?.(); refresh.book?.(); if (!layer.hidden) sync(); };
+  const landed = () => { refresh.mini?.(); if (!layer.hidden) sync(); };
   async function land() {
     clearTimeout(landing); landing = 0; waitingFor = '';
     const mine = table, d = draft(), key = tableKey(collect().entries);
@@ -265,7 +265,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
 
   // ---------- Writing: a small sheet over the table ----------
   let writing = null, unsent = ''; // words left in a sheet that was closed without saving
-  const refresh = { book: null, mini: null };
+  const refresh = { mini: null };
 
   /** entry: change what was written before. draft: something new, with its cards and reading ready. With neither, whatever is on the table. */
   let keysTall = 0; // how tall this phone's keyboard was last time
@@ -284,7 +284,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const said = el('p', { className: 'jq-said', textContent: broken });
     said.setAttribute('role', 'status');
     const save = el('button', { type: 'button', className: 'jq-save', textContent: 'Save to journal', onclick: keepIt });
-    const book = entry || refresh.book ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openBook({ opener }); } });
+    const book = entry || opener?.closest?.('.journal-lying') ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openBook({ opener }); } });
     if (book) { book.innerHTML = BOOK; book.setAttribute('aria-label', 'Open your journal'); book.title = 'Open your journal'; }
     const strip = cards.length ? el('div', { className: 'jq-cards' }, ...cards.slice(0, 12).map((c) => picture(c))) : '';
     const sheet = el('section', { className: 'meaning-card jq' }, el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, title, close), when), el('div', { className: 'meaning-card-body' }, strip, area, said, el('div', { className: 'jq-foot' }, book, save)));
@@ -310,7 +310,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
         shut(true);
         refresh.mini?.(kept?.id);
-        if (refresh.book) await refresh.book(kept?.id || ''); else notify(keeping().offered ? 'Saved on this device. Sign in to keep it with you.' : 'Saved to your journal.');
+        if (!opener?.closest?.('.journal-lying')) notify(keeping().offered ? 'Saved on this device. Sign in to keep it with you.' : 'Saved to your journal.');
         if (!layer.hidden) { noteFor = '?'; sync(); }
       } catch (err) { said.textContent = trouble(err); save.disabled = false; }
     }
@@ -325,20 +325,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       sheet.style.bottom = `${up}px`;
       back.classList.toggle('is-tight', up > 80 && innerHeight - up < 560);
       if (vv?.offsetTop > 0 && k > 80) scrollTo(0, 0);
-      const page = refresh.book && document.querySelector('.sheet-backdrop.journal .journal-book > .is-yours');
-      const r = page && page.getClientRects().length && page.getBoundingClientRect();
-      sheet.style.left = r && r.width < innerWidth * .6 && r.width > 380 ? `${Math.round(r.left + r.width / 2)}px` : ''; // both pages open: under the one being written on
       quill.stand(sheet);
-      reach();
-    };
-    // In the book, the page slides up so the spot being written in sits right above the drawer, under the pen
-    const paper = refresh.book && opener?.closest?.('.journal-scroll');
-    const reach = () => {
-      if (!paper) return;
-      const tall = sheet.offsetHeight + (parseFloat(sheet.style.bottom) || 0);
-      paper.style.paddingBottom = `${tall + 40}px`;
-      const spot = opener.getBoundingClientRect(), line = opener.classList.contains('journal-lines') ? spot.top + 36 : spot.bottom;
-      paper.scrollBy?.({ top: line - (innerHeight - tall) + 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     const keys = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
@@ -355,7 +342,6 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       sheet.dataset.state = 'hidden';
       Promise.all([quill.goHome(), new Promise((done) => { setTimeout(done, 340); })]).then(() => back.remove());
       back.classList.add('is-leaving');
-      if (paper) paper.style.paddingBottom = '';
       opener?.focus?.({ preventScroll: true });
     }
     let pull = null;
@@ -377,8 +363,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     if (guess) setTimeout(() => { if (guess && writing === back) { guess = 0; lift(); } }, 1100); // no keyboard came
   }
 
-  // ---------- The book ----------
-  let sheet = null;
+  // ---------- What goes on a page ----------
 
   function picture(card) {
     const box = el('span', { className: `journal-card${card.reversed ? ' is-reversed' : ''}` });
@@ -454,27 +439,6 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     return [el('div', { className: 'journal-scroll' }, el('div', { className: 'day-top' }, moon, el('h2', { className: 'journal-date', tabIndex: -1, textContent: `${isToday ? 'Today, ' : ''}${dateLine(noon, { weekday: 'long', month: 'long', day: 'numeric', year: new Date(noon).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })}` }), phase), page)];
   }
 
-  // ---------- The same day at a glance, on the two open pages in the drawer ----------
-  function glanceLeft(day, nav, open) {
-    const page = el('div', { className: 'glance-sky' }), pills = el('div', { className: 'glance-pills' });
-    withDay(day, (d) => {
-      const by = [...d.areas].sort((a, b) => b.score - a.score), pick = [by[0], by.at(-1)];
-      page.replaceChildren(el('span', { className: 'glance-moon', innerHTML: moonPic(d.moon.angle) }), el('p', { className: 'glance-sign', textContent: `Moon in ${d.moon.sign}` }), el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-story', textContent: d.story }));
-      pills.replaceChildren(...pick.map((a) => { const b = el('button', { type: 'button', className: `area-pill is-${a.band}`, onclick: () => open('sky', a.name) }, bubble(a.name), el('span', { textContent: a.name }), el('span', { textContent: a.word })); b.setAttribute('aria-label', `${a.name}: ${a.word}. ${a.line}`); return b; }));
-    }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
-    return [nav, page, pills];
-  }
-  function glanceRight(day, all, open) {
-    const isToday = day === today(), c = cardOf(day, all);
-    const card = el('button', { type: 'button', className: 'glance-card', onclick: () => (isToday && (!c || c.waiting) ? pullCard() : open('yours')) }, faceOf(c), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : isToday ? 'Tap to pull' : 'No card') }));
-    // Theirs, newest first. A quiet today shows the last few days instead of a blank.
-    const said = (e) => e.question || e.note.split('\n')[0] || (e.cards.length === 1 ? e.cards[0].name : `${e.cards.length} cards`);
-    const mine = entriesOn(all, day).reverse(), rest = isToday ? [...all].filter((e) => dayOf(e.at) < day).sort((a, b) => b.at - a.at) : [];
-    const shown = [...mine, ...rest].slice(0, 2);
-    const rows = shown.map((e) => { const on = dayOf(e.at); return el('button', { type: 'button', className: 'glance-entry', onclick: () => open('yours', '', on) }, el('small', { textContent: on === day ? (isToday ? 'Today' : clock(e.at)) : dateLine(e.at, Date.now() - e.at < 6 * 864e5 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }) }), el('span', { textContent: said(e) })); });
-    return [el('p', { className: 'glance-title', textContent: 'Card of the day' }), card, el('div', { className: `glance-list${rows.length ? '' : ' is-empty'}` }, ...(rows.length ? rows : [el('p', { textContent: isToday ? 'Write your first entry' : 'Nothing written' })]))];
-  }
-
   /** What keeps coming up, from their own pages. */
   function lately(all) {
     const found = patterns(all).slice(0, 4), n = all.length;
@@ -511,102 +475,23 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     };
     // Signed out, the page says plainly where this is being kept (the app's voice, docs/VOICE.md)
     const ask = keeping().offered && (isToday || list.length) ? el('div', { className: 'journal-signin tile' }, el('p', { textContent: 'Sign in to keep your journal. Until then it’s only on this device, and it can be lost.' }), button('Sign in', () => signIn())) : '';
-    const c = cardOf(day, all), cardTile = isToday || c ? el(isToday ? 'button' : 'div', { className: 'day-card tile', ...(isToday ? { type: 'button', onclick: () => { shutBook?.(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Tap to pull') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
+    const c = cardOf(day, all), cardTile = isToday || c ? el(isToday ? 'button' : 'div', { className: 'day-card tile', ...(isToday ? { type: 'button', onclick: pullCard } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Tap to pull') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }), cardTile, add, ...list.map(item).reverse(),
       list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
   }
   let confirming = null;
 
-  /** Turns a page over between two spreads. Both sides of the leaf are real pages, so nothing changes under the turn. */
-  function turnLeaf(book, left, right, next, back) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !book.animate;
-    if (calm) { left.replaceChildren(...next.left); right.replaceChildren(...next.right); return; }
-    const front = (back ? left : right).cloneNode(true), under = el('section', { className: (back ? right : left).className });
-    const leaf = el('div', { className: `journal-turning ${back ? 'is-back' : 'is-on'}` }, front, under);
-    leaf.setAttribute('aria-hidden', 'true'); leaf.inert = true;
-    if (back) { under.append(...next.right.map((n) => n.cloneNode(true))); left.replaceChildren(...next.left); } else { under.append(...next.left.map((n) => n.cloneNode(true))); right.replaceChildren(...next.right); }
-    book.append(leaf);
-    const settle = () => { leaf.remove(); if (back) right.replaceChildren(...next.right); else left.replaceChildren(...next.left); };
-    leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${back ? 180 : -180}deg)` }], { duration: 620, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }).finished.then(settle, settle);
-  }
-
-  // ---------- Lying open in the drawer ----------
-  /** The journal open at a day, filling the drawer: the day on the left, theirs on the right. Swipe or use the arrows for other days, tap a page for all of it. */
-  let miniGone = null;
+  // ---------- In the drawer ----------
+  // The whole journal lives here: one day at a time (its sky, then your page), with every kept day behind the list button.
+  let desk = null;
   function mini(host) {
-    miniGone?.abort(); miniGone = new AbortController(); // the drawer lays its pages out again now and then
-    const { signal } = miniGone;
-    let day = today(), all = [], busyTurn = 0;
-    const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
-    left.setAttribute('aria-label', 'The day'); right.setAttribute('aria-label', 'Your page');
-    const book = el('div', { className: 'journal-book is-mini' }, left, right, el('span', { className: 'journal-fold' }));
-    const stand = el('div', { className: 'journal-stand' }, book);
-    const write = el('button', { type: 'button', className: 'journal-write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId() }) }) });
-    write.innerHTML = PEN; write.setAttribute('aria-label', 'Write in your journal'); write.title = 'Write';
-    host.replaceChildren(inkAndQuill(), stand, write);
-    const nav = () => {
-      const t = today(), d = momentOn(day);
-      const label = el('p', { className: 'glance-title', textContent: day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(d, { weekday: 'short', month: 'short', day: 'numeric' }) });
-      const later = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.500 6.500"/></svg>'.replaceAll('.500', '.5'), () => go(1));
-      later.disabled = day >= t;
-      return el('div', { className: 'glance-nav' }, icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.500L8 12l6.500 6.500"/></svg>'.replaceAll('.500', '.5'), () => go(-1)), label, later);
-    };
-    const open = (side, area = '', on = day) => { if (!moved) openBook({ opener: stand, day: on, side, area }); };
-    const pages = () => ({ left: glanceLeft(day, nav(), open), right: glanceRight(day, all, open) });
-    async function go(n) {
-      const to = dayFrom(day, n);
-      if (to > today() || performance.now() < busyTurn) return;
-      busyTurn = performance.now() + 700;
-      await readDay(to).catch(() => {}); // the page has to be written before it turns
-      if (signal.aborted) return;
-      day = to;
-      turnLeaf(book, left, right, pages(), n < 0);
-      setTimeout(() => readDay(dayFrom(day, -1)).catch(() => {}), 900);
-    }
-    const paint = async (id) => {
-      all = (await read()) || [];
-      const e = id && all.find((x) => x.id === id);
-      if (e) day = dayOf(e.at);
-      const p = pages(); left.replaceChildren(...p.left); right.replaceChildren(...p.right);
-      setTimeout(() => readDay(dayFrom(day, -1)).catch(() => {}), 1500);
-    };
-    // The vial and quill keep their size against the book
-    const fit = () => { const w = stand.clientWidth; if (w) host.style.setProperty('--wide', `${Math.min(w, 560)}px`); };
-    if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); signal.addEventListener('abort', () => seen.disconnect()); }
-    addEventListener('resize', fit, { signal });
-    fit();
-    // A sideways swipe on the book turns its pages
-    let from = null, moved = false;
-    stand.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; moved = false; });
-    stand.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) moved = true; });
-    addEventListener('pointerup', (e) => {
-      if (!from) return;
-      const dx = e.clientX - from.x, dy = e.clientY - from.y;
-      from = null;
-      if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-    }, { signal });
-    addEventListener('pointercancel', () => { from = null; }, { signal });
-    // Anywhere on a page that isn't already a button brings that page up
-    stand.addEventListener('click', (e) => { if (moved) { moved = false; e.stopPropagation(); return; } if (e.target.closest('button')) return; const r = stand.getBoundingClientRect(); open(e.clientX < r.left + r.width / 2 ? 'sky' : 'yours'); });
-    refresh.mini = (id) => paint(id);
-    refresh.miniDay = (d) => { if (d !== day) { day = d; paint(); } };
-    paint();
-    /** Each time the drawer opens it is lying open at today again. */
-    return () => { day = today(); paint(); };
-  }
-
-  // ---------- Picked up ----------
-  async function openBook({ opener = null, day = today(), side = 'yours', area = '' } = {}) {
-    if (sheet) return;
-    await keepNote?.flush();
-    if (sheet) return;
-    dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
-    const wide = matchMedia('(min-width: 900px)');
+    desk?.gone.abort();
+    const gone = new AbortController(); // the drawer lays its pages out again now and then
+    let day = today(), all = [], turned = 0, wait = 0;
     const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
     left.setAttribute('aria-label', 'The day'); right.setAttribute('aria-label', 'Your page');
 
-    // The contents, over the left page
-    const title = el('h2', { className: 'journal-title', id: 'journal-title', textContent: 'Your Journal', tabIndex: -1 });
+    const title = el('h2', { className: 'journal-title', textContent: 'Your Journal', tabIndex: -1 });
     const search = el('input', { type: 'search', className: 'journal-search', placeholder: 'A card, a deck, a word', autocomplete: 'off', enterKeyHint: 'search' });
     search.setAttribute('aria-label', 'Search your journal');
     const repeat = el('p', { className: 'journal-repeat' }), found = el('p', { className: 'vh' }), months = el('div', { className: 'journal-months' });
@@ -615,136 +500,113 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       try { saveFile(journalText(await journal.all())); found.textContent = 'Your journal was downloaded as a text file.'; } catch (err) { found.textContent = trouble(err); }
     });
     const about = el('p', { className: 'journal-about' });
-    const where = () => { about.textContent = keeping().who ? 'Kept with your account, on every device you sign in on. You can download a copy any time.' : 'Kept only on this device, in this browser. Clearing your browser data removes it, so download a copy now and then.'; };
-    where();
-    const keepRow = el('div', { className: 'journal-copy' }, about, download);
-    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, el('div', { className: 'journal-crest', innerHTML: moonPic(180) }), title, search, months, repeat, found, keepRow));
+    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, title, search, months, repeat, found, el('div', { className: 'journal-copy' }, about, download)));
     contents.setAttribute('aria-label', 'Contents');
 
-    const close = icon('Close journal', '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', () => shut(), 'is-close');
-    const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>', () => (book.dataset.at === 'contents' ? showDay(shown.day, shown.side) : showContents()), 'is-list');
-    const back = icon('Earlier', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => step(-1)), on = icon('Later', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => step(1));
-    const which = el('span', { className: 'journal-dots' }, el('i', {}), el('i', {}));
-    const book = el('div', { className: 'journal-book' }, contents, left, right, el('span', { className: 'journal-fold' }), el('span', { className: 'journal-ribbon' }), list, close, el('div', { className: 'journal-foot' }, back, which, on));
-    book.setAttribute('role', 'dialog'); book.setAttribute('aria-modal', 'true'); book.setAttribute('aria-label', 'Your journal');
-    sheet = el('div', { className: 'sheet-backdrop journal' }, inkAndQuill(), book);
-    let all = [], shown = { day, side };
+    const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>', () => (book.dataset.at === 'contents' ? showDay(day) : showContents()), 'is-list');
+    const back = icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => go(-1));
+    const on = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => go(1));
+    const label = el('p', { className: 'glance-title' });
+    const body = el('div', { className: 'journal-body' }, left, right, contents);
+    const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, list, back, label, on), body);
+    const write = el('button', { type: 'button', className: 'journal-write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }) });
+    write.innerHTML = PEN; write.setAttribute('aria-label', 'Write in your journal'); write.title = 'Write';
+    host.replaceChildren(inkAndQuill(), el('div', { className: 'journal-stand' }, book), write);
 
-    const entered = (part, from) => { if (!from) return; part.classList.remove('is-turning', 'from-left'); void part.offsetWidth; part.classList.add('is-turning'); part.classList.toggle('from-left', from < 0); };
-    /** from: which way they came, so the page arrives from that side. */
-    function showDay(to, toSide = 'yours', from = 0, focusId = '') {
-      const other = to !== shown.day || !left.firstChild;
-      confirming = null;
-      book.dataset.at = 'day'; book.dataset.side = toSide;
+    const heading = () => {
+      const t = today();
+      label.textContent = book.dataset.at === 'contents' ? 'Every day' : day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(momentOn(day), { weekday: 'short', month: 'short', day: 'numeric' });
+      on.disabled = day >= t;
+    };
+    function showDay(to, focusId = '', keepPlace = false) {
+      const at = keepPlace ? [body.scrollTop, left.scrollTop, right.scrollTop] : [0, 0, 0];
+      confirming = null; day = to; book.dataset.at = 'day';
       list.setAttribute('aria-expanded', 'false');
-      if (other || focusId) {
-        const next = { left: skyPage(to), right: yourPage(to, all, { changed: async () => { await load(); showDay(shown.day, shown.side, 0, '-'); } }) };
-        if (wide.matches && from && left.firstChild && !focusId) turnLeaf(book, left, right, next, from < 0);
-        else { left.replaceChildren(...next.left); right.replaceChildren(...next.right); }
-      }
-      shown = { day: to, side: toSide };
-      if (!wide.matches) entered(toSide === 'sky' ? left : right, from);
-      back.setAttribute('aria-label', wide.matches ? 'The day before' : toSide === 'sky' ? 'The day before' : 'This day’s sky');
-      on.setAttribute('aria-label', wide.matches || toSide === 'yours' ? 'The day after' : 'Your page');
-      on.disabled = to >= today() && (wide.matches || toSide === 'yours');
-      if (focusId && focusId !== '-') right.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView?.({ block: 'start' });
-      for (const b of months.querySelectorAll('.journal-line')) b.toggleAttribute('aria-current', b.dataset.day === to);
+      left.replaceChildren(...skyPage(day));
+      right.replaceChildren(...yourPage(day, all, { changed: async () => { await load(); showDay(day, '', true); } }));
+      [body.scrollTop, left.scrollTop, right.scrollTop] = at;
+      if (focusId) right.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView?.({ block: 'nearest' });
+      heading();
     }
-    // On a phone the pages run on: the sky, your page, the next day's sky. With both pages in view a step is a day.
-    let turned = 0;
-    function step(n) {
-      if (writing || performance.now() < turned) return;
-      if (book.dataset.at === 'contents') { if (n > 0) showDay(shown.day, shown.side, 1); return; }
-      let to = shown.day, s = shown.side;
-      if (wide.matches) to = dayFrom(to, n);
-      else if (n > 0) { if (s === 'sky') s = 'yours'; else { s = 'sky'; to = dayFrom(to, 1); } } else if (s === 'yours') s = 'sky'; else { s = 'yours'; to = dayFrom(to, -1); }
-      if (to > today()) return;
-      turned = performance.now() + (wide.matches ? 640 : 200);
-      showDay(to, s, n);
-      refresh.miniDay?.(to);
+    function go(n) {
+      const to = book.dataset.at === 'contents' ? day : dayFrom(day, n);
+      if (writing || to > today() || performance.now() < turned) return;
+      turned = performance.now() + 200;
+      showDay(to);
     }
-
     const row = (d) => {
-      const list = entriesOn(all, d), date = new Date(momentOn(d)), b = el('button', { type: 'button', className: 'journal-line', onclick: () => showDay(d, 'yours', 1, search.value.trim() ? searchEntries(list, search.value)[0]?.id || '' : '') });
+      const list = entriesOn(all, d), date = new Date(momentOn(d)), b = el('button', { type: 'button', className: 'journal-line', onclick: () => showDay(d, search.value.trim() ? searchEntries(list, search.value)[0]?.id : '') });
       const readings = list.filter((e) => e.cards.length).length, notes = list.length - readings;
       const what = list.length ? named(list.find((e) => e.question || e.note) || list[0]) : 'Today';
       const sub = list.length === 1 ? drawn(list[0]) : list.length ? [readings && `${readings} ${readings === 1 ? 'reading' : 'readings'}`, notes && `${notes} ${notes === 1 ? 'note' : 'notes'}`].filter(Boolean).join(', ') : 'Still being written';
       b.dataset.day = d;
       b.setAttribute('aria-label', `${longDate(date)}. ${what}. ${sub}.`);
-      b.toggleAttribute('aria-current', d === shown.day);
+      b.toggleAttribute('aria-current', d === day);
       const glyph = el('span', { className: 'journal-moon' });
       moonOn(date).then((m) => { if (m) glyph.innerHTML = moonPic(m.angle); });
       b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: date.getDate() }), date.toLocaleDateString(undefined, { weekday: 'short' })),
-        el('span', { className: 'journal-what' }, el('span', { textContent: what }), el('small', { textContent: sub })), el('span', { className: 'journal-leader' }), el('span', { className: 'journal-n', textContent: dayNumber(all, d) || 1 }));
+        el('span', { className: 'journal-what' }, el('span', { textContent: what }), el('small', { textContent: sub })));
       return b;
     };
-    function paint() {
+    function paintList() {
       const asked = search.value.trim(), hits = searchEntries(all, search.value), days = daysIn(hits), t = today();
       if (!asked && !days.includes(t)) days.unshift(t);
-      search.hidden = keepRow.hidden = !all.length;
+      search.hidden = download.parentElement.hidden = !all.length;
       const said = asked ? '' : repeatLine(all);
       repeat.textContent = said ? `${said}.` : ''; repeat.hidden = !said;
       found.textContent = asked ? `${days.length} ${days.length === 1 ? 'day' : 'days'} found` : '';
-      const groups = groupByMonth(days.map((d) => ({ at: momentOn(d), day: d })));
-      months.replaceChildren(...groups.map((m) => el('section', {}, el('h3', { textContent: m.label }), ...m.entries.map((x) => row(x.day)))));
+      months.replaceChildren(...groupByMonth(days.map((d) => ({ at: momentOn(d), day: d }))).map((m) => el('section', {}, el('h3', { textContent: m.label }), ...m.entries.map((x) => row(x.day)))));
       if (!days.length) months.append(el('p', { className: 'journal-empty', textContent: 'Nothing in your journal matches that.' }));
     }
     function showContents() {
-      confirming = null;
-      book.dataset.at = 'contents';
+      confirming = null; book.dataset.at = 'contents';
       list.setAttribute('aria-expanded', 'true');
-      on.disabled = false;
-      paint();
-      title.focus({ preventScroll: true });
+      body.scrollTop = 0;
+      paintList(); heading(); on.disabled = true;
     }
-    let wait = 0;
-    search.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(paint, 120); });
+    search.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(paintList, 120); });
+    search.addEventListener('keydown', (e) => e.stopPropagation()); // letters typed here aren't table shortcuts
     async function load() {
       const got = await read();
       all = got || [];
-      where();
-      if (!got) about.textContent = 'This browser isn’t letting Divinary use its storage, so nothing can be kept here. Private windows often do this, and so can a full device.';
+      about.textContent = !got ? 'This browser isn’t letting Divinary use its storage, so nothing can be kept here. Private windows often do this, and so can a full device.'
+        : keeping().who ? 'Kept with your account, on every device you sign in on. You can download a copy any time.' : 'Kept only on this device, in this browser. Clearing your browser data removes it.';
     }
-
-    const keys = (e) => {
-      if (writing) return; // the writing sheet is on top and has its own keys
-      if (e.key === 'Escape') {
-        e.stopPropagation(); e.preventDefault();
-        if (confirming) confirming(); else if (book.dataset.at === 'contents') showDay(shown.day, shown.side); else shut();
-        return;
-      }
-      if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.activeElement !== search) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
-      if (e.key === 'Tab') trap(e, sheet);
+    // The vial and quill keep their size against the book
+    const stand = book.parentElement;
+    const fit = () => { const w = stand.clientWidth; if (w) host.style.setProperty('--wide', `${Math.min(w, 560)}px`); };
+    if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); gone.signal.addEventListener('abort', () => seen.disconnect()); }
+    fit();
+    // A sideways swipe turns to the day before or after
+    let from = null;
+    body.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; });
+    body.addEventListener('pointercancel', () => { from = null; });
+    body.addEventListener('pointerup', (e) => {
+      if (!from || book.dataset.at === 'contents') return;
+      const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      from = null;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+    });
+    const paint = async (id = '') => {
+      await load();
+      if (book.dataset.at === 'contents') { paintList(); return; }
+      const e = id && all.find((x) => x.id === id);
+      showDay(e ? dayOf(e.at) : day, e ? id : '', !id);
     };
-    function shut() {
-      if (!sheet) return;
-      const going = sheet;
-      sheet = null; refresh.book = null; confirming = null; shutBook = null;
-      document.removeEventListener('keydown', keys, true);
-      going.remove();
-      document.body.classList.remove('journal-open');
-      opener?.focus?.({ preventScroll: true });
-      if (!layer.hidden) { noteFor = '?'; sync(); } // the entry may have changed or gone, so its note is laid out again
-    }
-    shutBook = shut;
-    // Swipe through the pages; up and down still scrolls them
-    let swipe = null;
-    book.addEventListener('pointerdown', (e) => { swipe = e.isPrimary === false ? null : { x: e.clientX, y: e.clientY, at: performance.now() }; });
-    book.addEventListener('pointercancel', () => { swipe = null; });
-    book.addEventListener('touchend', (e) => { const t = e.changedTouches[0]; if (swipe && t) { const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y; swipe = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1); } }, { passive: true });
-    sheet.addEventListener('keydown', (e) => e.stopPropagation()); // letters typed here aren't table shortcuts
-    sheet.addEventListener('click', (e) => { if (e.target === sheet) shut(); });
-    document.addEventListener('keydown', keys, true);
-    document.body.append(sheet);
-    document.body.classList.add('journal-open');
-    refresh.book = async (id = '') => { await load(); if (!sheet) return; const e = all.find((x) => x.id === id); if (book.dataset.at === 'contents') { paint(); return; } showDay(e ? dayOf(e.at) : shown.day, e ? 'yours' : shown.side, 0, id || '-'); };
-    await load();
-    if (!sheet) return;
-    showDay(day, side);
-    if (area) setTimeout(() => { const at = left.querySelector(`[data-area="${area}"]`); at?.scrollIntoView?.({ block: 'center' }); at?.classList.add('is-asked'); }, 80); // they pressed one part of the day: go to it
-    (side === 'sky' && !wide.matches ? left : right).querySelector('h2')?.focus({ preventScroll: true });
+    desk = { gone, paint, show: async (on) => { await load(); showDay(on); } };
+    refresh.mini = paint;
+    desk.show(day);
+    /** Each time the drawer opens it is at today again. */
+    return () => { desk.show(today()); };
   }
-  let shutBook = null;
+
+  /** Brings the journal up: the drawer, at its Journal tab. */
+  async function openBook({ day = '', opener = null } = {}) {
+    await keepNote?.flush();
+    dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
+    showJournal(opener);
+    if (day) desk?.show(day);
+  }
 
   /** Opens the writing sheet on the cards on the table, with what was said about them if anything. */
   async function write(parts, opener = null) {
@@ -763,9 +625,9 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     /** A new entry, about whatever is on the table. */
     note: (opener) => writeSheet({ opener }),
     open: (opener) => openBook({ opener }),
-    close: () => shutBook?.(),
+    close: () => {},
     /** Something arrived from the account, or they signed in or out. */
-    refresh: () => { refresh.mini?.(); refresh.book?.(); if (!layer.hidden) sync(); },
+    refresh: () => { refresh.mini?.(); if (!layer.hidden) sync(); },
     /** Remembers a finished reading and the cards it was written for. */
     readingDone(entries, parts) { reading = { key: tableKey(entries), kept: readingFrom(parts) }; land().then(() => sync()); },
   };

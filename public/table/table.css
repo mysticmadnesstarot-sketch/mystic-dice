@@ -1166,6 +1166,8 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 
 /* The reading action joins the existing bottom row when a spread is ready. */
 .fab-slot-read[hidden], .fab-read[hidden] { display: none; }
+.fab-cluster:has(#fab-slot-journal) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 440px; }
+.fab-cluster.has-reading:has(#fab-slot-journal) { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 500px; }
 .fab-cluster.has-reading {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 440px;
