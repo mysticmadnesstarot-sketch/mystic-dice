@@ -415,7 +415,6 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: isToday ? 'In the sky' : 'In the sky that day' })), soon = el('section', { className: 'day-rows' });
       page.replaceChildren(el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
         el('section', { className: 'day-areas' }, ...d.areas.map((a) => { const box = el('article', { className: `day-area is-${a.band}` }, bubble(a.name), el('header', {}, el('h3', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('div', {}, el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }))); box.dataset.area = a.name; return box; })),
-        el('section', { className: 'day-lists' }, list('Do', d.dos, 'day-do'), list('Don’t', d.donts, 'day-dont')),
         d.personal ? '' : el('section', { className: 'day-yours tile' }, el('p', { textContent: 'This is everyone’s sky. Add when and where you were born and it’s about you.' }), button('Add birth details', () => openSky('you', day))),
         rows, soon);
       // The dates take a little longer to find, so they come in after the page is up
