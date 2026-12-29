@@ -1663,8 +1663,14 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 /* The featured deck says it's open beside its name, where there's room for it */
 .drawer-featured-slot .drawer-lock { display: none; }
 .drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; }
-/* Search and section names wear the same dark glass as the round buttons along the bottom */
-.drawer-search, .drawer-chip { background: var(--glass-bg), rgba(16,14,22,.5); box-shadow: var(--glass-rim); -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%); color: rgba(255,255,255,.86); }
-.drawer-search:focus { background: var(--glass-bg-hover), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); }
-@media (hover: hover) { .drawer-chip:hover { background: var(--glass-bg-hover), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); } }
-.drawer-chip[aria-current="true"] { background: var(--glass-bg-active), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); color: #fff; }
+/* Bottom drawers, and the typing and picking controls up top: flat charcoal with soft edges, the way ChatGPT and
+   Claude look in dark mode (Matthew, 2026-12-29). No glass, no tint, no glow. */
+:root { --char: #212121; --char-raised: #2f2f2f; --char-picked: #454545; --char-edge: rgba(255,255,255,.1); }
+body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--char); border: 1px solid var(--char-edge); border-bottom: 0; border-radius: 24px 24px 0 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -8px 30px rgba(0,0,0,.45); color: #ececec; }
+body .journal-sheet { --ink: #ececec; --soft: #b4b4b4; --line: var(--char-edge); --tile: var(--char-raised); }
+body .drawer-search, body .drawer-chip { background: var(--char-raised); border: 1px solid var(--char-edge); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #ececec; }
+body .drawer-search:focus { background: var(--char-raised); border-color: rgba(255,255,255,.28); box-shadow: none; }
+body .drawer-search::placeholder { color: #a0a0a0; }
+@media (hover: hover) { body .drawer-chip:hover { background: #3a3a3a; box-shadow: none; } }
+body .drawer-chip[aria-current="true"] { background: var(--char-picked); border-color: rgba(255,255,255,.24); box-shadow: none; color: #fff; }
+body .jq-save { background: #ececec; color: #171717; }
