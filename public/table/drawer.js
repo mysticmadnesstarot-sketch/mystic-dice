@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=375';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=376';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=19';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=269';
+import { showDeckIntro } from './deck-intro.js?v=20';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=270';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=86';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=87';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=2';
@@ -648,6 +648,7 @@ export class TableDrawerController {
     });
     window.addEventListener('pointermove', e => {
       if (!drag || drag.id !== e.pointerId || this.drawerEl.classList.contains('is-dragging-out')) return;
+      if (e.buttons === 0) { drag = null; return; } // let go somewhere we could not see: stop following
       const dy = e.clientY - drag.y;
       if (!drag.moving && Math.abs(dy) < 8) return;
       drag.moving = true;
@@ -921,6 +922,7 @@ export class TableDrawerController {
 
     const onMove = (e) => {
       if (!dragState || e.pointerId !== dragState.pointerId) return;
+      if (e.buttons === 0) { clearTimeout(dragState.hold); dragState = null; cleanupGhost(); return; }
       const dx = e.clientX - dragState.startX;
       const dy = e.clientY - dragState.startY;
       if (Math.hypot(dx, dy) > TAP_SLOP) {
@@ -1090,6 +1092,7 @@ export class TableDrawerController {
     });
     window.addEventListener('pointermove', (e) => {
       if (!drawerSwipe || e.pointerId !== drawerSwipe.pointerId) return;
+      if (e.buttons === 0) { if (drawerSwipe.moved) this.open(); drawerSwipe = null; this.drawerEl.classList.remove('is-dragging'); return; }
       const dy = e.clientY - drawerSwipe.startY;
       const dx = e.clientX - drawerSwipe.startX;
       if (!drawerSwipe.moved && Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.05) drawerSwipe.horizontal=true;

@@ -1315,10 +1315,12 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 
 .drawer-daycard-name.is-invite { font-size: 11.5px; }
 .drawer-empty { margin: auto; padding: 40px 32px; text-align: center; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.meaning-fav { flex: none; margin-left: auto; width: 40px; height: 40px; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+:is(.meaning-fav, .deck-intro-fav) { box-sizing: border-box; flex: none; width: 40px; height: 40px; padding: 0; border: 1.25px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(255,255,255,.07); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.meaning-fav { margin-left: auto; margin-right: 4px; }
 .meaning-fav[hidden] { display: none; }
-.meaning-fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
-.meaning-fav[aria-pressed="true"] svg { fill: currentColor; }
+:is(.meaning-fav, .deck-intro-fav) svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+:is(.meaning-fav, .deck-intro-fav)[aria-pressed="true"] svg { fill: currentColor; }
+:is(.meaning-fav, .deck-intro-fav):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 .sitebar.table-bar .sb-logo { position: relative; }
 .sb-beta { position: absolute; left: 16px; bottom: -6px; transform: translateX(-50%); text-decoration: none; font-size: 8px; letter-spacing: .02em; line-height: 1; padding: 1px 4px; background: #0b0e1a; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: rgba(255,255,255,.88); white-space: nowrap; }
@@ -1390,14 +1392,16 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .is-cards .drawer-page-body > * { flex-shrink: 0; }
 .is-cards .drawer-row { align-items: flex-end; padding-bottom: 12px; }
 .is-cards .drawer-page-body .drawer-page-label { padding: 6px 0 8px 4px; font-size: 13px; letter-spacing: .02em; color: #fff; }
-.drawer-search { box-sizing: border-box; width: calc(100% - 2 * var(--drawer-gutter, 14px)); max-width: var(--drawer-column, 420px); height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.35); color: #fff; font: inherit; font-size: 16px; }
+.drawer-search { box-sizing: border-box; width: calc(100% - 2 * var(--drawer-gutter, 14px)); max-width: var(--drawer-column, 420px); height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--glass-bg), rgba(20,22,30,.34); box-shadow: var(--glass-rim); color: #fff; font: inherit; font-size: 16px; }
+.drawer-search:focus { outline: none; background: var(--glass-bg-hover), rgba(20,22,30,.34); box-shadow: var(--glass-rim-hover); }
 .drawer-search::placeholder { color: rgba(255,255,255,.6); font-size: 13px; }
-.drawer-chips { box-sizing: border-box; display: flex; gap: 6px; max-width: 100%; padding: 0 var(--drawer-gutter, 14px); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
+.drawer-chips { box-sizing: border-box; display: flex; gap: 7px; max-width: 100%; margin: -4px 0 -12px; padding: 4px var(--drawer-gutter, 14px) 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
 .drawer-chips::-webkit-scrollbar { display: none; }
 /* Wide screens: the day's pull, search, names and rows all share one column, edge to edge */
-@media (hover: hover) and (pointer: fine) { .drawer-chips { width: 100%; max-width: var(--drawer-column, 100%); padding: 0; } .drawer-page-body > .drawer-today { padding-inline: 0; } }
-.drawer-chip { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; flex: none; font: 600 12px/1 inherit; font-family: inherit; padding: 9px 12px; cursor: pointer; }
-.drawer-chip[aria-current="true"] { background: #fff; color: #1d120b; }
+@media (hover: hover) and (pointer: fine) { .drawer-chips { width: 100%; max-width: var(--drawer-column, 100%); padding: 4px 0 12px; } .drawer-page-body > .drawer-today { padding-inline: 0; } }
+.drawer-chip { border: 0; border-radius: 999px; background: var(--glass-bg), rgba(20,22,30,.34); box-shadow: inset 1px 1px 1px rgba(255,255,255,.24), inset -1px -1px 1.25px rgba(255,255,255,.09), 0 3px 9px rgba(0,0,0,.34); color: rgba(255,255,255,.92); flex: none; font: 600 12.5px/1 inherit; font-family: inherit; padding: 10px 14px; cursor: pointer; }
+@media (hover: hover) { .drawer-chip:hover { background: var(--glass-bg-hover), rgba(20,22,30,.34); } }
+.drawer-chip[aria-current="true"] { background: var(--glass-bg-active), rgba(255,255,255,.14); box-shadow: inset 1px 1px 2px rgba(255,255,255,.55), inset -1px -1px 2px rgba(255,255,255,.2), 0 0 14px rgba(255,255,255,.18), 0 3px 9px rgba(0,0,0,.34); color: #fff; }
 .drawer-item-year { min-height: 12px; font: 400 10.5px/12px Figtree, system-ui, sans-serif; color: rgba(255,255,255,.78); text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
 .drawer-item:has(.drawer-item-year) .drawer-item-title { height: auto; }
 
@@ -1646,8 +1650,9 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .fab-btn { background-color: rgba(16,14,22,.5); }
 /* A mat's place is the shape of the folded cloth */
 .drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(8,3,1,.62), rgba(14,6,2,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
-/* Favorite, on a deck's preview: there for everyone, open or locked */
-.deck-intro-head .deck-intro-fav { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin: 10px 0 4px; padding: 0 16px 0 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.07); color: inherit; font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; }
-.deck-intro-fav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.deck-intro-fav[aria-pressed="true"] { background: #f4ecdd; color: #18141f; } .deck-intro-fav[aria-pressed="true"] svg { fill: currentColor; }
-.deck-intro-fav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* The same star as the deck's own sheet, in the same corner of its preview: there for everyone, open or locked */
+.deck-intro-head .deck-intro-fav { position: absolute; top: 14px; right: 50px; }
+.deck-intro-head h2 { margin-right: 84px; }
+/* The featured deck says it's open beside its name, where there's room for it */
+.drawer-featured-slot .drawer-lock { display: none; }
+.drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; }

@@ -40,7 +40,6 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
   const paintFav = () => {
     const on = isFavorite(id);
     fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg>';
-    fav.append(el('span', '', on ? 'In Favorites' : 'Favorite'));
     fav.setAttribute('aria-pressed', String(on));
     fav.setAttribute('aria-label', on ? `Take ${name} out of your favorites` : `Add ${name} to your favorites`);
   };
@@ -75,8 +74,13 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
   sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target === fan) dismiss(); });
   sheet.addEventListener('cancel', (e) => { e.preventDefault(); dismiss(); }); // Escape
   sheet.addEventListener('close', () => sheet.remove());
-  // Touches here are not touches on the drawer or table underneath.
-  for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
+  // Touches here are not touches on the drawer or table underneath. A press that began under this sheet
+  // (holding a deck is what opens it) must still end down there, or the list keeps following the pointer.
+  const mine = new Set();
+  sheet.addEventListener('pointerdown', (e) => { mine.add(e.pointerId); e.stopPropagation(); });
+  sheet.addEventListener('pointerup', (e) => { if (mine.delete(e.pointerId)) e.stopPropagation(); });
+  sheet.addEventListener('pointercancel', (e) => mine.delete(e.pointerId));
+  sheet.addEventListener('keydown', (e) => e.stopPropagation());
   document.body.appendChild(sheet);
   sheet.showModal();
   close.blur();
