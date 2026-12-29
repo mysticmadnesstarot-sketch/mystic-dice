@@ -725,11 +725,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 1.0,
     "tiles": false,
     "faces": [
-      "/cards/decks/aztec-daysigns/cards/dy-01.webp",
-      "/cards/decks/aztec-daysigns/cards/dy-02.webp",
-      "/cards/decks/aztec-daysigns/cards/dy-14.webp",
-      "/cards/decks/aztec-daysigns/cards/dy-19.webp",
-      "/cards/decks/aztec-daysigns/cards/dy-20.webp"
+      "/cards/decks/aztec-daysigns/cards/dy-01-v2.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-02-v2.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-14-v2.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-19-v2.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-20-v2.webp"
     ]
   },
   "prophets-sibyls": {

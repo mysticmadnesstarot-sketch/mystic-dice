@@ -13,7 +13,7 @@
  },
  "edgeColor": "#8c2b22",
  "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
- "credit": "Day signs from the Codex Laud (Bodleian Library, Oxford, MS. Laud Misc. 678), painted before the Spanish conquest. Public domain reproductions via Wikimedia Commons. Each sign was cut from its page and set on a plain ground by MMTC.",
+ "credit": "Day signs from the Codex Laud (Bodleian Library, Oxford, MS. Laud Misc. 678), painted before the Spanish conquest. Public domain reproductions via Wikimedia Commons. MMTC redrew each sign cleanly from its scan and drew the day wheel, borders and settings around it.",
  "back": {
   "image": "back-v3.webp",
   "rights": "Original MMTC arrangement of this deck's own public-domain art (same sources as its cards), not an archival back"
@@ -35,7 +35,7 @@
    "suitName": "East",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/dy-01.webp",
+   "image": "cards/dy-01-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Cipactli.png",
    "meaning": {
@@ -62,7 +62,7 @@
    "suitName": "North",
    "rank": 1,
    "shortLabel": "2",
-   "image": "cards/dy-02.webp",
+   "image": "cards/dy-02-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Eh%C3%A9catl.png",
    "meaning": {
@@ -89,7 +89,7 @@
    "suitName": "West",
    "rank": 1,
    "shortLabel": "3",
-   "image": "cards/dy-03.webp",
+   "image": "cards/dy-03-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Calli.png",
    "meaning": {
@@ -116,7 +116,7 @@
    "suitName": "South",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/dy-04.webp",
+   "image": "cards/dy-04-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Cuetzpallin.png",
    "meaning": {
@@ -143,7 +143,7 @@
    "suitName": "East",
    "rank": 2,
    "shortLabel": "5",
-   "image": "cards/dy-05.webp",
+   "image": "cards/dy-05-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_C%C3%B3atl.png",
    "meaning": {
@@ -170,7 +170,7 @@
    "suitName": "North",
    "rank": 2,
    "shortLabel": "6",
-   "image": "cards/dy-06.webp",
+   "image": "cards/dy-06-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Miquiztli.png",
    "meaning": {
@@ -197,7 +197,7 @@
    "suitName": "West",
    "rank": 2,
    "shortLabel": "7",
-   "image": "cards/dy-07.webp",
+   "image": "cards/dy-07-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_M%C3%A1zatl.png",
    "meaning": {
@@ -224,7 +224,7 @@
    "suitName": "South",
    "rank": 2,
    "shortLabel": "8",
-   "image": "cards/dy-08.webp",
+   "image": "cards/dy-08-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Tochtli.png",
    "meaning": {
@@ -251,7 +251,7 @@
    "suitName": "East",
    "rank": 3,
    "shortLabel": "9",
-   "image": "cards/dy-09.webp",
+   "image": "cards/dy-09-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Atl.png",
    "meaning": {
@@ -278,7 +278,7 @@
    "suitName": "North",
    "rank": 3,
    "shortLabel": "10",
-   "image": "cards/dy-10.webp",
+   "image": "cards/dy-10-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Itzcuintli.png",
    "meaning": {
@@ -305,7 +305,7 @@
    "suitName": "West",
    "rank": 3,
    "shortLabel": "11",
-   "image": "cards/dy-11.webp",
+   "image": "cards/dy-11-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Ozomatli.png",
    "meaning": {
@@ -332,7 +332,7 @@
    "suitName": "South",
    "rank": 3,
    "shortLabel": "12",
-   "image": "cards/dy-12.webp",
+   "image": "cards/dy-12-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Malinalli.png",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "East",
    "rank": 4,
    "shortLabel": "13",
-   "image": "cards/dy-13.webp",
+   "image": "cards/dy-13-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_%C3%81catl.png",
    "meaning": {
@@ -386,7 +386,7 @@
    "suitName": "North",
    "rank": 4,
    "shortLabel": "14",
-   "image": "cards/dy-14.webp",
+   "image": "cards/dy-14-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Oc%C3%A9lotl.png",
    "meaning": {
@@ -413,7 +413,7 @@
    "suitName": "West",
    "rank": 4,
    "shortLabel": "15",
-   "image": "cards/dy-15.webp",
+   "image": "cards/dy-15-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Cuauhtli.png",
    "meaning": {
@@ -440,7 +440,7 @@
    "suitName": "South",
    "rank": 4,
    "shortLabel": "16",
-   "image": "cards/dy-16.webp",
+   "image": "cards/dy-16-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Cozcacuauhtli.png",
    "meaning": {
@@ -467,7 +467,7 @@
    "suitName": "East",
    "rank": 5,
    "shortLabel": "17",
-   "image": "cards/dy-17.webp",
+   "image": "cards/dy-17-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Ollin.png",
    "meaning": {
@@ -494,7 +494,7 @@
    "suitName": "North",
    "rank": 5,
    "shortLabel": "18",
-   "image": "cards/dy-18.webp",
+   "image": "cards/dy-18-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_T%C3%A9cpatl.png",
    "meaning": {
@@ -521,7 +521,7 @@
    "suitName": "West",
    "rank": 5,
    "shortLabel": "19",
-   "image": "cards/dy-19.webp",
+   "image": "cards/dy-19-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_Qui%C3%A1huitl.png",
    "meaning": {
@@ -548,7 +548,7 @@
    "suitName": "South",
    "rank": 5,
    "shortLabel": "20",
-   "image": "cards/dy-20.webp",
+   "image": "cards/dy-20-v2.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Signo_X%C3%B3chitl.png",
    "meaning": {
