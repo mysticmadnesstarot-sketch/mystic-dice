@@ -1,5 +1,7 @@
 // A look at a deck before it goes on the table: its cards, where it comes from, and what opening it takes.
 // Used for today's featured deck and for locked decks; anything else that introduces a deck can call it.
+import { isFavorite, toggleFavorite } from './favorites.js?v=2';
+
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
   node.className = className;
@@ -32,7 +34,19 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
     fan.classList.remove('is-out');
     setTimeout(done, 450);
   };
-  head.append(el('div', 'sheet-handle'), el('h2', '', name), close, byline);
+  // Anyone can keep a deck for later, whether or not they can open it today
+  const fav = el('button', 'deck-intro-fav');
+  fav.type = 'button';
+  const paintFav = () => {
+    const on = isFavorite(id);
+    fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg>';
+    fav.append(el('span', '', on ? 'In Favorites' : 'Favorite'));
+    fav.setAttribute('aria-pressed', String(on));
+    fav.setAttribute('aria-label', on ? `Take ${name} out of your favorites` : `Add ${name} to your favorites`);
+  };
+  fav.addEventListener('click', () => { toggleFavorite(id); paintFav(); });
+  paintFav();
+  head.append(el('div', 'sheet-handle'), el('h2', '', name), close, byline, fav);
   if (note) foot.append(el('p', '', note));
   for (const { label, run, main } of actions) {
     const button = el('button', main ? 'is-main' : '', label);
@@ -45,7 +59,7 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
   // Pull the top up for more of the story; pull it down to shrink, then to close.
   let from = null;
   head.addEventListener('pointerdown', (e) => {
-    if (e.target === close) return;
+    if (e.target.closest('button')) return;
     from = e.clientY;
     head.setPointerCapture(e.pointerId);
   });

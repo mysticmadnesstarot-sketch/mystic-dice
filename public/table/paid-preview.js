@@ -1,7 +1,7 @@
 // Weekly free draws. Runs only on dev and local copies, and only where payments are set up; live has neither.
 // ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
-import { showDeckIntro } from './deck-intro.js?v=17';
+import { showDeckIntro } from './deck-intro.js?v=18';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
@@ -62,7 +62,7 @@ function lockSheet(id, name, open) {
   const actions = [];
   let note;
   if (pay.signedIn) {
-    note = 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back Monday, and your spread stays on the table.';
+    note = 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back Monday, and your spread stays on the table. Favorite the deck and it’s first in the drawer when they do.';
     actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
   } else {
     note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';

@@ -1646,3 +1646,8 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .fab-btn { background-color: rgba(16,14,22,.5); }
 /* A mat's place is the shape of the folded cloth */
 .drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(8,3,1,.62), rgba(14,6,2,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
+/* Favorite, on a deck's preview: there for everyone, open or locked */
+.deck-intro-head .deck-intro-fav { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin: 10px 0 4px; padding: 0 16px 0 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.07); color: inherit; font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; }
+.deck-intro-fav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.deck-intro-fav[aria-pressed="true"] { background: #f4ecdd; color: #18141f; } .deck-intro-fav[aria-pressed="true"] svg { fill: currentColor; }
+.deck-intro-fav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

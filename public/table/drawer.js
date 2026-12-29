@@ -1,13 +1,13 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=373';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=374';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=17';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=267';
+import { showDeckIntro } from './deck-intro.js?v=18';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=268';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=84';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=85';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
-import { readFavorites } from './favorites.js?v=1';
+import { readFavorites } from './favorites.js?v=2';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
 /**
@@ -179,6 +179,14 @@ export class TableDrawerController {
 
     this._renderShelf();
     // Bundles arrive with the payment details; a shut drawer can take the new tab at once.
+    // Starred somewhere else while the drawer is open behind it: put it on the shelf without losing their place
+    window.addEventListener?.('mm:favorites', () => {
+      if (!this.isOpen || this.recentKey === this._shelfKey()) return;
+      const at = this.pageEls?.[this.pageIndex]?.scroller?.scrollTop || 0;
+      this._renderShelf();
+      const list = this.pageEls?.[this.pageIndex]?.scroller;
+      if (list) list.scrollTop = at;
+    });
     window.addEventListener?.('mm:pay', () => { if (!this.isOpen && this.recentKey !== this._shelfKey()) this._renderShelf(); });
     this._bindCarousel();
     this._bindEvents();

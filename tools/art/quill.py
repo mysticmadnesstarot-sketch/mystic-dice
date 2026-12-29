@@ -29,7 +29,16 @@ def mix(a, b, k):
     k = max(0, min(1, k)); return tuple(round(x + (y - x) * k) for x, y in zip(a, b))
 
 
-DEEP, MID, LIT = (52, 8, 20), (126, 21, 38), (212, 82, 84)
+# The Divinary moon's own colors, base to tip: plum, coral, orange, butter, cream
+BRAND = [(0, (176, 78, 140)), (.24, (205, 104, 150)), (.46, (238, 124, 118)), (.68, (244, 164, 92)), (.86, (247, 206, 106)), (1, (253, 236, 208))]
+
+
+def brand(t):
+    for (a, ca), (b, cb) in zip(BRAND, BRAND[1:]):
+        if t <= b: return mix(ca, cb, (t - a) / (b - a))
+    return BRAND[-1][1]
+
+
 d = ImageDraw.Draw(im)
 # Splits: places where the barbs have parted
 splits = {1: [(.39, .8, .5), (.61, 1.25, .3), (.655, .5, .62)], -1: [(.5, 1.1, .35), (.72, .6, .55)]}   # where, how wide, how far in from the edge
@@ -41,7 +50,7 @@ for i in range(900):
     reach = (24 + random.random() * 84) * S * (.35 + (t - .185) * 8)
     a = math.radians(random.uniform(18, 74)); bend = random.uniform(-22, 22) * S
     p = [(x + side * math.sin(a) * reach * k, y - math.cos(a) * reach * k + bend * k * k) for k in (0, .35, .7, 1)]
-    d.line(p, fill=mix((150, 62, 70), (226, 176, 170), random.random()) + (70,), width=S)
+    d.line(p, fill=mix((190, 104, 158), (246, 214, 226), random.random()) + (70,), width=S)
 
 # The vane, barb by barb, from the base up so each lies over the one before
 N = 1150
@@ -76,13 +85,15 @@ for i in range(N):
             u = k / K
             near = min(1, u * 4.5)                       # shadow where the vane meets the shaft
             sheen = math.exp(-((u - .42) / .2) ** 2)     # a soft gleam down the middle of each side
-            tone = mix(DEEP, MID, .25 + .75 * near)
+            hue = brand((t0 - .235) / .763 + (.05 if side > 0 else 0) + .1 * u)
+            DEEP, LIT = mix(hue, (60, 24, 74), .5), mix(hue, (255, 246, 230), .52)
+            tone = mix(DEEP, hue, .2 + .8 * near)
             tone = mix(tone, LIT, near * (lit * .55 + sheen * (.44 if side < 0 else .24)) * (1 - .35 * u))
             tone = mix(tone, DEEP, max(0, u - .8) * 1.4)
             n = random.uniform(-7, 7)
             d.line([pts[k], pts[k + 1]], fill=tuple(max(0, min(255, int(c + n))) for c in tone) + (244 if u < .85 else 205,), width=max(2, round((3.1 - 1.5 * u) * S)))
         if i % 3 == 0:                                   # the fine dark line between one barb and the next
-            d.line(pts, fill=(44, 5, 15, 70), width=S)
+            d.line(pts, fill=(96, 34, 84, 46), width=S)
 
 # The shaft: bare and pale below, thinning to nothing at the tip
 M = 900
@@ -91,14 +102,14 @@ for i in range(M):
     x, y = spine(t); x2, y2 = spine(t + 1.6 / M)
     r = (8.4 if t < .2 else 8.4 * (1 - (t - .2) / .82) ** .9 + .5) * S
     if t < .06: r *= .42 + .58 * (t / .06)   # cut to a point
-    tone = mix(mix((222, 196, 158), (240, 222, 192), min(1, t * 3)), (150, 70, 66), max(0, t - .45) * 1.5) if t > .1 else mix((36, 26, 40), (206, 176, 136), (t - .035) / .065)
+    tone = mix(mix((222, 196, 158), (240, 222, 192), min(1, t * 3)), (206, 132, 96), max(0, t - .45) * 1.3) if t > .1 else mix((20, 30, 66), (206, 176, 136), (t - .035) / .065)
     for off, k in ((0, .96), (.42, .68), (-.4, 1.1)):
         c = tuple(max(0, min(255, int(v * k))) for v in tone)
         w = r * (2 if off == 0 else .72)
         d.line([(x + off * r, y), (x2 + off * r, y2)], fill=c + (255,), width=max(1, round(w)))
 # The slit in the nib, wet with ink
 x, y = spine(0); x2, y2 = spine(.045)
-d.line([(x, y), (x2, y2)], fill=(8, 8, 18, 255), width=2 * S)
+d.line([(x, y), (x2, y2)], fill=(12, 18, 44, 255), width=2 * S)
 
 im = im.filter(ImageFilter.GaussianBlur(.6 * S)).resize((W // S, L // S), Image.LANCZOS)
 im = im.rotate(-TILT, expand=True, resample=Image.BICUBIC)
