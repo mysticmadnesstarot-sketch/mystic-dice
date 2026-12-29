@@ -125,11 +125,15 @@ h1{font-size:clamp(24px,5vw,36px)}
    comes up from a charcoal drawer under it */
 .embed .qbox input,.embed .lsel select,.embed #phEmail,.embed #bonusEmail,.embed .photo-edit-fields select{background:#2f2f2f!important;border:1px solid rgb(255 255 255/.1)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:#ececec!important}
 .embed .fig,.embed.boxReady .fig{opacity:1;transform:none;transition:none}
-#boxLid{position:fixed;z-index:8;pointer-events:none;border-radius:4px}#boxLid[hidden]{display:none}
+#boxLid{position:fixed;z-index:8;pointer-events:none;border-radius:2px}#boxLid[hidden]{display:none}
 .embed body{overflow-x:hidden}
 .embed .side{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)!important}
 .embed.boxShut :is(.side,.shop,.learn){opacity:0!important;transform:translateY(40px);pointer-events:none}
 .embed.boxShut :is(#snd,#resetB){opacity:0!important}
+.embed #snd{left:10px;right:auto}
+#favB{position:absolute;top:10px;right:10px;z-index:9;width:40px;height:40px;min-height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
+#favB svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}#favB[aria-pressed="true"] svg{fill:currentColor}
+.embed.boxShut #favB{opacity:0!important}
 .embed #cue{left:2%;right:2%;bottom:2.5%;font-size:12.5px}
 @media(min-width:700px){.embed .lens{grid-template-columns:minmax(232px,1fr) 1fr}}
 .embed #readBtn{background:#ececec!important;border:0!important;color:#171717!important;box-shadow:none!important}
@@ -249,9 +253,9 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 </style>
 <div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qclr" type="button" aria-label="Clear the question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
 <section class="realc" id="real" aria-label="Read your real box" hidden>
-<p class="ralt" id="phOr" hidden>- or -</p>
+<p class="ralt" id="phOr" hidden>Have a physical dice box?</p>
 <button type="button" class="rbig" id="phStart" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast</button>
-<div id="rStep" hidden><h2>Casting with your own dice?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
+<div id="rStep" hidden><h2>Have a physical dice box?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
 <input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email">
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
@@ -278,7 +282,7 @@ body:not(.has-reading) .lens{display:block!important}
 body:not(.has-reading) .lens>:not(#readingBudget){display:none!important}
 body:not(.has-reading) #readingBudget{text-align:center;margin:14px 0 18px}
 #readingBudget{margin:0;width:100%;text-align:left;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
-.ralt{margin:4px 0;text-align:center;color:var(--soft);font-size:14px}.ralt[hidden]{display:none}
+.ralt{margin:14px 0 8px;text-align:center;color:var(--ink);font-size:15px;font-weight:600}.ralt[hidden]{display:none}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
 
@@ -1156,15 +1160,22 @@ T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
 const freshStart=()=>{if(window.clearPhotoEdit)window.clearPhotoEdit();T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;if(EMBED){showHow(false);cue(true);}else showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
+// ---------- The favorite star sits on the box; the table page keeps the list, so it presses that button ----------
+if(EMBED&&parent!==window){const theirs=parent.document.querySelector('.box-view-fav'),snd=document.getElementById('snd');
+ if(theirs){const b=document.createElement('button');b.id='favB';b.type='button';b.setAttribute('aria-label','Favorite this dice box');b.innerHTML=theirs.innerHTML;snd.after(b);
+  const sync=()=>b.setAttribute('aria-pressed',theirs.getAttribute('aria-pressed'));sync();
+  const watch=new parent.MutationObserver(sync);watch.observe(theirs,{attributes:true});addEventListener('pagehide',()=>watch.disconnect());
+  b.addEventListener('click',()=>theirs.click());}}
+
 // ---------- From the table: the box on the mat comes up as it is, then its clear lid slides off to the right ----------
 if(EMBED){
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=v=>calm?1:v;
- import('/table/wood.js?v=78').then(({getDiceBoxCanvases})=>{
+ import('/table/wood.js?v=80').then(({getDiceBoxCanvases})=>{
   const art=getDiceBoxCanvases(SETID),lid=document.createElement('canvas');lid.id='boxLid';lid.hidden=true;document.body.appendChild(lid);
-  const paint=()=>{const g=art.glassCanvas;lid.width=g.width;lid.height=g.height;lid.getContext('2d').drawImage(g,0,0);};paint();art.onUpdate(paint);
+  const paint=()=>{const g=art.glassCanvas,p=art.pane,w=Math.round(g.width*p.w),h=Math.round(g.height*p.h);lid.width=w;lid.height=h;lid.getContext('2d').drawImage(g,Math.round(g.width*p.x),Math.round(g.height*p.y),w,h,0,0,w,h);};paint();art.onUpdate(paint);
   let running=[];const stop=()=>{running.forEach(a=>a.cancel());running=[];};
   const play=(el,frames,o)=>{const a=el.animate(frames,{fill:'both',...o});running.push(a);return a.finished.catch(()=>{});};
-  const place=()=>{const r=fig.getBoundingClientRect();Object.assign(lid.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});return r;};
+  const place=()=>{const r=fig.getBoundingClientRect();const w=r.width*IW/OW,h=r.height*ID/OD;Object.assign(lid.style,{left:r.left+(r.width-w)/2+'px',top:r.top+(r.height-h)/2+'px',width:w+'px',height:h+'px'});return r;};
   const seat=(r,at)=>at?`translate(${at.cx-r.left-r.width/2}px,${at.cy-r.top-r.height/2}px) rotate(${at.rot}rad) scale(${at.w/r.width},${at.h/r.height})`:'none';
   const off=r=>`translate(${innerWidth-r.left+24}px,0)`,FLY='cubic-bezier(.3,.7,.2,1)';
   let turn=0;
@@ -1244,7 +1255,7 @@ if(!(EMBED&&restoreBox())){arrange();if(EMBED)saveBox();}
   if(askAfter&&!has){h2.textContent='Want more readings from your box?';sub.textContent='Add your email and you can photograph your cast anytime.';go.textContent='Save my email';}
   else{h2.textContent='Casting with your own dice?';sub.textContent="Add your email and we'll read your real box with you.";go.textContent='Continue';}
   const ask=!has&&(askAfter||(!can&&photoRequested));
-  start.hidden=!allowed||can||photoRequested;step.hidden=!allowed||!ask;pick.hidden=!allowed||!can;document.getElementById('phOr').hidden=!allowed;tip.hidden=!allowed||!can;chg.hidden=!allowed||!has;file.disabled=!allowed;card.classList.toggle('has-email',!ask);};
+  start.hidden=!allowed||can||photoRequested;step.hidden=!allowed||!ask;pick.hidden=!allowed||!can;document.getElementById('phOr').hidden=!allowed||!step.hidden;tip.hidden=!allowed||!can;chg.hidden=!allowed||!has;file.disabled=!allowed;card.classList.toggle('has-email',!ask);};
  window.syncPhotoAccess=show;
  window.mmtcSetPhotoEmail=(value,consent)=>{email=value;em.value=value;opt.checked=consent;go.disabled=!ok(value);show();};
  start.addEventListener('click',()=>{if(!canPhoto())return;photoRequested=true;show();em.focus();});

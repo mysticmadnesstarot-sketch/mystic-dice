@@ -439,26 +439,29 @@ export function getDiceBoxCanvases(boxId) {
   entry.glassCanvas = glassCanvas;
   entry.rimCanvas = rimCanvas;
 
+  // The pane sits inside the wooden lip: only the opening is glazed, the rim stays bare wood
+  entry.pane = { x: rx / W, y: ry / H, w: fw / W, h: fh / H };
   const composeGlass = (lidArt, pad) => {
     gg.clearRect(0, 0, W, H);
     gg.fillStyle = 'rgba(12,8,5,0.16)';
-    gg.fillRect(0, 0, W, H);
+    gg.fillRect(rx, ry, fw, fh);
     if (lidArt) {
-      const sc = Math.min((W - pad * 2) / lidArt.width, (H - pad * 2) / lidArt.height);
+      const edge = (pad * fw) / W;
+      const sc = Math.min((fw - edge * 2) / lidArt.width, (fh - edge * 2) / lidArt.height);
       const dw = lidArt.width * sc, dh = lidArt.height * sc;
-      drawTintedArt(gg, lidArt, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#ffffff', 0.55);
+      drawTintedArt(gg, lidArt, rx + (fw - dw) * 0.5, ry + (fh - dh) * 0.5, dw, dh, '#ffffff', 0.55);
     }
-    const gr = gg.createLinearGradient(0, 0, W * 0.75, H);
+    const gr = gg.createLinearGradient(rx, ry, rx + fw * 0.75, ry + fh);
     gr.addColorStop(0, 'rgba(255,255,255,0.14)');
     gr.addColorStop(0.32, 'rgba(255,255,255,0.02)');
     gr.addColorStop(0.5, 'rgba(255,255,255,0)');
     gr.addColorStop(0.62, 'rgba(255,255,255,0.05)');
     gr.addColorStop(1, 'rgba(255,255,255,0)');
     gg.fillStyle = gr;
-    gg.fillRect(0, 0, W, H);
+    gg.fillRect(rx, ry, fw, fh);
     gg.strokeStyle = 'rgba(255,255,255,0.3)';
     gg.lineWidth = 3;
-    gg.strokeRect(1.5, 1.5, W - 3, H - 3);
+    gg.strokeRect(rx + 1.5, ry + 1.5, fw - 3, fh - 3);
   };
 
   const composeRim = (rimBurn, rimBrass) => {

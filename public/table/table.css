@@ -606,6 +606,7 @@
 #box-view:not(.is-direct).is-open::before { opacity: 1; }
 #box-view iframe { position: relative; }
 .box-view-fav { position: absolute; right: 10px; top: 10px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 99px; border: 1px solid rgba(241, 230, 211, 0.35); background: rgba(20, 12, 6, 0.78); color: #f1e6d3; cursor: pointer; }
+.box-view-fav { display: none !important; } /* the star you see is drawn on the box itself (dice.html) */
 .box-view-fav svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
 .box-view-fav[aria-pressed="true"] svg { fill: currentColor; }
 #box-view.is-direct { transition: opacity 0.3s ease; transform: none; }
