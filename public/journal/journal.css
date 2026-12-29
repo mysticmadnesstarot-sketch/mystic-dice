@@ -1,0 +1,167 @@
+/* The journal. Modern, light and a little cute first; the old book is only a hint (Matthew, 2026-12-29).
+   Same look in the drawer and full size. The bottom drawer it is written in and the quill are in table/table.css. */
+:is(.journal-book, .journal-write) {
+  --ink: #33294a; --soft: #6b6080; --line: #e9deef; --page: #fffaf0; --tile: #fff; --cover: #8c3550;
+  --good: #d5ebdf; --good-ink: #23614b; --calm: #f7e8c8; --calm-ink: #75551a; --rough: #fadcdb; --rough-ink: #9a2f45; --moon: #e7e0f7; --moon-ink: #54458a;
+  font-family: Figtree, system-ui, sans-serif;
+}
+.journal-book { position: relative; box-sizing: border-box; padding: 6px; border-radius: 20px; background: linear-gradient(160deg, #a3445f, var(--cover) 55%, #742841); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); color: var(--ink); perspective: 2200px; }
+.journal-book button { font-family: inherit; color: inherit; cursor: pointer; }
+.journal-book [hidden] { display: none !important; }
+.journal-book :is(h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+.journal-book ul { list-style: none; }
+.journal-book :focus-visible:not(h2) { outline: 2.5px solid var(--moon-ink); outline-offset: 2px; }
+.journal-leaf { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; border-radius: 15px; background: var(--page); }
+.journal-fold { position: absolute; z-index: 2; top: 6px; bottom: 6px; left: 50%; width: 26px; margin-left: -13px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(90,50,80,.07) 38%, rgba(90,50,80,.2) 50%, rgba(90,50,80,.07) 62%, transparent); }
+.journal-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); }
+.journal-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.journal-icon:disabled { opacity: .25; cursor: default; }
+@media (hover: hover) { .journal-icon:hover:not(:disabled) { background: var(--moon); } }
+.moon-face { display: block; width: 100%; height: 100%; overflow: visible; }
+.moon-face .twinkle { animation: moon-twinkle 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.moon-face .twinkle:nth-of-type(2) { animation-delay: -1.2s; } .moon-face .twinkle:nth-of-type(3) { animation-delay: -2.4s; }
+@keyframes moon-twinkle { 50% { transform: scale(.55); opacity: .5; } }
+.day-head { font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.area-icon { display: grid; place-items: center; flex: none; border-radius: 50%; }
+.area-icon svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.is-high { --tint: var(--good); --tint-ink: var(--good-ink); } .is-mid { --tint: var(--calm); --tint-ink: var(--calm-ink); } .is-low { --tint: var(--rough); --tint-ink: var(--rough-ink); }
+/* A card, wherever one is shown */
+.journal-card { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.journal-card img { display: block; max-width: 100%; max-height: 100%; min-width: 0; border-radius: 5px; object-fit: contain; }
+.journal-card.is-reversed img { transform: rotate(180deg); }
+.journal-card-name { box-sizing: border-box; display: grid; place-items: center; width: 100%; min-height: 72px; padding: 4px; border: 1px solid var(--line, rgba(255,255,255,.3)); border-radius: 6px; font-size: 12px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+
+/* ---------- Lying open in the drawer ---------- */
+.drawer-carousel-page.is-journal { justify-content: flex-start; padding: 0 var(--drawer-gutter, 14px) 9px; overflow: hidden; }
+.journal-lying { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: min(100%, 620px); height: 100%; min-height: 0; margin: 0 auto; container-type: size; }
+.journal-lying > .quill-rest { --wide: inherit; height: clamp(40px, calc(var(--wide) * .096), 54px); margin-bottom: 4px; }
+.journal-lying .quill-pot { width: 40px; left: 2%; bottom: 2px; }
+.journal-lying .quill-home { left: calc(2% + 20px); bottom: 21px; }
+.journal-stand { flex: 1; position: relative; width: 100%; min-height: 0; cursor: pointer; filter: drop-shadow(0 7px 9px rgba(0,0,0,.42)); touch-action: pan-y; }
+.journal-book.is-mini { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: 100%; height: 100%; padding: 5px; border-radius: 18px; }
+.is-mini .journal-leaf { display: flex; flex-direction: column; align-items: center; padding: 6px 12px 12px; text-align: center; }
+.is-mini .is-sky { border-radius: 14px 4px 4px 14px; } .is-mini .is-yours { border-radius: 4px 14px 14px 4px; }
+.is-mini .journal-fold { top: 5px; bottom: 5px; }
+.glance-nav { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; align-self: stretch; flex: none; height: 32px; margin: 0 -8px; }
+.glance-nav .journal-icon { width: 34px; height: 34px; } .glance-nav .journal-icon svg { width: 17px; height: 17px; stroke-width: 2.4; }
+.journal-book .glance-title { flex: none; font-size: 13px; font-weight: 600; line-height: 32px; white-space: nowrap; color: var(--ink); }
+.glance-sky { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; }
+.glance-moon { flex: 0 1 108px; min-height: 40px; aspect-ratio: 1.12; margin: -4px 0 4px; }
+.journal-book .glance-sign { font-size: 12px; line-height: 1.2; color: var(--soft); }
+.is-mini .day-head { margin-top: 5px; font-size: 17px; line-height: 1.18; }
+.glance-pills { flex: none; display: grid; gap: 6px; align-self: stretch; margin-top: 8px; }
+.journal-book .area-pill { display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: 100%; height: 32px; padding: 0 11px 0 4px; border: 0; border-radius: 999px; background: var(--tint); color: var(--tint-ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.area-pill .area-icon { width: 24px; height: 24px; background: rgba(255,255,255,.72); }
+.area-pill span:last-child { margin-left: auto; font-weight: 400; }
+.journal-book .glance-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; align-self: stretch; padding: 0; border: 0; background: none; }
+.glance-card .face { flex: 1 1 0; min-height: 0; display: grid; place-items: center; aspect-ratio: .58; max-width: 100%; margin: 2px 0 7px; transform: rotate(-3deg); }
+.glance-card .face img { display: block; height: 100%; max-width: 100%; border-radius: 7px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(60,30,70,.32)); }
+.glance-card .face.is-reversed img { transform: rotate(180deg); }
+.card-back { box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; border: 3px solid #fff; border-radius: 10px; background: radial-gradient(circle at 50% 42%, #7a68b8, #54458a 70%); box-shadow: 0 3px 8px rgba(60,30,70,.35); }
+.card-back svg { width: 62%; }
+.glance-card b { flex: none; max-width: 100%; overflow: hidden; font-size: 13px; line-height: 17px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.glance-list { flex: none; display: grid; gap: 5px; align-self: stretch; margin-top: 8px; }
+.journal-book .glance-entry { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px; box-sizing: border-box; width: 100%; height: 30px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--moon); font-size: 12.5px; text-align: left; }
+.glance-entry small { font-size: 11px; font-weight: 600; color: var(--moon-ink); }
+.glance-entry span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.glance-entry:last-child { width: calc(100% - 44px); }
+.glance-list.is-empty { min-height: 30px; align-items: center; } .glance-list.is-empty p { padding-right: 46px; font-size: 12.5px; line-height: 1.25; text-align: left; color: var(--soft); }
+.journal-write { position: absolute; z-index: 4; right: 8px; bottom: 8px; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 3px solid #fffaf0; border-radius: 50%; background: var(--cover); color: #fff; box-shadow: 0 3px 10px rgba(50,20,50,.45); cursor: pointer; }
+.journal-write svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.journal-write:active { transform: scale(.94); }
+.journal-write:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (pointer: coarse) { .journal-write:focus-visible { outline: none; } }
+@container (max-height: 335px) { .glance-entry:nth-child(n+2) { display: none; } .glance-list:has(.glance-entry:nth-child(2)) .glance-entry:first-child { width: calc(100% - 44px); } .is-mini .day-head { font-size: 16px; } }
+@container (min-height: 400px) { .is-mini .day-head { font-size: 18px; } .glance-moon { flex-basis: 124px; } }
+@container (min-width: 520px) { .is-mini .journal-leaf { padding: 8px 24px 16px; } .is-mini .day-head { font-size: 21px; } .glance-entry { font-size: 13.5px; } .area-pill { font-size: 13.5px; } .journal-write { right: 14px; bottom: 14px; } }
+
+/* The leaf that turns between two days, with a page on each side */
+.journal-turning { position: absolute; z-index: 3; top: 6px; bottom: 6px; width: calc(50% - 6px); transform-style: preserve-3d; pointer-events: none; }
+.is-mini .journal-turning { top: 5px; bottom: 5px; width: calc(50% - 5px); }
+.journal-turning.is-on { right: 6px; transform-origin: 0 50%; } .journal-turning.is-back { left: 6px; transform-origin: 100% 50%; }
+.is-mini .journal-turning.is-on { right: 5px; } .is-mini .journal-turning.is-back { left: 5px; }
+.journal-turning > .journal-leaf { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 0 18px rgba(60,30,60,.28); }
+.journal-turning > .journal-leaf + .journal-leaf { transform: rotateY(180deg); }
+
+/* ---------- Full size ---------- */
+.sheet-backdrop.journal { z-index: 80; position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 860px) / minmax(0, 1fr); justify-items: center; align-content: center; gap: 6px; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(14,7,3,.62), rgba(14,7,3,.74)), url('/table/textures/drawer-wood-092.jpg') center -110px / 760px 760px; }
+.sheet-backdrop.journal > .quill-rest { height: clamp(42px, calc(var(--wide) * .1), 56px); margin-top: 8px; }
+.sheet-backdrop.journal .quill-pot { width: 45px; left: 2%; bottom: 1px; } .sheet-backdrop.journal .quill-home { left: calc(2% + 22px); bottom: 21px; }
+.sheet-backdrop.journal > .journal-book { width: min(560px, 100%); height: min(100%, 860px); animation: journal-open .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes journal-open { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+.journal > .journal-book > .journal-leaf { display: flex; flex-direction: column; height: 100%; }
+.journal-book[data-at="contents"] > :is(.is-sky, .is-yours), .journal-book[data-at="day"] > .is-contents, .journal-book[data-side="sky"] > .is-yours, .journal-book[data-side="yours"] > .is-sky { display: none !important; }
+.journal-scroll { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding: 54px 18px 66px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.journal-scroll::-webkit-scrollbar { display: none; }
+/* What scrolls fades out under the corner buttons */
+.journal > .journal-book > .journal-leaf::before { content: ''; position: absolute; z-index: 3; top: 0; right: 0; left: 0; height: 70px; pointer-events: none; background: linear-gradient(var(--page) 62%, rgba(255,250,240,0)); }
+.journal-icon.is-list, .journal-icon.is-close { position: absolute; z-index: 5; top: 11px; } .journal-icon.is-list { left: 11px; } .journal-icon.is-close { right: 11px; }
+.journal-ribbon, .journal-dots { display: none; }
+.journal-foot { position: absolute; z-index: 5; right: 6px; bottom: 6px; left: 6px; display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 6px; border-radius: 0 0 15px 15px; background: linear-gradient(rgba(255,250,240,0), var(--page) 45%); pointer-events: none; }
+.journal-foot button { pointer-events: auto; }
+.journal > .journal-book > .journal-leaf.is-turning > .journal-scroll { animation: journal-ink .34s ease both; } .journal > .journal-book > .journal-leaf.is-turning.from-left > .journal-scroll { animation-name: journal-ink-back; }
+@keyframes journal-ink-back { from { opacity: 0; transform: translateX(-26px); } }
+@keyframes journal-ink { from { opacity: 0; transform: translateX(26px); } }
+.day-top { display: grid; justify-items: center; text-align: center; }
+.day-top .journal-orb { width: 112px; height: 112px; margin: 0 0 8px; }
+.journal-date { font-size: 14px; font-weight: 600; line-height: 1.3; outline: none; } .journal-date small { font: inherit; }
+.journal-book .journal-sky { font-size: 14px; line-height: 1.35; color: var(--soft); }
+.day { display: grid; gap: 14px; }
+.day > .day-head { font-size: 27px; line-height: 1.14; text-align: center; } .day > .day-behind { margin: -6px 8px 4px; font-size: 14px; line-height: 1.4; text-align: center; text-wrap: balance; color: var(--soft); }
+.day-areas { display: grid; gap: 8px; }
+.tile, .day-area { box-sizing: border-box; padding: 14px; border-radius: 18px; background: var(--tile); box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line); }
+.day-area { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 12px; }
+.day-area > .area-icon { grid-row: 1 / 3; width: 38px; height: 38px; background: var(--tint); color: var(--tint-ink); }
+.day-area header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin-bottom: 2px; }
+.journal-book h3 { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.day-word { padding: 3px 10px; border-radius: 999px; background: var(--tint); color: var(--tint-ink); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.day-area p { font-size: 15.5px; line-height: 1.38; } .day-area .day-because { margin-top: 3px; font-size: 13px; color: var(--soft); }
+.day-area.is-asked { animation: day-asked 1.7s ease-out; } @keyframes day-asked { 0%, 45% { background: var(--tint); } }
+.day-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.day-lists > div { padding: 14px; border-radius: 18px; } .day-do { background: var(--good); color: var(--good-ink); } .day-dont { background: var(--rough); color: var(--rough-ink); }
+.day-lists li { margin-top: 6px; font-size: 14.5px; line-height: 1.25; }
+.day-yours { display: grid; justify-items: center; gap: 12px; background: var(--moon); box-shadow: none; text-align: center; } .day-yours p { font-size: 15px; line-height: 1.4; }
+.journal-book .chart-add { width: auto; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--cover); color: #fff; font-size: 15px; font-weight: 600; }
+.day-rows h3 { margin-bottom: 4px; } .day-rows:empty { display: none; }
+.journal-book .day-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: center; box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; font-size: 14px; line-height: 1.3; text-align: left; }
+.day-row > span:first-child { color: var(--soft); } .day-row b { display: block; font-size: 14.5px; font-weight: 600; } .day-row small { display: block; font-size: 13px; color: var(--soft); }
+/* Your page */
+.journal-title { font-size: 22px; font-weight: 600; line-height: 1.2; text-align: center; outline: none; }
+.day-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; }
+.journal-book .day-card { width: 100%; border: 0; } .day-card .face { display: block; aspect-ratio: .58; transform: rotate(-3deg); } .day-card .face img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; filter: drop-shadow(0 3px 5px rgba(60,30,70,.3)); } .day-card .face.is-reversed img { transform: rotate(180deg); }
+.day-card small { display: block; font-size: 13px; color: var(--soft); } .day-card b { display: block; margin: 2px 0 5px; font-size: 18px; font-weight: 600; line-height: 1.2; } .day-card p { font-size: 14.5px; line-height: 1.38; }
+.journal-item { display: grid; gap: 12px; scroll-margin-top: 60px; }
+.journal-head { display: flex; align-items: center; gap: 2px; margin: -8px -8px -8px 0; } .journal-head .journal-meta { flex: 1; min-width: 0; order: -1; } .journal-head .is-bin { order: 2; }
+.journal-meta { font-size: 13px; line-height: 1.3; color: var(--soft); } .journal-meta > span:first-child { font-weight: 600; color: var(--ink); } .journal-meta > span + span:not(:empty)::before { content: ' · '; }
+.journal-question { font-size: 17px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.journal-cards { display: flex; flex-wrap: wrap; gap: 12px; } .journal-cards li { width: 82px; } .journal-cards.is-many li { width: 62px; }
+.journal-card-label { display: grid; margin-top: 6px; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; } .journal-card-label small { font-size: 12px; color: var(--soft); }
+.journal-note-text { font-size: 16.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.journal-book .journal-invite { justify-self: start; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--moon); color: var(--moon-ink); font-size: 14.5px; font-weight: 600; }
+.journal-book .journal-lines { box-sizing: border-box; width: 100%; min-height: 76px; padding: 14px 16px; border: 2px dashed #cdbfe6; border-radius: 18px; background: none; color: var(--moon-ink); font-size: 16px; text-align: left; vertical-align: top; } .journal-lines span { display: block; }
+.journal-book .journal-empty, .journal-quiet { font-size: 15px; line-height: 1.45; text-align: center; text-wrap: balance; color: var(--soft); }
+.journal-reading { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; } .journal-reading summary { min-height: 40px; box-sizing: border-box; padding: 9px 0; font-weight: 600; color: var(--moon-ink); cursor: pointer; } .journal-reading h4 { margin: 12px 0 2px; font-size: 14.5px; font-weight: 600; } .journal-reading p { margin: 0 0 6px; white-space: pre-line; }
+.day-lately p { margin-top: 10px; } .day-lately b { display: block; font-size: 15px; font-weight: 600; } .day-lately small { font-size: 13.5px; line-height: 1.4; color: var(--soft); }
+.journal-signin { display: grid; justify-items: center; gap: 12px; background: var(--moon); box-shadow: none; text-align: center; } .journal-signin p { font-size: 15px; line-height: 1.4; }
+.journal-sure { padding: 14px; border-radius: 14px; background: var(--rough); } .journal-sure > p:first-child { margin: 0 0 12px; font-size: 15px; text-align: center; } .journal-book .journal-sure .chart-add { flex: 1; padding: 0 10px; background: #fff; color: var(--rough-ink); }
+.journal-leaf > .journal-n { display: none; }
+/* Every day kept */
+.journal-crest { justify-self: center; width: 84px; height: 84px; }
+.journal-search { box-sizing: border-box; width: 100%; height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--moon); color: var(--ink); font: 400 16px Figtree, system-ui, sans-serif; color-scheme: light; } .journal-search::placeholder { color: var(--soft); }
+.journal-months { display: grid; gap: 18px; } .journal-months h3 { margin-bottom: 6px; font-size: 14px; color: var(--soft); }
+.journal-line { display: grid; grid-template-columns: 26px 34px minmax(0, 1fr); align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 7px 12px; border: 0; border-radius: 16px; background: none; text-align: left; } .journal-line[aria-current] { background: var(--moon); }
+@media (hover: hover) { .journal-line:hover { background: var(--moon); } }
+.journal-moon { width: 24px; height: 24px; } .journal-moon svg { display: block; width: 100%; height: 100%; }
+.journal-day { font-size: 12px; line-height: 1.15; text-align: center; color: var(--soft); } .journal-day b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.journal-what > span, .journal-what > small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .journal-what > span { font-size: 15px; line-height: 1.3; } .journal-what > small { font-size: 13px; color: var(--soft); }
+.journal-leader, .journal-line > .journal-n { display: none; }
+.journal-repeat { font-size: 14.5px; text-align: center; color: var(--soft); }
+.journal-copy { display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); } .journal-book :is(.journal-about, .journal-status) { font-size: 13px; line-height: 1.4; color: var(--soft); }
+@media (min-width: 900px) {
+  .sheet-backdrop.journal > .journal-book { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: min(1040px, 100%); height: min(100%, 720px); }
+  .journal-book[data-at] > .is-yours, .journal-book[data-at="day"] > .is-sky { display: flex !important; }
+  .journal > .journal-book > :is(.is-contents, .is-sky) { border-radius: 15px 4px 4px 15px; } .journal > .journal-book > .is-yours { border-radius: 4px 15px 15px 4px; }
+  .journal-scroll { padding: 58px 34px 70px; }
+}
+@media (max-width: 899.98px) { .journal > .journal-book > .journal-fold { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet-backdrop.journal > .journal-book, .journal-leaf.is-turning > *, .moon-face .twinkle, .day-area.is-asked { animation: none !important; } }

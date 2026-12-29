@@ -1,10 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=84';
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=14';
-import { askCrow, cardsFor } from './talk.js?v=12';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=12';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=15';
+import { askCrow, cardsFor } from './talk.js?v=13';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=13';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -30,18 +29,25 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-#wick .wick-say{position:relative;background:none;box-shadow:none;padding:0;display:block;filter:drop-shadow(0 9px 14px rgba(0,0,0,.45))}
-#wick .wick-paper{position:relative;display:flex;align-items:flex-start;gap:4px;padding:14px 6px 14px 16px;color:#1f2d5c;opacity:var(--ink,1)}
-#wick .wick-say p{color:#1f2d5c;font-weight:600;letter-spacing:.01em}
+/* One pane of the same glass as the buttons (Matthew, 12-29: "a more modern glass, like our buttons, minimal ui") */
+#wick .wick-say{display:block;padding:0;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(255,255,255,.08)),rgba(17,15,23,.74);-webkit-backdrop-filter:blur(22px) saturate(125%);backdrop-filter:blur(22px) saturate(125%);box-shadow:var(--glass-rim);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
+#wick .wick-say.is-out{animation:wickOut .16s ease-in both}
+@keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){#wick .wick-say,#wick .wick-say.is-out{animation-duration:.01s}}
+#wick .wick-paper{position:relative;padding:16px 18px}
+#wick .wick-words>p{padding-right:34px}
+#wick .wick-say p{font-weight:600;letter-spacing:.005em;text-wrap:pretty}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{color:#1f2d5c}
-#wick .wick-ask{flex-direction:column;align-items:flex-start;gap:2px}
-#wick .wick-ask button{color:#1f2d5c;background:none;border-radius:4px;padding:0 10px 0 2px;font-size:14px}
-#wick .wick-ask button::before{content:"▸ ";color:#c96a9a}
-#wick .wick-ask button:hover,#wick .wick-ask button:focus-visible{background:rgba(31,45,92,.1)}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:7px;right:7px;width:40px;height:40px;margin:0;border-radius:50%;font-size:22px;line-height:1;opacity:.65}
+#wick .wick-ask{gap:8px;margin-top:12px}
+#wick .wick-ask button{padding:0 16px;border-radius:999px;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);font-size:14px;transition:background .15s ease}
+#wick .wick-ask button:active{background:rgba(255,255,255,.24)}
+@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:rgba(255,255,255,.2);opacity:1}}
+#wick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
-#wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}
+#wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0}
 /* His words always sit low and clear of the cards, with the buttons still in reach under him. */
 #wick.is-sitting .wick-say{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)!important;right:16px!important;left:16px!important;margin:0 auto!important;max-width:360px}
 #wick.is-sitting .wick-say p{font-size:16px;line-height:1.42}
@@ -54,15 +60,19 @@ const CSS = `
 @media (min-width:900px){#wick.is-3d.is-sitting.is-tour .wick-say{right:180px!important}}
 .stage:has(#wick.is-tour) .fab-cluster{visibility:hidden}
 #wick.is-sitting .wick-words{flex:1;min-width:0}
-#wick.is-sitting .wick-ask{flex-direction:row;gap:0 14px;margin:6px 0 -6px}
+#wick.is-sitting .wick-ask{flex-direction:row}
 #wick.is-sitting .wick-ask:empty{display:none}
-#wick.is-sitting.is-menu .wick-ask{flex-direction:column;align-items:stretch;gap:0;margin-top:4px}
-#wick.is-sitting.is-menu .wick-ask button{min-height:42px;text-align:left}
+/* A list of things to do: quiet rows with a hairline between, nothing else */
+#wick.is-sitting .wick-ask:has(button:nth-child(3)){flex-direction:column;align-items:stretch;gap:0;margin:8px 0 -6px}
 #wick.is-sitting .wick-ask button{min-height:44px;font-size:15px}
+#wick.is-sitting .wick-ask:has(button:nth-child(3)) button{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 2px;border-radius:0;background:none;box-shadow:none;font-weight:500;text-align:left}
+#wick.is-sitting .wick-ask:has(button:nth-child(3)) button+button{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+#wick.is-sitting .wick-ask:has(button:nth-child(3)) button::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 12px;border:solid rgba(255,255,255,.5);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+#wick.is-sitting .wick-ask:has(button:nth-child(3)) button:active{opacity:.6}
 #wick.is-sitting.can-tap .wick-say{cursor:pointer}
 #wick .wick-on{display:none}
-#wick.can-tap .wick-on{display:inline-flex;align-items:center;min-height:36px;margin:2px 0 -8px;padding:0 12px 0 0;background:none;color:#1f2d5c;font-size:14px;font-weight:600}
-#wick .wick-on::after{content:"";width:7px;height:7px;margin-left:7px;border:solid #c96a9a;border-width:2px 2px 0 0;transform:rotate(45deg);animation:wickOn 1.6s ease-in-out infinite}
+#wick.can-tap .wick-on{display:inline-flex;align-items:center;min-height:36px;margin:4px 0 -8px;padding:0 12px 0 0;background:none;font-size:14px;font-weight:600;opacity:.85}
+#wick .wick-on::after{content:"";width:7px;height:7px;margin-left:7px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg);animation:wickOn 1.6s ease-in-out infinite}
 #wick .wick-on span:empty+*{margin-left:0}
 @keyframes wickOn{50%{transform:translateX(3px) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}
@@ -70,10 +80,10 @@ const CSS = `
 .crow-talks .toast-hint{bottom:auto;top:66px;max-width:calc(100vw - 120px)}
 #wick .wick-form{display:none}
 #wick.can-write .wick-form{display:block;margin:10px 0 -4px}
-#wick .wick-form textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid #8a7550;border-radius:10px;background:#fbf2dd;color:#1f2d5c;font:500 16px/1.35 Figtree,system-ui,sans-serif;resize:none;pointer-events:auto}
+#wick .wick-form textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:400 16px/1.35 Figtree,system-ui,sans-serif;resize:none;pointer-events:auto}
 #wick .wick-form div{display:flex;align-items:center;gap:4px 14px;margin-top:4px}
-#wick .wick-form button{min-height:44px;background:none;color:#1f2d5c;font-size:15px;font-weight:600}
-#wick .wick-form .wick-tell{padding:0 18px;border-radius:999px;background:#1f2d5c;color:#f7ecd6}
+#wick .wick-form button{min-height:44px;background:none;font-size:15px;font-weight:600}
+#wick .wick-form .wick-tell{padding:0 18px;border-radius:999px;background:#fff;color:#17151c}
 #wick .wick-form .wick-tell:disabled{display:none}
 #wick .wick-form .wick-pass{padding:0 6px 0 0}
 #wick button:focus-visible,#wick textarea:focus-visible{outline:2px solid #2f7f74;outline-offset:2px}
@@ -103,7 +113,10 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
   const form = $('.wick-form'), box = form.querySelector('textarea'), tellBtn = $('.wick-tell'), passBtn = $('.wick-pass');
-  const sheet = initParchment(say);
+  const sheet = {
+    open() { say.classList.remove('is-out'); },
+    close(done) { say.classList.add('is-out'); setTimeout(done, 160); },
+  };
   const mem = remember((() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })(), Date.now());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
   save();
