@@ -64,6 +64,6 @@ def two(name,field,k=.62,rot=0,sprig=0,dx=0,dy=0,halo=True):
     wa=F(whole.getchannel('A'))/255; wa=np.maximum(wa,wa[::-1,::-1])[...,None]; im=I(F(tails)*wa+F(bg)*(1-wa)) # they only shade each other, never the card
     im=both(body,left); im=frame(im,edge,ln)
     a=F(im.resize((W,H),Image.LANCZOS)); n=np.random.default_rng(3).normal(0,1,(H//2,W//2)).astype(np.float32); n=cv2.resize(n,(W,H)); n=(n+n[::-1,::-1])/1.5; I(a+n[...,None]*2.2).save(f'/tmp/bk/r/{name}.png'); b_=F(im.resize((750,1110),Image.LANCZOS)); I(b_+cv2.resize(n,(750,1110))[...,None]*2).save(f'/tmp/bk/r/{name}-big.png'); print(name); return im
-RED=((190,76,58),(112,30,34),(54,14,20),(240,206,132)); NIGHT=((44,104,106),(11,36,46),(8,22,30),(232,196,116)); AQUA=((230,240,224),(132,190,186),(16,58,60),(236,204,124))
+RED=((146,42,40),(82,16,24),(40,8,16),(240,206,132)); NIGHT=((44,104,106),(11,36,46),(8,22,30),(232,196,116)); AQUA=((230,240,224),(132,190,186),(16,58,60),(236,204,124))
 if __name__=='__main__':
     two('z-1',RED,halo=False); two('z-3',RED); two('z-4',NIGHT); two('z-5',AQUA)
