@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=64';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=92';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=137';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=138';
 import { DeckGestureController } from './input/gesture-controller.js?v=99';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=466';
+import { TableDrawerController } from '../table/drawer.js?v=467';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=358';
+import { TABLE_TOOLS } from '../table/tools.js?v=359';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=137';
-import { initShareSpread } from './share-spread.js?v=127';
+import { TableMats } from './render/table-mats.js?v=138';
+import { initShareSpread } from './share-spread.js?v=128';
 import { initJournal } from '../journal/journal.js?v=3';
-import { createCrowProp } from './render/crow-prop.js?v=89';
-import { initWick } from '../table/wick.js?v=89';
+import { createCrowProp } from './render/crow-prop.js?v=90';
+import { initWick } from '../table/wick.js?v=90';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=358';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=359';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2392,7 +2392,8 @@ async function initTarotCards() {
     const rightEdge = renderer.screenToTable(edge.right - 8, edge.top + edge.height * 0.25, 0)?.x ?? cw * 1.7;
     const w = Math.min(cw * 1.12, Math.max(cw * (cw > 1.8 ? 0.45 : 0.9), rightEdge - cw * 0.55)); // wide decks sit closer in
     const top = (sim.bounds?.maxY ?? 2.6) - getToolWorldSize(getToolById(id)).h * 0.75; // visible edge, below the header
-    const spots = [-1, 1, 0].map((i) => clampToCloth(id, i * crowFrom() * w, top)); // away from the crow first
+    // clear of the crow first; with the candle on the right, the middle is the open spot
+    const spots = (crowFrom() > 0 ? [-1, 1, 0] : [0, -1, 1]).map((i) => clampToCloth(id, i * w, top));
     const used = occupied().filter((o) => o.id !== id);
     return spots.find((s) => !used.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < w * 0.8)) || spots[0];
   }
