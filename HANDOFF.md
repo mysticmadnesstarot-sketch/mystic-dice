@@ -3,7 +3,8 @@
 Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone QA before any live push.
 
 ## 2026-12-29 (Claude): dice box cleanup on test
-- The box stays on the mat until the open view is ready, then its lid lifts off. Open view: large box on the mat, charcoal drawer under it. Wide screens set the box down beside the deck, clear of the candle.
+- Opening flies the box up from its spot on the mat (nothing else disappears), then the clear lid slides off to the right; closing reverses it. The closed and open box share one record of the dice (localStorage mm_box_<set>).
+- (Earlier version:) The box stays on the mat until the open view is ready, then its lid lifts off. Open view: large box on the mat, charcoal drawer under it. Wide screens set the box down beside the deck, clear of the candle.
 - Casting is still dice.html in an iframe over the table (physics not ported into the table renderer).
 - Checked in software-rendered Chromium (390x750, 1190x640), all three boxes. NOT checked on a real phone, Safari, or landscape; the reading text itself needs the API.
 

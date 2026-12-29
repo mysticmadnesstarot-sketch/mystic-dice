@@ -1,13 +1,13 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=130';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=132';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=102';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=76';
+import { CARD_ZONES } from '../engine/deck-model.js?v=104';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=77';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -606,6 +606,22 @@ export class WebGLDeckRenderer {
     if (candle && !this.candleProp) this.candleProp = createCandleProp(this);
   }
 
+  /** Where a standing box's top is on screen: centre, size and turn, in client pixels. */
+  propScreenRect(id) {
+    const p = (this.props || []).find((q) => q.id === id), vp = this.viewProj;
+    if (!p || !vp) return null;
+    const r = this.canvas.getBoundingClientRect(), z = p.d + (p.lift || 0), c = Math.cos(p.rot || 0), s = Math.sin(p.rot || 0);
+    const [tl, tr, br, bl] = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => {
+      const lx = (i * p.w) / 2, ly = (j * p.h) / 2, x = p.x + lx * c - ly * s, y = p.y + lx * s + ly * c;
+      const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+      return { x: r.left + (((vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) / w + 1) / 2) * r.width,
+        y: r.top + ((1 - (vp[1] * x + vp[5] * y + vp[9] * z + vp[13]) / w) / 2) * r.height };
+    });
+    const len = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+    return { cx: (tl.x + tr.x + br.x + bl.x) / 4, cy: (tl.y + tr.y + br.y + bl.y) / 4,
+      w: (len(tl, tr) + len(bl, br)) / 2, h: (len(tl, bl) + len(tr, br)) / 2, rot: -(p.rot || 0) };
+  }
+
   setProps(props) {
     this.props = Array.isArray(props) ? props : [];
   }
@@ -649,6 +665,7 @@ export class WebGLDeckRenderer {
     let stackIdx = 0;
     for (const p of props) {
       stackIdx += 1;
+      if (p.id === this.hiddenProp) continue;
       const tex = this._propTextures(p);
       const lift = p.lift || 0;
       // Later-placed tools sit a hair higher so overlapping lids never z-fight
@@ -679,7 +696,7 @@ export class WebGLDeckRenderer {
     stackIdx = 0;
     for (const p of props) {
       stackIdx += 1;
-      if (p.kind !== 'dice-box') continue;
+      if (p.kind !== 'dice-box' || p.id === this.hiddenProp) continue;
       const tex = this._propTextures(p);
       if (!tex.open) continue;
       const lift = p.lift || 0;
@@ -2028,7 +2045,7 @@ export class WebGLDeckRenderer {
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.clearedFrame = !!this.clearTable;
-    if (this.clearTable) { this.mats?.draw(null); return; } // a box in focus: just the mat under it
+    if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });

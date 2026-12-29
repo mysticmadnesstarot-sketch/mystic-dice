@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=41';
-import { askCrow, cardsFor } from './talk.js?v=39';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=39';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=43';
+import { askCrow, cardsFor } from './talk.js?v=41';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=41';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;

@@ -479,10 +479,15 @@ export function getDiceBoxCanvases(boxId) {
   openCanvas.height = H;
   const og = openCanvas.getContext('2d');
   entry.openCanvas = openCanvas;
-  const diceLayout = layoutDrawerDice(boxId, W, H);
+  let diceLayout = layoutDrawerDice(boxId, W, H);
+  let lastArgs = null;
+  const clean = document.createElement('canvas');
   let diceSheet = null; // real face art from this set's dice, one row per die
 
   const compose = (lidArt, pad, rimBurn, rimBrass) => {
+    lastArgs = [lidArt, pad, rimBurn, rimBrass];
+    clean.width = floorC.width; clean.height = floorC.height;
+    clean.getContext('2d').drawImage(floorC, 0, 0);
     // Drawer picture: same box, with a loose handful of dice resting under the glass
     G = dg;
     composeLid(lidArt, pad, rimBurn, rimBrass, true);
@@ -510,6 +515,12 @@ export function getDiceBoxCanvases(boxId) {
 
   drawFloorArt(null, null, null);
   compose(null, 0);
+  entry.refresh = () => {
+    diceLayout = layoutDrawerDice(boxId, W, H);
+    fg.save(); fg.globalAlpha = 1; fg.drawImage(clean, 0, 0); fg.restore();
+    compose(...lastArgs);
+    notify();
+  };
 
   entry.ready = (async () => {
     try {
@@ -567,38 +578,38 @@ const DICE_FACES = {
   tarot: [[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3],[0,1,2,3],[0,1,2,3]],
   zodiac: [[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]],
 };
-// Open floor areas per lid (fractions of the lid), chosen to stay clear of the key artwork.
-const DICE_ZONES = {
-  arcane: [[0.15, 0.335, 0.27, 0.37], [0.69, 0.36, 0.72, 0.62], [0.3, 0.72, 0.35, 0.78], [0.63, 0.72, 0.69, 0.78]],
-  tarot: [[0.62, 0.56, 0.87, 0.78], [0.36, 0.5, 0.46, 0.64]],
-  zodiac: [[0.13, 0.3, 0.28, 0.75], [0.68, 0.17, 0.87, 0.42], [0.6, 0.72, 0.74, 0.78]],
-};
-// The floor inside the walls (rim is 0.45 of 7.3 x 5.6): dice never sit on the ledge
-const FLOOR = { x0: 0.45 / 7.3, x1: 1 - 0.45 / 7.3, y0: 0.45 / 5.6, y1: 1 - 0.45 / 5.6 };
+// The dice in a box, kept under mm_box_<set> and shared with the casting page (dice.html), so the closed box
+// shows exactly what is inside. One entry per die, in the set's order: [x / floor width, z / floor depth,
+// turn on screen (radians), face up, height in die sizes].
+function boxDice(boxId) {
+  const faces = DICE_FACES[boxId] || DICE_FACES.arcane, key = 'mm_box_' + boxId;
+  try {
+    const kept = JSON.parse(localStorage.getItem(key) || 'null');
+    if (Array.isArray(kept) && kept.length === faces.length) return kept;
+  } catch (_) {}
+  const placed = [];
+  for (let tries = 0; placed.length < faces.length && tries < 4000; tries++) {
+    const x = (Math.random() - 0.5) * 0.82, z = (Math.random() - 0.5) * 0.78;
+    if (placed.some((d) => Math.hypot((d[0] - x) * 6.4, (d[1] - z) * 4.7) < 0.88)) continue;
+    const f = faces[placed.length];
+    placed.push([x, z, (Math.random() - 0.5) * 1.4, f[Math.floor(Math.random() * f.length)], 0.5]);
+  }
+  try { localStorage.setItem(key, JSON.stringify(placed)); } catch (_) {}
+  return placed;
+}
 
 function layoutDrawerDice(boxId, W, H) {
-  const zones = DICE_ZONES[boxId] || DICE_ZONES.arcane;
-  const faces = DICE_FACES[boxId] || DICE_FACES.arcane;
-  const size = W * 0.092;
-  const reach = size * 0.72; // half-diagonal of a turned die
-  const count = 5 + Math.floor(Math.random() * 3);
-  const dieRows = faces.map((_, i) => i).sort(() => Math.random() - 0.5);
-  const placed = [];
-  let tries = 0;
-  while (placed.length < count && tries < 600) {
-    tries++;
-    const z = zones[Math.floor(Math.random() * zones.length)];
-    const x = (z[0] + Math.random() * (z[2] - z[0])) * W;
-    const y = (z[1] + Math.random() * (z[3] - z[1])) * H;
-    const pad = 3;
-    if (x - reach < FLOOR.x0 * W + pad || x + reach > FLOOR.x1 * W - pad) continue;
-    if (y - reach < FLOOR.y0 * H + pad || y + reach > FLOOR.y1 * H - pad) continue;
-    if (placed.some((d) => Math.hypot(d.x - x, d.y - y) < size * 1.2)) continue;
-    const row = dieRows[placed.length % dieRows.length];
-    const col = faces[row][Math.floor(Math.random() * faces[row].length)];
-    placed.push({ x, y, size, rot: (Math.random() - 0.5) * 1.4, row, col });
-  }
-  return placed;
+  return boxDice(boxId).map(([nx, nz, rot, col], row) => ({
+    x: ((nx * 6.4 + 3.65) / 7.3) * W,
+    y: ((nz * 4.7 + 2.8) / 5.6) * H,
+    size: (W * 0.68) / 7.3,
+    rot, row, col,
+  }));
+}
+
+/** Redraw a box after its dice have moved. */
+export function refreshDiceBox(boxId) {
+  boxCanvasCache[boxId]?.refresh?.();
 }
 
 function drawDrawerDice(ctx, dice, sheet) {

@@ -1,35 +1,36 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=293';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=295';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=102';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=130';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=104';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=132';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=178';
-import { DeckGestureController } from './input/gesture-controller.js?v=137';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=180';
+import { DeckGestureController } from './input/gesture-controller.js?v=139';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=507';
+import { TableDrawerController } from '../table/drawer.js?v=509';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=399';
+import { TABLE_TOOLS } from '../table/tools.js?v=401';
+import { refreshDiceBox } from '../table/wood.js?v=77';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=178';
-import { initShareSpread } from './share-spread.js?v=168';
-import { initJournal } from '../journal/journal.js?v=41';
+import { TableMats } from './render/table-mats.js?v=180';
+import { initShareSpread } from './share-spread.js?v=170';
+import { initJournal } from '../journal/journal.js?v=43';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=40';
-import { createCrowProp } from './render/crow-prop.js?v=130';
-import { LIMITS } from '../table/sitting.js?v=41';
-import { initWick } from '../table/wick.js?v=130';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=42';
+import { createCrowProp } from './render/crow-prop.js?v=132';
+import { LIMITS } from '../table/sitting.js?v=43';
+import { initWick } from '../table/wick.js?v=132';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=399';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=401';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2192,7 +2193,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=59').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=61').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2514,7 +2515,7 @@ async function initTarotCards() {
     }
     afterSync = () => {
       updateOpenDrawerCta();
-      if (renderer.clearTable && boxViewId && !tableTools.some((t) => t.id === boxViewId)) closeBox();
+      if (renderer.hiddenProp && boxViewId && !tableTools.some((t) => t.id === boxViewId)) closeBox();
       if (!BOX_DIRECT) return;
       const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
       const isOpen = boxView && boxView.classList.contains('is-open');
@@ -2557,20 +2558,20 @@ async function initTarotCards() {
       }
     }
     openDice = openBox;
-    let opening = null;
+    let opening = null, closing = false;
+    // where the box stands, measured from inside the casting frame
+    const boxSpot = (id) => {
+      const at = renderer.propScreenRect(id);
+      if (!at) return null;
+      const f = boxFrame.getBoundingClientRect();
+      return { ...at, cx: at.cx - f.left, cy: at.cy - f.top };
+    };
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);
-      if (opening) return;
+      if (opening || closing) return;
       ensureBoxView();
       paintBoxFav(t.id);
       document.body.classList.add('box-open'); // the card controls step away while the box is in focus
-      const cam = renderer.camera;
-      camBefore = { z: cam.targetZoom, x: cam.targetPanX, y: cam.targetPanY };
-      cam.targetZoom = 2.1;
-      cam.targetPanX = t.x;
-      cam.targetPanY = t.y - renderer.baseTargetY;
-      t.lift = 0.18;
-      syncProps();
       audio.playDrawer(true);
       const src = '/dice?set=' + encodeURIComponent(t.id) + '&embed=1';
       const again = boxViewId === t.id;
@@ -2580,40 +2581,40 @@ async function initTarotCards() {
         boxFrame.src = src;
       }
       if (window.mmTrack) window.mmTrack('openbox', t.id);
-      // The box on the table stays put until the open one is ready to take its place
+      // The box on the mat stays put until the casting page can take it over, lid and dice as they are
       const token = (opening = {});
       const t0 = performance.now();
       const wait = () => {
         if (opening !== token) return;
         const d = boxFrame.contentDocument;
-        const ready = d && d !== oldDoc && d.documentElement?.classList.contains('boxReady');
-        const spent = performance.now() - t0;
-        if (spent < 420 || (!ready && spent < 12000)) return void requestAnimationFrame(wait);
+        const ready = d && d !== oldDoc && d.documentElement?.classList.contains('lidReady');
+        if (!ready && performance.now() - t0 < 12000) return void requestAnimationFrame(wait);
+        opening = null;
+        boxFrame.contentWindow?.mmOpenBox?.(boxSpot(t.id));
         boxView.classList.add('is-open');
-        if (again) boxFrame.contentWindow?.mmOpenBox?.();
-        setTimeout(() => {
-          if (opening !== token) return;
-          opening = null;
-          renderer.clearTable = true;
-          t.lift = 0;
-          syncProps();
-        }, 450);
+        renderer.hiddenProp = t.id;
       };
       requestAnimationFrame(wait);
     }
     function closeBox() {
-      if (!boxView) return;
+      if (!boxView || closing) return;
       opening = null;
-      boxView.classList.remove('is-open');
-      document.body.classList.remove('box-open');
-      renderer.clearTable = false;
+      const id = boxViewId, frame = boxFrame.contentWindow;
+      const done = () => {
+        if (!closing) return;
+        closing = false;
+        renderer.hiddenProp = null;
+        boxView.classList.remove('is-open');
+        document.body.classList.remove('box-open');
+      };
+      closing = true;
       audio.playWoodSet(true);
-      const cam = renderer.camera;
-      if (camBefore) {
-        cam.targetZoom = camBefore.z;
-        cam.targetPanX = camBefore.x;
-        cam.targetPanY = camBefore.y;
-      }
+      frame?.mmSaveBox?.();
+      if (id) refreshDiceBox(id); // the box on the mat shows the dice where they were left
+      const back = renderer.hiddenProp && frame?.mmCloseBox?.(boxSpot(id));
+      if (!back) return done();
+      back.then(done);
+      setTimeout(done, 2000);
     }
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && boxView && boxView.classList.contains('is-open')) closeBox();
