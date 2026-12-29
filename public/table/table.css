@@ -1139,8 +1139,6 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
   .drawer-shelf { position: relative; }
   /* Each slide fills the viewport, but its tools form a compact centered group. */
   .drawer-carousel-page .drawer-today { width: 100%; max-width: var(--drawer-column, none); margin-inline: auto; }
-  /* The featured tray hugs its deck and sample cards. */
-  .drawer-carousel-page .drawer-featured-slot { align-self: center; padding-inline: 28px; }
   .drawer-shelf .drawer-carousel-page .drawer-row { width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; padding-inline: 0; }
   .drawer-carousel-page .drawer-row {
     display: flex;
@@ -1359,12 +1357,14 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .cubby-tool.is-ghost.is-prop { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .cubby-tool.is-ghost.is-prop img { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
 .drawer-carousel-page .drawer-item.cubby .cubby-well:has(.is-prop) { background: none; }
+/* Taken out, everything leaves its place behind it */
+.drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { border-radius: 12px; background: rgba(14,6,2,.42); box-shadow: inset 0 3px 8px rgba(0,0,0,.6), 0 1px 0 rgba(255,222,169,.12); }
 .drawer-carousel-page .drawer-row .drawer-item.cubby:has(.is-prop) { flex-basis: max(50px, calc(var(--cubby-mm) * var(--px-mm) * 1px + 8px)); }
 
 /* 12-24: each section scrolls right down to the drawer's lip, with no strip cut off above it. */
 .tool-drawer .drawer-shelf { padding-bottom: 0; margin-bottom: 0; }
 /* Brass astrology instruments share the Astrology shelf, bottom-aligned with the Orrery tallest. */
-.drawer-carousel-page .drawer-row:has([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) { justify-content: center; align-items: flex-end; gap: 16px; height: auto !important; padding-top: 8px; }
+.drawer-carousel-page .drawer-row:has([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) { justify-content: flex-start; align-items: flex-end; gap: 16px; height: auto !important; padding-top: 8px; }
 
 /* Each brass instrument sits in a recess cut to its own outline, attached to .cubby-well so it stays visible when .is-out hides .cubby-tool. */
 .drawer-item.cubby[data-deck-id="orrery"] .cubby-well,
@@ -1386,13 +1386,15 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .is-cards .drawer-page-body > * { flex-shrink: 0; }
 .is-cards .drawer-row { align-items: flex-end; padding-bottom: 12px; }
 .is-cards .drawer-page-body .drawer-page-label { padding: 6px 0 8px 4px; font-size: 13px; letter-spacing: .02em; color: #fff; }
-.drawer-search { box-sizing: border-box; width: min(300px, 100% - 24px); height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.35); color: #fff; font: inherit; font-size: 16px; }
+.drawer-search { box-sizing: border-box; width: calc(100% - 2 * var(--drawer-gutter, 14px)); max-width: var(--drawer-column, 420px); height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.35); color: #fff; font: inherit; font-size: 16px; }
 .drawer-search::placeholder { color: rgba(255,255,255,.6); font-size: 13px; }
-.drawer-chips { box-sizing: border-box; display: flex; gap: 6px; max-width: 100%; padding: 0 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
+.drawer-chips { box-sizing: border-box; display: flex; gap: 6px; max-width: 100%; padding: 0 var(--drawer-gutter, 14px); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
 .drawer-chips::-webkit-scrollbar { display: none; }
+/* Wide screens: the day's pull, search, names and rows all share one column, edge to edge */
+@media (hover: hover) and (pointer: fine) { .drawer-chips { width: 100%; max-width: var(--drawer-column, 100%); padding: 0; } .drawer-page-body > .drawer-today { padding-inline: 0; } }
 .drawer-chip { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; flex: none; font: 600 12px/1 inherit; font-family: inherit; padding: 9px 12px; cursor: pointer; }
 .drawer-chip[aria-current="true"] { background: #fff; color: #1d120b; }
-.drawer-item-year { font-size: 9.5px; line-height: 1.1; color: rgba(255,255,255,.65); text-align: center; }
+.drawer-item-year { min-height: 12px; font: 400 10.5px/12px Figtree, system-ui, sans-serif; color: rgba(255,255,255,.78); text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
 .drawer-item:has(.drawer-item-year) .drawer-item-title { height: auto; }
 
 /* A card's meaning links to its deck's info card, with an arrow back. */
@@ -1466,7 +1468,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 @font-face { font-family: "Fell"; src: url("/journal/fell.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Fell"; font-style: italic; src: url("/journal/fell-italic.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Fell SC"; src: url("/journal/fell-sc.woff2") format("woff2"); font-display: swap; }
-.sheet-backdrop.journal { z-index: 80; position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 860px) / minmax(0, 1fr); justify-items: center; align-content: center; gap: 4px; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(14,7,3,.62), rgba(14,7,3,.74)), url('/table/textures/drawer-wood-092.jpg') center / 760px 760px; }
+.sheet-backdrop.journal { z-index: 80; position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 860px) / minmax(0, 1fr); justify-items: center; align-content: center; gap: 4px; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(14,7,3,.62), rgba(14,7,3,.74)), url('/table/textures/drawer-wood-092.jpg') center -110px / 760px 760px; } /* set so no knot is cut off beside the ink */
 .journal-book { --ink: #2b2340; --sepia: #6b4423; --soft: #5b4636; position: relative; box-sizing: border-box; width: min(560px, 100%); height: min(100%, 860px); padding: 9px; border-radius: 12px; background: #4a2228 url("/journal/leather.webp") 0 0 / 256px; box-shadow: inset 0 1px 0 rgba(255,214,170,.3), inset 0 0 14px rgba(0,0,0,.5), 0 18px 60px rgba(0,0,0,.7); color: var(--ink); font-family: "Fell", Georgia, "Times New Roman", serif; animation: journal-open .34s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes journal-open { from { opacity: 0; transform: translateY(24px) scale(.97); } }
 .journal-leaf { position: relative; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: 62px 26px 20px; overflow: hidden; border-radius: 5px; background: url("/journal/chart.svg") center / min(88%, 430px) no-repeat, #ecdab4 url("/journal/paper.webp") 0 0 / 384px; background-blend-mode: normal; }
@@ -1517,7 +1519,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-leader { flex: 1 1 14px; min-width: 14px; align-self: flex-end; height: 0; margin-bottom: 21px; border-bottom: 2px dotted rgba(107,68,35,.5); }
 .journal-n { flex: none; min-width: 16px; font-size: 18px; text-align: right; }
 .journal-repeat { margin: 22px 0 0; font: italic 17px/1.4 "Fell", Georgia, serif; text-align: center; }
-.journal-empty { margin: 12px 6px; font: italic 19px/1.45 "Fell", Georgia, serif; text-align: center; }
+.journal-empty { margin: 12px 6px; font: italic 19px/1.45 "Fell", Georgia, serif; text-align: center; text-wrap: balance; }
 .journal-copy { display: flex; align-items: center; gap: 6px; margin: 26px 0 28px; padding-top: 10px; border-top: 1px solid rgba(107,68,35,.35); }
 .journal-book .journal-about, .journal-book .journal-status { margin: 0; font: 400 15px/1.4 "Fell", Georgia, serif; color: var(--soft); }
 /* a day: its sky on the left, theirs on the right */
@@ -1547,6 +1549,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-date { margin: 0; font: 400 25px/1.2 "Fell SC", "Fell", Georgia, serif; text-align: center; text-wrap: balance; outline: none; }
 .journal-sky { min-height: 24px; margin: 4px 0 0; font: italic 18px/1.3 "Fell", Georgia, serif; text-align: center; color: var(--sepia); }
 .journal-book .journal-meta { margin: 2px 0 0; font-size: 15px; line-height: 1.4; text-align: center; color: var(--soft); }
+.journal-meta > span { display: block; text-wrap: balance; }
+.journal-meta > span:empty { display: none; }
 .journal-question { margin: 18px 0 0; font: italic 23px/1.35 "Fell", Georgia, serif; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
 .journal-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; margin: 20px 0 0; padding: 0; list-style: none; }
 .journal-cards li { width: 86px; }
@@ -1615,15 +1619,20 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* ---- The book lying open in the top drawer: full-size pages, shrunk to fit ---- */
 .drawer-carousel-page.is-journal { justify-content: flex-start; }
 .journal-lying { display: grid; justify-items: center; gap: 6px; width: min(100%, 620px); margin: 0 auto; padding: 0 0 4px; }
-.journal-lying > .quill-rest { margin-bottom: -2px; }
-.sheet-backdrop.journal > .quill-rest { margin-top: 10px; }
+.sheet-backdrop.journal > .quill-rest { margin-top: 12px; }
 @media (max-height: 679.98px) {
   .journal-lying { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 18px; }
   .journal-lying > :not(.journal-under, .journal-write) { grid-column: 1 / -1; }
 }
 .journal-stand { position: relative; max-width: 100%; overflow: visible; cursor: pointer; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); touch-action: none; }
 .journal-stand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
-.journal-book.is-mini { position: absolute; top: 0; left: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: 760px; height: 500px; transform-origin: 0 0; animation: none; }
+.journal-book.is-mini { position: absolute; top: 0; left: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: 660px; height: 434px; transform-origin: 0 0; animation: none; }
+.is-mini .journal-orb { width: 70px; height: 70px; margin-bottom: 7px; }
+.is-mini .journal-stars section + section { display: none; }
+.is-mini .journal-stars { gap: 6px; margin-top: 8px; }
+.is-mini .journal-star { min-height: 0 !important; padding: 2px 6px !important; }
+/* Too small to press or read: these are on the full page */
+.is-mini :is(.journal-head .journal-icon, .journal-star small, .journal-leaf > .journal-n), .journal-book.is-mini .journal-leaf > .journal-n { display: none; }
 .journal-book.is-mini > .journal-leaf { display: flex; }
 .journal-book.is-mini .journal-scroll { padding-top: 0; }
 .journal-book.is-mini > .is-sky { border-radius: 5px 0 0 5px; padding: 40px 34px 20px; }
@@ -1634,21 +1643,40 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-under { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .journal-under .journal-icon { border: 0; background: none; color: #fff; cursor: pointer; }
 .journal-when { min-width: 118px; margin: 0; font: 600 14px/1.2 Figtree, system-ui, sans-serif; text-align: center; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.journal-write:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (pointer: coarse) { .journal-write:focus-visible, .journal-stand:focus-visible { outline: none; } }
 .journal-write { min-height: 44px; padding: 0 26px; border: 0; border-radius: 999px; background: #f4ecdd; color: #1b130d; font: 600 15px Figtree, system-ui, sans-serif; cursor: pointer; }
 
 /* ---- Writing an entry, in the bottom drawer: the same sheet a card's meaning opens in ---- */
 /* At work its nib is out of sight behind the drawer's edge. In between it is in its ink, above the journal. */
-.jq-quill { position: absolute; left: calc(50% - var(--wide, 360px) / 2 + 22px); bottom: calc(var(--edge, 300px) - 46px); width: 74px; height: 156px; opacity: 0; pointer-events: none; }
-.jq-quill > div { width: 100%; height: 100%; transform-origin: 16% 100%; }
-.jq-quill svg, .quill-home svg, .quill-pot svg { display: block; width: 100%; height: 100%; }
-.jq-quill svg { filter: drop-shadow(0 5px 6px rgba(0,0,0,.5)); }
-/* The ink pot on the desk above the journal, with the quill leaning in it */
-.quill-rest { position: relative; flex: none; width: 112px; height: 52px; pointer-events: none; }
-.quill-pot { position: absolute; left: 0; bottom: 0; width: 38px; height: 32px; filter: drop-shadow(2px 3px 3px rgba(0,0,0,.55)); }
-.quill-home { position: absolute; left: 13px; bottom: 21px; width: 37px; height: 78px; transform-origin: 16% 96%; transform: rotate(58deg); filter: drop-shadow(2px 3px 3px rgba(0,0,0,.45)); }
+.jq-quill { --long: 270px; position: absolute; left: var(--at, 20px); bottom: calc(var(--edge, 300px) - 40px); width: calc(var(--long) * .449); height: calc(var(--long) * .894); opacity: 0; pointer-events: none; }
+.is-tight .jq-quill { --long: 200px; bottom: calc(var(--edge, 300px) - 30px); }
+.jq-quill > div { width: 100%; height: 100%; transform-origin: 1% 100%; }
+:is(.jq-quill, .quill-home) img, .quill-pot svg { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+.jq-quill img { filter: drop-shadow(7px 9px 7px rgba(0,0,0,.42)); }
+/* The ink vial on the wood above the journal, seen from straight above like the journal is. The quill lies from it across
+   the head of the book, as long as a real one would be beside a journal this size. --wide is the open book's width. */
+.quill-rest { --wide: min(100vw - 20px, 560px); --long: calc(var(--wide) * .84); position: relative; z-index: 2; flex: none; width: var(--wide); height: calc(var(--wide) * .155); pointer-events: none; }
+.journal-lying > .quill-rest { --wide: inherit; }
+.quill-pot { position: absolute; left: 3%; bottom: 3%; width: 17%; aspect-ratio: 1; filter: drop-shadow(3px 5px 5px rgba(0,0,0,.6)); }
+.quill-home { position: absolute; z-index: 1; left: 11.5%; bottom: calc(var(--wide) * .09); width: calc(var(--long) * .449); height: calc(var(--long) * .894); transform-origin: 1% 99.8%; transform: rotate(63deg); filter: drop-shadow(5px -2px 4px rgba(0,0,0,.5)); }
 .sheet-backdrop.jq-back { z-index: 84; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,4,9,.3); transition: background .3s ease; }
 .jq-back.is-leaving { background: transparent; pointer-events: none; } /* the quill is still on its way back */
-.meaning-card.jq { position: absolute; box-sizing: border-box; max-height: 82dvh; color: #f1e6d3; }
+.meaning-card.jq { position: absolute; box-sizing: border-box; max-height: 82dvh; background: #17120f; color: #f1e6d3; }
+/* With the phone's keyboard up there is only half a screen: the drawer keeps to the words and Save, and the journal and quill stay in sight above it */
+.is-tight .jq[data-state] .meaning-card-top { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 6px 14px 4px; border: 0; }
+.is-tight .jq[data-state] .meaning-card-top .sheet-handle, .is-tight .meaning-card-title, .is-tight .jq-book { display: none; }
+.is-tight .jq[data-state] .meaning-card-top .meaning-keywords-line { grid-area: 1 / 1; margin: 0; }
+.is-tight .jq[data-state] .meaning-card-head { grid-area: 1 / 2; margin: 0; }
+.is-tight .jq[data-state] .jq-close { margin: 0 -8px 0 0; }
+.is-tight .jq[data-state] .meaning-card-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; padding: 0 14px 10px; }
+.is-tight .jq[data-state] .meaning-card-body > textarea { grid-area: 1 / 1 / auto / -1; }
+.is-tight .jq[data-state] .meaning-card-body > .jq-said { grid-area: 2 / 1 / auto / -1; }
+.is-tight .jq[data-state] .jq-cards { grid-area: 3 / 1; height: 44px; max-width: 42vw; }
+.is-tight .jq[data-state] .jq-foot { grid-area: 3 / 2; }
+.is-tight .jq[data-state] .meaning-card-body:not(:has(.jq-cards)) .jq-foot { grid-area: 3 / 1 / auto / -1; }
+.is-tight .jq[data-state] textarea { min-height: 72px; max-height: 72px; padding: 9px 12px; }
+.is-tight .jq[data-state] .jq-save { min-height: 44px; }
 .meaning-card.jq[data-state="expanded"] { transform: translate3d(-50%, 0, 0); }
 .jq .meaning-card-top { cursor: default; }
 .jq .meaning-card-body { user-select: auto; -webkit-user-select: auto; }
@@ -1668,7 +1696,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .jq-save:disabled { opacity: .42; cursor: default; }
 .jq :focus-visible:not(textarea) { outline: 2px solid #fff; outline-offset: 2px; }
 .utility-cluster { display: flex; gap: 8px; }
-body:has(.tool-drawer.is-open) #btn-crow { display: none; }
+/* Nothing of the table's sits on top of the open drawer */
+body:has(.tool-drawer.is-open) :is(#btn-crow, #btn-settings) { display: none; }
 #btn-crow svg { width: 21px; height: 21px; }
 @media (prefers-reduced-motion: reduce) { .journal-book, .journal-leaf.is-turning > *, .meaning-card.jq { animation: none; transition: none; } }
 #btn-journal { min-height: 40px; }
@@ -1680,9 +1709,11 @@ body:has(.tool-drawer.is-open) #btn-crow { display: none; }
 .drawer-page-body .drawer-item-title { overflow-wrap: normal; word-break: normal; margin: 0 -7px; }
 /* Search and the section names stop at the top of the list and stay there, on a rail of the same wood. */
 .drawer-page-body > .drawer-filters { position: sticky; top: 0; z-index: 6; margin: 0 calc(-1 * var(--drawer-gutter, 14px)); padding: 6px 0 8px; isolation: isolate; }
-.drawer-filters::before { content: ''; position: absolute; inset: 0 0 -8px; z-index: -1; opacity: 0; transition: opacity .18s ease; pointer-events: none; background: linear-gradient(rgba(12,5,1,.12), rgba(12,5,1,.12)), var(--drawer-wood-image) center / 760px 760px; filter: brightness(.6) contrast(1.12) saturate(.55) hue-rotate(-3deg); -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); }
-.drawer-filters.is-stuck::before { opacity: 1; }
-.drawer-page-body .drawer-hint { padding: 0 0 12px; }
+.drawer-filters::before, .drawer-filters::after { content: ''; position: absolute; inset: -4px 0 -8px; z-index: -1; opacity: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 10px), transparent); mask-image: linear-gradient(#000 calc(100% - 10px), transparent); }
+.drawer-filters::before { background: var(--drawer-wood-image) var(--rail-x, 0) var(--rail-y, 0) / 760px 760px; filter: brightness(.6) contrast(1.12) saturate(.55) hue-rotate(-3deg); }
+.drawer-filters::after { --at: var(--rail-left, 0) var(--rail-top, 0) / var(--rail-wide, 100%) var(--rail-tall, 100%) no-repeat; background: radial-gradient(34% 30% at 17% 20%, rgba(255,180,100,.17), transparent 100%) var(--at), radial-gradient(46% 30% at 68% 20%, rgba(255,180,100,.17), transparent 100%) var(--at), radial-gradient(125% 95% at 50% 26%, transparent 42%, rgba(8,2,0,.6) 100%) var(--at), linear-gradient(180deg,rgba(24,8,3,.4),rgba(40,14,6,.16) 52%,rgba(24,8,3,.34)) var(--at), rgba(52,23,7,.34); } /* the same light as .tool-drawer::before and ::after */
+.drawer-filters.is-stuck::before, .drawer-filters.is-stuck::after { opacity: 1; }
+.drawer-page-body .drawer-hint { box-sizing: border-box; width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; padding: 0 4px 12px; text-align: left; }
 
 /* Paid preview (dev only) */
 .drawer-lock { color: #f4ecdd; opacity: 0.75; font: 500 10px/1.3 Figtree, system-ui, sans-serif; white-space: nowrap; pointer-events: none; }
@@ -1787,3 +1818,9 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .arrival p { max-width: 21em; margin: -6px 0 0; color: rgba(255,255,255,.86); font: 500 16px/1.5 Figtree, system-ui, sans-serif; text-align: center; text-wrap: balance; }
 .arrival p.is-lead { margin: 4px 0 0; color: #fff; font: 500 23px/1.36 Georgia, "Times New Roman", serif; }
 @media (prefers-reduced-motion: reduce) { .arrival { transition: none; } }
+
+/* The settings panel is the same dark as the drawers, so the cards behind it don't muddy it; button names stay readable over any mat */
+.settings-popover { background: rgba(23,18,15,.93); }
+.fab-label { color: #f6eedd; text-shadow: 0 0 5px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 1px 2px #000; }
+/* Dark glass under the four buttons, so their icons hold up over a bright part of the mat even where blur is off */
+.fab-btn { background-color: rgba(16,14,22,.5); }

@@ -1,10 +1,10 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=81';
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=11';
-import { askCrow, cardsFor } from './talk.js?v=9';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=9';
+import { initParchment } from './parchment.js?v=82';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=12';
+import { askCrow, cardsFor } from './talk.js?v=10';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=10';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;

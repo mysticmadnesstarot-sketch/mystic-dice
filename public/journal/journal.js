@@ -79,12 +79,9 @@ async function skyOn(day) {
   if (!found.today) skies.set(key, found);
   return found;
 }
-const FEATHER = `<svg viewBox="0 0 90 190"><defs><linearGradient id="jqv" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#5a1220"/><stop offset=".48" stop-color="#8f2637"/><stop offset=".52" stop-color="#b5485a"/><stop offset="1" stop-color="#6d1826"/></linearGradient></defs>
-    <path fill="url(#jqv)" d="M22 146C10 112 14 66 34 34 46 15 64 4 80 2c5 20 3 44-6 66l-9 3 6 5c-5 12-12 24-20 34l-10 1 5 6c-8 9-15 18-20 29z"/>
-    <path fill="none" stroke="rgba(255,226,214,.34)" stroke-width=".8" d="M27 128c-4-6-7-11-9-18M31 112c-5-6-10-12-13-19M36 96c-6-6-11-13-14-21M42 80c-6-6-11-12-14-20M49 64c-6-5-11-11-14-18M56 48c-5-5-9-10-11-16M64 33c-4-4-7-8-9-13M31 114c6-1 13-4 19-8M37 97c8-1 16-5 23-10M44 79c8-1 17-5 24-10M52 62c7-1 15-4 22-9M59 45c6-1 12-3 17-7M67 29c4 0 8-2 11-4"/>
-    <path fill="none" stroke="#f3dcc0" stroke-width="2.2" stroke-linecap="round" d="M80 2C58 40 36 92 14 182"/><path fill="#2b2340" d="M17.5 168l-6.5 21 9.5-19z"/></svg>`;
-const POT = '<svg viewBox="0 0 60 50"><defs><linearGradient id="jqi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#20233f"/><stop offset=".3" stop-color="#5a6298"/><stop offset=".5" stop-color="#2c3058"/><stop offset="1" stop-color="#14162b"/></linearGradient></defs><path fill="url(#jqi)" d="M19 9h22v7c9 3 15 9 15 18 0 9-5 15-10 15H14C9 49 4 43 4 34c0-9 6-15 15-18z"/><path fill="#c79a62" d="M16.5 6.5c0-2 27-2 27 0v4.5c0 2-27 2-27 0z"/><ellipse cx="30" cy="6.5" rx="13.5" ry="2.6" fill="#f0cf9a"/><ellipse cx="30" cy="6.6" rx="10" ry="1.7" fill="#0b0c1a"/><path fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round" d="M12 28c1-4 4-7 8-8.5"/></svg>';
-/** The ink and quill on the desk above the journal. The pot stays put; the quill is taken out of it to write. */
+const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // painted by tools/art/quill.py
+const POT = '<svg viewBox="0 0 120 120"><defs><radialGradient id="jqg" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#6472b4"/><stop offset=".5" stop-color="#2a3266"/><stop offset="1" stop-color="#121631"/></radialGradient><linearGradient id="jqb" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fbe9c0"/><stop offset=".35" stop-color="#c99b5c"/><stop offset=".7" stop-color="#7f5628"/><stop offset="1" stop-color="#c39257"/></linearGradient><radialGradient id="jqk" cx=".62" cy=".68" r=".8"><stop offset="0" stop-color="#20264f"/><stop offset=".6" stop-color="#0a0c1c"/><stop offset="1" stop-color="#030409"/></radialGradient></defs><path fill="#141a38" d="M111.7 81.4L81.4 111.7 75.7 97.9 97.9 75.7z"/><path fill="#10142c" d="M81.4 111.7L38.6 111.7 44.3 97.9 75.7 97.9z"/><path fill="#161c3e" d="M38.6 111.7L8.3 81.4 22.1 75.7 44.3 97.9z"/><path fill="#2b3466" d="M8.3 81.4L8.3 38.6 22.1 44.3 22.1 75.7z"/><path fill="#5a68a8" d="M8.3 38.6L38.6 8.3 44.3 22.1 22.1 44.3z"/><path fill="#7d8cc8" d="M38.6 8.3L81.4 8.3 75.7 22.1 44.3 22.1z"/><path fill="#46528e" d="M81.4 8.3L111.7 38.6 97.9 44.3 75.7 22.1z"/><path fill="#222a56" d="M111.7 38.6L111.7 81.4 97.9 75.7 97.9 44.3z"/><path fill="url(#jqg)" d="M97.9 75.7L75.7 97.9L44.3 97.9L22.1 75.7L22.1 44.3L44.3 22.1L75.7 22.1L97.9 44.3z"/><path fill="none" stroke="rgba(205,214,255,.4)" stroke-width="1.2" stroke-linejoin="round" d="M111.7 81.4L81.4 111.7L38.6 111.7L8.3 81.4L8.3 38.6L38.6 8.3L81.4 8.3L111.7 38.6z"/><path fill="none" stroke="rgba(205,214,255,.3)" d="M97.9 75.7L75.7 97.9L44.3 97.9L22.1 75.7L22.1 44.3L44.3 22.1L75.7 22.1L97.9 44.3z"/><path fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-linecap="round" d="M25 44A38 38 0 0 1 41 27"/><circle cx="60" cy="60" r="30" fill="rgba(3,4,12,.55)"/><circle cx="60" cy="60" r="28" fill="url(#jqb)"/><circle cx="60" cy="60" r="27.2" fill="none" stroke="rgba(255,244,214,.55)" stroke-width="1"/><circle cx="60" cy="60" r="21.5" fill="#3a2410"/><circle cx="60" cy="60" r="20" fill="url(#jqk)"/><path fill="none" stroke="rgba(0,0,0,.75)" stroke-width="4" d="M42 57A18 18 0 0 1 68 44"/><path fill="none" stroke="rgba(178,192,255,.6)" stroke-width="1.8" stroke-linecap="round" d="M58 75.5A16 16 0 0 0 74 66"/></svg>';
+/** The ink and quill on the wood above the journal, seen from above like the journal is. The well stays put; the quill is taken out of it to write. */
 const inkAndQuill = () => { const q = el('div', { className: 'quill-rest' }, el('span', { className: 'quill-home', innerHTML: FEATHER }), el('span', { className: 'quill-pot', innerHTML: POT })); q.setAttribute('aria-hidden', 'true'); return q; };
 /**
  * The quill at work, behind the edge of the bottom drawer. It is not tied to the keys: it comes out of the ink and
@@ -97,7 +94,7 @@ function quillPen() {
   const pen = el('div', { className: 'jq-quill' }), feather = el('div', { innerHTML: FEATHER });
   pen.setAttribute('aria-hidden', 'true');
   pen.append(feather);
-  let hop = null, along = null, dance = null, holding = 0, leaving = 0, out = false, span = 300;
+  let hop = null, along = null, dance = null, holding = 0, leaving = 0, out = false, span = 200;
   const where = (x) => getComputedStyle(x).transform;
   const stop = () => { hop?.cancel(); along?.cancel(); dance?.cancel(); hop = along = dance = null; };
   const home = () => [...document.querySelectorAll('.quill-home')].filter((q) => q.getClientRects().length && !q.closest('[inert]')).at(-1) || null;
@@ -131,7 +128,15 @@ function quillPen() {
   }
   return {
     pen, goHome,
-    stand(sheet) { span = sheet.offsetWidth; pen.style.setProperty('--edge', `${sheet.offsetHeight + (parseFloat(sheet.style.bottom) || 0)}px`); pen.style.setProperty('--wide', `${span}px`); },
+    /** Behind the edge of the drawer, and across the page being written on when the journal is in sight. */
+    stand(sheet) {
+      const left = innerWidth > sheet.offsetWidth + 4 && sheet.style.left ? parseFloat(sheet.style.left) - sheet.offsetWidth / 2 : (innerWidth - sheet.offsetWidth) / 2;
+      const page = [...document.querySelectorAll('.journal-book > .is-yours')].filter((x) => x.getClientRects().length && !x.parentElement.closest('[inert]')).at(-1)?.getBoundingClientRect(); // the small journal's own leaves are inert
+      const from = Math.max(left + 14, page ? page.left + page.width * .1 : 0), to = Math.min(left + sheet.offsetWidth - 14, page ? page.right - page.width * .06 : Infinity);
+      span = Math.max(40, to - from - 12); // the nib keeps to the page; the feather leans past it
+      pen.style.setProperty('--at', `${Math.round(from)}px`);
+      pen.style.setProperty('--edge', `${sheet.offsetHeight + (parseFloat(sheet.style.bottom) || 0)}px`);
+    },
     /** They are typing. */
     write(sheet) {
       this.stand(sheet);
@@ -143,7 +148,7 @@ function quillPen() {
       // Small loops and strokes, never quite even
       dance = feather.animate([pose(0, 0, 0, 0), pose(3, -6, -5, .13), pose(5, -1, 2, .26), pose(9, -8, -7, .41), pose(8, -1, 1, .55), pose(3, -5, -4, .7), pose(1, -2, 3, .85), pose(0, 0, 0, 1)], { duration: 980, iterations: Infinity, easing: 'ease-in-out' });
       if (along) { along.play(); return; } // only a pause: it carries on along the line
-      const q = home(), from = out ? where(pen) : q ? inInk(q) : 'translate(0px, 90px)', far = Math.max(60, span - 120);
+      const q = home(), from = out ? where(pen) : q ? inInk(q) : 'translate(0px, 90px)', far = span;
       hop?.cancel();
       show(true);
       const mine = hop = pen.animate([{ transform: from }, { transform: 'translate(0px, 0px)' }], { duration: 560, easing: 'cubic-bezier(.4,.1,.25,1)', fill: 'forwards' });
@@ -265,6 +270,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   const refresh = { book: null, mini: null };
 
   /** entry: change what was written before. draft: something new, with its cards and reading ready. With neither, whatever is on the table. */
+  let keysTall = 0; // how tall this phone's keyboard was last time
   async function writeSheet({ entry = null, draft: fresh = null, opener = null } = {}) {
     if (writing) return;
     const d = entry ? null : fresh || draft();
@@ -310,9 +316,32 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         if (!layer.hidden) { noteFor = '?'; sync(); }
       } catch (err) { said.textContent = trouble(err); save.disabled = false; }
     }
-    // The phone's keyboard comes up over the page, so the sheet rides on top of it
+    // The phone's keyboard comes up over the page, so the sheet rides on top of it. It goes there before the keyboard
+    // does: a phone that finds the words hidden pushes the whole page up, and the journal and quill with it.
     const vv = window.visualViewport;
-    const lift = () => { sheet.style.bottom = `${vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0}px`; quill.stand(sheet); };
+    let guess = vv && matchMedia('(pointer: coarse)').matches ? keysTall || Math.round(innerHeight * .42) : 0;
+    const lift = () => {
+      const k = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+      if (k > 80) { keysTall = k; guess = 0; }
+      const up = k > 80 ? k : guess;
+      sheet.style.bottom = `${up}px`;
+      back.classList.toggle('is-tight', up > 80 && innerHeight - up < 560);
+      if (vv?.offsetTop > 0 && k > 80) scrollTo(0, 0);
+      const page = refresh.book && document.querySelector('.sheet-backdrop.journal .journal-book > .is-yours');
+      const r = page && page.getClientRects().length && page.getBoundingClientRect();
+      sheet.style.left = r && r.width < innerWidth * .6 && r.width > 380 ? `${Math.round(r.left + r.width / 2)}px` : ''; // both pages open: under the one being written on
+      quill.stand(sheet);
+      reach();
+    };
+    // In the book, the page slides up so the spot being written in sits right above the drawer, under the pen
+    const paper = refresh.book && opener?.closest?.('.journal-scroll');
+    const reach = () => {
+      if (!paper) return;
+      const tall = sheet.offsetHeight + (parseFloat(sheet.style.bottom) || 0);
+      paper.style.paddingBottom = `${tall + 40}px`;
+      const spot = opener.getBoundingClientRect(), line = opener.classList.contains('journal-lines') ? spot.top + 36 : spot.bottom;
+      paper.scrollBy?.({ top: line - (innerHeight - tall) + 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
     const keys = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !save.disabled) { e.preventDefault(); keepIt(); return; }
@@ -328,7 +357,6 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       sheet.dataset.state = 'hidden';
       Promise.all([quill.goHome(), new Promise((done) => { setTimeout(done, 340); })]).then(() => back.remove());
       back.classList.add('is-leaving');
-      const paper = opener?.closest?.('.journal-scroll');
       if (paper) paper.style.paddingBottom = '';
       opener?.focus?.({ preventScroll: true });
     }
@@ -345,16 +373,10 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     sheet.dataset.state = 'hidden';
     void sheet.offsetWidth;
     sheet.dataset.state = 'expanded';
-    quill.stand(sheet);
-    // In the book, the page slides up so the spot being written in sits right above the drawer, under the pen
-    const paper = refresh.book && opener?.closest?.('.journal-scroll');
-    if (paper) {
-      paper.style.paddingBottom = `${sheet.offsetHeight + 40}px`;
-      const spot = opener.getBoundingClientRect(), line = opener.classList.contains('journal-lines') ? spot.top + 36 : spot.bottom;
-      paper.scrollBy?.({ top: line - (innerHeight - sheet.offsetHeight) + 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
+    lift();
     area.focus({ preventScroll: true });
     area.setSelectionRange(area.value.length, area.value.length);
+    if (guess) setTimeout(() => { if (guess && writing === back) { guess = 0; lift(); } }, 1100); // no keyboard came
   }
 
   // ---------- The book ----------
@@ -428,7 +450,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const more = r ? el('details', { className: 'journal-reading' }, el('summary', { textContent: r.title && r.title !== e.spread.name ? r.title : 'The reading' }), r.summary ? el('p', { textContent: r.summary }) : '',
         ...r.sections.flatMap((x) => [el('h4', { textContent: x.title }), x.cards && x.cards !== x.title ? el('p', { className: 'journal-about', textContent: x.cards }) : '', el('p', { textContent: x.text })]),
         r.chart ? el('p', { className: 'journal-about', textContent: 'This reading drew on your birth chart. Your birth details aren’t kept in this entry, though the reading’s own words may mention your signs.' }) : '') : '';
-      box.append(el('div', { className: 'journal-head' }, bin, el('p', { className: 'journal-meta', textContent: [clock(e.at), e.spread.id === 'free' ? '' : e.spread.name, deckNames(e)].filter(Boolean).join(' · ') }), edit), sure,
+      box.append(el('div', { className: 'journal-head' }, bin, el('p', { className: 'journal-meta' }, el('span', { textContent: clock(e.at) }), el('span', { textContent: [e.spread.id === 'free' ? '' : e.spread.name, deckNames(e)].filter(Boolean).join(' · ') })), edit), sure,
         ...(e.question ? [el('p', { className: 'journal-question', textContent: e.question })] : []), cards,
         ...(e.note ? [el('p', { className: 'journal-note-text', textContent: e.note })] : e.cards.length ? [el('button', { type: 'button', className: 'journal-invite', textContent: e.cards.length === 1 ? 'What did you see in it?' : 'What did you see in them?', onclick: () => writeSheet({ entry: e, opener: edit }) })] : []),
         more, ...(gone.length ? [el('p', { className: 'journal-about', textContent: `${gone.map((d) => d.name).join(' and ')} ${gone.length === 1 ? 'is' : 'are'} no longer in Divinary. Your entry stays as you kept it.` })] : []));
@@ -498,9 +520,10 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const fit = () => {
       const w = host.clientWidth;
       if (!w) return;
-      const k = Math.min(w / 760, Math.max(0.36, (Math.min(innerHeight * 0.54, 430) - (innerHeight < 680 ? 116 : 164)) / 500)); // room for the ink and quill above it, and the day and Write under it (side by side on a short screen)
+      const k = Math.min(w / 660, Math.max(0.36, (Math.min(innerHeight * 0.54, 430) - (innerHeight < 680 ? 122 : 172)) / 434)); // room for the ink and quill above it, and the day and Write under it (side by side on a short screen)
       book.style.transform = `scale(${k})`;
-      stand.style.width = `${Math.round(760 * k)}px`; stand.style.height = `${Math.round(500 * k)}px`;
+      host.style.setProperty('--wide', `${Math.round(660 * k)}px`); // the vial and quill keep their size against the book
+      stand.style.width = `${Math.round(660 * k)}px`; stand.style.height = `${Math.round(434 * k)}px`;
     };
     if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); signal.addEventListener('abort', () => seen.disconnect()); }
     addEventListener('resize', fit, { signal });

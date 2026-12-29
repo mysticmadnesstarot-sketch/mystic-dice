@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=369';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=370';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=13';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=263';
+import { showDeckIntro } from './deck-intro.js?v=14';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=264';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=80';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=81';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -45,6 +45,9 @@ const plain = text => String(text).normalize('NFD').replace(/\p{M}/gu, '').repla
 const FULL_NAMES = new Map(DECK_CATALOG.map(d => [d.id, d.fullName]));
 const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FULL_NAMES.get(item.id) || '', yearOf(item)].join(' '));
 const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
+// On the shelf a deck reads name, then year, always in that order and always on two lines
+const YEAR_AT_END = / (1[4-9]|20)\d\ds?$/;
+const yearLine = item => item.shortLabel?.match(YEAR_AT_END)?.[0].trim() || (yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? yearOf(item) : '');
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
 export const CATEGORIES = [['journal', 'Journal'], ['cards', 'Cards'], ['tools', 'Tools'], ['bundles', 'Bundles']];
@@ -371,8 +374,8 @@ export class TableDrawerController {
           <div class="cubby-well" style="--tool-w:${dm.width * grow};--tool-h:${dm.height * grow}">
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}${item.kind === 'ritual' ? ' is-prop' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
-          <div class="drawer-item-title">${item.shortLabel || item.label}</div>
-          ${rows.category === 'cards' && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
+          <div class="drawer-item-title">${rows.category === 'cards' ? (item.shortLabel || item.label).replace(YEAR_AT_END, '') : item.shortLabel || item.label}</div>
+          ${rows.category === 'cards' ? `<div class="drawer-item-year">${yearLine(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
         tool.appendChild(this._toolFace(item, w, h, item !== rows.featured));
@@ -489,14 +492,16 @@ export class TableDrawerController {
     pageEl.scroller = home;
     const sections = [[rows.label, null], ...KINDS];
     const top = () => (showcase && !showcase.hidden ? showcase.offsetHeight : 0); // where the bar comes to rest
-    const most = this.desktopMedia?.matches ? 7 : 5;
+    const most = this.desktopMedia?.matches ? 9 : 5;
     const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home); };
     const headings = [];
     // How far the list must scroll to put a heading at the top
     const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
     let current = null;
     const mark = () => {
-      bar.classList.toggle('is-stuck', home.scrollTop > top());
+      const stuck = home.scrollTop > top();
+      if (stuck && !bar.classList.contains('is-stuck')) this._matchWood(bar, home);
+      bar.classList.toggle('is-stuck', stuck);
       let at = headings.length ? 0 : -1;
       if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + bar.offsetHeight + 40) at = i; }); // not laid out yet: the top
       if (at >= 0 && home.scrollTop > 0 && home.scrollTop + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
@@ -561,6 +566,18 @@ export class TableDrawerController {
     home.append(...(showcase ? [showcase, bar] : [bar]));
     pageEl.append(home);
     show();
+  }
+
+  /** The rail behind search is the drawer's own wood, lined up grain for grain with the wood around it. */
+  _matchWood(bar, home) {
+    const box = this.drawerEl.getBoundingClientRect(), rail = home.getBoundingClientRect(), tile = 760;
+    const travel = parseFloat(this.drawerEl.style.getPropertyValue('--drawer-wood-x')) || 0;
+    bar.style.setProperty('--rail-x', `${Math.round(travel - 180 - (box.width - bar.offsetWidth) / 2)}px`);
+    bar.style.setProperty('--rail-y', `${Math.round((box.height - tile) / 2 - (rail.top - box.top) + 4)}px`);
+    bar.style.setProperty('--rail-left', `${Math.round((bar.offsetWidth - box.width) / 2)}px`);
+    bar.style.setProperty('--rail-wide', `${Math.round(box.width)}px`);
+    bar.style.setProperty('--rail-top', `${Math.round(box.top - rail.top) + 4}px`);
+    bar.style.setProperty('--rail-tall', `${Math.round(box.height)}px`);
   }
 
   _sizeCarousel() {

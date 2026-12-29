@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=72';
+import { CARD_ZONES } from './deck-model.js?v=73';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -901,7 +901,8 @@ export class DeckPhysicsSim {
     }
 
     const cols = isPortrait ? 3 : 5;
-    const spacingX = Math.min(CARD_W * 1.18, ((halfW - padX) * 2) / Math.max(1, cols - 0.6));
+    const spacingX = Math.min(CARD_W * (isPortrait ? 1.1 : 1.18), // on a phone, a shade closer so the outer cards clear the screen's edges
+      ((halfW - padX) * 2) / Math.max(1, cols - 0.6));
     const totalRowW = (cols - 1) * spacingX;
     const spotFor = (slot) => {
       const row = Math.floor(slot / cols);
@@ -912,7 +913,8 @@ export class DeckPhysicsSim {
       if (anchor.y - CARD_H * 2.08 >= low - CARD_H * 0.1) {
         return { x: clamp(x, minX, maxX), y: Math.max(low, anchor.y - CARD_H * (1.08 + row * 1.03)) };
       }
-      const y = readingCenterY + CARD_H * (row ? -0.52 : 0.52);
+      // just clear of the deck: a hair too close and each card would be pushed out to the side, off a phone's edge
+      const y = Math.min(readingCenterY + CARD_H * (row ? -0.52 : 0.52), anchor.y - CARD_H * 1.16);
       return this._pushOutsideDeckLandingZone(x, y, minX, maxX, minY, maxY);
     };
 
