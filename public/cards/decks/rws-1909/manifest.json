@@ -28,7 +28,7 @@
    "suitName": null,
    "rank": 0,
    "shortLabel": "0",
-   "image": "cards/major-00-fool.webp",
+   "image": "cards/major-00-fool-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg",
    "meaning": {
@@ -61,7 +61,7 @@
    "suitName": null,
    "rank": 1,
    "shortLabel": "I",
-   "image": "cards/major-01-magician.webp",
+   "image": "cards/major-01-magician-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg",
    "meaning": {
@@ -93,7 +93,7 @@
    "suitName": null,
    "rank": 2,
    "shortLabel": "II",
-   "image": "cards/major-02-high-priestess.webp",
+   "image": "cards/major-02-high-priestess-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg",
    "meaning": {
@@ -126,7 +126,7 @@
    "suitName": null,
    "rank": 3,
    "shortLabel": "III",
-   "image": "cards/major-03-empress.webp",
+   "image": "cards/major-03-empress-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
    "meaning": {
@@ -159,7 +159,7 @@
    "suitName": null,
    "rank": 4,
    "shortLabel": "IV",
-   "image": "cards/major-04-emperor.webp",
+   "image": "cards/major-04-emperor-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
    "meaning": {
@@ -192,7 +192,7 @@
    "suitName": null,
    "rank": 5,
    "shortLabel": "V",
-   "image": "cards/major-05-hierophant.webp",
+   "image": "cards/major-05-hierophant-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg",
    "meaning": {
@@ -225,7 +225,7 @@
    "suitName": null,
    "rank": 6,
    "shortLabel": "VI",
-   "image": "cards/major-06-lovers.webp",
+   "image": "cards/major-06-lovers-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg",
    "meaning": {
@@ -258,7 +258,7 @@
    "suitName": null,
    "rank": 7,
    "shortLabel": "VII",
-   "image": "cards/major-07-chariot.webp",
+   "image": "cards/major-07-chariot-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg",
    "meaning": {
@@ -291,7 +291,7 @@
    "suitName": null,
    "rank": 8,
    "shortLabel": "VIII",
-   "image": "cards/major-08-strength.webp",
+   "image": "cards/major-08-strength-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg",
    "meaning": {
@@ -324,7 +324,7 @@
    "suitName": null,
    "rank": 9,
    "shortLabel": "IX",
-   "image": "cards/major-09-hermit.webp",
+   "image": "cards/major-09-hermit-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg",
    "meaning": {
@@ -357,7 +357,7 @@
    "suitName": null,
    "rank": 10,
    "shortLabel": "X",
-   "image": "cards/major-10-wheel-of-fortune.webp",
+   "image": "cards/major-10-wheel-of-fortune-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg",
    "meaning": {
@@ -390,7 +390,7 @@
    "suitName": null,
    "rank": 11,
    "shortLabel": "XI",
-   "image": "cards/major-11-justice.webp",
+   "image": "cards/major-11-justice-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg",
    "meaning": {
@@ -423,7 +423,7 @@
    "suitName": null,
    "rank": 12,
    "shortLabel": "XII",
-   "image": "cards/major-12-hanged-man.webp",
+   "image": "cards/major-12-hanged-man-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg",
    "meaning": {
@@ -456,7 +456,7 @@
    "suitName": null,
    "rank": 13,
    "shortLabel": "XIII",
-   "image": "cards/major-13-death.webp",
+   "image": "cards/major-13-death-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg",
    "meaning": {
@@ -489,7 +489,7 @@
    "suitName": null,
    "rank": 14,
    "shortLabel": "XIV",
-   "image": "cards/major-14-temperance.webp",
+   "image": "cards/major-14-temperance-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg",
    "meaning": {
@@ -522,7 +522,7 @@
    "suitName": null,
    "rank": 15,
    "shortLabel": "XV",
-   "image": "cards/major-15-devil.webp",
+   "image": "cards/major-15-devil-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg",
    "meaning": {
@@ -555,7 +555,7 @@
    "suitName": null,
    "rank": 16,
    "shortLabel": "XVI",
-   "image": "cards/major-16-tower.webp",
+   "image": "cards/major-16-tower-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg",
    "meaning": {
@@ -588,7 +588,7 @@
    "suitName": null,
    "rank": 17,
    "shortLabel": "XVII",
-   "image": "cards/major-17-star.webp",
+   "image": "cards/major-17-star-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg",
    "meaning": {
@@ -621,7 +621,7 @@
    "suitName": null,
    "rank": 18,
    "shortLabel": "XVIII",
-   "image": "cards/major-18-moon.webp",
+   "image": "cards/major-18-moon-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg",
    "meaning": {
@@ -654,7 +654,7 @@
    "suitName": null,
    "rank": 19,
    "shortLabel": "XIX",
-   "image": "cards/major-19-sun.webp",
+   "image": "cards/major-19-sun-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg",
    "meaning": {
@@ -687,7 +687,7 @@
    "suitName": null,
    "rank": 20,
    "shortLabel": "XX",
-   "image": "cards/major-20-judgement.webp",
+   "image": "cards/major-20-judgement-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg",
    "meaning": {
@@ -720,7 +720,7 @@
    "suitName": null,
    "rank": 21,
    "shortLabel": "XXI",
-   "image": "cards/major-21-world.webp",
+   "image": "cards/major-21-world-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg",
    "meaning": {
@@ -753,7 +753,7 @@
    "suitName": "Wands",
    "rank": 1,
    "shortLabel": "A",
-   "image": "cards/wands-01-ace.webp",
+   "image": "cards/wands-01-ace-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_01.jpeg",
    "meaning": {
@@ -785,7 +785,7 @@
    "suitName": "Wands",
    "rank": 2,
    "shortLabel": "II",
-   "image": "cards/wands-02-two.webp",
+   "image": "cards/wands-02-two-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_02.jpeg",
    "meaning": {
@@ -817,7 +817,7 @@
    "suitName": "Wands",
    "rank": 3,
    "shortLabel": "III",
-   "image": "cards/wands-03-three.webp",
+   "image": "cards/wands-03-three-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_03.jpeg",
    "meaning": {
@@ -849,7 +849,7 @@
    "suitName": "Wands",
    "rank": 4,
    "shortLabel": "IV",
-   "image": "cards/wands-04-four.webp",
+   "image": "cards/wands-04-four-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_04.jpeg",
    "meaning": {
@@ -881,7 +881,7 @@
    "suitName": "Wands",
    "rank": 5,
    "shortLabel": "V",
-   "image": "cards/wands-05-five.webp",
+   "image": "cards/wands-05-five-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_05.jpeg",
    "meaning": {
@@ -913,7 +913,7 @@
    "suitName": "Wands",
    "rank": 6,
    "shortLabel": "VI",
-   "image": "cards/wands-06-six.webp",
+   "image": "cards/wands-06-six-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_06.jpeg",
    "meaning": {
@@ -945,7 +945,7 @@
    "suitName": "Wands",
    "rank": 7,
    "shortLabel": "VII",
-   "image": "cards/wands-07-seven.webp",
+   "image": "cards/wands-07-seven-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_07.jpeg",
    "meaning": {
@@ -977,7 +977,7 @@
    "suitName": "Wands",
    "rank": 8,
    "shortLabel": "VIII",
-   "image": "cards/wands-08-eight.webp",
+   "image": "cards/wands-08-eight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_08.jpeg",
    "meaning": {
@@ -1009,7 +1009,7 @@
    "suitName": "Wands",
    "rank": 9,
    "shortLabel": "IX",
-   "image": "cards/wands-09-nine.webp",
+   "image": "cards/wands-09-nine-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_09.jpeg",
    "meaning": {
@@ -1041,7 +1041,7 @@
    "suitName": "Wands",
    "rank": 10,
    "shortLabel": "X",
-   "image": "cards/wands-10-ten.webp",
+   "image": "cards/wands-10-ten-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_10.jpeg",
    "meaning": {
@@ -1073,7 +1073,7 @@
    "suitName": "Wands",
    "rank": 11,
    "shortLabel": "P",
-   "image": "cards/wands-11-page.webp",
+   "image": "cards/wands-11-page-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_11.jpeg",
    "meaning": {
@@ -1105,7 +1105,7 @@
    "suitName": "Wands",
    "rank": 12,
    "shortLabel": "Kn",
-   "image": "cards/wands-12-knight.webp",
+   "image": "cards/wands-12-knight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_12.jpeg",
    "meaning": {
@@ -1137,7 +1137,7 @@
    "suitName": "Wands",
    "rank": 13,
    "shortLabel": "Q",
-   "image": "cards/wands-13-queen.webp",
+   "image": "cards/wands-13-queen-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_13.jpeg",
    "meaning": {
@@ -1169,7 +1169,7 @@
    "suitName": "Wands",
    "rank": 14,
    "shortLabel": "K",
-   "image": "cards/wands-14-king.webp",
+   "image": "cards/wands-14-king-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_14.jpeg",
    "meaning": {
@@ -1201,7 +1201,7 @@
    "suitName": "Cups",
    "rank": 1,
    "shortLabel": "A",
-   "image": "cards/cups-01-ace.webp",
+   "image": "cards/cups-01-ace-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_01.jpeg",
    "meaning": {
@@ -1233,7 +1233,7 @@
    "suitName": "Cups",
    "rank": 2,
    "shortLabel": "II",
-   "image": "cards/cups-02-two.webp",
+   "image": "cards/cups-02-two-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_02.jpeg",
    "meaning": {
@@ -1265,7 +1265,7 @@
    "suitName": "Cups",
    "rank": 3,
    "shortLabel": "III",
-   "image": "cards/cups-03-three.webp",
+   "image": "cards/cups-03-three-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_03.jpeg",
    "meaning": {
@@ -1297,7 +1297,7 @@
    "suitName": "Cups",
    "rank": 4,
    "shortLabel": "IV",
-   "image": "cards/cups-04-four.webp",
+   "image": "cards/cups-04-four-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_04.jpeg",
    "meaning": {
@@ -1329,7 +1329,7 @@
    "suitName": "Cups",
    "rank": 5,
    "shortLabel": "V",
-   "image": "cards/cups-05-five.webp",
+   "image": "cards/cups-05-five-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_05.jpeg",
    "meaning": {
@@ -1361,7 +1361,7 @@
    "suitName": "Cups",
    "rank": 6,
    "shortLabel": "VI",
-   "image": "cards/cups-06-six.webp",
+   "image": "cards/cups-06-six-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_06.jpeg",
    "meaning": {
@@ -1393,7 +1393,7 @@
    "suitName": "Cups",
    "rank": 7,
    "shortLabel": "VII",
-   "image": "cards/cups-07-seven.webp",
+   "image": "cards/cups-07-seven-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_07.jpeg",
    "meaning": {
@@ -1425,7 +1425,7 @@
    "suitName": "Cups",
    "rank": 8,
    "shortLabel": "VIII",
-   "image": "cards/cups-08-eight.webp",
+   "image": "cards/cups-08-eight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_08.jpeg",
    "meaning": {
@@ -1457,7 +1457,7 @@
    "suitName": "Cups",
    "rank": 9,
    "shortLabel": "IX",
-   "image": "cards/cups-09-nine.webp",
+   "image": "cards/cups-09-nine-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_09.jpeg",
    "meaning": {
@@ -1489,7 +1489,7 @@
    "suitName": "Cups",
    "rank": 10,
    "shortLabel": "X",
-   "image": "cards/cups-10-ten.webp",
+   "image": "cards/cups-10-ten-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_10.jpeg",
    "meaning": {
@@ -1521,7 +1521,7 @@
    "suitName": "Cups",
    "rank": 11,
    "shortLabel": "P",
-   "image": "cards/cups-11-page.webp",
+   "image": "cards/cups-11-page-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_11.jpeg",
    "meaning": {
@@ -1553,7 +1553,7 @@
    "suitName": "Cups",
    "rank": 12,
    "shortLabel": "Kn",
-   "image": "cards/cups-12-knight.webp",
+   "image": "cards/cups-12-knight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_12.jpeg",
    "meaning": {
@@ -1585,7 +1585,7 @@
    "suitName": "Cups",
    "rank": 13,
    "shortLabel": "Q",
-   "image": "cards/cups-13-queen.webp",
+   "image": "cards/cups-13-queen-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_13.jpeg",
    "meaning": {
@@ -1617,7 +1617,7 @@
    "suitName": "Cups",
    "rank": 14,
    "shortLabel": "K",
-   "image": "cards/cups-14-king.webp",
+   "image": "cards/cups-14-king-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_14.jpeg",
    "meaning": {
@@ -1649,7 +1649,7 @@
    "suitName": "Swords",
    "rank": 1,
    "shortLabel": "A",
-   "image": "cards/swords-01-ace.webp",
+   "image": "cards/swords-01-ace-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_01.jpeg",
    "meaning": {
@@ -1681,7 +1681,7 @@
    "suitName": "Swords",
    "rank": 2,
    "shortLabel": "II",
-   "image": "cards/swords-02-two.webp",
+   "image": "cards/swords-02-two-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_02.jpeg",
    "meaning": {
@@ -1713,7 +1713,7 @@
    "suitName": "Swords",
    "rank": 3,
    "shortLabel": "III",
-   "image": "cards/swords-03-three.webp",
+   "image": "cards/swords-03-three-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_03.jpeg",
    "meaning": {
@@ -1745,7 +1745,7 @@
    "suitName": "Swords",
    "rank": 4,
    "shortLabel": "IV",
-   "image": "cards/swords-04-four.webp",
+   "image": "cards/swords-04-four-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_04.jpeg",
    "meaning": {
@@ -1777,7 +1777,7 @@
    "suitName": "Swords",
    "rank": 5,
    "shortLabel": "V",
-   "image": "cards/swords-05-five.webp",
+   "image": "cards/swords-05-five-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_05.jpeg",
    "meaning": {
@@ -1809,7 +1809,7 @@
    "suitName": "Swords",
    "rank": 6,
    "shortLabel": "VI",
-   "image": "cards/swords-06-six.webp",
+   "image": "cards/swords-06-six-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_06.jpeg",
    "meaning": {
@@ -1841,7 +1841,7 @@
    "suitName": "Swords",
    "rank": 7,
    "shortLabel": "VII",
-   "image": "cards/swords-07-seven.webp",
+   "image": "cards/swords-07-seven-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_07.jpeg",
    "meaning": {
@@ -1873,7 +1873,7 @@
    "suitName": "Swords",
    "rank": 8,
    "shortLabel": "VIII",
-   "image": "cards/swords-08-eight.webp",
+   "image": "cards/swords-08-eight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_08.jpeg",
    "meaning": {
@@ -1905,7 +1905,7 @@
    "suitName": "Swords",
    "rank": 9,
    "shortLabel": "IX",
-   "image": "cards/swords-09-nine.webp",
+   "image": "cards/swords-09-nine-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_09.jpeg",
    "meaning": {
@@ -1937,7 +1937,7 @@
    "suitName": "Swords",
    "rank": 10,
    "shortLabel": "X",
-   "image": "cards/swords-10-ten.webp",
+   "image": "cards/swords-10-ten-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_10.jpeg",
    "meaning": {
@@ -1969,7 +1969,7 @@
    "suitName": "Swords",
    "rank": 11,
    "shortLabel": "P",
-   "image": "cards/swords-11-page.webp",
+   "image": "cards/swords-11-page-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_11.jpeg",
    "meaning": {
@@ -2001,7 +2001,7 @@
    "suitName": "Swords",
    "rank": 12,
    "shortLabel": "Kn",
-   "image": "cards/swords-12-knight.webp",
+   "image": "cards/swords-12-knight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_12.jpeg",
    "meaning": {
@@ -2033,7 +2033,7 @@
    "suitName": "Swords",
    "rank": 13,
    "shortLabel": "Q",
-   "image": "cards/swords-13-queen.webp",
+   "image": "cards/swords-13-queen-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_13.jpeg",
    "meaning": {
@@ -2065,7 +2065,7 @@
    "suitName": "Swords",
    "rank": 14,
    "shortLabel": "K",
-   "image": "cards/swords-14-king.webp",
+   "image": "cards/swords-14-king-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_14.jpeg",
    "meaning": {
@@ -2097,7 +2097,7 @@
    "suitName": "Pentacles",
    "rank": 1,
    "shortLabel": "A",
-   "image": "cards/pentacles-01-ace.webp",
+   "image": "cards/pentacles-01-ace-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_01.jpeg",
    "meaning": {
@@ -2129,7 +2129,7 @@
    "suitName": "Pentacles",
    "rank": 2,
    "shortLabel": "II",
-   "image": "cards/pentacles-02-two.webp",
+   "image": "cards/pentacles-02-two-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_02.jpeg",
    "meaning": {
@@ -2161,7 +2161,7 @@
    "suitName": "Pentacles",
    "rank": 3,
    "shortLabel": "III",
-   "image": "cards/pentacles-03-three.webp",
+   "image": "cards/pentacles-03-three-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_03.jpeg",
    "meaning": {
@@ -2193,7 +2193,7 @@
    "suitName": "Pentacles",
    "rank": 4,
    "shortLabel": "IV",
-   "image": "cards/pentacles-04-four.webp",
+   "image": "cards/pentacles-04-four-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_04.jpeg",
    "meaning": {
@@ -2225,7 +2225,7 @@
    "suitName": "Pentacles",
    "rank": 5,
    "shortLabel": "V",
-   "image": "cards/pentacles-05-five.webp",
+   "image": "cards/pentacles-05-five-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_05.jpeg",
    "meaning": {
@@ -2257,7 +2257,7 @@
    "suitName": "Pentacles",
    "rank": 6,
    "shortLabel": "VI",
-   "image": "cards/pentacles-06-six.webp",
+   "image": "cards/pentacles-06-six-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_06.jpeg",
    "meaning": {
@@ -2289,7 +2289,7 @@
    "suitName": "Pentacles",
    "rank": 7,
    "shortLabel": "VII",
-   "image": "cards/pentacles-07-seven.webp",
+   "image": "cards/pentacles-07-seven-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_07.jpeg",
    "meaning": {
@@ -2321,7 +2321,7 @@
    "suitName": "Pentacles",
    "rank": 8,
    "shortLabel": "VIII",
-   "image": "cards/pentacles-08-eight.webp",
+   "image": "cards/pentacles-08-eight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_08.jpeg",
    "meaning": {
@@ -2353,7 +2353,7 @@
    "suitName": "Pentacles",
    "rank": 9,
    "shortLabel": "IX",
-   "image": "cards/pentacles-09-nine.webp",
+   "image": "cards/pentacles-09-nine-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_09.jpeg",
    "meaning": {
@@ -2385,7 +2385,7 @@
    "suitName": "Pentacles",
    "rank": 10,
    "shortLabel": "X",
-   "image": "cards/pentacles-10-ten.webp",
+   "image": "cards/pentacles-10-ten-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_10.jpeg",
    "meaning": {
@@ -2417,7 +2417,7 @@
    "suitName": "Pentacles",
    "rank": 11,
    "shortLabel": "P",
-   "image": "cards/pentacles-11-page.webp",
+   "image": "cards/pentacles-11-page-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_11.jpeg",
    "meaning": {
@@ -2449,7 +2449,7 @@
    "suitName": "Pentacles",
    "rank": 12,
    "shortLabel": "Kn",
-   "image": "cards/pentacles-12-knight.webp",
+   "image": "cards/pentacles-12-knight-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_12.jpeg",
    "meaning": {
@@ -2481,7 +2481,7 @@
    "suitName": "Pentacles",
    "rank": 13,
    "shortLabel": "Q",
-   "image": "cards/pentacles-13-queen.webp",
+   "image": "cards/pentacles-13-queen-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_13.jpeg",
    "meaning": {
@@ -2513,7 +2513,7 @@
    "suitName": "Pentacles",
    "rank": 14,
    "shortLabel": "K",
-   "image": "cards/pentacles-14-king.webp",
+   "image": "cards/pentacles-14-king-even.webp",
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg",
    "meaning": {

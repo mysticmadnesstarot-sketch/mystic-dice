@@ -24,7 +24,7 @@ l = whereAt(sit, at(0, 0, { moves: 1, shuffles: 2 }));
 assert(/plenty more/.test(l.text) && l.tap, 'says there is more');
 sit.i += 1;
 l = whereAt(sit, at(0, 0, { moves: 1, shuffles: 2 }));
-assert(l.line.ask.map(([id]) => id).join() === 'one,decks', 'and then one choice, by what they want');
+assert(l.line.ask.map(([id]) => id).join() === 'one,tour', 'and then one choice, by what they want');
 
 // One card
 sit = sitDown('one', { first: true, pictures: true, shuffles: 4 });
@@ -78,8 +78,15 @@ assert(LIMITS.one === 1 && LIMITS.three === 3 && !LIMITS.talk, 'each reading tak
 sit = sitDown('around', { opening: 'No problem.', had: 3 });
 all = heard(sit, at(3, 3));
 everything.push(...all);
-assert(all[0].text === 'No problem.' && all.some((x) => x.point === 'drawer') && /right here/.test(all.at(-1).text), 'shows what else there is, and says he is staying');
+assert(all[0].text === 'No problem.' && all.at(-1).line.ask[0][0] === 'tour', 'offers the drawer to anyone who hasn’t seen it');
 assert(all.some((x) => x.point === 'dice' && x.line.do[0] === 'dice' && /clear these/.test(x.text)) && /^And I’ll set/.test(heard(sitDown('around', { had: 0 }), at(0, 0)).find((x) => x.point === 'dice').text), 'he clears the reading before the dice come out');
+const seen = heard(sitDown('around', { toured: true }), at(0, 0));
+everything.push(...seen);
+assert(/right here/.test(seen.at(-1).text) && !seen.at(-1).line.ask.some(([id]) => id === 'tour'), 'and not to someone who has');
+// The drawer, page by page, landing on the decks and letting go
+all = heard(sitDown('tour', {}), at(0, 0, { drawer: true }));
+everything.push(...all);
+assert(all.map((x) => x.line.do?.[1]).join() === 'today,other,sky,cards,' && all.every((x) => x.tap && x.line.low && x.point === 'shelf') && all.at(-1).tap === 'Start exploring', 'ends on the decks, at their own pace');
 for (const o of [options(at(0, 0)), options(at(2, 2)), options(at(0, 0), true), options({ ...at(2, 2), canTalk: true })]) { assert(o.ask.length >= 2 && o.ask.length <= 5, 'a short list'); everything.push(o, ...o.ask.map(([, text]) => ({ text }))); }
 
 // Hints: stuck

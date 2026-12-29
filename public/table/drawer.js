@@ -1,11 +1,11 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=365';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=366';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=9';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=259';
+import { showDeckIntro } from './deck-intro.js?v=10';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=260';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=76';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=77';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -86,7 +86,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
         || shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
         || (SHELVES && category !== 'other' && category !== 'sky' ? oursFirst(a) - oursFirst(b) : 0));
     if (!list.length) return [];
-    const made = page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list));
+    const made = page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : category === 'sky' ? fit(list, 7, desktop ? 620 : 460) : fit(list));
     if (category === 'sky') {
       const companions = SKY_COMPANIONS.map(id => byId.get(id)).filter(Boolean);
       if (companions.length) made.companions = fit(companions, desktop ? 7 : 5, desktop ? 620 : 440);
@@ -644,6 +644,7 @@ export class TableDrawerController {
   showDicePage() { this._showReturnPage('tarot'); }
 
   showTodayPage() { this._goToPage(this._homeIndex()); }
+  showPage(category) { const at = this.pages.findIndex(page => page.category === category); if (at >= 0) this._goToPage(at); }
   showDecksPage() { this._goToPage(this.pages.findIndex(page => page.category === 'cards')); }
 
   // Scroll the deck list on its own, for the guide

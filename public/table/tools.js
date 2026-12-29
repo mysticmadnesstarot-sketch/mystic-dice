@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=259';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=260';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1271,7 +1271,7 @@ export const TABLE_TOOLS = [
     label: 'Brass Astrolabe',
     shortLabel: 'Astrolabe',
     subtitle: 'Your birth chart',
-    dimensionsMm: { width: 101, height: 120, depth: 18 },
+    dimensionsMm: { width: 80, height: 95, depth: 18 },
     thumbUrl: '/sky/astrolabe-prop.webp?v=3',
     edgeColor: '#5a4020',
     shopId: null,
@@ -1284,7 +1284,7 @@ export const TABLE_TOOLS = [
     label: 'Lunar Volvelle',
     shortLabel: 'Moon dial',
     subtitle: 'The Moon, month by month',
-    dimensionsMm: { width: 92, height: 110, depth: 16 },
+    dimensionsMm: { width: 76, height: 90, depth: 16 },
     thumbUrl: '/sky/volvelle-prop.webp?v=3',
     edgeColor: '#5a4020',
     shopId: null,

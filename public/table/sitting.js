@@ -1,5 +1,6 @@
 // What the crow says when he sits with someone, and when each line is over.
 //   welcome  what this place is and how the table works, then: look through the decks, or a guided reading
+//   tour     a quick look in the drawer, page by page, ending on the decks and letting go
 //   around   once, after their first reading: what else is here, and that he stays
 //   one      one card, and its page from the guidebook
 //   three    three cards, read as a story from the pictures alone
@@ -46,8 +47,8 @@ const WELCOME = [
   { point: facedown, until: (s, sit) => s.faceUp > 0 || (sit.laid && !s.onTable), text: (s) => (s.touch ? 'Swipe across it to turn it over.' : 'Hover over it, then use the flip icon to turn it over.') },
   { point: 'gather', until: (s) => !s.onTable, text: 'And Gather takes everything back to the deck.' },
   { tap: true, text: 'That’s all you need to get started, though there’s plenty more to explore.' },
-  { text: 'Want to look through the decks, or shall I guide you through a reading? If divination’s new to you, start with me.',
-    ask: [['one', 'Guide me through a reading'], ['decks', 'Look through the decks']] },
+  { text: 'Want to take a quick look at the drawer and the tools, or shall I guide you through a reading? If divination’s new to you, start with a reading.',
+    ask: [['one', 'Guide me through a reading'], ['tour', 'Show me the drawer']] },
 ];
 
 // One card, and one only: the table deals no more while he is reading it (LIMITS).
@@ -87,17 +88,27 @@ const THREE = [
 // Before he leaves them to it the first time: what else is here, and where he'll be.
 const AROUND = [
   { tap: true, text: (s, sit) => sit.opening || 'Good sitting with you. The rest is yours to explore.' },
-  { point: 'drawer', tap: true, text: (s) => `The drawer’s up top. More decks, things for reading the sky, and your journal are all in there. ${s.touch ? 'Press and hold' : 'Click and hold'} a deck to see inside it.` },
   { point: 'dice', do: ['dice'], tap: true, text: (s, sit) => (sit.had ? 'I’ll clear these, and set some dice out for you too. They’re another way to ask.' : 'And I’ll set some dice out for you. They’re another way to ask.') },
-  { text: 'I’ll be right here at the edge of the table. Tap me any time, for an idea or a hand.', ask: [['decks', 'Look through the decks'], ['dice', 'Open the dice'], ['end', 'I’ll look around']] },
+  { toured: false, text: 'There’s a lot more in the drawer. Want a quick look?', ask: [['tour', 'Show me the drawer'], ['end', 'I’ll look around']] },
+  { toured: true, text: 'I’ll be right here at the edge of the table. Tap me any time, for an idea or a hand.', ask: [['dice', 'Open the dice'], ['end', 'I’ll look around']] },
 ];
+
+// The drawer is open the whole way through, and he looks up into it from the bottom corner. It ends with it open on the decks.
+const TOUR = [
+  { do: ['drawer', 'today'], text: 'This is your drawer. Everything in it is a way to ask, and some of these ways are very old.' },
+  { do: ['drawer', 'other'], text: 'People have cast dice, coins and tiles to ask for guidance for thousands of years. The journal’s for what comes up when you do.' },
+  { do: ['drawer', 'sky'], text: 'And they’ve always looked up. Astronomers read the stars with an astrolabe. Yours holds the sky you were born under, and the moon dial keeps time with the Moon.' },
+  { do: ['drawer', 'cards'], text: 'Then the cards. Tarot started as a game in Italy, almost six hundred years ago. Every deck in here has its own story and its own way of speaking.' },
+  { tap: 'Start exploring', text: 'That’s plenty to explore, so I’ll let you get to it. Take out anything that calls to you.' },
+].map((l) => ({ point: 'shelf', low: true, tap: true, ...l }));
 
 /** What he offers when someone taps him. more: they asked for a reading, so which kind. */
 export function options(s, more = false) {
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
+  const look = s.toured ? ['decks', 'Look through the decks'] : ['tour', 'A quick look at the drawer and tools'];
   if (more) return { text: 'What kind?', ask: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...talk('Talk a spread through')] };
-  if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Keep them in my journal'], ['more', 'Start a new reading'], ['decks', 'Look through the decks']] };
-  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], ['decks', 'Look through the decks'], ['dice', 'Cast some dice'], ['journal', 'Open my journal'], ['welcome', 'Show me how the table works']] };
+  if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Keep them in my journal'], ['more', 'Start a new reading'], look] };
+  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['journal', 'Open my journal'], ['welcome', 'Show me how the table works']] };
 }
 
 /** How many cards each of his readings uses. */
@@ -134,14 +145,14 @@ export function talkLines(talk, { canReply, from = {} }) {
   return [...out, TALK_END];
 }
 
-const SCRIPTS = { welcome: WELCOME, around: AROUND, one: ONE, three: THREE, book: BOOK, talk: TALK };
+const SCRIPTS = { welcome: WELCOME, tour: TOUR, around: AROUND, one: ONE, three: THREE, book: BOOK, talk: TALK };
 
 /**
  * A fresh run of one script. first: their first time, so he explains more. pictures: offer the picture reading after.
  * laying: the cards for a talk aren't down yet.
  */
-export function sitDown(kind, { first = false, pictures = false, laying = true, shuffles, moves = 0, had = 0, opening = '' } = {}) {
-  const fits = (l) => (l.first === undefined || l.first === first) && (l.pictures === undefined || l.pictures === pictures) && (!l.laying || laying);
+export function sitDown(kind, { first = false, pictures = false, laying = true, shuffles, moves = 0, had = 0, opening = '', toured = false } = {}) {
+  const fits = (l) => (l.first === undefined || l.first === first) && (l.pictures === undefined || l.pictures === pictures) && (l.toured === undefined || l.toured === toured) && (!l.laying || laying);
   return { kind, first, base: shuffles, moves, had, opening, i: 0, lines: SCRIPTS[kind].filter(fits), laid: kind === 'book', answer: '', said: [], question: '' };
 }
 

@@ -1,10 +1,10 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=77';
-import { sitDown, whereAt, talkLines, options } from './sitting.js?v=7';
-import { askCrow, cardsFor } from './talk.js?v=5';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=5';
+import { initParchment } from './parchment.js?v=78';
+import { sitDown, whereAt, talkLines, options } from './sitting.js?v=8';
+import { askCrow, cardsFor } from './talk.js?v=6';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=6';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -44,6 +44,11 @@ const CSS = `
 /* His words always sit low and clear of the cards, with the buttons still in reach under him. */
 #wick.is-sitting .wick-say{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)!important;right:16px!important;left:16px!important;margin:0 auto!important;max-width:360px}
 #wick.is-sitting .wick-say p{font-size:16px;line-height:1.42}
+/* With room beside the cards he talks from where he stands, so nothing on a card is covered. */
+@media (min-width:900px){#wick.is-3d.is-sitting .wick-say{left:auto!important;right:24px!important;top:var(--say-top,330px)!important;bottom:auto!important;margin:0!important;width:min(340px,calc((100vw - 300px)/2));max-width:none}#wick.is-3d.is-sitting.is-low .wick-say{top:auto!important;bottom:34px!important}}
+/* Looking into the open drawer: his words and his tap sit above it, at the very bottom of the screen */
+#wick.is-tour{z-index:56}
+#wick.is-tour.is-sitting .wick-say{bottom:max(16px,env(safe-area-inset-bottom))!important}
 #wick.is-sitting .wick-words{flex:1;min-width:0}
 #wick.is-sitting .wick-ask{flex-direction:row;gap:0 14px;margin:6px 0 -6px}
 #wick.is-sitting .wick-ask:empty{display:none}
@@ -224,12 +229,13 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
   function sitWith(kind, { full = false, opening = '' } = {}) {
     quiet = false;
     hint = stuck = owed = null;
-    const first = !['book', 'around'].includes(kind) && (full || !mem.sat[kind]);
+    root.classList.toggle('is-tour', kind === 'tour');
+    const first = !['book', 'around', 'tour'].includes(kind) && (full || !mem.sat[kind]);
     const laying = begin?.(kind, first) !== false; // false: the cards for it are already down
     if (kind === 'around') mark(kind);
     const s = state() || {};
     if (!say.hidden && !leaving) saying = { line: null }; // an open paper stays open
-    sit = sitDown(kind, { first, laying, pictures: !mem.sat.three && (mem.later.three || 0) < 2, shuffles: s.shuffles, moves: s.moves, had: s.onTable, opening });
+    sit = sitDown(kind, { first, laying, pictures: !mem.sat.three && (mem.later.three || 0) < 2, shuffles: s.shuffles, moves: s.moves, had: s.onTable, opening, toured: Boolean(mem.sat.tour) });
     had = { onTable: s.onTable || 0, faceUp: s.faceUp || 0, fanned: s.fanned, shuffles: s.shuffles };
     tick();
   }
@@ -237,7 +243,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
     const kind = sit?.kind;
     sit = null;
     pointing = lightAt = null;
-    body?.place?.(false);
+    place(false);
+    root.classList.remove('is-tour');
     leanTo(null);
     if (kind) ended?.(kind);
     if (words) { speak(words); hideAt = performance.now() + Math.max(5000, words.length * 90); hint = saying = null; } else rest();
@@ -258,7 +265,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
       return;
     }
     if (what === 'more') { offer(true); return; }
-    if (['welcome', 'one', 'three', 'book', 'talk'].includes(what)) { if (sit) mark(sit.kind); sitWith(what); return; }
+    if (what === 'tour' && sit?.kind === 'welcome') { mem.later.three ||= 1; mem.laterAt = mem.finished; }
+    if (['welcome', 'one', 'three', 'book', 'talk', 'tour'].includes(what)) { if (sit) mark(sit.kind); sitWith(what); return; }
     const reading = ['one', 'three', 'book', 'talk'].includes(sit?.kind);
     if (what === 'decks' && sit?.kind === 'welcome') { mark('welcome'); mem.later.three ||= 1; mem.laterAt = mem.finished; save(); }
     if (act[what]) {
@@ -269,7 +277,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
       return;
     }
     if (reading && !mem.sat.around) { mark(sit.kind); sitWith('around'); return; } // the first time, he shows them what else there is
-    getUp(reading ? 'Good sitting with you.' : '');
+    getUp(reading ? 'Good sitting with you.' : sit?.kind === 'around' ? 'I’ll be right here at the edge of the table. Tap me any time, for an idea or a hand.' : '');
   }
   function next() {
     if (saying?.line?.tap && saying.tap === true && sit.kind === 'talk' || saying?.line?.input === 'said') sit.said.push({ who: 'crow', text: saying.text });
@@ -284,12 +292,15 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
   function converse(s) {
     const at = whereAt(sit, s);
     if (sit.laid && s.faceUp > 0 && sit.kind !== 'welcome') mark(sit.kind); // they've done one now
-    if (!at) { getUp(); return; }
+    if (!at) { if (sit.kind === 'tour') mark('tour'); getUp(); return; }
+    if (sit.kind === 'tour') { // it is over the moment they shut the drawer, or take something out of it
+      if (s.drawer) sit.opened = true; else if (sit.opened) { mark('tour'); getUp(); return; }
+    }
     const { line: l, text, point, tap } = at;
     const near = point?.startsWith('card:') && s.cards[Number(point.slice(5))]?.faceUp && !l.until && (tap || l.input || l.ask || l.wait) ? point : null;
     if (saying?.line === l && saying.text === text && saying.tap === tap) { pointing = point; leanTo(near); return; }
     if (l.do && !(sit.ran ??= new Set()).has(l)) { sit.ran.add(l); run[l.do[0]]?.(l.do[1]); }
-    body?.place?.(Boolean(l.low));
+    place(l.low);
     const input = l.input ? { hint: l.hint, pass: l.pass } : null;
     speak(text, { choices: l.ask, tap: !input && tap, input, thinking: Boolean(l.wait) });
     saying = { line: l, text, tap };
@@ -344,7 +355,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
     if (!s) return;
     quiet = false;
     hint = owed = null;
-    const { text, ask: choices } = options({ ...s, canTalk }, more);
+    const { text, ask: choices } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
     if (!say.hidden && !leaving) saying = { line: null };
     speak(text, { choices });
     saying = { line: null, menu: true };
@@ -369,6 +380,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
   for (const t of ['keydown', 'wheel']) addEventListener(t, (e) => { if (outside(e)) touched = performance.now(); }, { capture: true, passive: true });
 
   // His words and the tap target follow where he stands on the table
+  let under_ = -99;
+  const place = (low) => { root.classList.toggle('is-low', Boolean(low)); body?.place?.(Boolean(low)); };
   function follow() {
     if (!body) return;
     if (!say.hidden) said = performance.now();
@@ -379,6 +392,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
     say.style.top = body.sayTop() + 'px';
     const at = body.box();
     if (!at) return;
+    const under = at.top + at.height + 6; // beside the cards, his words hang just under him; they hold still while he bobs
+    if (Math.abs(under - under_) > 18 && !root.classList.contains('is-low')) { under_ = under; root.style.setProperty('--say-top', `${Math.round(Math.min(under, host.clientHeight - 230))}px`); }
     root.classList.add('is-3d');
     Object.assign(bird.style, { left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px' });
   }

@@ -29,11 +29,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.5833,
     "tiles": false,
     "faces": [
-      "/cards/decks/rws-1909/cards/major-00-fool.webp",
-      "/cards/decks/rws-1909/cards/major-17-star.webp",
-      "/cards/decks/rws-1909/cards/major-18-moon.webp",
-      "/cards/decks/rws-1909/cards/cups-13-queen.webp",
-      "/cards/decks/rws-1909/cards/cups-01-ace.webp"
+      "/cards/decks/rws-1909/cards/major-00-fool-even.webp",
+      "/cards/decks/rws-1909/cards/major-17-star-even.webp",
+      "/cards/decks/rws-1909/cards/major-18-moon-even.webp",
+      "/cards/decks/rws-1909/cards/cups-13-queen-even.webp",
+      "/cards/decks/rws-1909/cards/cups-01-ace-even.webp"
     ]
   },
   "marseille-dodal": {

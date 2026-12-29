@@ -1,33 +1,33 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=259';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=260';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=68';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=96';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=69';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=97';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=144';
-import { DeckGestureController } from './input/gesture-controller.js?v=103';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=145';
+import { DeckGestureController } from './input/gesture-controller.js?v=104';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=473';
+import { TableDrawerController } from '../table/drawer.js?v=474';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=365';
+import { TABLE_TOOLS } from '../table/tools.js?v=366';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=144';
-import { initShareSpread } from './share-spread.js?v=134';
-import { initJournal } from '../journal/journal.js?v=7';
-import { createCrowProp } from './render/crow-prop.js?v=96';
-import { LIMITS } from '../table/sitting.js?v=7';
-import { initWick } from '../table/wick.js?v=96';
+import { TableMats } from './render/table-mats.js?v=145';
+import { initShareSpread } from './share-spread.js?v=135';
+import { initJournal } from '../journal/journal.js?v=8';
+import { createCrowProp } from './render/crow-prop.js?v=97';
+import { LIMITS } from '../table/sitting.js?v=8';
+import { initWick } from '../table/wick.js?v=97';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=365';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=366';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2543,7 +2543,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=25').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=26').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4318,7 +4318,9 @@ async function initTarotCards() {
     hasDeck: (id) => DECK_CATALOG.some((d) => d.id === id),
     findImage: async (deckId, cardId) => (await loadDeckManifest(deckId)).cards.find((c) => c.id === cardId)?.imageUrl || '',
     openers: [document.getElementById('btn-journal')],
+    notify: (text) => showToast(text, 2400),
   });
+  document.getElementById('btn-note')?.addEventListener('click', (e) => readingJournal.note(e.currentTarget));
 
   // One clear way to start over once a reading is done. An unsaved one asks for a second tap.
   const newReadingBtn = document.createElement('button');
@@ -4358,7 +4360,7 @@ async function initTarotCards() {
   // Cards that have been picked up and looked at during a sitting
   const looked = new Set();
   // Something else has the reader's attention, so he keeps out of it
-  const busy = () => Boolean(deckLoading || tableDrawer?.isOpen || sim.isInspectingCard || document.body.classList.contains('box-open') || document.querySelector('body > .sky') ||
+  const busy = (touring = false) => Boolean(deckLoading || (!touring && tableDrawer?.isOpen) || sim.isInspectingCard || document.body.classList.contains('box-open') || document.querySelector('body > .sky') ||
       meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
       document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden]), .candle-sheet'));
   function limitCards(kind) {
@@ -4480,7 +4482,7 @@ async function initTarotCards() {
         firstSit = false;
         saveGuideDone();
         if (sim.isInspectingCard) sim.setInspectedCard(null);
-        if (kind === 'book' || kind === 'around') return false;
+        if (['book', 'around', 'tour'].includes(kind)) return false;
         if (!deckOnTable) placeTool(activeDeckId || 'rws-1909'); // he needs a deck to read from
         limitCards(kind);
         const down = cardsOnTable();
@@ -4501,6 +4503,7 @@ async function initTarotCards() {
       // What a line does on the table as he says it
       run: {
         lay: layInOrder,
+        drawer(page) { if (!tableDrawer?.isOpen) tableDrawer?.open(); tableDrawer?.showPage(page); },
         turn(i) {
           const t = tableCards()[i];
           if (t && !t.card.faceUp) setTimeout(() => { if (!t.card.faceUp && wick?.sitting) actions.flipCard(t.card.id); }, 450);
@@ -4548,6 +4551,7 @@ async function initTarotCards() {
           const b = cardNamed(name);
           return b ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [b.tableX + i * CARD_W / 2, b.tableY + j * CARD_H / 2, 0.1])) : null;
         }
+        if (name === 'shelf') return { left: host.width * 0.4, top: host.height * 0.12, width: host.width * 0.2, height: 40 }; // up into the open drawer
         if (name === 'dice') {
           const t = diceOut(), z = t && getToolWorldSize(getToolById(t.id));
           return t ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [t.x + i * z.w / 2, t.y + j * z.h / 2, 0.8])) : null;
@@ -4595,7 +4599,7 @@ async function initTarotCards() {
         };
       }),
       state: () => {
-        if (busy()) return null;
+        if (busy(wick?.sitting === 'tour')) return null;
         const laid = deckOnTable || parked.size ? tableCards() : [], cards = laid.map((t) => t.card), up = cards.filter((c) => c.faceUp), several = new Set(laid.map((t) => t.deck)).size > 1;
         const c = wickCandle?.state;
         return {
@@ -4603,7 +4607,7 @@ async function initTarotCards() {
           cards: laid.map(({ card, deck }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '' })),
           onTable: cards.length, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
           decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,
-          candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit), dice: Boolean(diceOut()),
+          candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit), dice: Boolean(diceOut()), drawer: Boolean(tableDrawer?.isOpen),
           looked: cards.filter((x) => looked.has(x.id)).length,
         };
       },
@@ -4613,7 +4617,7 @@ async function initTarotCards() {
       const words = document.createElement('div');
       words.className = 'arrival';
       words.setAttribute('role', 'status');
-      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">Explore spiritual practices from around the world, as you develop your own.</p><p>You don’t need to know a thing to start.</p>';
+      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">Explore spiritual practices from around the world, as you develop your own.</p>';
       document.body.append(words);
       requestAnimationFrame(() => requestAnimationFrame(() => words.classList.add('is-in')));
       let gone = false;

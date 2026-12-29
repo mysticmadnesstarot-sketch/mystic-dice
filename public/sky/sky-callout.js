@@ -4,7 +4,7 @@ import {
   DAY_MS, HOUR_MS, SIGNS, HOUSES, BODY_META,
   signIndex, loadAstronomy, skySnapshot, nextStation, moonDetails, findAspects, houseOf,
 } from './ephemeris.js?v=2';
-import { moonGlobeCanvas } from './brass.js?v=6';
+import { moonGlobeCanvas } from './brass.js?v=7';
 import { loadNatal, chartFor, transits } from './natal.js?v=5';
 
 const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : '';
