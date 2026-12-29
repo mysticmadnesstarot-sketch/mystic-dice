@@ -1,0 +1,69 @@
+# Birds of America back (two Carolina parakeets), 2026-12-28 (Claude). A record, not a build step. Uses the helpers in own_art_backs_ten.py.txt.
+# Source: https://commons.wikimedia.org/wiki/File:26_Carolina_Parrot.jpg (public domain), 1920 px wide.
+# Birds of America back, from the full plate (Audubon plate 26, Carolina Parrot). Every bird, leaf and bur is whole.
+exec(open('/tmp/bk/v1.py').read().rsplit("if __name__",1)[0])
+P=Image.open('/home/claude/artsrc/birds-hi/parrot.jpg').convert('RGB'); PA=F(P)
+_s=cv2.resize(PA,(480,690),interpolation=cv2.INTER_AREA); PAP=cv2.resize(np.stack([cv2.GaussianBlur(cv2.medianBlur(cv2.dilate(_s[...,i],np.ones((31,31))).astype(np.uint8),31).astype(np.float32),(0,0),12) for i in range(3)],2),P.size)
+Q=np.clip(PA/PAP*1.02,0,1); LAB=cv2.cvtColor(PA.astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); LP=cv2.cvtColor(PAP.astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); D=np.sqrt((((LAB-LP)*[.85,1.5,1.5])**2).sum(2))
+INK=np.clip((cv2.GaussianBlur(D,(0,0),.7)-15)/13,0,1)
+def mask(pts,soft=.8):
+    m=Image.new('L',P.size,0); ImageDraw.Draw(m).polygon(pts,fill=255); return cv2.GaussianBlur(np.array(m).astype(np.float32)/255,(0,0),soft)
+def solid(pts,core=5):
+    m=mask(pts); d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); return m*np.maximum(INK,np.clip((d-core)/3,0,1))
+def line(pts,keep=70):
+    a=mask(pts)*INK; n,L,st,_=cv2.connectedComponentsWithStats((a>.35).astype(np.uint8)); ok=np.zeros(n,bool); ok[1:]=st[1:,4]>keep; return a*cv2.GaussianBlur(cv2.dilate(ok[L].astype(np.uint8),np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.6)
+COL=Q*np.array([252,247,236]); g_=COL.mean(2,keepdims=True); COL=np.clip(g_+(COL-g_)*1.12,0,255)
+def sprite(al,box):
+    x0,y0,x1,y1=box; a=np.clip(al,.12,1)[...,None]; q=np.clip((Q-(1-a))/a,0,1); q=np.where(al[...,None]>.985,Q,q); c=q*np.array([252,247,236]); g=c.mean(2,keepdims=True); c=np.clip(g+(c-g)*1.14,0,255)
+    return Image.fromarray(np.dstack([c,al*255])[y0:y1,x0:x1].astype(np.uint8),'RGBA'),box
+A=[(902,1762),(926,1760),(938,1764),(933,1749),(928,1730),(923,1692),(931,1660),(946,1606),(954,1563),(969,1519),(996,1460),(1007,1428),(1028,1387),(1050,1352),(1077,1311),(1090,1299),(1095,1303),(1092,1325),(1078,1362),(1100,1340),(1128,1295),(1138,1291),(1141,1303),(1128,1345),(1165,1304),(1171,1309),(1166,1335),(1152,1368),(1163,1363),(1167,1372),(1150,1425),(1154,1441),(1154,1456),(1148,1476),(1152,1480),(1150,1505),(1157,1507),(1160,1545),(1165,1556),(1157,1590),(1161,1595),(1159,1628),(1164,1634),(1164,1662),(1172,1687),(1179,1709),(1208,1741),(1247,1774),(1272,1756),(1322,1717),(1330,1722),(1380,1693),(1417,1677),(1420,1684),(1388,1726),(1352,1756),(1413,1740),(1462,1724),(1505,1721),(1505,1735),(1452,1762),(1398,1789),(1365,1799),(1435,1794),(1516,1790),(1592,1795),(1593,1804),(1543,1821),(1478,1835),(1430,1844),(1489,1851),(1559,1867),(1625,1889),(1623,1898),(1543,1904),(1480,1900),(1543,1916),(1641,1954),(1639,1962),(1575,1959),(1545,1955),(1597,1986),(1647,2016),(1641,2024),(1570,2016),(1507,1999),(1543,2027),(1576,2049),(1568,2056),(1489,2036),(1437,2006),(1464,2049),(1488,2089),(1435,2068),(1412,2055),(1443,2111),(1436,2114),(1397,2090),(1380,2072),(1401,2109),(1393,2111),(1347,2084),(1309,2043),(1285,2031),(1251,1998),(1218,1974),(1191,1960),(1165,1952),(1145,1964),(1110,1986),(1075,2014),(1050,2025),(1020,2019),(1000,2002),(985,1981),(972,1957),(968,1912),(960,1900),(935,1904),(916,1896),(894,1880),(872,1861),(863,1836),(866,1815),(872,1800),(880,1778)]
+AX=[(928,1896),(968,1900),(1000,1990),(1050,2015),(1110,1978),(1150,1945),(1200,1950),(1295,2028),(1270,2058),(1243,2085),(1221,2117),(1219,2146),(1232,2182),(1254,2222),(1266,2255),(1282,2304),(1240,2292),(1212,2280),(1190,2250),(1160,2235),(1148,2218),(1099,2214),(1002,2223),(895,2220),(888,2176),(1000,2179),(1067,2175),(1008,2154),(980,2127),(960,2062),(953,2000)]
+BO=[(255,2068),(300,2074),(330,2080),(405,2088),(455,2100),(520,2110),(560,2112),(588,2128),(610,2134),(650,2138),(650,2105),(634,2050),(645,2038),(690,2066),(700,2040),(712,2028),(738,2030),(735,2022),(695,2018),(690,2000),(705,1975),(765,1955),(782,1942),(802,1942),(800,1975),(822,1978),(822,1950),(838,1932),(858,1926),(890,1940),(905,1957),(938,1955),(942,1985),(960,1995),(962,2024),(942,2035),(925,2062),(904,2084),(888,2062),(862,2060),(898,2110),(896,2150),(870,2140),(848,2112),(852,2126),(860,2136),(884,2160),(890,2176),(930,2180),(930,2222),(908,2222),(906,2236),(880,2250),(850,2278),(800,2294),(770,2296),(755,2284),(715,2242),(680,2208),(672,2185),(640,2192),(582,2182),(582,2168),(605,2162),(520,2145),(455,2135),(405,2125),(300,2110),(255,2090)]
+C=[(382,1328),(414,1326),(455,1329),(482,1338),(500,1337),(527,1344),(550,1362),(573,1369),(587,1380),(597,1401),(603,1428),(609,1460),(612,1497),(610,1530),(604,1549),(592,1543),(581,1539),(575,1561),(569,1597),(560,1638),(544,1680),(535,1706),(532,1729),(531,1779),(529,1838),(527,1929),(525,1997),(519,2052),(512,2086),(505,2089),(498,2071),(495,2049),(491,2071),(487,2094),(482,2091),(473,2040),(467,2038),(460,1979),(454,1906),(447,1852),(440,1793),(433,1752),(422,1729),(406,1693),(394,1661),(383,1625),(376,1588),(368,1561),(359,1529),(357,1497),(360,1461),(367,1429),(371,1424),(357,1411),(345,1421),(335,1400),(335,1379),(344,1367),(354,1358),(349,1354),(360,1338)]
+CB=[[(225,1434),(234,1429),(250,1429),(292,1458),(333,1492),(374,1530),(424,1576),(436,1604),(400,1610),(396,1590),(358,1555),(304,1507),(274,1482),(254,1464)],[(428,1600),(455,1604),(492,1619),(551,1649),(586,1664),(582,1694),(555,1689),(517,1669),(472,1648),(438,1632)],[(384,1600),(432,1570),(462,1590),(460,1625),(430,1660),(388,1668)]]
+SP=[(1170,668),(1172,640),(1203,610),(1210,528),(1224,530),(1226,492),(1280,472),(1274,445),(1351,430),(1375,383),(1396,378),(1435,420),(1442,440),(1496,450),(1538,442),(1553,365),(1598,362),(1605,402),(1619,394),(1686,404),(1686,431),(1642,426),(1642,490),(1671,540),(1670,570),(1654,692),(1644,692),(1607,634),(1606,600),(1610,554),(1631,492),(1629,426),(1598,432),(1578,450),(1550,494),(1526,494),(1538,464),(1478,472),(1443,462),(1442,495),(1436,527),(1419,527),(1395,492),(1374,478),(1370,504),(1376,520),(1362,535),(1386,563),(1380,573),(1330,566),(1328,594),(1308,598),(1308,619),(1290,620),(1272,634),(1250,641),(1233,634),(1228,656),(1210,661),(1196,650)]
+def leaves(): return line(SP)
+SPR={}
+a=np.maximum(solid(A,15),line(AX)); bough=line(BO); SPR['front']=sprite(np.maximum(a,bough),(250,1280,1660,2310)); c=solid(C,13); c=np.maximum(c,solid([(330,1350),(372,1350),(385,1430),(330,1425)],3)*mask(C))
+for p in CB: c=np.maximum(c,line(p,20))
+CC=line(CB[1],20)
+SPR['twig']=sprite(CC*(1-c*0),(425,1595,592,1700))
+_yy,_xx=np.mgrid[0:Q.shape[0],0:Q.shape[1]]; _p=((Q[...,2]>Q[...,1]*1.02)&(_yy>1960)&(_yy<2040)&(_xx>960)&(_xx<1110)); _p=cv2.GaussianBlur(cv2.dilate(_p.astype(np.uint8),np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.8)[...,None]; Q=Q*(1-_p)+np.array([.16,.20,.12])*_p
+_tips=np.ones(INK.shape,np.float32)*13
+_y,_x=np.mgrid[0:INK.shape[0],0:INK.shape[1]]; _open=((_y<1500)&(_x>1040))|(_x>1300)|((_x<1030)&(_y>1400)&(_y<1650))|((_x>1130)&(_y<1680)); _m=mask(A); _d=cv2.distanceTransform((_m>.5).astype(np.uint8),cv2.DIST_L2,5)
+_bird=_m*np.maximum(INK,np.where(_open,0,np.clip((_d-13)/3,0,1)).astype(np.float32))
+_h=(cv2.morphologyEx((_bird>.5).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))==0).astype(np.uint8); _n,_L,_st,_c=cv2.connectedComponentsWithStats(_h)
+for _i in range(1,_n):
+    if _st[_i,4]<220: _bird[_L==_i]=1 # pale flecks inside a feather stay part of it
+_body=mask([(840,1270),(1200,1270),(1230,1700),(1249,1774),(1243,1800),(1264,1818),(1346,1780),(1354,1790),(1331,1829),(1219,1929),(1191,1962),(1150,1990),(1050,2040),(840,2040)],1.2)
+SPR['body']=sprite(_bird*_body,(860,1286,1652,2118)); SPR['bird']=sprite(_bird,(860,1286,1652,2118))
+SPR['left']=sprite(c,(215,1315,625,2105)); SPR['sprig']=sprite(leaves(),(1165,355,1695,700))
+
+W,H=600,888
+def lay(im,name,k,x,y,rot=0,flip=False,shade=.30):
+    """a sprite with its own middle at card point x,y, and again half a turn round, over a soft shadow"""
+    f=scaled(SPR[name][0],k*S); f=f.transpose(Image.FLIP_LEFT_RIGHT) if flip else f; f=f.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else f
+    l=Image.new('RGBA',im.size,(0,0,0,0)); l.paste(f,(round(x*S-f.width/2),round(y*S-f.height/2))); b=im.convert('RGBA')
+    al=np.array(l.getchannel('A')).astype(np.float32); sh=np.roll(cv2.GaussianBlur(al,(0,0),5*S),(5*S,3*S),(0,1)); z=Image.fromarray(np.dstack([np.zeros(al.shape+(3,)),sh*shade]).astype(np.uint8),'RGBA')
+    b.alpha_composite(z.rotate(180)); b.alpha_composite(l.rotate(180)); b.alpha_composite(z); b.alpha_composite(l); return b.convert('RGB')
+
+
+def two(name,field,k=.62,rot=0,sprig=0,dx=0,dy=0,halo=True):
+    inner,outer,edge,ln=field; im=radial(W,H,inner,outer,1.25,rx=.70,ry=.66); w,h=792*k,832*k; x,y=W-23-w/2+dx,24+h/2+dy
+    if halo: # a fine printed ring behind them
+        q=ImageDraw.Draw(im,'RGBA'); 
+        for r_,wd in ((236,3),(244,1)): q.ellipse([(W/2-r_)*S,(H/2-r_)*S,(W/2+r_)*S,(H/2+r_)*S],outline=tuple(ln)+(120,),width=wd)
+    if sprig: im=lay(im,'sprig',sprig,W-26-530*sprig/2,30+345*sprig/2,shade=0)
+    def at(n):
+        f=scaled(SPR[n][0],k*S); f=f.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else f; l=Image.new('RGBA',im.size,(0,0,0,0)); l.paste(f,(round(x*S-f.width/2),round(y*S-f.height/2))); return l
+    whole,body=at('bird'),at('body'); X=np.mgrid[0:H*S,0:W*S][1]; left=np.clip((W*S/2-X)/3+.5,0,1).astype(np.float32); top=topmask(0)
+    def shadow(l,v,b=5): al=np.array(l.getchannel('A')).astype(np.float32); return Image.fromarray(np.dstack([np.zeros(al.shape+(3,)),np.clip(cv2.GaussianBlur(al,(0,0),b*S)*v,0,255)]).astype(np.uint8),'RGBA')
+    def both(l,m): # its own copy over the turned one where m is 1, and the other way about
+        z=im.convert('RGBA'); a_=z.copy(); a_.alpha_composite(l.rotate(180)); a_.alpha_composite(l); b_=z.copy(); b_.alpha_composite(l); b_.alpha_composite(l.rotate(180)); m=m[...,None]; return I(F(a_.convert('RGB'))*m+F(b_.convert('RGB'))*(1-m))
+    im=both(whole,top); z=im.convert('RGBA'); sh=shadow(body,.55); z.alpha_composite(sh); z.alpha_composite(sh.rotate(180)); bg=im; tails=z.convert('RGB')
+    wa=F(whole.getchannel('A'))/255; wa=np.maximum(wa,wa[::-1,::-1])[...,None]; im=I(F(tails)*wa+F(bg)*(1-wa)) # they only shade each other, never the card
+    im=both(body,left); im=frame(im,edge,ln)
+    a=F(im.resize((W,H),Image.LANCZOS)); n=np.random.default_rng(3).normal(0,1,(H//2,W//2)).astype(np.float32); n=cv2.resize(n,(W,H)); n=(n+n[::-1,::-1])/1.5; I(a+n[...,None]*2.2).save(f'/tmp/bk/r/{name}.png'); b_=F(im.resize((750,1110),Image.LANCZOS)); I(b_+cv2.resize(n,(750,1110))[...,None]*2).save(f'/tmp/bk/r/{name}-big.png'); print(name); return im
+RED=((190,76,58),(112,30,34),(54,14,20),(240,206,132)); NIGHT=((44,104,106),(11,36,46),(8,22,30),(232,196,116)); AQUA=((230,240,224),(132,190,186),(16,58,60),(236,204,124))
+if __name__=='__main__':
+    two('z-1',RED,halo=False); two('z-3',RED); two('z-4',NIGHT); two('z-5',AQUA)

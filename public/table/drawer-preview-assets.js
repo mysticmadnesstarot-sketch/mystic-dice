@@ -265,7 +265,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/aldrovandi-monsters/back-v6.webp": "/table/previews/aldrovandi-monsters/back-v6.a455ca9142720535.webp",
   "/cards/decks/animal-arcana/pile4.webp": "/table/previews/animal-arcana/pile4.0cf3c4caccdf8009.webp",
   "/cards/decks/atalanta-fugiens/back-v2.webp": "/table/previews/atalanta-fugiens/back-v2.fade516d622ad479.webp",
-  "/cards/decks/audubon-birds/back-v3.webp": "/table/previews/audubon-birds/back-v3.5c00df85f46c83a3.webp",
+  "/cards/decks/audubon-birds/back-v4.webp": "/table/previews/audubon-birds/back-v4.9a26746c1de9acb1.webp",
   "/cards/decks/aztec-daysigns/back-v3.webp": "/table/previews/aztec-daysigns/back-v3.ddfc61749b84a420.webp",
   "/cards/decks/bamberg-apocalypse/back-v2.webp": "/table/previews/bamberg-apocalypse/back-v2.169707b95f3f61dc.webp",
   "/cards/decks/bauer-folklore/back-vector-emblem17.webp": "/table/previews/bauer-folklore/back-vector-emblem17.43d18bdfd832311b.webp",

@@ -1032,7 +1032,7 @@ export const DECK_CATALOG = [
     fullName: 'Birds of America (John James Audubon)',
     manifestUrl: `${DECKS_ROOT}audubon-birds/manifest.json`,
     baseUrl: `${DECKS_ROOT}audubon-birds/`,
-    thumbUrl: `${DECKS_ROOT}audubon-birds/back-v3.webp`,
+    thumbUrl: `${DECKS_ROOT}audubon-birds/back-v4.webp`,
     aspect: 500 / 740,
     edgeColor: '#4a5a3a',
   },

@@ -1,5 +1,5 @@
 import json,sys,urllib.request,urllib.error,urllib.parse,time
-UA={'User-Agent':'DivinaryDeckImport/1.0 (hello@mysticmadnesstarot.com)'}
+UA={'User-Agent':'DivinaryDeckImport/1.0'}
 API='https://commons.wikimedia.org/w/api.php'
 def q(**p):
     p.update(format='json')

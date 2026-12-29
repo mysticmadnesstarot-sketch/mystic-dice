@@ -3,7 +3,7 @@ Usage: python3 tools/decks/fetch_hofamterspiel.py /path/to/empty/folder
 """
 import hashlib, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
-UA = {'User-Agent': 'DivinaryDeckImport/1.0 (https://divinary.app; hello@mysticmadnesstarot.com)'}
+UA = {'User-Agent': 'DivinaryDeckImport/1.0'}
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 files = json.loads((pathlib.Path(__file__).parent / 'hofamterspiel-sources.json').read_text(encoding='utf-8'))
 for f in files:

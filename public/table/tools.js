@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=253';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=254';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1029,7 +1029,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Birds 1838',
     subtitle: 'Oracle · 1827–1838',
     dimensionsMm: { width: 70, height: 104, depth: 18 },
-    thumbUrl: '/cards/decks/audubon-birds/back-v3.webp',
+    thumbUrl: '/cards/decks/audubon-birds/back-v4.webp',
     edgeColor: '#4a5a3a',
     shopId: null,
   },
