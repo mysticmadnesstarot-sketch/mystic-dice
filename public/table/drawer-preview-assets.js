@@ -265,7 +265,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/aldrovandi-monsters/back-v6.webp": "/table/previews/aldrovandi-monsters/back-v6.a455ca9142720535.webp",
   "/cards/decks/animal-arcana/pile4.webp": "/table/previews/animal-arcana/pile4.0cf3c4caccdf8009.webp",
   "/cards/decks/atalanta-fugiens/back-v2.webp": "/table/previews/atalanta-fugiens/back-v2.fade516d622ad479.webp",
-  "/cards/decks/audubon-birds/back-v2.webp": "/table/previews/audubon-birds/back-v2.97ab60c5b7687635.webp",
+  "/cards/decks/audubon-birds/back-v3.webp": "/table/previews/audubon-birds/back-v3.5c00df85f46c83a3.webp",
   "/cards/decks/aztec-daysigns/back-v3.webp": "/table/previews/aztec-daysigns/back-v3.ddfc61749b84a420.webp",
   "/cards/decks/bamberg-apocalypse/back-v2.webp": "/table/previews/bamberg-apocalypse/back-v2.169707b95f3f61dc.webp",
   "/cards/decks/bauer-folklore/back-vector-emblem17.webp": "/table/previews/bauer-folklore/back-vector-emblem17.43d18bdfd832311b.webp",
@@ -355,6 +355,6 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/visconti-sforza/back-v1.webp": "/table/previews/visconti-sforza/back-v1.24dc3d807f7f9d27.webp",
   "/cards/decks/wirth-1889/back-v9.webp": "/table/previews/wirth-1889/back-v9.85605c34a904a482.webp",
   "/cards/decks/wonder-clock/back-v2.webp": "/table/previews/wonder-clock/back-v2.6f988d906715a692.webp",
-  "/cards/decks/yoshitoshi-ghosts/back-v2.webp": "/table/previews/yoshitoshi-ghosts/back-v2.c3fd0e2d307c0c0b.webp",
+  "/cards/decks/yoshitoshi-ghosts/back-v3.webp": "/table/previews/yoshitoshi-ghosts/back-v3.5c48d062a206b9e4.webp",
   "/cards/decks/yoshitoshi-moon/back-vector-emblem5.webp": "/table/previews/yoshitoshi-moon/back-vector-emblem5.e3b3c3cbf0b84e7e.webp"
 };

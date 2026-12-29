@@ -359,3 +359,87 @@ def hevelius_sky():
     im=stamp(im,fig,W*.325,H*.302,.55); done(d,frame(im,(13,18,48),(222,190,118)))
 if __name__=='__main__':
     for d in (sys.argv[1:] or B): B[d]()
+
+# ==== s1.py (owls: oc-b, ghost: gh-c)
+exec(open('/tmp/bk/r4.py').read().rsplit("if __name__",1)[0])
+def lift(p,gain=1.0,blur=26): # the plate as ink on clear paper: 1 = bare paper
+    a=F(p); pap=np.stack([cv2.GaussianBlur(cv2.dilate(cv2.resize(a[...,i],None,fx=.25,fy=.25),np.ones((25,25))),(0,0),blur/4) for i in range(3)],2); pap=cv2.resize(pap,p.size)
+    return np.clip(a/pap*gain,0,1)
+def sharp(im,r=1.6,a=.6): return I(F(im)+(F(im)-cv2.GaussianBlur(F(im),(0,0),r*S))*a)
+def parakeets(name,inner,outer,edge,line):
+    W,H=600,888; p=art('audubon-birds','ab-10-fill').crop((36,84,476,640)); q=lift(p,1.06); k=1.36
+    b=put(W,H,I(q*255),k,.5,0,W*.515,34,(255,255,255)); fig,_=halves(b,lambda x,y:.5-y+.055*np.sin((x-.5)*2*math.pi),soft=.004)
+    im=I(F(radial(W,H,inner,outer,1.3))*F(sharp(fig))/255); done(name,frame(im,edge,line))
+@back
+def pk_aqua(): parakeets('pk-aqua',(226,236,214),(150,196,186),(18,54,48),(232,196,110))
+@back
+def pk_gold(): parakeets('pk-gold',(250,226,160),(232,178,84),(22,58,44),(244,222,150))
+@back
+def pk_cream(): parakeets('pk-cream',(248,238,212),(236,216,176),(20,62,46),(226,186,96))
+@back
+def owls():
+    W,H=600,888; p=art('audubon-birds','ab-31-fill').crop((20,60,490,640)); f=cut(p,20,46); k=1.40
+    im=radial(W,H,(46,66,104),(13,18,38)); g=ImageDraw.Draw(im); cx,cy,r=W/2*S,H/2*S,262*S
+    dots(im,120,4,[(240,230,204),(190,204,232)],(.8,1.2,1.7))
+    a=F(im); Y,X=np.mgrid[0:H*S,0:W*S]; d=np.hypot(X-cx,Y-cy)/r; a+=np.exp(-((np.clip(d,1,9)-1)/.30)**2)[...,None]*np.array([70,62,40])*(d>1)[...,None]
+    n=cv2.resize(np.random.default_rng(6).normal(0,1,(14,10)).astype(np.float32),(W*S,H*S),interpolation=cv2.INTER_CUBIC); n=(n+n[::-1,::-1])/1.4
+    m=np.clip((1-d)*r/2,0,1)[...,None]; moon=np.array([244,226,176])-np.clip(n,0,2)[...,None]*np.array([14,18,24])-(d**3)[...,None]*np.array([18,24,34]); im=I(a*(1-m)+moon*m)
+    l=Image.new('RGBA',(W*S,H*S),(0,0,0,0)); m2=scaled(f,k*S); l.paste(m2,(round(W*S*.5-m2.width*.50),round(-4*S))); A=np.array(l).astype(np.float32)
+    cutf=lambda x,y:.5-y+.05*np.sin((x-.5)*2*math.pi); X=(np.arange(W*S)+.5)/(W*S); YY=(np.arange(H*S)+.5)/(H*S); XX,YY=np.meshgrid(X,YY); top=(cutf(XX,YY)>0)
+    A[...,3]*=top; l=Image.fromarray(A.astype(np.uint8),'RGBA'); b=im.convert('RGBA'); b.alpha_composite(l); b.alpha_composite(l.rotate(180)); done('owls',frame(sharp(b.convert('RGB')),(13,18,38),(232,200,120)))
+def ghost(name,k,fx,fy,thin):
+    W,H=600,888; p=art('yoshitoshi-ghosts','gh-06').crop((14,48,425,700)); b=put(W,H,p,k,278/411,179/652,W*fx,H*fy,(120,118,120)); a=F(b); g=a.mean(2,keepdims=True)
+    Y,X=np.mgrid[0:H*S,0:W*S]; u,v=X/(W*S),Y/(H*S); glow=np.exp(-(((u-fx)/.27)**2+((v-fy)/.20)**2))[...,None]
+    t=np.clip((g-40)/200,0,1); a=a*np.array([.60,.68,.88]); a=a*(.34+.80*t**1.5)*(1+.75*glow) # pale stays pale, the middle greys drop back into the night
+    night=cv2.GaussianBlur(cv2.dilate(cv2.resize(a,(W//2,H//2)),np.ones((21,21))),(0,0),12); night=cv2.resize(night,(W*S,H*S)); dark=np.clip((night.mean(2)-a.mean(2))/60,0,1)[...,None]; away=np.clip(1-glow*2.2,0,1); keep=1-thin*away*dark; a=a*keep+night*.80*(1-keep)
+    im,f=halves(I(a),lambda x,y:.5-y+.09*np.sin((x-.5)*2*math.pi),soft=.05); fl=Image.open('/tmp/bk/flame.png'); spots=((.14,.40,150),(.90,.075,100)); G=np.zeros((H*S,W*S),np.float32)
+    for x,y,s in spots:
+        for q,w in ((x,y),(1-x,1-y)): G+=np.exp(-(((X/S-q*W)/(s*.62))**2+((Y/S-w*H)/(s*.72))**2))
+    im=I(F(im)+np.clip(G,0,1)[...,None]*np.array([104,48,8]))
+    for x,y,s in spots: im=stamp(im,fl,x*W,y*H,s/fl.height)
+    done(name,frame(sharp(im,1.6,.5),(20,20,34),(226,214,184)))
+@back
+def gh_a(): ghost('gh-a',2.05,.60,.265,.55)
+@back
+def gh_b(): ghost('gh-b',2.5,.56,.27,.8)
+if __name__=='__main__':
+    for d in (sys.argv[1:] or ['pk-aqua','pk-gold','pk-cream','owls','gh-a','gh-b']): B[d]()
+
+# ==== s4.py (owls: oc-b, ghost: gh-c)
+exec(open('/tmp/bk/s1.py').read().rsplit("if __name__",1)[0])
+def traced(p,P,div,off,lo=16,hi=40,core=7):
+    m=poly(p.size,P,div,off,.6); d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); a=F(cut(p,lo,hi,keep=200,hole=False).getchannel('A'))/255; al=m*np.maximum(a,np.clip(d-core,0,1)); return Image.fromarray(np.dstack([F(p),cv2.GaussianBlur(al.astype(np.float32),(0,0),.5)*255]).astype(np.uint8),'RGBA')
+def night(W,H,r=262,cx=.5,cy=.5,seed=6):
+    im=radial(W,H,(50,74,112),(12,18,38)); dots(im,130,4,[(240,230,204),(190,204,232)],(.8,1.2,1.7)); cx*=W*S; cy*=H*S; r*=S; a=F(im); Y,X=np.mgrid[0:H*S,0:W*S]; d=np.hypot(X-cx,Y-cy)/r
+    a+=np.exp(-((np.clip(d,1,9)-1)/.26)**2)[...,None]*np.array([74,64,40])*(d>1)[...,None]; n=cv2.resize(np.random.default_rng(seed).normal(0,1,(18,12)).astype(np.float32),(W*S,H*S),interpolation=cv2.INTER_CUBIC); n=cv2.GaussianBlur((n+n[::-1,::-1])/1.4,(0,0),14)
+    m=np.clip((1-d)*r/2,0,1)[...,None]; moon=np.array([246,228,178])-np.clip(n,-1.5,1.5)[...,None]*np.array([5,7,11])-(np.clip(d,0,1)**3)[...,None]*np.array([20,26,38]); return I(a*(1-m)+moon*m)
+HP=[(605,58),(652,125),(660,182),(752,186),(796,112),(856,88),(856,180),(842,250),(854,310),(840,390),(816,440),(810,520),(806,640),(784,730),(740,810),(700,900),(655,1000),(400,1000),(60,1105),(100,990),(146,890),(176,812),(206,750),(276,650),(336,592),(396,542),(436,502),(486,442),(506,390),(516,300),(549,235),(551,180)]
+BP=[(425,66),(530,44),(642,61),(744,136),(806,220),(836,300),(842,420),(872,540),(874,602),(844,664),(778,694),(786,740),(819,798),(864,828),(882,880),(890,940),(872,1002),(847,1048),(790,1054),(733,1024),(656,989),(620,950),(562,1009),(472,1062),(417,1092),(422,1127),(482,1157),(530,1158),(527,1184),(470,1196),(400,1172),(343,1080),(332,1015),(300,930),(276,1000),(272,1068),(330,1093),(332,1110),(270,1102),(233,1060),(228,985),(240,922),(180,974),(90,1009),(36,999),(41,950),(98,878),(198,777),(320,708),(290,684),(148,658),(60,644),(44,620),(61,587),(150,580),(270,590),(346,597),(341,570),(396,498),(462,430),(421,404),(436,350),(406,302),(386,257),(376,200),(376,132)]
+@back
+def owl_court(amp=.10,name='owl-court'):
+    W,H=600,888; p=art('audubon-birds','ab-31-fill'); f=traced(p,HP,3,(170,190)); k=1.85; im=night(W,H,250); l=Image.new('RGBA',im.size,(0,0,0,0)); m=scaled(f,k*S)
+    l.paste(m,(round((W*.5-(170+510/3)*k)*S),round((50-(190+62/3)*k)*S))); X,Y=np.meshgrid((np.arange(W*S)+.5)/(W*S),(np.arange(H*S)+.5)/(H*S)); t=X-.5; ruff=lambda f:2/math.pi*np.arcsin(np.sin(f*2*math.pi*t)); win=np.clip((.27-np.abs(t))/.06,0,1); c=.5-Y+amp*np.sin(t*2*math.pi)+win*(.017*ruff(13)+.011*ruff(29)+.007*ruff(53))
+    A=np.array(l).astype(np.float32); A[...,3]*=np.clip(c*H*S/9+.5,0,1); l=Image.fromarray(A.astype(np.uint8),'RGBA'); b=im.convert('RGBA'); b.alpha_composite(l); b.alpha_composite(l.rotate(180)); done(name,frame(sharp(b.convert('RGB')),(12,18,38),(232,200,120)))
+@back
+def owl_wings():
+    W,H=600,888; p=art('audubon-birds','ab-22-fill'); f=traced(p,BP,3,(80,40)); f=f.crop(f.getchannel('A').getbbox()); print(f.size); im=night(W,H,250); im=stamp(im,f,W*.44,H*.285,1.12); done('owl-wings',frame(sharp(im),(12,18,38),(232,200,120)))
+def ghost(name,k,fx,fy,thin):
+    W,H=600,888; p=art('yoshitoshi-ghosts','gh-06').crop((14,48,425,700)); p=Image.fromarray(cv2.bilateralFilter(np.array(p),7,38,3)); b=put(W,H,p,k,278/411,179/652,W*fx,H*fy,(120,118,120)); a=F(b); g=a.mean(2,keepdims=True)
+    Y,X=np.mgrid[0:H*S,0:W*S]; u,v=X/(W*S),Y/(H*S); glow=np.exp(-(((u-fx)/.27)**2+((v-fy)/.19)**2))[...,None]
+    t=np.clip((g-36)/196,0,1); a=a*np.array([.62,.69,.86]); a=a*(.24+.80*t**2.1)*(1+.62*glow); a=np.where(a>205,205+(a-205)*.45,a)
+    ngt=cv2.GaussianBlur(cv2.dilate(cv2.resize(a,(W//2,H//2)).astype(np.float32),np.ones((21,21))),(0,0),12); ngt=cv2.resize(ngt,(W*S,H*S)); dark=np.clip((ngt.mean(2)-a.mean(2))/60,0,1)[...,None]; away=np.clip(1-glow*2.2,0,1); keep=1-thin*away*dark; a=a*keep+ngt*.78*(1-keep)
+    lum=np.clip(a.mean(2,keepdims=True)/210,0,1); a=a*(1-.62*(1-lum))+np.array([44,54,104])*(.62*(1-lum))*(.35+1.1*lum); a=a+np.array([-6,0,14])*(1-abs(lum-.5)*2)
+    im,f=halves(I(a),lambda x,y:.5-y+.09*np.sin((x-.5)*2*math.pi),soft=.04); fl=Image.open('/tmp/bk/flame.png'); spots=((.13,.395,140),(.885,.125,104)); G=np.zeros((H*S,W*S),np.float32)
+    for x,y,s in spots:
+        for q,w in ((x,y),(1-x,1-y)): G+=np.exp(-(((X/S-q*W)/(s*.62))**2+((Y/S-w*H)/(s*.72))**2))
+    im=I(F(im)+np.clip(G,0,1)[...,None]*np.array([100,46,8]))
+    for x,y,s in spots: im=stamp(im,fl,x*W,y*H,s/fl.height)
+    done(name,frame(sharp(im,1.4,.35),(20,20,34),(226,214,184)))
+@back
+def gh_c(): ghost('gh-c',2.05,.60,.275,.15)
+@back
+def gh_d(): ghost('gh-d',2.25,.58,.275,.45)
+B['oc-a']=lambda:owl_court(.022,'oc-a')
+B['oc-b']=lambda:owl_court(.006,'oc-b')
+if __name__=='__main__':
+    for d in (sys.argv[1:] or ['owl-court','owl-wings','gh-c','gh-d']): B[d]()

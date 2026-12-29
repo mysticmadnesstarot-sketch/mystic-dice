@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=252';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=253';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1005,7 +1005,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Ghosts 1892',
     subtitle: 'Oracle · 1889–1892',
     dimensionsMm: { width: 70, height: 104, depth: 17 },
-    thumbUrl: '/cards/decks/yoshitoshi-ghosts/back-v2.webp',
+    thumbUrl: '/cards/decks/yoshitoshi-ghosts/back-v3.webp',
     edgeColor: '#1d1a1d',
     shopId: null,
   },
@@ -1029,7 +1029,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Birds 1838',
     subtitle: 'Oracle · 1827–1838',
     dimensionsMm: { width: 70, height: 104, depth: 18 },
-    thumbUrl: '/cards/decks/audubon-birds/back-v2.webp',
+    thumbUrl: '/cards/decks/audubon-birds/back-v3.webp',
     edgeColor: '#4a5a3a',
     shopId: null,
   },
