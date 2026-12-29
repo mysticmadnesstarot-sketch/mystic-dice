@@ -1,35 +1,35 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=270';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=271';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=79';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=107';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=80';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=108';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=155';
-import { DeckGestureController } from './input/gesture-controller.js?v=114';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=156';
+import { DeckGestureController } from './input/gesture-controller.js?v=115';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=484';
+import { TableDrawerController } from '../table/drawer.js?v=485';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=376';
+import { TABLE_TOOLS } from '../table/tools.js?v=377';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=155';
-import { initShareSpread } from './share-spread.js?v=145';
-import { initJournal } from '../journal/journal.js?v=18';
+import { TableMats } from './render/table-mats.js?v=156';
+import { initShareSpread } from './share-spread.js?v=146';
+import { initJournal } from '../journal/journal.js?v=19';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=17';
-import { createCrowProp } from './render/crow-prop.js?v=107';
-import { LIMITS } from '../table/sitting.js?v=18';
-import { initWick } from '../table/wick.js?v=107';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=18';
+import { createCrowProp } from './render/crow-prop.js?v=108';
+import { LIMITS } from '../table/sitting.js?v=19';
+import { initWick } from '../table/wick.js?v=108';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=376';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=377';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2087,6 +2087,25 @@ async function initTarotCards() {
   // Shown once, when a second deck first joins the table: the hand double-taps and the view zooms with it.
   const ZOOM_TIP_KEY = 'mm_mix_zoom_tip';
   let zoomTipWait = null;
+  var propAt = null; // what is standing at a point on the screen, set once the table's tools can be moved
+  // An open patch of table off to one side: clear of decks, cards, the candle, the buttons and the tip's own box
+  function openTableSpot(box) {
+    const r = canvas.getBoundingClientRect(), wide = r.width >= 700, taken = [box, document.querySelector('.fab-cluster')?.getBoundingClientRect()].filter((b) => b?.width);
+    const clear = (x, y) => {
+      if (taken.some((b) => x + 52 > b.left && x - 40 < b.right && y + 72 > b.top && y - 34 < b.bottom)) return false;
+      for (const dx of [-54, 0, 60]) for (const dy of [-34, 10, 52, 96, 140]) if (renderer.hitTestCard(x + dx, y + dy) || propAt?.(x + dx, y + dy)) return false; // looks lower too: a candle stands up over its base
+      return true;
+    };
+    let best = null;
+    for (const fx of wide ? [0.72, 0.28, 0.76, 0.24, 0.68, 0.32, 0.8] : [0.8, 0.2, 0.72, 0.28, 0.64, 0.36, 0.5]) {
+      for (const fy of wide ? [0.5, 0.42, 0.58, 0.66, 0.34] : [0.5, 0.56, 0.62, 0.68, 0.44, 0.74, 0.38, 0.2]) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy;
+        if (clear(x, y)) return { x, y };
+        best ||= { x, y };
+      }
+    }
+    return best;
+  }
   function showZoomTip() {
     try { if (window.localStorage.getItem(ZOOM_TIP_KEY) === '1') return; } catch (_) {}
     if (document.querySelector('.zoom-tip') || zoomTipWait) return;
@@ -2105,8 +2124,10 @@ async function initTarotCards() {
     const hand = 'M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z';
     const tip = document.createElement('div');
     tip.className = 'zoom-tip';
-    tip.innerHTML = `<svg viewBox="0 0 180 130" aria-hidden="true"><circle class="coach-ripple" cx="92" cy="48" r="15" fill="none" stroke="currentColor" stroke-width="2.3"/><g class="coach-hand coach-anim-doubletap"><path d="${hand}" fill="rgba(255,255,255,.22)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></g></svg><div class="zoom-tip-box" role="dialog" aria-label="Zooming the table"><p>Double-tap the table to zoom out. Double-tap again to zoom back in.</p><button type="button">OK</button></div>`;
+    tip.innerHTML = `<svg viewBox="0 0 180 130" aria-hidden="true"><circle class="coach-ripple" cx="92" cy="48" r="15" fill="none" stroke="currentColor" stroke-width="2.3"/><g class="coach-hand coach-anim-doubletap"><path d="${hand}" fill="rgba(255,255,255,.22)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></g></svg><div class="zoom-tip-box" role="dialog" aria-label="Zooming the table"><p>${desktopInput ? 'Double-click' : 'Double-tap'} the table to zoom out. ${desktopInput ? 'Double-click' : 'Double-tap'} again to zoom back in.</p><button type="button">OK</button></div>`;
     document.body.appendChild(tip);
+    const picture = tip.querySelector('svg'), spot = openTableSpot(tip.querySelector('.zoom-tip-box').getBoundingClientRect());
+    picture.style.left = `${Math.round(spot.x)}px`; picture.style.top = `${Math.round(spot.y)}px`;
     let loop = null;
     const zoom = () => renderer.togglePrimaryTableZoom();
     // the second tap of each 2.2s cycle lands at about 0.9s
@@ -2141,7 +2162,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=36').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=37').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2555,6 +2576,7 @@ async function initTarotCards() {
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && boxView && boxView.classList.contains('is-open')) closeBox();
     });
+    propAt = (cx, cy) => hitProp(cx, cy);
     const hitProp = (cx, cy) => {
       if (parked.size && !(deckOnTable && renderer.hitTestCard(cx, cy))) {
         const pt = renderer.screenToTable(cx, cy, 0);
