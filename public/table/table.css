@@ -1478,7 +1478,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .jq-quill { --long: 270px; position: absolute; left: var(--at, 20px); bottom: calc(var(--edge, 300px) - 40px); width: calc(var(--long) * .449); height: calc(var(--long) * .894); opacity: 0; pointer-events: none; }
 .is-tight .jq-quill { --long: 200px; bottom: calc(var(--edge, 300px) - 30px); }
 .jq-quill > div { width: 100%; height: 100%; transform-origin: 1% 100%; }
-:is(.jq-quill, .quill-home) img, .quill-pot svg { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+:is(.jq-quill, .quill-home) img, .quill-pot img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
 .jq-quill img { filter: drop-shadow(7px 9px 7px rgba(0,0,0,.42)); }
 /* The ink vial on the wood above the journal, seen from straight above like the journal is. The quill lies from it across
    the head of the book, as long as a real one would be beside a journal this size. --wide is the open book's width. */

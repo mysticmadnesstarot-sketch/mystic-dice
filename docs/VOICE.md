@@ -8,7 +8,7 @@ States facts: limits, prices, deck origins, errors. Teaches how the app works: e
 > Press and hold the deck, then slide it up.
 
 ### The daily page
-The journal's day (public/sky/today.js) is still the app talking, but it has a dry sense of humor (Matthew, 2026-12-29: "in a Co-Star manner, wit and all"). Our own lines, never theirs. Short, second person, no "I". It teases the day, not the person: no doom, nothing about bodies, food, illness or money trouble, no telling anyone what will happen. Every line is tied to something really in the sky, and the reason is always one tap away in plain words ("Attention is picking a fight with responsibility. The Sun squares Saturn.").
+The journal's day (public/sky/today.js) is still the app talking, but it has a dry sense of humor (Matthew, 2026-12-29: "in a Co-Star manner, wit and all"). Our own lines, never theirs. Short, second person, no "I". It teases the day, not the person: no doom, nothing about bodies, food, illness or money trouble, nothing with real stakes. Each day also gets a small story (`STORY`), a quirky scene from ordinary life; it may say "you'll", but only about something as small as a parking spot or a drawer. Every line is tied to something really in the sky, and the reason is always one tap away in plain words ("Attention is picking a fight with responsibility. The Sun squares Saturn.").
 > Ask about the deadline. It may be imaginary.
 
 ## Crow

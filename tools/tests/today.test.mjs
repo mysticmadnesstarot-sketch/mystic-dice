@@ -16,9 +16,11 @@ for (const chart of [null, natal]) {
     const d = dayPage(A, day, { natal: chart }); n += 1;
     assert(d.areas.map((a) => a.name).join() === AREAS.join() && d.areas.every((a) => a.line && a.why && a.word === LEVELS[a.level]), `every part of life has a level, a line and a reason: ${day}`);
     assert(d.dos.length === 3 && d.donts.length === 3 && new Set([...d.dos, ...d.donts]).size === 6 && [...d.dos, ...d.donts].every(Boolean), `three to do, three not to: ${day}`);
-    const said = [d.headline, d.plain, d.mood, ...d.areas.flatMap((a) => [a.line, a.why]), ...d.dos, ...d.donts].join(' ');
+    const said = [d.headline, d.story, d.plain, d.mood, ...d.areas.flatMap((a) => [a.line, a.why]), ...d.dos, ...d.donts].join(' ');
     assert(!/undefined|null|NaN|\{|manifest|—/i.test(said) && !/(^|\s)I(\s|’)/.test(said.replace(/“[^”]*”/g, '').replace('I Ching', '')), `clean words on ${day}: ${said}`);
     assert(d.headline.length <= 62, `the headline is short: ${d.headline}`);
+    assert(d.story.length >= 24 && d.story.length <= 104, `the story is a sentence or two: ${d.story.length} ${d.story}`);
+    assert(!last || last.story !== d.story || last.headline === d.headline, `no story twice running: ${day}`);
     assert(d.areas.every((a) => (a.level === 1 || a.level === 2 ? a.band === 'low' : a.level === 3 ? a.band === 'mid' : a.band === 'high')), 'dots and words agree');
     if (last && last.headline === d.headline) same += 1;
     for (const a of d.areas) levels[a.level] += 1;

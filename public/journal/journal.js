@@ -54,30 +54,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) openN
 // ---------- Drawings and the Moon ----------
 const PEN = '<svg viewBox="0 0 24 24"><path d="M20.5 3.5C13 4 8 8.500 6 15.5l-2.500 5M6 15.5c4.5.500 9-1.500 11-5.5l-3 .200 4.5-2.200c1-1.500 1.700-3 2-4.5M8.500 12.500L14 8"/></svg>';
 const BOOK = '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.500 4.800v13.400c3.500-.3 6.5.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.5 14 5 12 6.5zM12 6.5v13.400"/></svg>';
-/** The Moon as it stood: 0 new, 180 full. Lit from the right as it grows. */
-// The Moon as it really is that day: the lit part of a circle of the given size
-const lit = (angle, r) => { const k = Math.cos(angle * Math.PI / 180), rx = (Math.abs(k) * r).toFixed(2); return `<path transform="scale(${angle < 180 ? 1 : -1} 1)" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} 0 ${-r}Z" fill="#ffefb8"/>`; };
-const moonDraw = (angle) => `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#a9b8e4"/>${lit(angle, 10).replace('#ffefb8', '#f9dc8c')}<circle r="10" fill="none" stroke="#1f2d5c" stroke-width="1.6"/></svg>`;
-const STAR = 'M0-5C.6-1.400 1.400-.6 5 0 1.400.6.6 1.400 0 5-.6 1.400-1.400.6-5 0-1.400-.6-.6-1.400 0-5Z'.replaceAll('.400', '.4');
-// Rays all round, long and short, the way an old almanac cuts its sun and moon
-const RAYS = Array.from({ length: 32 }, (_, i) => { const a = i * Math.PI / 16, long = i % 4 === 0, r2 = long ? 58 : i % 2 ? 46 : 51, w = long ? 0.062 : 0.04, p = (r, t) => `${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t)).toFixed(1)}`; return i % 2 ? `<path d="M${p(41, a)}L${p(r2, a)}" fill="none"/>` : `<path d="M${p(40, a - w * 1.6)}L${p(r2, a)}L${p(40, a + w * 1.6)}Z" fill="${long ? '#ee7f79' : '#f9dc8c'}"/>`; }).join('');
-/** The same Moon with a face. It sleeps through the new Moon, wakes as it grows and grins when it is full. */
-const moonFace = (angle) => {
-  const round = Math.abs(((angle + 180) % 360) - 180) < 20 ? 'new' : Math.abs(angle - 180) < 26 ? 'full' : angle < 180 ? 'up' : 'down';
-  const shut = '<path d="M-15-1q4 4 8 0M7-1q4 4 8 0"/>', open = '<g fill="#1f2d5c" stroke="none"><circle cx="-11" cy="-1" r="2.6"/><circle cx="11" cy="-1" r="2.6"/></g>';
-  const mouth = round === 'full' ? '<path d="M-6 8q6 8 12 0Z" fill="#c2506a"/>' : round === 'new' ? '<circle cx="0" cy="10" r="1.8" fill="#1f2d5c" stroke="none"/>' : '<path d="M-4 8.5q4 4 8 0"/>';
-  return `<svg class="moon-face" viewBox="-62 -62 124 124" aria-hidden="true"><g class="rays" stroke="#1f2d5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${RAYS}</g><circle r="34" fill="#a9b8e4"/>${lit(angle, 34).replace('#ffefb8', '#fbe3a0')}<g fill="none" stroke="#1f2d5c" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round"><path d="M-23-20q5-5 11-6M-27-13q3-3 6-4M21 17q5-4 7-9M14 24q5-2 8-5"/></g><circle r="34" fill="none" stroke="#1f2d5c" stroke-width="2.4"/><g fill="#ee7f79" opacity=".62"><ellipse cx="-20" cy="6.500" rx="5" ry="3.400"/><ellipse cx="20" cy="6.500" rx="5" ry="3.400"/></g><g fill="none" stroke="#1f2d5c" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round">${round === 'new' || round === 'down' ? shut : open}<path d="M0 0v3.500" stroke-width="1.700"/>${mouth}</g></svg>`.replaceAll('.500', '.5').replaceAll('.400', '.4').replaceAll('.300', '.3').replaceAll('.700', '.7');
-};
-const AREA_ICON = Object.fromEntries(Object.entries({
-  Love: '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20Z"/>',
-  Work: '<rect x="4" y="8" width="16" height="11" rx="2.500"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M4 13h16"/>',
-  Mind: '<path d="M9.500 17.500h5M10.500 20.500h3M8.500 14.500a6 6 0 1 1 7 0c-.7.500-1 1.300-1 2h-5c0-.7-.3-1.500-1-2Z"/>',
-  Energy: '<path d="M13 3.500 5.500 13.500H12L11 20.500 18.500 10.500H12Z"/>',
-  Intuition: '<path d="M3 12s3.300-5.500 9-5.500S21 12 21 12s-3.300 5.500-9 5.500S3 12 3 12Z"/><circle cx="12" cy="12" r="2.500"/>',
-}).map(([k, v]) => [k, `<svg viewBox="0 0 24 24">${v.replaceAll('.500', '.5').replaceAll('.300', '.3')}</svg>`]));
-const CARD_BACK = '<span class="card-back"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="11" fill="#fbe3a0"/><g fill="none" stroke="#1f2d5c" stroke-width="1.6" stroke-linecap="round"><path d="M-6 0q2 2 4 0M2 0q2 2 4 0M-2 4q2 2 4 0"/></g><g fill="#fff"><path transform="translate(14 -13) scale(.7)" d="' + STAR + '"/><path transform="translate(-15 12) scale(.5)" d="' + STAR + '"/></g></svg></span>';
+/** The Moon as it stood, in 3D: 24 phases in one strip (tools/art/journal3d/things.py). 0 new, 180 full. */
+const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="background-position:${((Math.round(angle / 15) % 24) / 23) * 100}% 0"></span>`;
+const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
+const CARD_BACK = '<span class="card-back"><img src="/journal/charms/intuition.webp" alt=""></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=1')]).then(async ([m, t]) => ({ m, t, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2')]).then(async ([m, t]) => ({ m, t, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -96,7 +78,7 @@ async function readDay(day) {
 /** Straight away if it is already known, a moment later if not. */
 const withDay = (day, fill, fail = () => {}) => { const got = daysRead.get(dayKey(day)); if (got) fill(got); else readDay(day).then(fill, fail); };
 const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // painted by tools/art/quill.py
-const POT = '<svg viewBox="0 0 120 120"><defs><radialGradient id="jqg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#3c4163"/><stop offset=".6" stop-color="#23263f"/><stop offset="1" stop-color="#171929"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#jqg)"/><circle cx="60" cy="60" r="55" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/><circle cx="60" cy="60" r="33" fill="#343957"/><circle cx="60" cy="60" r="26" fill="#0b0c16"/><path fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round" d="M20 45A43 43 0 0 1 42 21"/></svg>'; // a plain round bottle of ink, from above (Matthew, 12-29: less character)
+const POT = '<img src="/journal/ink.webp" alt="" draggable="false">';
 /** The ink and quill on the wood above the journal, seen from above like the journal is. The well stays put; the quill is taken out of it to write. */
 const inkAndQuill = () => { const q = el('div', { className: 'quill-rest' }, el('span', { className: 'quill-home', innerHTML: FEATHER }), el('span', { className: 'quill-pot', innerHTML: POT })); q.setAttribute('aria-hidden', 'true'); return q; };
 /**
@@ -446,10 +428,10 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' }), page = el('div', { className: 'day' });
     const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
     withDay(day, (d) => {
-      moon.innerHTML = moonFace(d.moon.angle);
+      moon.innerHTML = moonPic(d.moon.angle);
       phase.textContent = `${d.moon.name} in ${d.moon.sign}`;
       const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: isToday ? 'In the sky' : 'In the sky that day' })), soon = el('section', { className: 'day-rows' });
-      page.replaceChildren(el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
+      page.replaceChildren(el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
         el('section', { className: 'day-areas' }, ...d.areas.map((a) => { const box = el('article', { className: `day-area is-${a.band}` }, bubble(a.name), el('header', {}, el('h3', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('div', {}, el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }))); box.dataset.area = a.name; return box; })),
         el('section', { className: 'day-lists' }, list('Do', d.dos, 'day-do'), list('Don’t', d.donts, 'day-dont')),
         d.personal ? '' : el('section', { className: 'day-yours tile' }, el('p', { textContent: 'This is everyone’s sky. Add when and where you were born and it’s about you.' }), button('Add birth details', () => openSky('you', day))),
@@ -477,7 +459,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const page = el('div', { className: 'glance-sky' }), pills = el('div', { className: 'glance-pills' });
     withDay(day, (d) => {
       const by = [...d.areas].sort((a, b) => b.score - a.score), pick = [by[0], by.at(-1)];
-      page.replaceChildren(el('span', { className: 'glance-moon', innerHTML: moonFace(d.moon.angle) }), el('p', { className: 'glance-sign', textContent: `Moon in ${d.moon.sign}` }), el('p', { className: 'day-head', textContent: d.headline }));
+      page.replaceChildren(el('span', { className: 'glance-moon', innerHTML: moonPic(d.moon.angle) }), el('p', { className: 'glance-sign', textContent: `Moon in ${d.moon.sign}` }), el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-story', textContent: d.story }));
       pills.replaceChildren(...pick.map((a) => { const b = el('button', { type: 'button', className: `area-pill is-${a.band}`, onclick: () => open('sky', a.name) }, bubble(a.name), el('span', { textContent: a.name }), el('span', { textContent: a.word })); b.setAttribute('aria-label', `${a.name}: ${a.word}. ${a.line}`); return b; }));
     }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
     return [nav, page, pills];
@@ -636,7 +618,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const where = () => { about.textContent = keeping().who ? 'Kept with your account, on every device you sign in on. You can download a copy any time.' : 'Kept only on this device, in this browser. Clearing your browser data removes it, so download a copy now and then.'; };
     where();
     const keepRow = el('div', { className: 'journal-copy' }, about, download);
-    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, el('div', { className: 'journal-crest', innerHTML: moonFace(180) }), title, search, months, repeat, found, keepRow));
+    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, el('div', { className: 'journal-crest', innerHTML: moonPic(180) }), title, search, months, repeat, found, keepRow));
     contents.setAttribute('aria-label', 'Contents');
 
     const close = icon('Close journal', '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', () => shut(), 'is-close');
@@ -691,7 +673,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       b.setAttribute('aria-label', `${longDate(date)}. ${what}. ${sub}.`);
       b.toggleAttribute('aria-current', d === shown.day);
       const glyph = el('span', { className: 'journal-moon' });
-      moonOn(date).then((m) => { if (m) glyph.innerHTML = moonDraw(m.angle); });
+      moonOn(date).then((m) => { if (m) glyph.innerHTML = moonPic(m.angle); });
       b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: date.getDate() }), date.toLocaleDateString(undefined, { weekday: 'short' })),
         el('span', { className: 'journal-what' }, el('span', { textContent: what }), el('small', { textContent: sub })), el('span', { className: 'journal-leader' }), el('span', { className: 'journal-n', textContent: dayNumber(all, d) || 1 }));
       return b;

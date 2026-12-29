@@ -2,6 +2,11 @@
 
 Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone QA before any live push.
 
+## 2026-12-29 (Claude): journal restyle on test
+- Matthew's brief was a UI STYLE only (polished 3D adventure journal, family-film warm, a touch of cute; quirky Co-Star-like day lines). No layout or UX changes.
+- New art in public/journal/ (cover, moon strip, charms, ink) from tools/art/journal3d/things.py. Bree Serif replaces Fraunces.
+- OPEN QUESTION, his call, don't build yet: drop the separate full-size journal and keep it all in the bottom drawer tab (Claude recommended yes).
+
 ## What changed (latest — split-flap flip calendar & sky sync)
 - **Mechanical split-flap flip calendar (`public/sky/sky-date.js`, `observatory.css?v=13`)**: replaced the plain pill `<input type="date">` across Orrery, Lunar Volvelle, and Brass Astrolabe with a `MONTH | DAY | YEAR` split-flap calendar (dark cast frame, recessed drum wells, horizontal seam, top pin retainer tabs, knurled side thumbwheels, subtle riffle click audio respecting mute & motion settings).
   - Tap thumbwheels (or drag up/down) to step days; drag/wheel `MONTH`, `DAY`, or `YEAR` drums directly; tap the housing to open a compact jump popover (`−1 yr`, `−1 mo`, `+1 mo`, `+1 yr`, date picker + `Go`).

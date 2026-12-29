@@ -1,5 +1,5 @@
-import { CARD_ZONES } from '../engine/deck-model.js?v=80';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=108';
+import { CARD_ZONES } from '../engine/deck-model.js?v=81';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=109';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
