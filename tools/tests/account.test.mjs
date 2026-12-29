@@ -7,6 +7,7 @@ const sql = new DatabaseSync(':memory:');
 sql.exec('CREATE TABLE counters (key TEXT PRIMARY KEY, value TEXT, expires INTEGER)');
 const COUNTERS = { prepare: (q) => ({ bind: (...a) => ({
   first: async (col) => { const r = sql.prepare(q).get(...a); return r ? (col ? r[col] : r) : null; },
+  all: async () => ({ results: sql.prepare(q).all(...a) }),
   run: async () => sql.prepare(q).run(...a) }) }) };
 let mail;
 globalThis.fetch = async (url, o) => { mail = JSON.parse(o.body); return new Response('{}'); };
@@ -53,4 +54,30 @@ assert((await google({ exp: 1 })).s === 400, 'expired');
 assert((await google({ email_verified: false })).s === 400, 'unverified');
 assert((await google({ email: 'x@other.com' })).s === 400, 'not vouched for');
 assert((await google({}, 'AAAA')).s === 400, 'bad signature');
+// ---------- The journal ----------
+const KEYED = { COUNTERS, RESEND_API_KEY: 'x', JOURNAL_KEY: 'a long secret for tests' };
+const page = (body, env = KEYED) => call({ action: 'journal', ...body }, g.c, env);
+const live = await onRequest({ env: { COUNTERS }, request: new Request('https://divinary.app/api/account', { method: 'POST', headers: { 'content-type': 'application/json', cookie: g.c }, body: JSON.stringify({ action: 'journal', put: [{ id: 'z' }] }) }) });
+assert(live.status === 503, 'the live site won’t take journals until the secret is set');
+assert((await call({ action: 'journal' })).s === 401, 'a journal needs an account');
+let j = await page({ put: [{ id: 'e1', up: 1000, at: 1000, note: 'the door was open' }, { id: 'bad id!', note: 'x' }] });
+assert(j.s === 200 && j.j.kept.map((k) => k.id).join() === 'e1' && j.j.rows[0].entry.note === 'the door was open', 'keeps an entry and gives it back');
+const raw = sql.prepare("SELECT value FROM counters WHERE key LIKE 'acct:j:%'").get().value;
+assert(!raw.includes('door') && /"c":/.test(raw), 'what is stored is encrypted');
+await page({ put: [{ id: 'e1', up: 900, note: 'older' }] });
+assert((await page({})).j.rows[0].entry.note === 'the door was open', 'an older change never replaces a newer one');
+await page({ put: [{ id: 'e1', up: 2000, note: 'newer' }] });
+assert((await page({})).j.rows[0].entry.note === 'newer', 'a newer one does');
+assert((await page({ since: Date.now() + 60000 })).j.rows.length === 0, 'only what changed since last time');
+const other = await google({ email: 'someone.else@gmail.com' });
+assert((await call({ action: 'journal' }, other.c, KEYED)).j.rows.length === 0, 'nobody sees anyone else’s pages');
+await page({ gone: [{ id: 'e1', up: 3000 }] });
+j = await page({ put: [{ id: 'e1', up: 2500, note: 'back?' }] });
+assert(j.j.rows.length === 1 && j.j.rows[0].gone, 'a deleted entry stays deleted');
+assert(!sql.prepare("SELECT value FROM counters WHERE key LIKE 'acct:j:%:e1'").get().value.includes('"c"'), 'and its words are gone from the account');
+for (let i = 0; i < 9; i++) await page({ put: Array.from({ length: 25 }, (_, n) => ({ id: `m${i}-${n}`, up: 5000, note: 'n' })) });
+let seen = 0, after = ''; do { const p = (await page({ after })).j; seen += p.rows.filter((r) => r.entry).length; after = p.more; } while (after);
+assert(seen === 225, `a long journal comes back whole: ${seen}`);
+await call({ action: 'delete' }, g.c, KEYED);
+assert(sql.prepare("SELECT COUNT(*) AS n FROM counters WHERE key LIKE 'acct:j:%'").get().n === 0, 'deleting the account deletes the journal');
 console.log('account ok');

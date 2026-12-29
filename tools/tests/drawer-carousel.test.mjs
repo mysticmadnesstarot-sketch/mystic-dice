@@ -1,5 +1,5 @@
 // Run from repo root: node tools/tests/drawer-carousel.test.mjs
-import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
+import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerColumnWidth } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
@@ -17,19 +17,19 @@ assert(cardsPage.featured.id==='game-of-hope-1799' && cardsPage.label==='Start h
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
 assert(planShelf(expanded).flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
 for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
-  const {peek,pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
-  assert(peek===0&&pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
+  const {pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
+  assert(pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
   for(const row of rows.flat()){
     const gap=Math.max(4,Math.min(12,scale*12));
     const need=row.reduce((sum,t)=>sum+(Math.max(86,t.dimensionsMm.width)*scale+8),0)+gap*(row.length-1);
     assert(need<=pageWidth-2*gutter+.01,'compact desktop row fits '+w+': '+need);
-    const inset=drawerArrowInset(rows,{pageWidth,scale,gutter});
-    assert(inset>=3 && inset+Math.min(38,gutter-6)<=(pageWidth-need)/2,'fixed arrow never overlaps group '+w);
+    const column=drawerColumnWidth(rows,{pageWidth,scale,gutter});
+    assert(column>=need-.01 && column<=pageWidth-2*gutter,'every row fits the shared column '+w);
   }
 }
 for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]){
-  const {peek,pageWidth,scale}=drawerMetrics(w,h);
-  assert(peek>0 && pageWidth+2*peek===w,'both adjacent pages peek');
+  const {pageWidth,scale}=drawerMetrics(w,h);
+  assert(pageWidth===w,'each tab has the drawer to itself');
   assert(480*scale+24+8+10<=pageWidth+0.01,'dice boxes fit within page '+w);
   assert(70*scale+8 <= (pageWidth-26)/5 + .01,'five historical wells fit '+w);
   assert(440*scale+66 <= pageWidth+.01,'mixed row fits '+w);
@@ -39,13 +39,12 @@ for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]
   const boxWidth=160*scale+8;
   const cardWidth=70*scale+8;
   const firstTrack=Math.max(boxWidth, rowSpace/5);
-  assert(5+(firstTrack-boxWidth)/2 < peek,'neighboring Zodiac box is visible '+w);
   assert(scale>0 && scale<=.9,'valid scale');
     const estimatedDropSpace=h-56-(2*125*scale+(h<=480?140:206+(w<=360?24:0)));
   assert(estimatedDropSpace>=64,'tabletop drop space remains at '+w+'x'+h);
 }
 class Target {
-  constructor(){this.events={};this.attrs={};this.style={setProperty:(k,v)=>this.style[k]=v};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k)};}
+  constructor(){this.events={};this.attrs={};this.style={setProperty:(k,v)=>this.style[k]=v};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k),contains:k=>this.classes.has(k)};}
   addEventListener(k,fn){(this.events[k]??=[]).push(fn);}
   fire(k,e={}){for(const fn of this.events[k]||[])fn(e);}
   setAttribute(k,v){this.attrs[k]=v;}
@@ -70,49 +69,30 @@ function pointer(type,x,y,target=window,fromTile=false){
   target.fire(type,e);
   if(target===tile&&type==='pointerdown')drawer.drawerEl.fire(type,e);
 }
-pointer('pointerdown',270,130,tile,true);
-pointer('pointermove',190,132);assert(drawer.trackEl.classes.has('is-swiping'),'follows finger');
-assert(drawer.trackEl.style.transform.includes('-54px'),'drag translates from peek');
-assert(drawer.drawerEl.style['--drawer-wood-x']==='-80px','wood follows finger one to one');
-assert(drawer.drawerEl.classes.has('is-carousel-swiping'),'wood moves without easing during drag');
-pointer('pointerup',140,132);assert(drawer.pageIndex===1,'swipe on cubby advances');
-assert(!placements && !drawer.previewTile,'swipe neither previews nor places');
-assert(drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px','wood settles with next page');
-assert(!drawer.drawerEl.classes.has('is-carousel-swiping'),'wood easing restored after drag');
-assert(drawer.pageEls[0].inert && !drawer.pageEls[1].inert,'off-page cubbies inert');
-assert(drawer.pipEls[1].attrs['aria-current']==='true','active pip updates');
+// Sideways does nothing here: only the tab names change tabs
+pointer('pointerdown',270,130,tile,true);pointer('pointermove',190,132);pointer('pointerup',90,132);
+assert(drawer.pageIndex===0 && !placements && !drawer.previewTile && drawer.trackEl.style.transform==='translate3d(0px,0,0)','a sideways swipe leaves the tab, the page and the tools where they are');
 pointer('pointerdown',380,130,drawer.drawerEl);pointer('pointerup',380,130);
-assert(drawer.pageIndex===1,'right edge of last page does not advance');
-assert(drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px','grain stays aligned');
-pointer('pointerdown',140,130,drawer.drawerEl);
-pointer('pointermove',270,131);pointer('pointerup',270,131);
-assert(drawer.pageIndex===0,'right swipe returns');
-assert(drawer.drawerEl.style['--drawer-wood-x']==='0px','wood returns to original alignment');
-pointer('pointerdown',380,130,drawer.drawerEl);pointer('pointerup',380,130);
-assert(drawer.pageIndex===1,'tap next peek advances');
-pointer('pointerdown',5,130,drawer.drawerEl);pointer('pointerup',5,130);
-assert(drawer.pageIndex===0,'tap previous peek returns');
+assert(drawer.pageIndex===0,'a tap at the edge changes nothing');
+// Up and down scrolls the list, however the finger drifts
+Object.assign(drawer.pageEls[0],{scrollHeight:900,clientHeight:300,scrollTop:0});
+globalThis.requestAnimationFrame=()=>0;
+pointer('pointerdown',200,300,drawer.drawerEl);pointer('pointermove',215,286);pointer('pointermove',290,150);
+assert(drawer.pageEls[0].scrollTop===150 && drawer.trackEl.style.transform==='translate3d(0px,0,0)','the list scrolls with no sideways drift');
+pointer('pointerup',290,150);
+drawer.drawerEl.fire('wheel',{deltaX:80,deltaY:40,deltaMode:0,preventDefault(){}});
+assert(drawer.pageEls[0].scrollTop===190 && drawer.pageIndex===0,'a wheel scrolls and never changes tabs');
+drawer.pageEls[0].scrollTop=0;
 drawer._goToPage(1);
-assert(drawer.pageIndex===1 && drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px' && drawer.pipEls[1].attrs['aria-current']==='true','a page turn from code moves the wood and pips too');
+assert(drawer.pageIndex===1 && drawer.trackEl.style.transform===`translate3d(${-drawer.carouselMetrics.pageWidth}px,0,0)` && drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px' && drawer.pipEls[1].attrs['aria-current']==='true','a tab name moves the page, the wood and the marker');
+assert(drawer.pageEls[0].inert && !drawer.pageEls[1].inert,'tools on the other tab are out of reach');
 drawer._goToPage(0);
-assert(drawer.pageIndex===0 && drawer.drawerEl.style['--drawer-wood-x']==='0px','and back again');
-pointer('pointerdown',260,130,tile,true);pointer('pointermove',190,130);pointer('pointercancel',190,130);
-assert(drawer.pageIndex===0&&!drawer.trackEl.classes.has('is-swiping'),'canceled gesture settles');
 pointer('pointerdown',100,130,tile,true);pointer('pointerup',100,130);
 assert(drawer.previewTile===tile&&!placements,'first tap still previews');
 pointer('pointerdown',100,130,tile,true);pointer('pointerup',100,130);
 assert(placements===1,'second tap still places');
 pointer('pointerdown',100,130,tile,true);pointer('pointermove',101,175);pointer('pointerup',101,175);
 assert(placements===2&&drawer.pageIndex===0,'downward drag still places');
-drawer.navButtons=[{},{}];drawer.desktopMedia={matches:true};
-drawer.carouselMetrics=drawerMetrics(1240,850,56,true);
-drawer._goToPage(0);
-assert(drawer.navButtons[0].disabled && !drawer.navButtons[1].disabled,'desktop arrow boundary at first page');
-for(let i=0;i<3;i++)drawer.drawerEl.fire('wheel',{deltaX:18,deltaY:6,deltaMode:0,preventDefault(){}});
-assert(drawer.pageIndex===1 && !drawer.navButtons[0].disabled && drawer.navButtons[1].disabled,'desktop sideways wheel advances and arrow state follows');
-assert(drawer.trackEl.style.transform==='translate3d(-1240px,0,0)','desktop next page aligns without any peek');
-drawer.drawerEl.fire('wheel',{deltaX:-90,deltaY:0,deltaMode:0,preventDefault(){}});
-assert(drawer.pageIndex===1,'one wheel gesture does not turn twice');
 drawer._goToPage(99);assert(drawer.pageIndex===two.length-1,'clamps at last page');
 drawer._goToPage(-5);assert(drawer.pageIndex===0,'clamps at first page');
 drawer.isOpen=false;
@@ -138,4 +118,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: three tabs, featured and favorites, tool shelves, six viewport sizes, swipe/peek, tabs, tap and drag.');
+console.log('PASS: three tabs, featured and favorites, tool shelves, six viewport sizes, tabs by name only, scrolling, tap and drag.');

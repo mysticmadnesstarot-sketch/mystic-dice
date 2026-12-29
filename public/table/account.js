@@ -8,10 +8,12 @@ const api = async (body) => {
   return data;
 };
 
-export function initAccount(items) {
+/** beforeSignOut: a last chance to save anything the account doesn't have yet. */
+export function initAccount(items, { beforeSignOut = async () => {} } = {}) {
   const $ = (name) => document.querySelector(`[data-account-${name}]`);
   const row = $('row'), panel = $('panel'), emailForm = $('email'), codeForm = $('code'), signedIn = $('in'), note = $('note');
-  if (!row) return;
+  if (!row) return null;
+  let journal = false; // whether this server can keep a journal
   let email = null, pending = '', timer = 0, codes = false, googleId = '', drawn = false, told = null;
   const say = (text = '') => { note.textContent = text; };
   const show = () => {
@@ -25,11 +27,12 @@ export function initAccount(items) {
     $('google').hidden = !googleId || Boolean(email) || Boolean(pending);
     codeForm.hidden = Boolean(email) || !pending;
     signedIn.hidden = !email;
-    if (told !== email) { told = email; window.dispatchEvent(new Event('mm:account')); }
+    if (told !== email) { told = email; window.dispatchEvent(new CustomEvent('mm:account', { detail: { email, journal } })); }
   };
   const save = () => { if (email) api({ action: 'save', recents: readRecents(), at: recentsAt() }).catch(() => {}); };
   const sync = (account) => {
     email = account.email;
+    journal = Boolean(account.journal);
     pending = '';
     const local = readRecents(), mineNewer = recentsAt() >= account.at;
     const merged = mergeRecents(mineNewer ? local : account.recents, mineNewer ? account.recents : local, items);
@@ -61,6 +64,7 @@ export function initAccount(items) {
   };
   const refresh = async () => {
     const account = await api();
+    journal = Boolean(account.journal);
     codes = Boolean(account.ready);
     googleId = account.google || '';
     show();
@@ -89,17 +93,25 @@ export function initAccount(items) {
     if (codeForm.elements.code.value.replace(/\D/g, '').length === 6) codeForm.requestSubmit();
   });
   $('back').addEventListener('click', () => { pending = ''; say(); show(); });
-  $('signout').addEventListener('click', () => run(async () => { await api({ action: 'signout' }); email = null; await refresh(); say('Signed out.'); }));
+  $('signout').addEventListener('click', () => run(async () => { await beforeSignOut(); await api({ action: 'signout' }); email = null; await refresh(); say('Signed out.'); }));
   $('delete').addEventListener('click', () => {
-    if (!window.confirm('Delete your account? Your Recent tools stay on this device.')) return;
+    if (!window.confirm('Delete your account? Your journal goes with it. Download a copy first if you want to keep one.')) return;
     run(async () => { await api({ action: 'delete' }); email = null; await refresh(); say('Account deleted.'); });
   });
   window.addEventListener('mm:recents', () => { clearTimeout(timer); timer = setTimeout(save, 1500); });
+  /** Opens the sign-in panel in Settings, for anything that needs an account. */
+  const open = () => {
+    if (document.getElementById('settings-popover')?.hidden) document.getElementById('btn-settings')?.click();
+    if (panel.hidden) $('toggle').click();
+    row.scrollIntoView?.({ block: 'nearest' });
+  };
   // The row stays hidden wherever the server side isn't set up (or offline).
   api().then((account) => {
+    journal = Boolean(account.journal);
     codes = Boolean(account.ready);
     googleId = account.google || '';
     if (account.email) { codes = true; row.hidden = false; sync(account); }
     else if (codes || googleId) { row.hidden = false; show(); }
   }).catch(() => {});
+  return { open, get offered() { return Boolean(!email && journal && (codes || googleId)); } };
 }

@@ -913,7 +913,6 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
    neighboring cubbies peeking from the edges instead of a vertical overflow. */
 .tool-drawer { touch-action: none; }
 .drawer-shelf {
-  --drawer-peek: 26px;
   --px-mm: .55;
   display: block;
   overflow: hidden;
@@ -932,12 +931,11 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
   transition: transform 280ms cubic-bezier(.22,.72,.24,1);
   will-change: transform;
 }
-.drawer-carousel-track.is-swiping { transition: none; }
 .drawer-carousel-page {
-  flex: 0 0 calc(100% - 2 * var(--drawer-peek));
+  flex: 0 0 100%;
   min-width: 0;
   box-sizing: border-box;
-  padding: 3px 5px;
+  padding: 3px var(--drawer-gutter, 14px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1059,7 +1057,6 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
               rgba(52,23,7,.34);
   box-shadow: inset 0 1px 1px rgba(255,223,177,.11);
 }
-.tool-drawer.is-carousel-swiping .drawer-wood-shift { transition: none; }
 .drawer-inner { z-index: 2; }
 .drawer-bottom-grip {
   background: linear-gradient(180deg,rgba(46,22,8,.30),rgba(22,10,4,.46)),
@@ -1133,8 +1130,7 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
   .desktop-card-controls svg { width: 20px; height: 20px; flex: none; }
 }
 
-/* Wide mouse-driven drawer: keep the two rows, expose more tools and page arrows. */
-.drawer-nav-arrow { display: none; }
+/* Wide mouse-driven drawer: expose more tools in a centered column. */
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
   .drawer-inner { max-width: 1280px; }
   .drawer-shelf { width: min(1240px, calc(100% + 28px)); }
@@ -1142,7 +1138,6 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
 @media (hover: hover) and (pointer: fine) {
   .drawer-shelf { position: relative; }
   /* Each slide fills the viewport, but its tools form a compact centered group. */
-  .drawer-carousel-page { padding-inline: var(--drawer-gutter, 44px); }
   .drawer-carousel-page .drawer-today { width: 100%; max-width: var(--drawer-column, none); margin-inline: auto; }
   /* The featured tray hugs its deck and sample cards. */
   .drawer-carousel-page .drawer-featured-slot { align-self: center; padding-inline: 28px; }
@@ -1163,12 +1158,6 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
     white-space: normal;
     text-overflow: clip;
   }
-  .drawer-nav-arrow:not([hidden]) { display: grid; place-items: center; position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: min(38px, calc(var(--drawer-gutter, 44px) - 6px)); height: 38px; border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 50%; background: rgba(31,23,18,.65); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); box-shadow: 0 3px 9px rgba(0,0,0,.3); cursor: pointer; }
-  .drawer-nav-arrow.is-prev { left: max(18px, var(--drawer-nav-inset, 3px)); }
-  .drawer-nav-arrow.is-next { right: max(18px, var(--drawer-nav-inset, 3px)); }
-  .drawer-nav-arrow svg { width: 21px; height: 21px; }
-  .drawer-nav-arrow:disabled { opacity: .25; cursor: default; }
-  .drawer-nav-arrow:not(:disabled):hover, .drawer-nav-arrow:focus-visible { background: rgba(72,57,46,.9); }
 }
 
 .drawer-handle:disabled { cursor: default; }
@@ -1391,7 +1380,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* Deck shelves mock-up: search, filter chips, years and a tab row that scrolls. */
 .drawer-filters { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 -5px; padding: 2px 0 6px; }
 .drawer-carousel-page.is-cards { overflow: hidden; gap: 0; }
-.drawer-carousel-page.is-cards > .drawer-page-body { flex: 1 1 auto; min-height: 0; row-gap: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin: 0 -5px; padding: 0 5px 14px; }
+/* Up and down only. Sideways always belongs to the tabs (drawer.js decides which way a swipe is going). */
+.drawer-carousel-page.is-cards > .drawer-page-body { flex: 1 1 auto; min-height: 0; row-gap: 0; overflow: hidden auto; touch-action: none; overscroll-behavior: contain; scrollbar-width: none; margin: 0 calc(-1 * var(--drawer-gutter, 14px)); padding: 0 var(--drawer-gutter, 14px) 14px; }
 .is-cards > .drawer-page-body::-webkit-scrollbar { display: none; }
 .is-cards .drawer-page-body > * { flex-shrink: 0; }
 .is-cards .drawer-row { align-items: flex-end; padding-bottom: 12px; }
@@ -1476,7 +1466,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 @font-face { font-family: "Fell"; src: url("/journal/fell.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Fell"; font-style: italic; src: url("/journal/fell-italic.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Fell SC"; src: url("/journal/fell-sc.woff2") format("woff2"); font-display: swap; }
-.sheet-backdrop.journal { z-index: 80; position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: rgba(7,5,11,.62); }
+.sheet-backdrop.journal { z-index: 80; position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 860px) / minmax(0, 1fr); justify-items: center; align-content: center; gap: 4px; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(14,7,3,.62), rgba(14,7,3,.74)), url('/table/textures/drawer-wood-092.jpg') center / 760px 760px; }
 .journal-book { --ink: #2b2340; --sepia: #6b4423; --soft: #5b4636; position: relative; box-sizing: border-box; width: min(560px, 100%); height: min(100%, 860px); padding: 9px; border-radius: 12px; background: #4a2228 url("/journal/leather.webp") 0 0 / 256px; box-shadow: inset 0 1px 0 rgba(255,214,170,.3), inset 0 0 14px rgba(0,0,0,.5), 0 18px 60px rgba(0,0,0,.7); color: var(--ink); font-family: "Fell", Georgia, "Times New Roman", serif; animation: journal-open .34s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes journal-open { from { opacity: 0; transform: translateY(24px) scale(.97); } }
 .journal-leaf { position: relative; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: 62px 26px 20px; overflow: hidden; border-radius: 5px; background: url("/journal/chart.svg") center / min(88%, 430px) no-repeat, #ecdab4 url("/journal/paper.webp") 0 0 / 384px; background-blend-mode: normal; }
@@ -1494,7 +1484,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-book[data-at="contents"] > :is(.is-sky, .is-yours), .journal-book[data-at="day"] > .is-contents, .journal-book[data-side="sky"] > .is-yours, .journal-book[data-side="yours"] > .is-sky { display: none; }
 /* the chart is a watermark: a wash of paper lies over it */
 .journal-leaf { background-image: linear-gradient(rgba(236,218,180,.88), rgba(236,218,180,.88)), url("/journal/chart.svg"), url("/journal/paper.webp"); background-position: 0 0, center, 0 0; background-size: auto, min(88%, 430px), 384px; background-repeat: repeat, no-repeat, repeat; }
-.journal-ribbon { position: absolute; z-index: 4; top: -5px; right: 118px; width: 15px; height: 66px; background: linear-gradient(90deg, #6d1722, #a32a38 35%, #8c202d 70%, #64131d); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); pointer-events: none; }
+.journal-ribbon { position: absolute; z-index: 4; top: -5px; right: 104px; width: 15px; height: 66px; background: linear-gradient(90deg, #6d1722, #a32a38 35%, #8c202d 70%, #64131d); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); pointer-events: none; }
 .journal-book button { font-family: inherit; color: inherit; cursor: pointer; }
 .journal-book [hidden] { display: none !important; }
 .journal-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sepia); }
@@ -1547,6 +1537,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-head { display: flex; align-items: center; justify-content: space-between; align-self: stretch; gap: 4px; }
 .journal-head .journal-meta { flex: 1; min-width: 0; }
 .journal-item .journal-sure { margin: 0 0 12px; }
+.journal-signin { align-self: stretch; margin: 20px 0 0; padding: 12px 14px 14px; border: 1px solid rgba(107,68,35,.45); border-radius: 8px; background: rgba(255,250,236,.55); text-align: center; }
+.journal-signin p { margin: 0 0 10px; font-size: 16px; line-height: 1.35; color: var(--soft); }
+.journal-book .journal-signin .chart-add { width: auto; padding: 0 26px; border-color: #7a1f2c; background: #7a1f2c; color: #fbf3dd; font: 400 17px "Fell", Georgia, serif; }
 /* room to write: ruled lines that open the bottom drawer */
 .journal-book .journal-lines { align-self: stretch; box-sizing: border-box; min-height: 108px; margin: 18px 0 0; padding: 4px 6px 0; border: 0; border-radius: 4px; background: repeating-linear-gradient(transparent 0 34px, rgba(107,68,35,.42) 34px 35px); color: #7a1f2c; text-align: left; vertical-align: top; }
 .journal-lines span { display: block; height: 100%; font: italic 20px/35px "Fell", Georgia, serif; opacity: .85; }
@@ -1621,8 +1614,13 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 
 /* ---- The book lying open in the top drawer: full-size pages, shrunk to fit ---- */
 .drawer-carousel-page.is-journal { justify-content: flex-start; }
-.journal-lying { display: grid; justify-items: center; gap: 6px; width: min(100%, 620px); margin: 0 auto; padding: 30px 0 4px; }
-@media (min-width: 900px) { .journal-lying { padding-top: 8px; } }
+.journal-lying { display: grid; justify-items: center; gap: 6px; width: min(100%, 620px); margin: 0 auto; padding: 0 0 4px; }
+.journal-lying > .quill-rest { margin-bottom: -2px; }
+.sheet-backdrop.journal > .quill-rest { margin-top: 10px; }
+@media (max-height: 679.98px) {
+  .journal-lying { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 18px; }
+  .journal-lying > :not(.journal-under, .journal-write) { grid-column: 1 / -1; }
+}
 .journal-stand { position: relative; max-width: 100%; overflow: visible; cursor: pointer; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); touch-action: none; }
 .journal-stand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
 .journal-book.is-mini { position: absolute; top: 0; left: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: 760px; height: 500px; transform-origin: 0 0; animation: none; }
@@ -1639,15 +1637,17 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-write { min-height: 44px; padding: 0 26px; border: 0; border-radius: 999px; background: #f4ecdd; color: #1b130d; font: 600 15px Figtree, system-ui, sans-serif; cursor: pointer; }
 
 /* ---- Writing an entry, in the bottom drawer: the same sheet a card's meaning opens in ---- */
-.jq-quill { position: absolute; left: calc(50% - var(--wide, 360px) / 2 + 20px); bottom: calc(var(--edge, 300px) - 44px); width: 74px; height: 156px; pointer-events: none; transform-origin: 16% 100%; transform: translate(calc(var(--along, 0) * (var(--wide, 360px) - 128px)), var(--dip, 0px)) rotate(var(--tilt, 0deg)); transition: transform .11s ease-out, bottom .3s ease, opacity .3s ease; animation: jq-quill-in .5s .22s ease-out backwards; }
-.jq-quill svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 6px rgba(0,0,0,.5)); }
-.jq-quill:not(.is-writing) { --tilt: 7deg; --dip: 0px; transition-duration: .5s; }
-.jq-quill.is-returning { transition-duration: .3s; }
-.jq-back.is-leaving .jq-quill { opacity: 0; transform: translate(calc(var(--along, 0) * (var(--wide, 360px) - 128px)), 90px); }
-@keyframes jq-quill-in { from { opacity: 0; transform: translateY(120px); } }
-@media (prefers-reduced-motion: reduce) { .jq-quill { animation: none; transition: none; transform: rotate(7deg); } }
-.sheet-backdrop.jq-back { z-index: 84; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,4,9,.3); transition: opacity .3s ease; }
-.jq-back.is-leaving { opacity: 0; pointer-events: none; }
+/* At work its nib is out of sight behind the drawer's edge. In between it is in its ink, above the journal. */
+.jq-quill { position: absolute; left: calc(50% - var(--wide, 360px) / 2 + 22px); bottom: calc(var(--edge, 300px) - 46px); width: 74px; height: 156px; opacity: 0; pointer-events: none; }
+.jq-quill > div { width: 100%; height: 100%; transform-origin: 16% 100%; }
+.jq-quill svg, .quill-home svg, .quill-pot svg { display: block; width: 100%; height: 100%; }
+.jq-quill svg { filter: drop-shadow(0 5px 6px rgba(0,0,0,.5)); }
+/* The ink pot on the desk above the journal, with the quill leaning in it */
+.quill-rest { position: relative; flex: none; width: 112px; height: 52px; pointer-events: none; }
+.quill-pot { position: absolute; left: 0; bottom: 0; width: 38px; height: 32px; filter: drop-shadow(2px 3px 3px rgba(0,0,0,.55)); }
+.quill-home { position: absolute; left: 13px; bottom: 21px; width: 37px; height: 78px; transform-origin: 16% 96%; transform: rotate(58deg); filter: drop-shadow(2px 3px 3px rgba(0,0,0,.45)); }
+.sheet-backdrop.jq-back { z-index: 84; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,4,9,.3); transition: background .3s ease; }
+.jq-back.is-leaving { background: transparent; pointer-events: none; } /* the quill is still on its way back */
 .meaning-card.jq { position: absolute; box-sizing: border-box; max-height: 82dvh; color: #f1e6d3; }
 .meaning-card.jq[data-state="expanded"] { transform: translate3d(-50%, 0, 0); }
 .jq .meaning-card-top { cursor: default; }
@@ -1679,11 +1679,10 @@ body:has(.tool-drawer.is-open) #btn-crow { display: none; }
 .drawer-featured .drawer-item-year { display: none; }
 .drawer-page-body .drawer-item-title { overflow-wrap: normal; word-break: normal; margin: 0 -7px; }
 /* Search and the section names stop at the top of the list and stay there, on a rail of the same wood. */
-.drawer-page-body > .drawer-filters { position: sticky; top: 0; z-index: 6; margin: 0 -5px; padding: 6px 0 8px; isolation: isolate; }
-.drawer-filters::before { content: ''; position: absolute; inset: 0 -60px -8px; z-index: -1; opacity: 0; transition: opacity .18s ease; pointer-events: none; background: linear-gradient(rgba(12,5,1,.12), rgba(12,5,1,.12)), var(--drawer-wood-image) center / 760px 760px; filter: brightness(.6) contrast(1.12) saturate(.55) hue-rotate(-3deg); -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); }
+.drawer-page-body > .drawer-filters { position: sticky; top: 0; z-index: 6; margin: 0 calc(-1 * var(--drawer-gutter, 14px)); padding: 6px 0 8px; isolation: isolate; }
+.drawer-filters::before { content: ''; position: absolute; inset: 0 0 -8px; z-index: -1; opacity: 0; transition: opacity .18s ease; pointer-events: none; background: linear-gradient(rgba(12,5,1,.12), rgba(12,5,1,.12)), var(--drawer-wood-image) center / 760px 760px; filter: brightness(.6) contrast(1.12) saturate(.55) hue-rotate(-3deg); -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); }
 .drawer-filters.is-stuck::before { opacity: 1; }
 .drawer-page-body .drawer-hint { padding: 0 0 12px; }
-@media (hover: hover) and (pointer: fine) { .drawer-carousel-page.is-cards > .drawer-page-body { margin: 0 calc(-1 * var(--drawer-gutter, 44px)); padding-inline: var(--drawer-gutter, 44px); } }
 
 /* Paid preview (dev only) */
 .drawer-lock { color: #f4ecdd; opacity: 0.75; font: 500 10px/1.3 Figtree, system-ui, sans-serif; white-space: nowrap; pointer-events: none; }

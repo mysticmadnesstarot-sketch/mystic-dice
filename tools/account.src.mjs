@@ -1,4 +1,6 @@
-// Optional sign-in: an emailed 6-digit code, no passwords. Keeps Recent tools across devices.
+// Optional sign-in: an emailed 6-digit code, no passwords. Keeps Recent tools and the journal across devices.
+// The journal is people's private writing: each entry is encrypted with the JOURNAL_KEY secret before it is stored, and
+// without that secret the live site won't take journals at all. Dev copies may run without it.
 // Needs the RESEND_API_KEY secret and the COUNTERS D1 database. MAIL_FROM overrides the sender
 // (Resend's test sender only delivers to the Resend account owner until a domain is verified).
 // Public identifier, not a secret. Google sign-in needs no client secret.
@@ -47,7 +49,29 @@ export default async (req, context) => {
     const user = s && await get('u:' + s.u);
     return user && user.id === s.id ? { key: s.u, user } : null;
   };
-  const view = (user) => ({ email: user.email, recents: user.recents || [], at: user.at || 0 });
+  const host = new URL(req.url).hostname;
+  const keepsJournals = Boolean(ENV.JOURNAL_KEY) || /^(test-preview\.|localhost$|127\.0\.0\.1$|t\.dev$)/.test(host);
+  const view = (user) => ({ email: user.email, recents: user.recents || [], at: user.at || 0, journal: keepsJournals });
+
+  // ---------- The journal: one row an entry, under the account's own id ----------
+  const pagesOf = (user) => `acct:j:${user.id}:`;
+  const secretFor = async (user) => {
+    if (!ENV.JOURNAL_KEY) return null;
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(ENV.JOURNAL_KEY), 'HKDF', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(16), info: new TextEncoder().encode('journal:' + user.id) }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  };
+  const b64 = (buf) => { let out = ''; for (const x of new Uint8Array(buf)) out += String.fromCharCode(x); return btoa(out); };
+  const seal = async (key, entry) => {
+    const words = JSON.stringify(entry);
+    if (!key) return { p: words };
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    return { iv: b64(iv), c: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(words))) };
+  };
+  const unseal = async (key, v) => {
+    if (v.p) return JSON.parse(v.p);
+    if (!v.c || !key) return null;
+    try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.c)))); } catch { return null; }
+  };
 
   // Both sign-in routes land here, so one email address is one account.
   const signIn = async (address, key) => {
@@ -60,7 +84,7 @@ export default async (req, context) => {
 
   if (req.method === 'GET') {
     const s = await session();
-    return json(s ? view(s.user) : { email: null, ready: Boolean(ENV.RESEND_API_KEY), google: GOOGLE_ID });
+    return json(s ? view(s.user) : { email: null, ready: Boolean(ENV.RESEND_API_KEY), google: GOOGLE_ID, journal: keepsJournals });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = req.headers.get('origin');
@@ -123,7 +147,10 @@ export default async (req, context) => {
     if (sub && !sub.ending && ['active', 'trialing', 'past_due'].includes(sub.status)) return json({ error: 'Cancel your membership first, under Membership, then delete your account.' }, 409);
   }
   if (b.action === 'signout' || (b.action === 'delete' && s)) {
-    if (b.action === 'delete') { await del('u:' + s.key); await del('code:' + s.key); }
+    if (b.action === 'delete') {
+      await del('u:' + s.key); await del('code:' + s.key);
+      await db.prepare('DELETE FROM counters WHERE key >= ? AND key < ?').bind(pagesOf(s.user), pagesOf(s.user) + '\uffff').run();
+    }
     if (token) await del('s:' + await sha(token));
     return json({ email: null }, 200, { 'set-cookie': cookie('', 0) });
   }
@@ -132,6 +159,35 @@ export default async (req, context) => {
     const user = { ...s.user, recents: cleanIds(b.recents), at: Math.min(Date.now(), Math.max(0, Number(b.at) || 0)) };
     await put('u:' + s.key, user, FOREVER);
     return json(view(user));
+  }
+  // { put: entries changed here, gone: ids deleted here, since: when we last asked, after: carry on from this id }
+  // answers { rows: [{ id, entry }] or { id, gone }, kept, now, more }. The newest change to an entry wins.
+  if (b.action === 'journal') {
+    if (!keepsJournals) return json({ error: 'Journals can’t be saved to an account yet.' }, 503);
+    if (!(await allow('j:' + s.user.id, 900, 3600))) return json({ error: 'Too many saves at once. Your entries are safe on this device and will be sent later.' }, 429);
+    const pre = pagesOf(s.user), at = Date.now(), okId = (id) => typeof id === 'string' && /^[\w-]{1,64}$/.test(id);
+    const key = await secretFor(s.user);
+    const put = (Array.isArray(b.put) ? b.put : []).slice(0, 25).filter((e) => e && okId(e.id) && JSON.stringify(e).length <= 120000);
+    const gone = (Array.isArray(b.gone) ? b.gone : []).slice(0, 200).filter((g) => g && okId(g.id));
+    if (put.length) {
+      const held = await db.prepare('SELECT COUNT(*) AS n FROM counters WHERE key >= ? AND key < ?').bind(pre, pre + '\uffff').first('n');
+      if (held + put.length > 20000) return json({ error: 'Your journal is full. Write to us and we’ll sort it out.' }, 409);
+    }
+    // up is when the reader changed it, at is when it got here
+    const write = (id, up, v) => db.prepare("INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value WHERE CAST(json_extract(counters.value,'$.up') AS INTEGER) <= ?").bind(pre + id, JSON.stringify({ at, up, ...v }), FOREVER, up).run();
+    const when = (up) => Math.min(at, Math.max(0, Math.floor(Number(up)) || 0));
+    const kept = [];
+    for (const e of put) { const up = when(e.up); await write(e.id, up, await seal(key, { ...e, up })); kept.push({ id: e.id, up }); }
+    for (const g of gone) await write(g.id, when(g.up), { gone: true });
+    // a little overlap, so nothing another device sent in the same moment is missed
+    const since = Math.max(0, (Number(b.since) || 0) - 10000), after = okId(b.after) ? b.after : '';
+    const found = await db.prepare("SELECT key, value FROM counters WHERE key > ? AND key < ? AND CAST(json_extract(value,'$.at') AS INTEGER) >= ? ORDER BY key LIMIT 100").bind(pre + after, pre + '\uffff', since).all();
+    const rows = [];
+    for (const r of found.results) {
+      const v = JSON.parse(r.value), id = r.key.slice(pre.length);
+      if (v.gone) rows.push({ id, gone: true, up: v.up }); else { const entry = await unseal(key, v); if (entry) rows.push({ id, entry }); }
+    }
+    return json({ rows, now: at, more: found.results.length === 100 ? found.results.at(-1).key.slice(pre.length) : '', kept });
   }
   return json({ error: 'Bad request.' }, 400);
 };

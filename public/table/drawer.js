@@ -1,17 +1,18 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=368';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=369';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=12';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=262';
+import { showDeckIntro } from './deck-intro.js?v=13';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=263';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=79';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=80';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
 /**
- * The top drawer: Journal, Cards and Tools, side by side. Swipe between them or tap a name.
+ * The top drawer: Journal, Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
+ * inside: the journal turns its days with them, and the deck names slide along.
  * Cards opens first, with the day's pull and the featured deck over one long list of decks.
  *
  * Interactions:
@@ -109,9 +110,8 @@ function ritualSize({ width, height }, most) {
 }
 
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
-  const peek = desktop ? 0 : width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
-  const pageWidth = width - 2 * peek;
-  const gutter = desktop ? Math.min(52, Math.max(20, Math.floor(width * .075))) : 0;
+  const pageWidth = width; // each tab has the drawer to itself; nothing shows from the ones beside it
+  const gutter = desktop ? Math.min(52, Math.max(20, Math.floor(width * .075))) : 14;
   const contentWidth = pageWidth - 2 * gutter;
   // Keep two rows, labels, grip, pips and the floating install button above
   // a usable landing area. Short landscape viewports use compact CSS too.
@@ -122,24 +122,16 @@ export function drawerMetrics(width, height, headerHeight = 56, desktop = false)
   const desktopFit = desktop ? (contentWidth - (width >= 900 ? 56 : 40)) / (width >= 900 ? 674 : 552) : Infinity;
   const scale = Math.max(.19, Math.min(.9, (contentWidth - 42) / 480, (vintageColumn - 8) / 70, (contentWidth - 66) / 440,
     (height - headerHeight - overhead - reserve) / 250, desktopFit));
-  return { peek, pageWidth, scale, gutter };
+  return { pageWidth, scale, gutter };
 }
 
-// Anchor navigation to the widest compact row across all pages, not the current slide.
-export function drawerArrowInset(pages, { pageWidth, scale, gutter }) {
+// Every tab sits in one centered column, as wide as the widest row on any of them.
+export function drawerColumnWidth(pages, { pageWidth, scale, gutter }) {
   const gap = Math.max(4, Math.min(12, scale * 12));
-  // Today's showcases need some room, so the column never gets narrower than this.
-  const widest = Math.max(Math.min(600, pageWidth - 2 * gutter), ...pages.flat().map(row =>
+  const widest = Math.max(600, ...pages.flat().map(row =>
     row.reduce((width, item) => width + Math.max(86, item.dimensionsMm.width) * scale + 8, 0)
     + Math.max(0, row.length - 1) * gap));
-  const buttonWidth = Math.min(38, gutter - 6);
-  return Math.max(3, Math.floor((pageWidth - widest) / 2 - buttonWidth - 18));
-}
-
-// Desktop: every page sits in one centered column, with the arrows just outside it.
-export function drawerColumnWidth(metrics, inset) {
-  const buttonWidth = Math.min(38, metrics.gutter - 6);
-  return Math.min(metrics.pageWidth - 2 * metrics.gutter, metrics.pageWidth - 2 * (inset + buttonWidth + 18));
+  return Math.min(pageWidth - 2 * gutter, widest);
 }
 
 export class TableDrawerController {
@@ -448,20 +440,11 @@ export class TableDrawerController {
       this.pipEls.push(button);
       this.pipsEl.appendChild(button);
     }
+    if (this.pipsKeys) this.pipsEl.addEventListener('keydown', this.pipsKeys);
     // The section names sit in the drawer's bottom lip.
     const lip = this.drawerEl?.querySelector?.('.drawer-bottom-grip');
     if (lip) lip.prepend(this.pipsEl);
     else this.shelfEl.after(this.pipsEl);
-    this.navButtons = [-1, 1].map(direction => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'drawer-nav-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
-      button.setAttribute('aria-label', direction < 0 ? 'Previous tools' : 'Next tools');
-      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + (direction < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7') + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      button.addEventListener('click', () => this._goToPage(this.pageIndex + direction));
-      this.shelfEl.appendChild(button);
-      return button;
-    });
     this._goToPage(this._openIndex());
     this.setOnTable([...this.onTable]);
   }
@@ -586,22 +569,18 @@ export class TableDrawerController {
     const height = window.visualViewport?.height || window.innerHeight || 860;
     const metrics = drawerMetrics(width, height, this.getHeaderBottom(), Boolean(this.pointerMedia?.matches));
     this.carouselMetrics = metrics;
-    this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
     this.shelfEl.style.setProperty('--drawer-gutter', metrics.gutter + 'px');
-    const inset = this.pointerMedia?.matches ? drawerArrowInset(this.pages, metrics) : 3;
-    this.shelfEl.style.setProperty('--drawer-nav-inset', inset + 'px');
-    this.shelfEl.style.setProperty('--drawer-column', drawerColumnWidth(metrics, inset) + 'px');
+    this.shelfEl.style.setProperty('--drawer-column', drawerColumnWidth(this.pages, metrics) + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
     return metrics;
   }
 
-  _positionCarousel(dx = 0) {
+  _positionCarousel() {
     if (!this.trackEl || !this.carouselMetrics) return;
-    const { peek, pageWidth } = this.carouselMetrics;
-    const travel = -this.pageIndex * pageWidth + dx;
-    this.trackEl.style.transform = `translate3d(${peek + travel}px,0,0)`;
+    const travel = -this.pageIndex * this.carouselMetrics.pageWidth;
+    this.trackEl.style.transform = `translate3d(${travel}px,0,0)`;
     // Same travel as the tools, but on a separately clipped compositor layer.
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
@@ -615,8 +594,6 @@ export class TableDrawerController {
     this._dismissPreview();
     this.facePreview.remove?.();
     this.pageIndex = Math.max(0, Math.min(this.pages.length - 1, index));
-    this.trackEl.classList.remove('is-swiping');
-    this.drawerEl.classList.remove('is-carousel-swiping');
     this._positionCarousel();
     this.pageEls.forEach((page, i) => {
       const active = i === this.pageIndex;
@@ -626,127 +603,67 @@ export class TableDrawerController {
     });
     const category = this.pages[this.pageIndex].category;
     this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
-    if (this.navButtons) {
-      this.navButtons[0].disabled = this.pageIndex === 0;
-      this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
-      this.navButtons.forEach(b => b.hidden = this.pages.length < 2);
-    }
     if (!this.isOpen) return;
     this.lastSection = category;
     try { localStorage.setItem('mm_drawer_section', category); } catch (_) {}
     this._warmCurrentPage();
   }
 
+  // The lists scroll by hand here, not by the browser, because pulling down on a tool lifts it out of the drawer.
   _bindCarousel() {
-    let swipe = null, coasting = 0;
-    this._finishCarousel = () => {
-      swipe = null;
-      this.trackEl.classList.remove('is-swiping');
-      this.drawerEl.classList.remove('is-carousel-swiping');
-      this._positionCarousel();
-    };
+    let drag = null, coasting = 0;
+    this._finishCarousel = () => { drag = null; this._positionCarousel(); };
     this.drawerEl.addEventListener('pointerdown', e => {
       if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
-          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip')) return;
+          || e.target.closest('button, input, .drawer-chips, .drawer-bottom-grip, .journal-stand')) return;
       globalThis.cancelAnimationFrame?.(coasting);
       const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
-      swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now(), page, top: page?.scrollTop || 0,
-        scrolls: Boolean(page && page.scrollHeight > page.clientHeight + 4), trail: [], own: e.target.closest('.journal-stand') };
+      if (!page || page.scrollHeight <= page.clientHeight + 4) return;
+      drag = { id: e.pointerId, y: e.clientY, page, top: page.scrollTop, moving: false, trail: [] };
     });
     window.addEventListener('pointermove', e => {
-      if (!swipe || swipe.id !== e.pointerId) return;
-      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
-      if (!swipe.axis && Math.hypot(dx,dy) > 12) {
-        if (Math.abs(dx) > Math.abs(dy)*1.05) {
-          if (swipe.own?.takesSwipe?.(dx)) { swipe = null; return; } // the open journal turns its own pages
-          swipe.axis = 'x';
-          this.cancelPreviewGesture?.();
-          this._dismissPreview();
-          this.facePreview.remove?.();
-          this.trackEl.classList.add('is-swiping');
-          this.drawerEl.classList.add('is-carousel-swiping');
-        } else if (Math.abs(dy) > Math.abs(dx)*1.05) swipe.axis = 'y';
-      }
-      if (swipe.axis === 'y' && swipe.scrolls && !this.drawerEl.classList.contains('is-dragging-out')) {
-        e.preventDefault();
-        swipe.page.scrollTop = swipe.top - dy;
-        swipe.trail.push({ y: e.clientY, t: performance.now() });
-        if (swipe.trail.length > 4) swipe.trail.shift();
-        return;
-      }
-      if (swipe.axis !== 'x') return;
+      if (!drag || drag.id !== e.pointerId || this.drawerEl.classList.contains('is-dragging-out')) return;
+      const dy = e.clientY - drag.y;
+      if (!drag.moving && Math.abs(dy) < 8) return;
+      drag.moving = true;
       e.preventDefault();
-      // Elastic resistance at the beginning and end, no wraparound.
-      const edge = (this.pageIndex === 0 && dx > 0) || (this.pageIndex === this.pages.length-1 && dx < 0);
-      const limit = this.carouselMetrics.pageWidth;
-      this._positionCarousel(edge ? Math.max(-80,Math.min(80,dx*.24)) : Math.max(-limit, Math.min(limit, dx)));
-    }, { passive:false });
+      drag.page.scrollTop = drag.top - dy;
+      drag.trail.push({ y: e.clientY, t: performance.now() });
+      if (drag.trail.length > 4) drag.trail.shift();
+    }, { passive: false });
     window.addEventListener('pointerup', e => {
-      if (!swipe || swipe.id !== e.pointerId) return;
-      const st = swipe, dx = e.clientX - st.x;
-      this._finishCarousel();
-      if (st.axis === 'y' && st.scrolls && st.trail.length > 1 && performance.now() - st.trail.at(-1).t < 80) {
-        let speed = (st.trail[0].y - st.trail.at(-1).y) / Math.max(1, st.trail.at(-1).t - st.trail[0].t) * 16; // carry on after a flick
-        const coast = () => {
-          st.page.scrollTop += speed;
-          speed *= 0.93;
-          if (Math.abs(speed) > 0.5) coasting = requestAnimationFrame(coast);
-        };
-        coasting = requestAnimationFrame(coast);
-      }
-      if (st.axis === 'x') {
-        const threshold = Math.min(65, this.carouselMetrics.pageWidth*.18);
-        const flick = Math.abs(dx) > 24 && Math.abs(dx) / Math.max(1,performance.now()-st.time) > .45;
-        if (Math.abs(dx) >= threshold || flick) this._goToPage(this.pageIndex + (dx<0 ? 1 : -1));
-      } else if (!st.axis && Math.hypot(dx,e.clientY-st.y) <= TAP_SLOP) {
-        // Tap the visible neighbor instead of swiping.
-        const rect = this.shelfEl.getBoundingClientRect();
-        if (st.y>=rect.top && st.y<=rect.bottom) {
-          if (st.x<rect.left+this.carouselMetrics.peek && this.pageIndex>0) this._goToPage(this.pageIndex-1);
-          else if (st.x>rect.right-this.carouselMetrics.peek && this.pageIndex<this.pages.length-1) this._goToPage(this.pageIndex+1);
-        }
-      }
+      if (!drag || drag.id !== e.pointerId) return;
+      const { page, trail } = drag;
+      drag = null;
+      if (trail.length < 2 || performance.now() - trail.at(-1).t > 80) return;
+      let speed = (trail[0].y - trail.at(-1).y) / Math.max(1, trail.at(-1).t - trail[0].t) * 16; // carry on after a flick
+      const coast = () => {
+        page.scrollTop += speed;
+        speed *= 0.95;
+        if (Math.abs(speed) > 0.4) coasting = requestAnimationFrame(coast);
+      };
+      coasting = requestAnimationFrame(coast);
     });
-    window.addEventListener('pointercancel', e => { if (swipe?.id === e.pointerId) this._finishCarousel(); });
-    this.desktopMedia?.addEventListener?.('change', () => {
-      this._finishCarousel();
-      this._renderShelf();
-    });
+    window.addEventListener('pointercancel', e => { if (drag?.id === e.pointerId) drag = null; });
+    this.desktopMedia?.addEventListener?.('change', () => { this._finishCarousel(); this._renderShelf(); });
     this.pointerMedia?.addEventListener?.('change', () => { this._finishCarousel(); this._sizeCarousel(); });
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
-    // A wheel or trackpad gesture keeps the direction it starts in: drifting sideways while
-    // scrolling down a list must not turn the page.
-    let wheelTotal = 0, wheelTime = 0, wheelTurned = false, wheelAxis = null, driftX = 0, driftY = 0;
-    this.drawerEl.addEventListener('wheel', e => {
-      if (!this.isOpen || this.handleEl.disabled || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
-      if ((!e.deltaX && !e.deltaY) || e.ctrlKey) return;
-      e.preventDefault();
-      const now = performance.now();
-      if (now - wheelTime > 180) { wheelTotal = driftX = driftY = 0; wheelTurned = false; wheelAxis = null; }
-      wheelTime = now;
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1;
-      if (!wheelAxis) {
-        driftX += Math.abs(e.deltaX) * unit; driftY += Math.abs(e.deltaY) * unit;
-        if (driftX + driftY >= 10) wheelAxis = driftX > driftY * 2 ? 'x' : 'y'; // sideways has to be clearly meant
-      }
-      const horizontal = wheelAxis === 'x';
-      const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
-      if (!horizontal && page && page.scrollHeight > page.clientHeight + 4) { page.scrollTop += e.deltaY * unit; return; }
-      if (!wheelAxis || wheelTurned) return;
-      wheelTotal += (horizontal ? e.deltaX : e.deltaY) * unit;
-      if (Math.abs(wheelTotal) >= (horizontal ? 40 : 30)) {
-        this._goToPage(this.pageIndex + Math.sign(wheelTotal));
-        wheelTurned = true;
-      }
-    }, {passive:false});
     window.visualViewport?.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
-    this.drawerEl.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        this._goToPage(this.pageIndex + (e.key === 'ArrowRight' ? 1 : -1));
-        this.pipEls.find(tab => tab.tabCategory === this.pages[this.pageIndex].category)?.focus();
-      }
-    });
+    this.drawerEl.addEventListener('wheel', e => {
+      if (!this.isOpen || e.ctrlKey || !e.deltaY) return;
+      const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
+      if (!page || page.scrollHeight <= page.clientHeight + 4) return;
+      e.preventDefault();
+      page.scrollTop += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
+    }, { passive: false });
+    // Arrow keys walk along the tab names
+    this.pipsKeys = e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      this._goToPage(this.pageIndex + (e.key === 'ArrowRight' ? 1 : -1));
+      this.pipEls.find(tab => tab.tabCategory === this.pages[this.pageIndex].category)?.focus();
+    };
+    this.pipsEl?.addEventListener('keydown', this.pipsKeys);
   }
 
   // Today's deck: the deck in its slot, three of its cards fanned beside it, and its name.
@@ -988,7 +905,7 @@ export class TableDrawerController {
 
       if (!dragState.draggingOut && !dragState.canceledForScroll) {
         if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.05) {
-          // Horizontal swipes belong to the whole drawer carousel
+          // Sideways is not a pull: leave the tool where it is
           dragState.canceledForScroll = true;
           return;
         }

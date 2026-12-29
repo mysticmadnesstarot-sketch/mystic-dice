@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- preview (Claude 12-28) — Top drawer is Journal, Cards, Tools. Journal is a spread a day with the sky filled in, readings land by themselves, quill while writing, crow button. Next: journal saved to the account (sign in to keep it).
+- preview (Claude 12-28) — Top drawer is Journal, Cards, Tools. Journal is a spread a day with the sky filled in, readings land by themselves, quill while writing, crow button. Journal saves to the account when signed in. Before live: JOURNAL_KEY secret (Matthew), privacy page wording (Matthew to read). Later: patterns over time.
 - preview (Claude 12-28) — First visit reordered: opening sentence, the app's walkthrough, then the crow. Journal split into a quick writing sheet and a bound book. Drawer tour with the crow. 1909 borders evened. On test-preview, awaiting Matthew.
 - doing (Claude 12-28) — Birds of America back: refine the passenger pigeon pairs; needs a large scan of plate 62.
 - done (Antigravity 12-26) — Mechanical split-flap flip calendar (`MMM | DD | YYYY` with knurled wheels, top pin tabs, jump popover & vertical drum scrub) synced frame-by-frame with sky/planet flights across Orrery, Volvelle, and Astrolabe; fixed in-app Motion preference, `Your chart` ↔ `You today` travel, and faded upper arches in Local Horizon, pushed to `test-preview`.

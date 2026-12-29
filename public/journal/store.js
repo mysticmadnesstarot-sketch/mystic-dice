@@ -1,5 +1,5 @@
-// The reading journal's rules and its storage. Entries live in this browser's IndexedDB and nowhere else:
-// nothing in this folder makes a request with them.
+// The journal's rules and its storage on the device (IndexedDB). Nothing in this file makes a request.
+// Signed in, sync.js carries entries to and from the reader's account.
 
 const DB = 'divinary-journal', DB_VERSION = 1, STORE = 'entries';
 export const ENTRY_VERSION = 1;
@@ -199,12 +199,35 @@ async function run(mode, work) {
   });
 }
 
+const GONE = 'mm_journal_gone';
+/** Entries deleted here that the account hasn't been told about yet: { id: when }. */
+export function goneHere() { try { return JSON.parse(localStorage.getItem(GONE)) || {}; } catch { return {}; } }
+export function forgetGone(ids) { try { const g = goneHere(); for (const id of ids) delete g[id]; localStorage.setItem(GONE, JSON.stringify(g)); } catch { /* nothing kept */ } }
+const markGone = (id) => { try { localStorage.setItem(GONE, JSON.stringify({ ...goneHere(), [id]: Date.now() })); } catch { /* it is still gone from here */ } };
+let told = () => {};
+/** Calls back after anything here changes, but not for changes that came from the account. */
+export const onJournalChange = (fn) => { told = fn; };
+
+// up: when it last changed. sent: whether the account has that version.
 export const journal = {
   all: () => run('readonly', (s, box) => { s.index('at').getAll().onsuccess = (e) => { box.value = e.target.result.reverse(); }; }),
-  add: (entry) => run('readwrite', (s, box) => { s.add(entry); box.value = entry; }),
+  add: (entry) => run('readwrite', (s, box) => { box.value = { ...entry, up: Date.now(), sent: false }; s.add(box.value); }).then((e) => { told(); return e; }),
   /** Changes one entry in place. Answers null when it is gone, so a deleted entry never comes back. */
   change: (id, fn) => run('readwrite', (s, box) => {
-    s.get(id).onsuccess = (e) => { const old = e.target.result; box.value = old ? fn(old) : null; if (old) s.put(box.value); };
+    s.get(id).onsuccess = (e) => { const old = e.target.result; box.value = old ? { ...fn(old), up: Date.now(), sent: false } : null; if (old) s.put(box.value); };
+  }).then((e) => { told(); return e; }),
+  remove: (id) => run('readwrite', (s) => { s.delete(id); }).then(() => { markGone(id); told(); }),
+  /** What the account sent back, and which of ours it now has. Our own newer changes stay. */
+  settle: ({ rows = [], sent = [] }) => run('readwrite', (s, box) => {
+    box.value = 0;
+    for (const { id, up, was } of sent) s.get(id).onsuccess = (e) => { const old = e.target.result; if (old && old.up === was) s.put({ ...old, up, sent: true }); };
+    for (const row of rows) s.get(row.id).onsuccess = (e) => {
+      const old = e.target.result;
+      if (row.gone) { if (old && (old.up || 0) <= row.up) { s.delete(row.id); box.value += 1; } return; }
+      if (old && (old.up || 0) >= (row.entry.up || 0)) return;
+      s.put({ ...row.entry, id: row.id, sent: true }); box.value += 1;
+    };
   }),
-  remove: (id) => run('readwrite', (s) => { s.delete(id); }),
+  /** Clears this device of entries the account already has: for signing out, or someone else signing in. */
+  leave: () => run('readwrite', (s) => { s.openCursor().onsuccess = (e) => { const c = e.target.result; if (!c) return; if (c.value.sent) c.delete(); c.continue(); }; }),
 };
