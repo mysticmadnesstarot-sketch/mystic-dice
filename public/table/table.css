@@ -1764,5 +1764,5 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .arrival.is-in { opacity: 1; }
 .arrival img { height: 46px; width: auto; }
 .arrival p { max-width: 21em; margin: -6px 0 0; color: rgba(255,255,255,.86); font: 500 16px/1.5 Figtree, system-ui, sans-serif; text-align: center; text-wrap: balance; }
-.arrival p.is-lead { margin: 4px 0 0; color: #fff; font: 500 25px/1.3 Georgia, "Times New Roman", serif; }
+.arrival p.is-lead { margin: 4px 0 0; color: #fff; font: 500 23px/1.36 Georgia, "Times New Roman", serif; }
 @media (prefers-reduced-motion: reduce) { .arrival { transition: none; } }

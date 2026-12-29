@@ -1,33 +1,33 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=258';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=259';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=67';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=95';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=68';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=96';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=143';
-import { DeckGestureController } from './input/gesture-controller.js?v=102';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=144';
+import { DeckGestureController } from './input/gesture-controller.js?v=103';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=472';
+import { TableDrawerController } from '../table/drawer.js?v=473';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=364';
+import { TABLE_TOOLS } from '../table/tools.js?v=365';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=143';
-import { initShareSpread } from './share-spread.js?v=133';
-import { initJournal } from '../journal/journal.js?v=6';
-import { createCrowProp } from './render/crow-prop.js?v=95';
-import { LIMITS } from '../table/sitting.js?v=6';
-import { initWick } from '../table/wick.js?v=95';
+import { TableMats } from './render/table-mats.js?v=144';
+import { initShareSpread } from './share-spread.js?v=134';
+import { initJournal } from '../journal/journal.js?v=7';
+import { createCrowProp } from './render/crow-prop.js?v=96';
+import { LIMITS } from '../table/sitting.js?v=7';
+import { initWick } from '../table/wick.js?v=96';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=364';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=365';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2543,7 +2543,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=24').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=25').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4613,7 +4613,7 @@ async function initTarotCards() {
       const words = document.createElement('div');
       words.className = 'arrival';
       words.setAttribute('role', 'status');
-      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">Everyone has the gift. Learn to hear it.</p><p>Explore spiritual practices from around the world, as you develop your own.</p>';
+      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">Explore spiritual practices from around the world, as you develop your own.</p><p>You don’t need to know a thing to start.</p>';
       document.body.append(words);
       requestAnimationFrame(() => requestAnimationFrame(() => words.classList.add('is-in')));
       let gone = false;
