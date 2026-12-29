@@ -1663,3 +1663,8 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 /* The featured deck says it's open beside its name, where there's room for it */
 .drawer-featured-slot .drawer-lock { display: none; }
 .drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; }
+/* Search and section names wear the same dark glass as the round buttons along the bottom */
+.drawer-search, .drawer-chip { background: var(--glass-bg), rgba(16,14,22,.5); box-shadow: var(--glass-rim); -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%); color: rgba(255,255,255,.86); }
+.drawer-search:focus { background: var(--glass-bg-hover), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); }
+@media (hover: hover) { .drawer-chip:hover { background: var(--glass-bg-hover), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); } }
+.drawer-chip[aria-current="true"] { background: var(--glass-bg-active), rgba(16,14,22,.5); box-shadow: var(--glass-rim-hover); color: #fff; }

@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=108';
+import { createLanternProp } from './lantern-prop.js?v=110';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -261,6 +261,7 @@ export function createCrowProp(renderer) {
     const GLANCES = [[0, 0, 0], [0.1, 0.3, 0.3], [0.05, -0.3, -0.22], [0.3, 0.12, 0], [-0.1, 0.18, 0.4], [0, 0, 0]];
     const lantern = createLanternProp(renderer);
     let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
+    let walkTurn = 0; // how far he has turned from the table to face where he is walking
     let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
     // heading is which way he faces across the table, roll tips his flank toward the reader.
@@ -324,11 +325,17 @@ export function createCrowProp(renderer) {
         if (still) crow.at = { ...goal };
         away = still ? Number(out) : away + (Number(out) - away) * (1 - Math.exp(-dt * 2));
         const gap = ['x', 'y', 'z'].map((k) => goal[k] - crow.at[k]), far = Math.hypot(...gap);
-        const stride = Math.min(far, Math.max(1.6, far * 2.2) * dt);
+        // A crow's shuffle: short surges with each foot, never a glide, however far he has to go
+        const gait = (time / (clips.Walk?.length || 1)) * Math.PI * 2;
+        const stride = Math.min(far, (out ? 2.1 : 3.4) * (0.3 + 1.1 * Math.abs(Math.sin(gait))) * dt);
         if (far > 0.001) ['x', 'y', 'z'].forEach((k, i) => { crow.at[k] += (gap[i] / far) * stride; });
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
         const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
+        // He turns the way he is going, then back to the table when he gets there
+        const going = crow.walking && far > 0.6 ? Math.atan2(gap[1], gap[0] * crow.side) - crow.heading : 0;
+        const turnTo = Math.atan2(Math.sin(going), Math.cos(going));
+        walkTurn += Math.atan2(Math.sin(turnTo - walkTurn), Math.cos(turnTo - walkTurn)) * (still ? 1 : 1 - Math.exp(-dt * 4));
         faced += (crow.face - faced) * (still ? 1 : 1 - Math.exp(-dt * 3));
         const aim = crow.point && !out && !crow.face ? aimAt() : null;
         // Pointing has a rhythm: lean in twice, hold, look about, then lean in twice again.
@@ -357,7 +364,8 @@ export function createCrowProp(renderer) {
         const since = time - hopAt;
         const lean = !still && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
         const back = -lean;
-        const step = crow.walking ? Math.abs(Math.sin((time / clips.Walk.length) * Math.PI * 2)) * 0.12 : 0;
+        const step = crow.walking ? Math.abs(Math.sin(gait)) * 0.12 : 0;
+        const waddle = crow.walking && !still ? Math.sin(gait) * 0.13 : 0;
         const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
         if (jab) { // the lean goes toward the thing itself
           const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
@@ -368,7 +376,7 @@ export function createCrowProp(renderer) {
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
-        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away), crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
+        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away) + walkTurn + waddle, crow.roll * (1 - away) + waddle * 0.6, [head_[12], head_[13], head_[14]]));
         gl.uniform4fv(at.uBones, bones);
         gl.uniform3fv(at.uEye, renderer.eyePos);
         gl.uniform1f(at.uCut, away > 0.35 ? -1 : 0.135); // the whole bird once he's out in the open
