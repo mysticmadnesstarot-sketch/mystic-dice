@@ -1645,7 +1645,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .deck-intro { width: min(500px, 100%); max-width: 100%; max-height: 100%; margin: auto auto 0; padding: 0; overflow: visible; border: 0; background: transparent; color: #f4ecdd; font: 14px/1.55 Figtree, system-ui, sans-serif; }
 .deck-intro::backdrop { background: rgba(0, 0, 0, 0.3); }
 .deck-intro-fan { display: flex; justify-content: center; height: min(270px, 34dvh); margin-bottom: -56px; }
-.deck-intro-fan img { height: 100%; max-width: 37%; margin: 0 -34px; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55)); }
+/* Each picture is exactly as big as its card, so the corners round the card and not a box around it. */
+.deck-intro-fan { align-items: flex-end; }
+.deck-intro-fan img { width: auto; height: auto; max-height: 100%; max-width: 37%; margin: 0 -34px; border-radius: 10px; transform-origin: 50% 100%; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55)); }
 /* The cards wait stacked behind the sheet, then rise and open together. */
 .deck-intro-fan img { opacity: 0; transform: translateY(70%) scale(0.9); transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.15s ease; transition-delay: 0.14s; }
 .deck-intro-fan img:nth-child(2) { position: relative; z-index: 1; }

@@ -49,7 +49,19 @@ export function fisherYatesShuffle(items, rng = defaultRandom) {
   return items;
 }
 
+let topOrder = 1;
+
 export class DeckModel {
+  // One count for every deck on the table, so the card touched last lies on top of all of them
+  _onTop() {
+    topOrder = Math.max(topOrder, this.tableZCounter) + 1;
+    return (this.tableZCounter = topOrder);
+  }
+  bringToTop(cardId) {
+    const card = this.cardsById.get(cardId);
+    if (card?.zone === CARD_ZONES.ON_TABLE) card.tableOrder = this._onTop();
+  }
+
   // Weekly draw limits, when the page sets them up (table/paid-preview.js). Without them, nothing is limited.
   _closed(quiet = false) {
     return globalThis.mmDraws?.closed(this.manifest, quiet) === true;
@@ -323,7 +335,7 @@ export class DeckModel {
     card.zone = CARD_ZONES.ON_TABLE;
     if (typeof faceUp === 'boolean') card.faceUp = faceUp;
     card.tableRotation = tableRotation;
-    card.tableOrder = ++this.tableZCounter;
+    card.tableOrder = this._onTop();
     this._stamp(card);
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
@@ -491,7 +503,7 @@ export class DeckModel {
     const card = this.cardsById.get(cardId);
     card.zone = CARD_ZONES.ON_TABLE;
     card.faceUp = faceUp;
-    card.tableOrder = ++this.tableZCounter;
+    card.tableOrder = this._onTop();
     card.tableRotation = card.reversed ? Math.PI : 0;
     card.jumperOrigin = false;
     this._stamp(card);
@@ -525,7 +537,7 @@ export class DeckModel {
       this.heldFromZone = CARD_ZONES.FANNED;
     } else {
       card.zone = CARD_ZONES.ON_TABLE;
-      card.tableOrder = ++this.tableZCounter;
+      card.tableOrder = this._onTop();
       this._stamp(card);
     this.tableIds.push(cardId);
       this.selectedCardId = cardId;
@@ -600,7 +612,7 @@ export class DeckModel {
     if (typeof tableRotation === 'number') {
       card.tableRotation = tableRotation;
     }
-    card.tableOrder = ++this.tableZCounter;
+    card.tableOrder = this._onTop();
     this._stamp(card);
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
@@ -657,7 +669,7 @@ export class DeckModel {
     card.faceUp = !card.faceUp;
     this.selectedCardId = cardId;
     if (card.zone === CARD_ZONES.ON_TABLE) {
-      card.tableOrder = ++this.tableZCounter;
+      card.tableOrder = this._onTop();
     }
     return card;
   }

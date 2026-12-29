@@ -11,7 +11,7 @@ export const PAUSE_MS = 1800;  // hands off the table, before he helps
 /** `n` tries inside `within` ms. Doing the thing it was for clears the count (see `solved`). */
 export const STUCK = {
   fan: { n: 3, within: 30000, point: 'deck', text: (s) => (s.touch ? 'Slide along the fan, then pull down on the card you want.' : 'Slide along the fan and click the card you want.') },
-  jumper: { n: 8, within: 60000, point: 'draw', text: 'Waiting for one to jump? Rub harder, or hold Shuffle and pick Agitate. You can also just draw.' },
+  jumper: { n: 8, within: 60000, point: 'draw', text: 'Waiting for one to jump? Shuffle faster, or hold Shuffle and pick Agitate. You can also just draw.' },
   full: { n: 2, within: 120000, point: 'deck', text: 'Table’s full. Drag a deck up to the top to put it away, then bring in the new one.' },
   flip: { n: 3, within: 25000, point: 'card', text: (s) => (s.touch ? 'Quick swipe, side to side, right across the card. It’ll turn.' : 'Hover over the card and the flip icon turns it.') },
   unturned: { n: 3, within: 120000, text: (s) => `You can turn them over before you gather. ${s.touch ? 'Swipe across a card.' : 'Use the flip icon on a card.'}` },
@@ -55,7 +55,7 @@ export const GESTURES = [
   { id: 'away', point: 'deck', when: (s) => s.decks > 0, text: 'Drag a deck up to the top to put it away.' },
   { id: 'pickup', point: 'deck', when: (s) => s.decks > 0, text: 'Tap the deck to pick it up.' },
   { id: 'move', point: 'deck', when: (s) => s.decks > 0, text: 'Press and hold the deck to move it.' },
-  { id: 'rub', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Rub the deck back and forth to shuffle it.' },
+  { id: 'rub', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Slide back and forth across the deck to shuffle it.' },
   { id: 'flip', point: 'card', touch: true, when: (s) => s.onTable > s.faceUp, text: 'Swipe side to side across a card to turn it over.' },
 ];
 

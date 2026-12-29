@@ -60,10 +60,18 @@ function fixture(kind = 'deck', out = false) {
 }
 {
   const f=fixture();f.down();assert(f.preview.prepared===1,'preload on down');
-  advance(500);assert(!f.preview.open,'stationary hold does not open');
+  advance(300);assert(!f.preview.open,'a slow tap is still a tap');
   f.up();assert(f.preview.open && f.placements.length===0,'first tap previews only');
   advance(5000);assert(f.preview.open,'persists after release');
   f.down();f.up();assert(!f.preview.open && f.placements.length===1,'second same tap opens');
+}
+{
+  const f=fixture();let looked=0;f.drawer._lookAt=()=>{looked++;};
+  f.down();advance(500);assert(looked===1,'press and hold looks at the deck');
+  f.up();assert(!f.preview.open && !f.placements.length,'letting go of a hold is not a tap');
+  f.down();f.move(100,130);advance(500);assert(looked===1,'dragging it out is not a hold');f.up(100,60);
+  const box=fixture('dice-box');let boxed=0;box.drawer._lookAt=()=>{boxed++;};
+  box.down();advance(500);assert(!boxed,'only decks have a look inside');box.up();
 }
 {
   const f=fixture();f.down();f.up();f.otherTap();

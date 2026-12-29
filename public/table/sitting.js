@@ -36,7 +36,7 @@ const WELCOME = [
   { low: true, tap: true, text: 'Hi. Pull up a chair. I’ll show you how the table works, and then it’s yours.' },
   { point: 'deck', spot: true, until: (s, sit) => s.moves !== sit.moves || s.shuffles !== sit.base || s.onTable > sit.had, // or they'd rather get going
     text: (s) => `Let’s make some room. ${s.touch ? 'Press and hold' : 'Click and hold'} the deck, then slide it up out of the way.` },
-  shuffling('Now shuffle. Rub the deck back and forth, or tap Shuffle.'),
+  shuffling('Now shuffle. Slide back and forth across the deck, or tap Shuffle.'),
   settle,
   { point: 'draw', until: (s) => s.onTable > 0, text: 'Tap Draw to take a card.' },
   { point: facedown, until: (s, sit) => s.faceUp > 0 || (sit.laid && !s.onTable), text: (s) => (s.touch ? 'Swipe across it to turn it over.' : 'Hover over it, then use the flip icon to turn it over.') },

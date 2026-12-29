@@ -1,11 +1,11 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=361';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=362';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=5';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=255';
+import { showDeckIntro } from './deck-intro.js?v=6';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=256';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=72';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=73';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -1008,6 +1008,13 @@ export class TableDrawerController {
     this.onPlaceDeck?.(item.id, { via: 'tap' });
   }
 
+  _lookAt(item) {
+    const open = () => this.onPlaceDeck?.(item.id, { via: 'tap' });
+    if (offerDeck(item, this.items && featuredDeck(this.items), open)) return;
+    const out = this.onTable.has(item.id);
+    showDeckIntro({ id: item.id, name: item.label, actions: [{ label: out ? 'Put it back in the drawer' : 'Put it on the table', run: out ? () => this.onPutAwayTool?.(item.id) : open, main: true }] });
+  }
+
   _bindItemInteractions(tile, item) {
     let dragState = null;
     const cancelPreview = () => {
@@ -1042,6 +1049,15 @@ export class TableDrawerController {
         at: performance.now(),
         scrolled: ((tile.closest?.('.is-cards .drawer-page-body') || tile.closest?.('.drawer-carousel-page'))?.scrollTop || 0) > 2,
       };
+      // Press and hold a deck: a look at its cards and where it comes from.
+      const press = dragState;
+      press.hold = item.kind === 'deck' ? setTimeout(() => {
+        if (dragState !== press || press.moved || press.draggingOut || press.canceledForScroll) return;
+        press.canceledForScroll = true; // letting go now is not a tap
+        this._dismissPreview();
+        try { navigator.vibrate?.(12); } catch (_) {}
+        this._lookAt(item);
+      }, 460) : 0;
       // Start loading before the tap is released. The second tap reuses the images.
       if (!this.onTable.has(item.id)) this.facePreview.prepare(item.id);
     });

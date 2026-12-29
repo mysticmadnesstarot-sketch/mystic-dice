@@ -183,7 +183,24 @@ export function initTableCandle({ renderer, drawer }) {
   // Each pour has its own place in the drawer.
   const toolId = () => (candle?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle');
 
-  function closeSheet() { dropMatch(); sheet?.remove(); sheet = null; }
+  function closeSheet() { dropMatch(); if (sheet) lookBack(); sheet?.remove(); sheet = null; }
+  // While its card is open the candle stands in the middle of what the card leaves in view
+  let looking = null;
+  function lookAtCandle() {
+    const cam = renderer.camera;
+    if (!candle || !sheet || !cam) return;
+    const r = renderer.canvas.getBoundingClientRect(), top = Math.max(r.top, document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0);
+    const p = renderer.screenToTable(r.left + r.width / 2, (top + Math.max(top + 160, sheet.getBoundingClientRect().top)) / 2, CANDLE.h * 0.34);
+    if (!p) return;
+    looking ||= { x: cam.targetPanX, y: cam.targetPanY };
+    cam.targetPanX = looking.toX = cam.panX + (candle.x - p.x);
+    cam.targetPanY = looking.toY = cam.panY + (candle.y - p.y);
+  }
+  function lookBack() {
+    const cam = renderer.camera, was = looking;
+    looking = null;
+    if (was && cam.targetPanX === was.toX && cam.targetPanY === was.toY) { cam.targetPanX = was.x; cam.targetPanY = was.y; } // unless they moved the view themselves
+  }
   function setTall(on) {
     tall = on; if (!sheet) return;
     sheet.classList.toggle('is-tall', on);
@@ -236,6 +253,7 @@ export function initTableCandle({ renderer, drawer }) {
       words.addEventListener('keydown', (e) => { if (e.key === 'Enter') words.blur(); });
     }
     timed(); setTall(false);
+    requestAnimationFrame(() => requestAnimationFrame(lookAtCandle));
     sheet.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       const mark = () => b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

@@ -1,5 +1,5 @@
-import { CARD_ZONES } from '../engine/deck-model.js?v=64';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=92';
+import { CARD_ZONES } from '../engine/deck-model.js?v=65';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=93';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -75,6 +75,8 @@ export class DeckGestureController {
       this.holdCutTimer = null;
     }
   }
+
+  fanTimer = null;
 
   _clearPendingDeckTap() {
     if (this.pendingDeckTapTimer) {
@@ -589,6 +591,13 @@ export class DeckGestureController {
 
     // 1b. Dragging resting deck upward toward the top drawer to put it away
     if (g.kind === 'deck-to-drawer') {
+      // Straight back down again: they were shuffling
+      if (this._isShake(g, e.clientX, e.clientY, performance.now() - g.startTs < 1100 ? 1 : 2)) {
+        this.sim.setDeckDrawerDrag(false);
+        this.actions.onDeckDrawerDragEnd?.(e.clientX, e.clientY, true);
+        this._rubToShuffle(e, g, 0, 12);
+        return;
+      }
       const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.36);
       this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
       if (typeof this.actions.onDeckDrawerDragMove === 'function') {
@@ -600,6 +609,12 @@ export class DeckGestureController {
 
     if (g.kind === 'deck-move') {
       e.preventDefault && e.preventDefault();
+      // Held a moment too long before shuffling: a deck being shaken isn't being moved
+      if (this._isShake(g, e.clientX, e.clientY, 2)) {
+        this.actions.endDeckMove(e.clientX, e.clientY, true);
+        this._rubToShuffle(e, g, 0, 12);
+        return;
+      }
       this.actions.moveDeck(e.clientX, e.clientY);
       return;
     }
@@ -752,12 +767,10 @@ export class DeckGestureController {
           Math.abs(dyTotal) < 42;
 
         // Instant sideways sweep (fast or gentle) immediately spreads the 3D ribbon fan!
+        // It waits a blink first: a stroke that comes straight back was the start of a shuffle.
         if (isHorizontalSweep && Math.abs(dxTotal) >= 48) {
-          this.gesture = null;
-          this.primaryId = null;
-          this.canvas.style.cursor = 'default';
-          used('fan');
-          this.actions.toggleFan(true);
+          if (Math.abs(dxTotal) > this._deckPx().w * 0.95) this._openFan();
+          else this.fanTimer ??= setTimeout(() => { if (this.gesture === g) this._openFan(); }, 170);
           return;
         }
 
@@ -767,6 +780,7 @@ export class DeckGestureController {
           typeof this.actions.onDeckDrawerDragMove === 'function' &&
           g.reversals === 0 &&
           dyTotal < -46 &&
+          (e.clientY < (g.deckPx ??= this._deckPx()).top - 14 || dyTotal < -g.deckPx.h * 0.72) &&
           Math.abs(dyTotal) > Math.abs(dxTotal) * 1.35;
 
         if (isUpwardToDrawer) {
@@ -780,6 +794,7 @@ export class DeckGestureController {
             kind: 'deck-to-drawer',
             startX: g.startX,
             startY: g.startY,
+            startTs: g.startTs,
           };
           used('away');
           this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
@@ -798,42 +813,7 @@ export class DeckGestureController {
           g.travelPx > 16;
 
         if (isRubbingDeck) {
-          this._clearPendingDeckTap();
-          used('rub');
-          this.actions.enterInHandFromRub();
-          const axisLen = Math.hypot(stepDx, -stepDy) || 1;
-          const ax = stepDist > 2 ? Math.abs(stepDx) / axisLen : 0;
-          const ay = stepDist > 2 ? Math.abs(stepDy) / axisLen : 1;
-          this.gesture = {
-            kind: 'inhand-deck',
-            startedOnDeck: true,
-            startX: g.startX,
-            startY: g.startY,
-            lastX: e.clientX,
-            lastY: e.clientY,
-            startTs: g.startTs,
-            lastTs: now,
-            lastDirY: g.lastDirY,
-            lastDirX: g.lastDirX,
-            axisX: ax,
-            axisY: ay,
-            reversals: Math.max(1, g.reversals),
-            recentSamples: [{ ts: now, dist: e.pointerType === 'touch' ? stepDist : g.travelPx }],
-            recentReversals: [now],
-            touchStroke: g.touchStroke,
-            travelPx: g.travelPx,
-            smoothedSpeed: 400,
-            lastBurstTs: 0,
-            lastCheckTs: now,
-            nextJumperAllowedTs: now + 380,
-            suppressJumpers: false,
-            autoSetDownOnRelease: true,
-            isShuffling: true,
-            shuffledDuringDrag: false,
-          };
-          this.model.setShuffleActive(true);
-          this.sim.setLiveScrub(0, 0.28, 0.25, ax, ay, { jumperZone: 0, calmInHand: true });
-          this.canvas.style.cursor = 'ns-resize';
+          this._rubToShuffle(e, g, stepDx, stepDy);
           return;
         }
 
@@ -1061,6 +1041,80 @@ export class DeckGestureController {
   // phones can report a deliberate 60px stroke as dozens of tiny increments.
   // An 8px opposite excursion confirms a real reversal, ignoring jitter.
   // Each thumb owns its stroke state; interleaved events cannot fake reversals.
+  /** Back and forth over the deck is shuffling, whatever the first stroke looked like. The same press carries on in hand. */
+  _rubToShuffle(e, g, stepDx, stepDy) {
+    const now = performance.now();
+    const stepDist = Math.hypot(stepDx, stepDy);
+    this._clearHoldCutTimer();
+    this._clearFanTimer();
+    this._clearPendingDeckTap();
+    used('rub');
+    this.actions.enterInHandFromRub();
+    const axisLen = Math.hypot(stepDx, stepDy) || 1;
+    const ax = stepDist > 2 ? Math.abs(stepDx) / axisLen : 0;
+    const ay = stepDist > 2 ? Math.abs(stepDy) / axisLen : 1;
+    this.gesture = {
+      kind: 'inhand-deck',
+      startedOnDeck: true,
+      startX: g.startX,
+      startY: g.startY,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      startTs: g.startTs || now,
+      lastTs: now,
+      lastDirY: g.lastDirY || 0,
+      lastDirX: g.lastDirX || 0,
+      axisX: ax,
+      axisY: ay,
+      reversals: Math.max(1, g.reversals || 0),
+      recentSamples: [{ ts: now, dist: e.pointerType === 'touch' ? stepDist : g.travelPx || stepDist }],
+      recentReversals: [now],
+      touchStroke: g.touchStroke,
+      travelPx: g.travelPx || 0,
+      smoothedSpeed: 400,
+      lastBurstTs: 0,
+      lastCheckTs: now,
+      nextJumperAllowedTs: now + 380,
+      suppressJumpers: false,
+      autoSetDownOnRelease: true,
+      isShuffling: true,
+      shuffledDuringDrag: false,
+    };
+    this.model.setShuffleActive(true);
+    this.sim.setLiveScrub(0, 0.28, 0.25, ax, ay, { jumperZone: 0, calmInHand: true });
+    this.canvas.style.cursor = 'ns-resize';
+  }
+
+  /** While a deck is being carried: true once it is plainly being shaken, not taken anywhere. */
+  _isShake(g, x, y, needed) {
+    const now = performance.now();
+    g.turns = (g.turns || []).filter((t) => now - t < 800);
+    for (const [k, at] of [['X', x], ['Y', y]]) {
+      const s = (g.sway ??= {})[k] ??= { far: at, dir: 0 };
+      if (!s.dir) { if (Math.abs(at - s.far) > 14) { s.dir = Math.sign(at - s.far); s.far = at; } }
+      else if ((at - s.far) * s.dir > 0) s.far = at;
+      else if ((s.far - at) * s.dir > 16) { s.dir *= -1; s.far = at; g.turns.push(now); }
+    }
+    return g.turns.length >= needed;
+  }
+
+  _deckPx() {
+    const h = this.sim.getDeckAnchor(), P = (x, y) => this.renderer.projectWorldToScreen(x, y, 0.4);
+    const a = P(h.x - CARD_W / 2, h.y), b = P(h.x + CARD_W / 2, h.y), t = P(h.x, h.y + CARD_H / 2), u = P(h.x, h.y - CARD_H / 2);
+    return { w: Math.abs(b.x - a.x) || 120, h: Math.abs(u.y - t.y) || 180, top: Math.min(t.y, u.y) };
+  }
+
+  _clearFanTimer() { clearTimeout(this.fanTimer); this.fanTimer = null; }
+
+  _openFan() {
+    this._clearFanTimer();
+    this.gesture = null;
+    this.primaryId = null;
+    this.canvas.style.cursor = 'default';
+    used('fan');
+    this.actions.toggleFan(true);
+  }
+
   _recordTouchReversal(tracker, finger, dx, dy, now) {
     const state = finger.touchStroke ??= {};
     let reversed = false;
@@ -1451,6 +1505,7 @@ export class DeckGestureController {
     }
 
     // 4. Table deck tap / double-tap / horizontal ribbon-spread sweep
+    this._clearFanTimer();
     if (g.kind === 'table-deck-pending') {
       const canRibbonSpread =
         g.sourceZone === CARD_ZONES.IN_DECK &&

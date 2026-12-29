@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=64';
+import { CARD_ZONES } from './deck-model.js?v=65';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -2124,7 +2124,7 @@ export class DeckPhysicsSim {
       const cb = this.model.getCard(bId);
       return (ca ? ca.tableOrder : 0) - (cb ? cb.tableOrder : 0);
     });
-    const placedStacks = [];
+    const placedStacks = [], strangers = this.otherCards?.() || [];
 
     for (let i = 0; i < orderedTable.length; i++) {
       const id = orderedTable[i];
@@ -2140,6 +2140,13 @@ export class DeckPhysicsSim {
       for (const lower of placedStacks) {
         if (lower.id === this.inspectedCardId) continue;
         if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
+          supportZ = Math.max(supportZ, lower.topZ + Math.max(CARD_T * 1.45, 0.022));
+          overlapsLower = true;
+        }
+      }
+      // Cards from the other decks on the table count too
+      for (const lower of strangers) {
+        if (lower.order < card.tableOrder && cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
           supportZ = Math.max(supportZ, lower.topZ + Math.max(CARD_T * 1.45, 0.022));
           overlapsLower = true;
         }
