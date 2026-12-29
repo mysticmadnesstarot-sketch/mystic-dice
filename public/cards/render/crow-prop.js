@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=87';
+import { createLanternProp } from './lantern-prop.js?v=88';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -269,7 +269,7 @@ export function createCrowProp(renderer) {
     const watch = (e) => { seen = { x: e.clientX, y: e.clientY, at: performance.now() / 1000 }; };
     for (const type of ['pointermove', 'pointerdown']) addEventListener(type, watch, { capture: true, passive: true });
     // Teaching: he aims his beak at the thing he is talking about, and keeps it there
-    let swing = 0, pointed = null;
+    let swing = 0, faced = 0, pointed = null; // face: a turn of the whole bird, toward the top of the view when it is negative
     // Worked out on the glass, so the beak lines up with what the reader sees. Level, his beak
     // points down and to the left (147 degrees); turning and dipping walks it round to straight down.
     const aimAt = () => {
@@ -301,7 +301,7 @@ export function createCrowProp(renderer) {
 
     const crow = {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
-      at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
+      at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, face: 0, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
@@ -329,7 +329,8 @@ export function createCrowProp(renderer) {
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
         const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
-        const aim = crow.point && !out ? aimAt() : null;
+        faced += (crow.face - faced) * (still ? 1 : 1 - Math.exp(-dt * 3));
+        const aim = crow.point && !out && !crow.face ? aimAt() : null;
         // Pointing has a rhythm: lean in twice, hold, look about, then lean in twice again.
         // A new thing to point at starts it over.
         if (aim && (!pointed || Math.hypot(crow.point.x - pointed.x, crow.point.y - pointed.y) > 40)) pointed = { ...crow.point, at: time };
@@ -367,7 +368,7 @@ export function createCrowProp(renderer) {
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
-        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + swing * (1 - away), crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
+        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away), crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
         gl.uniform4fv(at.uBones, bones);
         gl.uniform3fv(at.uEye, renderer.eyePos);
         gl.uniform1f(at.uCut, away > 0.35 ? -1 : 0.135); // the whole bird once he's out in the open

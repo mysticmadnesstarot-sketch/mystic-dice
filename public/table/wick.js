@@ -1,13 +1,14 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=78';
-import { sitDown, whereAt, talkLines, options } from './sitting.js?v=8';
-import { askCrow, cardsFor } from './talk.js?v=6';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=6';
+import { initParchment } from './parchment.js?v=79';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=9';
+import { askCrow, cardsFor } from './talk.js?v=7';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=7';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
+const HAND_MS = 5000; // stalled this long on a line, and the app shows the move
 
 const CSS = `
 #wick{position:absolute;left:8px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px);z-index:14;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
@@ -49,6 +50,9 @@ const CSS = `
 /* Looking into the open drawer: his words and his tap sit above it, at the very bottom of the screen */
 #wick.is-tour{z-index:56}
 #wick.is-tour.is-sitting .wick-say{bottom:max(16px,env(safe-area-inset-bottom))!important}
+@media (max-width:899px){#wick.is-tour.is-sitting .wick-say{left:10px!important;right:112px!important;margin:0!important}}
+@media (min-width:900px){#wick.is-3d.is-sitting.is-tour .wick-say{right:180px!important}}
+.stage:has(#wick.is-tour) .fab-cluster{visibility:hidden}
 #wick.is-sitting .wick-words{flex:1;min-width:0}
 #wick.is-sitting .wick-ask{flex-direction:row;gap:0 14px;margin:6px 0 -6px}
 #wick.is-sitting .wick-ask:empty{display:none}
@@ -81,9 +85,10 @@ const CSS = `
 /**
  * state(): what is on the table now, or null while he should stay out of sight.
  * lean(name): bring the thing he is talking about closer, or null to sit back. begin(kind, first): set the cloth.
- * act: what his other choices do in the app: { decks, dice, journal, sheet, keep, limit, left }. run: what a line does on the table as he says it.
+ * act: what his other choices do in the app: { walk, decks, dice, journal, sheet, keep, limit, left }. run: what a line does on the table as he says it.
+ * hand(name): the app shows a move over the table, without words, when someone has stalled on one of his lines. null puts it away.
  */
-export function initWick({ host, state, crow, spot, under, lean, begin, ended, act = {}, run = {}, canTalk = false }) {
+export function initWick({ host, state, crow, spot, under, lean, begin, ended, hand, act = {}, run = {}, canTalk = false }) {
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
   style.textContent = CSS;
@@ -161,6 +166,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
   const MODES = ['is-sitting', 'is-menu', 'can-tap', 'can-write', 'is-thinking'];
   function rest() {
     saying = hint = pointing = lightAt = null;
+    hand?.(null);
     hideAt = 0;
     if (body) body.crow.point = null;
     if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; root.classList.remove(...MODES); host.classList.remove('crow-talks'); }); }
@@ -243,6 +249,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
     const kind = sit?.kind;
     sit = null;
     pointing = lightAt = null;
+    hand?.(null);
     place(false);
     root.classList.remove('is-tour');
     leanTo(null);
@@ -298,12 +305,18 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, a
     }
     const { line: l, text, point, tap } = at;
     const near = point?.startsWith('card:') && s.cards[Number(point.slice(5))]?.faceUp && !l.until && (tap || l.input || l.ask || l.wait) ? point : null;
-    if (saying?.line === l && saying.text === text && saying.tap === tap) { pointing = point; leanTo(near); return; }
+    if (saying?.line === l && saying.text === text && saying.tap === tap) {
+      pointing = point;
+      leanTo(near);
+      hand?.(l.hand && !down && performance.now() - Math.max(touched, saying.at) > HAND_MS ? value(l.hand, s) : null);
+      return;
+    }
+    hand?.(null);
     if (l.do && !(sit.ran ??= new Set()).has(l)) { sit.ran.add(l); run[l.do[0]]?.(l.do[1]); }
     place(l.low);
     const input = l.input ? { hint: l.hint, pass: l.pass } : null;
     speak(text, { choices: l.ask, tap: !input && tap, input, thinking: Boolean(l.wait) });
-    saying = { line: l, text, tap };
+    saying = { line: l, text, tap, at: performance.now() };
     pointing = point;
     lightAt = l.spot ? 'spot' : null;
     leanTo(near);

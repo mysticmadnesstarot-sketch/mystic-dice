@@ -9,21 +9,12 @@ const says = (sit, s) => whereAt(sit, s)?.text;
 const heard = (sit, s) => { const all = []; for (let l; (l = whereAt(sit, s)); sit.i += 1) all.push(l); return all; };
 const everything = [];
 
-// The way in: each step waits for its own gesture
+// Hello: short, because the app has already shown them how the table works
 let sit = sitDown('welcome', { first: true });
 let l = whereAt(sit, at(0, 0));
 assert(l.line.low && l.tap && /Welcome to your table/.test(l.text), 'he welcomes them, low, and waits for a tap');
-for (let i = 0; i < 4; i++) { everything.push(whereAt(sit, at(0, 0))); assert(whereAt(sit, at(0, 0)).tap, 'the hello waits for them'); sit.i += 1; }
-assert(/make some room/.test(says(sit, at(0, 0))), 'then moving the deck');
-{ const eager = sitDown('welcome', { shuffles: 0 }); assert(/Tap Draw/.test(says(eager, at(0, 0, { shuffles: 1 }))), 'someone who just starts shuffling is not held up'); }
-assert(/Now shuffle/.test(says(sit, at(0, 0, { moves: 1 }))), 'then a shuffle');
-assert(/Tap Draw/.test(says(sit, at(0, 0, { moves: 1, shuffles: 2 }))), 'then a card');
-assert(/Swipe across/.test(says(sit, at(1, 0, { moves: 1, shuffles: 2 }))), 'then turning it');
-assert(/Gather/.test(says(sit, at(1, 1, { moves: 1, shuffles: 2 }))), 'then gathering');
-l = whereAt(sit, at(0, 0, { moves: 1, shuffles: 2 }));
-assert(/plenty more/.test(l.text) && l.tap, 'says there is more');
-sit.i += 1;
-l = whereAt(sit, at(0, 0, { moves: 1, shuffles: 2 }));
+for (let i = 0; i < 2; i++) { everything.push(whereAt(sit, at(0, 0))); assert(whereAt(sit, at(0, 0)).tap, 'the hello waits for them'); sit.i += 1; }
+l = whereAt(sit, at(0, 0));
 assert(l.line.ask.map(([id]) => id).join() === 'one,tour', 'and then one choice, by what they want');
 
 // One card
@@ -31,11 +22,11 @@ sit = sitDown('one', { first: true, pictures: true, shuffles: 4 });
 let s = at(0, 0, { shuffles: 4 });
 for (let i = 0; i < 3; i++) { assert(whereAt(sit, s).tap, 'nothing moves on by itself'); sit.i += 1; }
 assert(/shuffle/i.test(says(sit, s)), 'then asks for a shuffle');
-assert(/set it down/.test(says(sit, at(0, 0, { shuffles: 5, inHand: true }))), 'lets them take their time in hand');
+assert(/set it down|Take your time/.test(says(sit, at(0, 0, { shuffles: 5, inHand: true }))), 'lets them take their time in hand');
 assert(/draw one/.test(says(sit, at(0, 0, { shuffles: 5 }))), 'then one card');
 assert(/Turn it over/.test(says(sit, at(1, 0, { shuffles: 5 }))), 'then turns it');
 s = at(1, 1, { shuffles: 5 });
-assert(/pick it up/.test(says(sit, s)), 'then has them pick it up, and its page comes with it');
+assert(/Pick it up/.test(says(sit, s)), 'then has them pick it up, and its page comes with it');
 s.looked = 1;
 assert(/came in with/.test(says(sit, s)), 'and only talks again once they have looked');
 const page = guidebook(star);

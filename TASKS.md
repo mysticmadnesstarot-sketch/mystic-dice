@@ -3,6 +3,8 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- preview (Claude 12-28) — First visit reordered: opening sentence, the app's walkthrough, then the crow. Journal split into a quick writing sheet and a bound book. Drawer tour with the crow. 1909 borders evened. On test-preview, awaiting Matthew.
+- doing (Claude 12-28) — Birds of America back: refine the passenger pigeon pairs; needs a large scan of plate 62.
 - done (Antigravity 12-26) — Mechanical split-flap flip calendar (`MMM | DD | YYYY` with knurled wheels, top pin tabs, jump popover & vertical drum scrub) synced frame-by-frame with sky/planet flights across Orrery, Volvelle, and Astrolabe; fixed in-app Motion preference, `Your chart` ↔ `You today` travel, and faded upper arches in Local Horizon, pushed to `test-preview`.
 - done (Antigravity 12-26) — Astrology cinema: smooth time-flight planetary/sky spins on date changes (`sky-cinema.js`, Orrery, Volvelle, Astrolabe), optional device-only location (`mmtc-sky-place-v1`) unlocking Local Horizon perspective (`ASC`/`MC`, ecliptic, hour scrubbing), and 3-act skippable birth sequence with golden birth rings (`sky-cinema.test.mjs`), pushed to `test-preview`.
 - done (Antigravity 12-26) — Astrology polish: grounded contact AO & pedestal shadows matching candle base, upper-left mat-relative Orrery spot, direct cosmos open from drawer, live sky callout banner (`sky-callout.js` + `sky-callout.test.mjs`), pushed to `test-preview`.

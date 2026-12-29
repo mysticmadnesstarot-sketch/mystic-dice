@@ -1,11 +1,11 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=366';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=367';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=10';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=260';
+import { showDeckIntro } from './deck-intro.js?v=11';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=261';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=77';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=78';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -640,59 +640,9 @@ export class TableDrawerController {
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
-  // Onboarding previews the real lid and tray, but can never place a tool.
-  showDicePage() { this._showReturnPage('tarot'); }
-
   showTodayPage() { this._goToPage(this._homeIndex()); }
   showPage(category) { const at = this.pages.findIndex(page => page.category === category); if (at >= 0) this._goToPage(at); }
   showDecksPage() { this._goToPage(this.pages.findIndex(page => page.category === 'cards')); }
-
-  // Scroll the deck list on its own, for the guide
-  scrollDecks(to, ms, done) {
-    const page = this.pageEls[this.pageIndex];
-    const el = page?.querySelector('.drawer-page-body') || page;
-    if (!el) { done?.(); return; }
-    const from = el.scrollTop, goal = to === 'end' ? Math.max(0, el.scrollHeight - el.clientHeight) : 0;
-    const began = performance.now();
-    const step = (now) => {
-      if (!this.isOpen) return; // the guide was skipped
-      const t = Math.min(1, (now - began) / ms);
-      el.scrollTop = from + (goal - from) * (0.5 - Math.cos(Math.PI * t) / 2);
-      if (t < 1) requestAnimationFrame(step); else done?.();
-    };
-    requestAnimationFrame(step);
-  }
-
-  showDiceDemo() {
-    if (!this.isOpen) return false;
-    const tile = this.pageEls[this.pageIndex]?.querySelector('[data-deck-id="tarot"]');
-    if (!tile || this.onTable.has('tarot')) return false;
-    this._dismissPreview();
-    if (!this.facePreview.show('tarot', tile)) return false;
-    this.previewTile = tile;
-    tile.classList.add('is-previewing');
-    tile.setAttribute('aria-expanded', 'true');
-    return true;
-  }
-
-  dismissDiceDemo() { this._dismissPreview(); }
-
-  visibleDiceBounds() {
-    const tiles = this.pageEls[this.pageIndex]?.querySelectorAll('[data-kind="dice-box"]') || [];
-    const rects = [...tiles].map(tile => tile.getBoundingClientRect()).filter(r => r.width && r.height);
-    if (!rects.length) return null;
-    const left = Math.max(0, Math.min(...rects.map(r => r.left)));
-    const right = Math.min(window.innerWidth, Math.max(...rects.map(r => r.right)));
-    const top = Math.min(...rects.map(r => r.top));
-    const bottom = Math.max(...rects.map(r => r.bottom));
-    return { left, right, top, bottom, width: right - left, height: bottom - top };
-  }
-
-  // A programmatic page turn uses the same track, wood, pips and asset warming as a swipe.
-  advancePage() {
-    if (this.pages.length < 2) return;
-    this._goToPage(this.pageIndex < this.pages.length - 1 ? this.pageIndex + 1 : this.pageIndex - 1);
-  }
 
   _goToPage(index) {
     if (!this.pages?.length) return;

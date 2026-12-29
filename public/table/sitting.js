@@ -1,6 +1,6 @@
 // What the crow says when he sits with someone, and when each line is over.
-//   welcome  what this place is and how the table works, then: look through the decks, or a guided reading
-//   tour     a quick look in the drawer, page by page, ending on the decks and letting go
+//   welcome  hello, once the app has shown them how the table works, then: a guided reading, or the drawer
+//   tour     a quick look in the drawer, page by page: what each kind of thing is for and where it comes from
 //   around   once, after their first reading: what else is here, and that he stays
 //   one      one card, and its page from the guidebook
 //   three    three cards, read as a story from the pictures alone
@@ -29,25 +29,17 @@ export function guidebook(card, { brief = false } = {}) {
   return advice ? [...lines.slice(0, 3), advice] : lines.slice(0, 3);
 }
 
-const shuffling = (words) => ({ point: 'deck', text: (s) => (s.inHand ? 'Swipe up and down on it. Take your time.' : words), until: handled });
-const settle = { skip: (s) => !s.inHand, until: (s) => !s.inHand, text: 'Keep going as long as you like. When it feels done, tap the table to set it down.' };
+// He never explains a control. `hand` is the move the app shows, without words, if they stall (app.js, showHand).
+const shuffling = (words) => ({ point: 'deck', hand: 'shuffle', text: (s) => (s.inHand ? 'Take your time with it.' : words), until: handled });
+const settle = { hand: 'set', skip: (s) => !s.inHand, until: (s) => !s.inHand, text: 'Keep going as long as you like. When it feels done, set it down.' };
 const facedown = (s) => `card:${Math.max(0, s.cards.findIndex((c) => !c.faceUp))}`;
-const turning = (n, words) => ({ point: facedown, until: (s) => s.faceUp >= n, text: words });
+const turning = (n, words) => ({ point: facedown, hand: 'turn', until: (s) => s.faceUp >= n, text: words });
 
+// By now the app has shown them how the table works, so he comes in for the part that is his.
 const WELCOME = [
-  { first: true, low: true, tap: true, text: 'Hi. Welcome to your table.' },
-  { first: true, tap: true, text: 'This is your space. Use your cards however you like. Mix your decks, bring in dice or a candle, look up at the sky.' },
-  { first: true, tap: true, text: 'If something’s new to you, you can learn it here. Go at your own pace, and make this place sacred in your own way.' },
-  { first: true, tap: true, text: 'Divinary’s still new, so there’s more on the way. Let me show you around the table, and then it’s yours.' },
-  { point: 'deck', spot: true, until: (s, sit) => s.moves !== sit.moves || s.shuffles !== sit.base || s.onTable > sit.had, // or they'd rather get going
-    text: (s) => `Let’s make some room. ${s.touch ? 'Press and hold' : 'Click and hold'} the deck, then slide it up out of the way.` },
-  shuffling('Now shuffle. Slide back and forth across the deck, or tap Shuffle.'),
-  settle,
-  { point: 'draw', until: (s) => s.onTable > 0, text: 'Tap Draw to take a card.' },
-  { point: facedown, until: (s, sit) => s.faceUp > 0 || (sit.laid && !s.onTable), text: (s) => (s.touch ? 'Swipe across it to turn it over.' : 'Hover over it, then use the flip icon to turn it over.') },
-  { point: 'gather', until: (s) => !s.onTable, text: 'And Gather takes everything back to the deck.' },
-  { tap: true, text: 'That’s all you need to get started, though there’s plenty more to explore.' },
-  { text: 'Want to take a quick look at the drawer and the tools, or shall I guide you through a reading? If divination’s new to you, start with a reading.',
+  { low: true, tap: true, text: 'Hi. Welcome to your table. Make it sacred in your own way.' },
+  { tap: true, text: 'I know the cards and the tools, and where they come from. The intuition’s already yours.' },
+  { text: 'Want me to guide you through a reading, or show you what’s in the drawer? If divination’s new to you, start with a reading.',
     ask: [['one', 'Guide me through a reading'], ['tour', 'Show me the drawer']] },
 ];
 
@@ -61,8 +53,8 @@ const ONE = [
   settle,
   { point: 'draw', until: (s) => s.onTable > 0, text: 'When it feels right, draw one.' },
   turning(1, (s) => (s.cards[0]?.jumped ? 'That one jumped out on its own. Turn it over.' : 'There it is. Turn it over.')),
-  // Its meaning opens the way it always does, so they know how to find it on their own. He waits while they read.
-  { point: 'card:0', until: (s) => s.looked > 0, text: (s) => `Now ${s.touch ? 'tap' : 'click'} it to pick it up. Its page from the guidebook comes with it.` },
+  // Its meaning opens the way it always does. He waits while they read.
+  { point: 'card:0', hand: 'open', until: (s) => s.looked > 0, text: 'Pick it up and stay with it a minute. Its page from the guidebook comes with it.' },
   { point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
   { first: true, tap: true, text: 'Nothing here is set in stone. It’s one more way to see where you are, and what you do with it is yours.' },
   { first: true, tap: true, text: 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' },
@@ -97,7 +89,7 @@ const AROUND = [
 const TOUR = [
   { do: ['drawer', 'today'], text: 'This is your drawer. Everything in it is a way to ask, and some of these ways are very old.' },
   { do: ['drawer', 'other'], text: 'People have cast dice, coins and tiles to ask for guidance for thousands of years. The journal’s for what comes up when you do.' },
-  { do: ['drawer', 'sky'], text: 'And they’ve always looked up. Astronomers read the stars with an astrolabe. Yours holds the sky you were born under, and the moon dial keeps time with the Moon.' },
+  { do: ['drawer', 'sky'], text: 'And they’ve always looked up. The astrolabe holds the sky you were born under, and the moon dial keeps time with the Moon.' },
   { do: ['drawer', 'cards'], text: 'Then the cards. Tarot started as a game in Italy, almost six hundred years ago. Every deck in here has its own story and its own way of speaking.' },
   { tap: 'Start exploring', text: 'That’s plenty to explore, so I’ll let you get to it. Take out anything that calls to you.' },
 ].map((l) => ({ point: 'shelf', low: true, tap: true, ...l }));
@@ -108,11 +100,11 @@ export function options(s, more = false) {
   const look = s.toured ? ['decks', 'Look through the decks'] : ['tour', 'A quick look at the drawer and tools'];
   if (more) return { text: 'What kind?', ask: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...talk('Talk a spread through')] };
   if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Keep them in my journal'], ['more', 'Start a new reading'], look] };
-  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['journal', 'Open my journal'], ['welcome', 'Show me how the table works']] };
+  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['journal', 'Open my journal'], ['walk', 'Show me how the table works']] };
 }
 
 /** How many cards each of his readings uses. */
-export const LIMITS = { welcome: 1, one: 1, three: 3 };
+export const LIMITS = { one: 1, three: 3 };
 
 const BOOK = [
   { expand: (s) => s.cards.map((c, i) => [c, i]).filter(([c]) => c.faceUp).slice(0, 10).map(([c, i], n, all) => ({ text: guidebook(c, { brief: true })[0], point: `card:${i}`, tap: n < all.length - 1 ? 'Next card' : true })) },
@@ -156,7 +148,7 @@ export function sitDown(kind, { first = false, pictures = false, laying = true, 
   return { kind, first, base: shuffles, moves, had, opening, i: 0, lines: SCRIPTS[kind].filter(fits), laid: kind === 'book', answer: '', said: [], question: '' };
 }
 
-const value = (v, s, sit) => (typeof v === 'function' ? v(s, sit) : v);
+export const value = (v, s, sit) => (typeof v === 'function' ? v(s, sit) : v);
 
 /** Where the sitting stands now: the line to say, or null when it is over. Moves past anything already done. */
 export function whereAt(sit, s) {

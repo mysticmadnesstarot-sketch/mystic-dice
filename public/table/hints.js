@@ -15,7 +15,7 @@ export const STUCK = {
   full: { n: 2, within: 120000, point: 'deck', text: 'Table’s full. Drag a deck up to the top to put it away, then bring in the new one.' },
   flip: { n: 3, within: 25000, point: 'card', text: (s) => (s.touch ? 'Quick swipe, side to side, right across the card. It’ll turn.' : 'Hover over the card and the flip icon turns it.') },
   unturned: { n: 3, within: 120000, text: (s) => `You can turn them over before you gather. ${s.touch ? 'Swipe across a card.' : 'Use the flip icon on a card.'}` },
-  lost: { n: 2, within: 600000, text: 'Want me to show you around the table?', ask: [['welcome', 'Show me'], ['end', 'I’m fine']] },
+  lost: { n: 2, within: 600000, text: 'Want me to show you around the table?', ask: [['walk', 'Show me'], ['end', 'I’m fine']] },
 };
 
 /** Counts tries. `add` returns the id once it adds up to being stuck. */

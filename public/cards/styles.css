@@ -1114,60 +1114,6 @@ body {
   }
 }
 
-/* Step 1: Start screen ("Tap to start" with exact Mystic Dice heartbeat shimmer) */
-.start-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 18;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: calc(max(24px, env(safe-area-inset-bottom)) + 112px);
-  background: radial-gradient(ellipse at 50% 42%, rgb(10 6 3 / 0.14), rgb(10 6 3 / 0.52));
-  cursor: pointer;
-  animation: start-fade-in 0.35s ease;
-}
-
-.start-overlay[hidden] {
-  display: none;
-}
-
-@keyframes start-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.start-overlay .tts {
-  font-family: Figtree, system-ui, sans-serif;
-  font-size: clamp(17px, 4.6vw, 21px);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(115deg, rgb(241 230 211 / 0.72) 42%, #fff 50%, rgb(241 230 211 / 0.72) 58%) 0 0 / 300% 100% no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.78));
-  animation: tts 5.2s infinite;
-}
-
-@keyframes tts {
-  0% {
-    background-position: 100% 0;
-    animation-timing-function: ease-in-out;
-  }
-  24% {
-    background-position: 0 0;
-  }
-  29% {
-    background-position: 0 0;
-    animation-timing-function: ease-in-out;
-  }
-  53%, 100% {
-    background-position: 100% 0;
-  }
-}
-
 .coach-anim-draw-hint {
   animation: coach-draw-hint-motion 2.1s ease-in-out infinite;
 }
@@ -1233,6 +1179,8 @@ body {
   color: rgba(241, 230, 211, 0.86);
   font-weight: 500;
 }
+
+.onboarding-pill[hidden] { display: none; }
 
 /* One-time tips & quiet status pill (guaranteed single-line at 375px) */
 .toast-hint {
@@ -3031,7 +2979,6 @@ body {
   .coach-anim-arrange,
   .coach-anim-pointdown,
   .fab-btn.is-coached,
-  .start-overlay .tts,
   .coach-anim-draw-hint,
   #ldCards i,
   #ldTxt,

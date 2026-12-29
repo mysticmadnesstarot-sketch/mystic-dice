@@ -18,7 +18,7 @@ Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/ti
 
 | Deck ID | Cards | Artwork/coverage and next sourcing step | Deck guide | Card context | Back | Pinterest |
 |---|---:|---|---|---|---|---|
-| `rws-1909` | 78 | Complete 78-card edition; no additional faces needed. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
+| `rws-1909` | 78 | Complete 78-card edition; no additional faces needed. Borders evened 2026-12-28 (dev). | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
 | `marseille-dodal` | 78 | Complete 78-card edition; BnF scan terms remain a redistribution consideration. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | Off |
 | `sola-busca` | 78 | Complete 78-card edition. | Present; cultural editorial review. | 78 earlier notes present; review. | Redrawn 2026-12-24 (concept not yet approved) | On |
 | `wirth-1889` | 22 | Complete original 22-trump publication; no minor arcana for this edition. BnF scan source. | Present; cultural editorial review. | 22 earlier notes present; review. | Redrawn 2026-12-24 (concept not yet approved) | Off |
