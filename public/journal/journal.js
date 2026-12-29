@@ -143,7 +143,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const close = el('button', { type: 'button', className: 'help-close', textContent: '×', onclick: shut });
     close.setAttribute('aria-label', 'Close journal');
     const list = el('div', { className: 'sheet-body journal-list' }), page = el('div', { className: 'sheet-body journal-page', hidden: true });
-    const panel = el('section', { className: 'glass-sheet dice-reading-sheet' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'sheet-header' }, back, el('div', { className: 'sheet-title-group' }, title), close), list, page);
+    const panel = el('section', { className: 'glass-sheet dice-reading-sheet' }, el('span', { className: 'journal-ribbon' }), el('div', { className: 'sheet-header' }, back, el('div', { className: 'sheet-title-group' }, title), close), list, page);
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'journal-title');
     sheet = el('div', { className: 'sheet-backdrop journal' }, panel);
 
@@ -210,8 +210,12 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         el('span', { className: 'journal-card-label' }, c.position ? el('small', { textContent: c.position }) : '', el('span', { textContent: c.name }), c.reversed ? el('small', { textContent: 'Reversed' }) : '',
           e.decks.length > 1 ? el('small', { textContent: e.decks.find((d) => d.id === c.deck)?.name || '' }) : ''))));
       pageNote = noteField(e);
-      const ask = button('Delete this entry', () => { ask.hidden = true; sure.hidden = false; confirming = no; cancel.focus(); });
-      const no = () => { sure.hidden = true; ask.hidden = false; confirming = null; ask.focus(); };
+      const ask = button('', () => { foot.hidden = true; sure.hidden = false; confirming = no; cancel.focus(); }, 'journal-bin');
+      ask.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12.2h8.4L17 7M10.4 10.5v5.6M13.6 10.5v5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      ask.setAttribute('aria-label', 'Delete this entry');
+      const done = button('Done', () => (entryId ? shut() : showList(true)), 'journal-done');
+      const foot = el('div', { className: 'journal-foot' }, ask, done);
+      const no = () => { sure.hidden = true; foot.hidden = false; confirming = null; ask.focus(); };
       const cancel = button('Keep it', no), failed = el('p', { className: 'journal-status' });
       failed.setAttribute('role', 'status');
       const yes = button('Delete for good', async () => {
@@ -226,7 +230,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         ...(r ? [el('div', { className: 'journal-reading' }, el('h3', { textContent: 'The reading' }), r.summary ? el('p', { textContent: r.summary }) : '',
           ...r.sections.flatMap((s) => [el('h4', { textContent: s.title }), s.cards && s.cards !== s.title ? el('p', { className: 'journal-about', textContent: s.cards }) : '', el('p', { textContent: s.text })]),
           r.chart ? el('p', { className: 'journal-about', textContent: 'This reading drew on your birth chart. Your birth details aren’t kept in this entry, though the reading’s own words may mention your signs.' }) : '')] : []),
-        ask, sure,
+        foot, sure,
       );
       title.textContent = shortDate(e.at) + (new Date(e.at).getFullYear() === new Date().getFullYear() ? '' : `, ${new Date(e.at).getFullYear()}`);
       list.hidden = true; page.hidden = back.hidden = false; page.scrollTop = 0;
@@ -282,6 +286,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   return {
     sync: () => sync(),
     write,
+    open: (opener) => openJournal(opener),
     /** Remembers a finished reading and the cards it was written for. */
     readingDone(entries, parts) { reading = { key: tableKey(entries), kept: readingFrom(parts) }; sync(); },
   };

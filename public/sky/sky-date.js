@@ -149,20 +149,14 @@ function playFlapTick(strength = 0.4) {
   } catch { /* silent fallback */ }
 }
 
+// Each window shows one enamel drum. Turning it rolls the next name up (or the last one back down) into view.
 const unitMarkup = (name, val) => `
-  <div class="sky-flap-unit is-${name}" data-unit="${name}" title="Drag up/down to scrub ${name}">
-    <div class="sky-flap-card">
-      <div class="sky-flap-half is-top-static"><span>${val}</span></div>
-      <div class="sky-flap-half is-bottom-static"><span>${val}</span></div>
-      <div class="sky-flap-half is-top-leaf" aria-hidden="true"><span>${val}</span></div>
-      <div class="sky-flap-half is-bottom-leaf" aria-hidden="true"><span>${val}</span></div>
-      <div class="sky-flap-seam" aria-hidden="true"></div>
-      <div class="sky-flap-pin" aria-hidden="true"></div>
-    </div>
+  <div class="sky-drum is-${name}" data-unit="${name}" title="Drag up or down to turn the ${name}">
+    <div class="sky-drum-roll"><span>${val}</span></div>
   </div>`;
 
 /**
- * Mechanical split-flap flip calendar at the top of the sky instruments (`MMM | DD | YYYY`).
+ * The calendar at the top of the sky instruments: an old brass date plate with three enamel drums and a cog at each end.
  * Returns `{ set(day, opts), preview(dateOrDay), el }`.
  */
 export function dateBar(host, onChange) {
@@ -177,7 +171,7 @@ export function dateBar(host, onChange) {
     <div class="sky-flip-row">
       <div class="sky-flip-rig">
         <button type="button" class="sky-flip-wheel is-left" data-step="-1" aria-label="One day back" title="One day back (or drag up/down)"><span aria-hidden="true"></span></button>
-        <div class="sky-flip-case" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Date shown: ${initial.month} ${initial.day} ${initial.year} — tap to jump to a date, or drag month, day, or year">
+        <div class="sky-flip-case" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Date shown: ${initial.month} ${initial.day} ${initial.year}. Tap to jump to a date, or drag the month, day or year">
           ${unitMarkup('month', initial.month)}
           ${unitMarkup('day', initial.day)}
           ${unitMarkup('year', initial.year)}
@@ -211,22 +205,13 @@ export function dateBar(host, onChange) {
   const units = {};
   for (const name of ['month', 'day', 'year']) {
     const el = bar.querySelector(`[data-unit="${name}"]`);
-    const card = el.querySelector('.sky-flap-card');
-    units[name] = {
-      el,
-      card,
-      topStatic: card.querySelector('.is-top-static span'),
-      botStatic: card.querySelector('.is-bottom-static span'),
-      topLeaf: card.querySelector('.is-top-leaf span'),
-      botLeaf: card.querySelector('.is-bottom-leaf span'),
-      timer: 0,
-      lastFlipAt: 0,
-    };
+    units[name] = { el, roll: el.querySelector('.sky-drum-roll'), anim: null, lastFlipAt: 0 };
   }
 
-  let logicalDay = initialDay;
+  let logicalDay = initialDay, shownDay = initialDay;
   let shownParts = { ...initial };
   let popoverOpen = false;
+  let turning = 1; // which way the drums roll: 1 forward in time, -1 back
   let suppressClick = false;
 
   const setPopoverOpen = (open) => {
@@ -244,40 +229,33 @@ export function dateBar(host, onChange) {
     if (prevText === nextText) return;
     const u = units[unitName];
     shownParts[unitName] = nextText;
-    if (u.timer) { clearTimeout(u.timer); u.timer = 0; }
-    if (isReducedMotion() || durMs <= 0) {
-      u.topStatic.textContent = nextText;
-      u.botStatic.textContent = nextText;
-      u.topLeaf.textContent = nextText;
-      u.botLeaf.textContent = nextText;
-      u.card.classList.remove('is-flipping');
-      return;
-    }
-    u.topStatic.textContent = nextText;
-    u.botStatic.textContent = prevText;
-    u.topLeaf.textContent = prevText;
-    u.botLeaf.textContent = nextText;
-    u.card.style.setProperty('--flap-ms', `${durMs}ms`);
-    u.card.classList.remove('is-flipping');
-    void u.card.offsetWidth;
-    u.card.classList.add('is-flipping');
+    u.anim?.cancel();
+    const next = document.createElement('span');
+    next.textContent = nextText;
+    if (isReducedMotion() || durMs <= 0 || !u.roll.animate) { u.roll.replaceChildren(next); return; }
+    const last = document.createElement('span');
+    last.textContent = prevText;
+    const up = turning >= 0; // forward in time rolls up
+    u.roll.replaceChildren(...(up ? [last, next] : [next, last]));
+    const at = (k) => ({ transform: `translateY(${k}%)` });
+    const frames = up ? [at(0), at(-53), at(-50)] : [at(-50), at(3), at(0)];
+    const cog = turning * 32;
+    for (const b of steps) b.firstElementChild.animate?.([{ transform: `rotate(${b.dataset.step > 0 ? -cog : cog}deg)` }, { transform: 'none' }], { duration: durMs + 60, easing: 'ease-out' });
+    u.anim = u.roll.animate(frames, { duration: durMs, easing: 'ease-out' });
+    u.anim.onfinish = () => { u.anim = null; u.roll.replaceChildren(next); };
     playFlapTick(soundStrength);
-    u.timer = setTimeout(() => {
-      u.botStatic.textContent = nextText;
-      u.card.classList.remove('is-flipping');
-      u.timer = 0;
-    }, durMs);
   };
 
   const syncLabels = () => {
     const p = splitFlapParts(logicalDay);
-    flipCase.setAttribute('aria-label', `Date shown: ${p.month} ${p.day} ${p.year} — tap to jump to a date, or drag month, day, or year`);
+    flipCase.setAttribute('aria-label', `Date shown: ${p.month} ${p.day} ${p.year}. Tap to jump to a date, or drag the month, day or year`);
     for (const b of steps) b.setAttribute('aria-disabled', String(!stepDay(logicalDay, Number(b.dataset.step))));
     nowBtn.setAttribute('aria-pressed', String(logicalDay === dayKey()));
   };
 
   const set = (next, { flip = true, keepFlaps = false } = {}) => {
     if (!next || !inRange(next)) return;
+    turning = next < logicalDay ? -1 : 1;
     logicalDay = next;
     note.textContent = '';
     if (input.value !== logicalDay) input.value = logicalDay;
@@ -295,6 +273,7 @@ export function dateBar(host, onChange) {
     if (!inRange(dk)) return;
     const nextParts = splitFlapParts(dk);
     const now = performance.now();
+    if (dk !== shownDay) { turning = dk < shownDay ? -1 : 1; shownDay = dk; }
     for (const name of ['month', 'day', 'year']) {
       if (nextParts[name] !== shownParts[name] && now - units[name].lastFlipAt >= 72) {
         units[name].lastFlipAt = now;
@@ -452,9 +431,6 @@ export function dateBar(host, onChange) {
     if (!bar.isConnected) {
       document.removeEventListener('pointerdown', onDocDown, true);
       document.removeEventListener('keydown', onKeyDown, true);
-      for (const name of ['month', 'day', 'year']) {
-        if (units[name].timer) clearTimeout(units[name].timer);
-      }
       obs.disconnect();
     }
   }) : null;

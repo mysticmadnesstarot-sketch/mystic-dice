@@ -11,19 +11,66 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=3';
+} from './brass.js?v=5';
 import {
-  LIFT_MS, clamp, smooth, mix, liftStage, starField, paintStars, carryTable, restTable,
-} from './look-up.js?v=2';
+  LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
+} from './look-up.js?v=4';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=3';
+} from './sky-date.js?v=5';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=2';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
-const WORLD_R = 1.3; // medium flat plate (diameter 2.60 vs Volvelle 1.90, Orrery 4.10)
+const WORLD_R = 0.6; // a pocket instrument, a little bigger than the moon dial
+// The works behind the star plate
+const TRAIN = [
+  { x: -0.36, y: 0.38, r: 0.30, teeth: 42, tone: 'copper', spokes: 5, z: 1 },
+  { x: 0.12, y: 0.55, r: 0.205, teeth: 29, tone: 'brass', spokes: 5, z: 2 },
+  { x: 0.51, y: 0.27, r: 0.265, teeth: 37, tone: 'steel', spokes: 6, z: 1 },
+  { x: 0.41, y: -0.30, r: 0.305, teeth: 43, tone: 'brass', spokes: 5, z: 2 },
+  { x: -0.11, y: -0.51, r: 0.245, teeth: 34, tone: 'copper', spokes: 4, z: 1 },
+  { x: -0.55, y: -0.20, r: 0.24, teeth: 34, tone: 'brass', spokes: 6, z: 2 },
+];
+// The rete: a sky cut out of brass, turning over the works. Each flame grows from one of its rings and its tip marks
+// a bright star. [ring, where on it, how long, which way it leans]
+const OUT = { y: 0, r: 0.775 }, ROAD = { y: 0.235, r: 0.505 }; // the frame, and the Sun's road set off centre in it
+const FLAMES = [
+  [OUT, 3.95, -0.27, 1], [OUT, 4.45, -0.20, -1], [OUT, 5.00, -0.29, 1], [OUT, 5.55, -0.23, -1], [OUT, 3.45, -0.20, -1], [OUT, 6.00, -0.18, 1],
+  [ROAD, 4.32, 0.18, -1], [ROAD, 5.10, 0.19, 1], [ROAD, 0.55, -0.24, 1], [ROAD, 2.60, -0.24, -1], [ROAD, 1.20, -0.20, -1], [ROAD, 1.95, -0.22, 1],
+];
+function drawRete(g, cx, cy, R, turn, alpha) {
+  if (alpha <= 0.02) return;
+  g.save(); g.globalAlpha *= alpha; g.translate(cx, cy); g.rotate(turn); g.lineJoin = 'round';
+  const bars = () => {
+    g.beginPath(); g.arc(0, 0, R * OUT.r, 0, Math.PI * 2);
+    g.moveTo(R * ROAD.r, R * ROAD.y); g.arc(0, R * ROAD.y, R * ROAD.r, 0, Math.PI * 2);
+    g.moveTo(R * 0.135, 0); g.arc(0, 0, R * 0.135, 0, Math.PI * 2);
+    for (const way of [-1, 1]) { g.moveTo(way * R * 0.135, 0); g.lineTo(way * R * OUT.r, 0); }
+    g.moveTo(0, R * 0.135); g.lineTo(0, R * OUT.r); g.moveTo(0, -R * 0.135); g.lineTo(0, -R * OUT.r);
+  };
+  // a slim hook: it leaves its ring square on, then leans over as it thins to a point
+  const flame = ([ring, a, len, lean]) => {
+    const bx = Math.cos(a) * ring.r, by = ring.y + Math.sin(a) * ring.r, nx = Math.cos(a), ny = Math.sin(a);
+    const p = (k, side) => { const u = len * k * (1 - 0.18 * k * k), v = lean * (0.115 * k * k - 0.035 * Math.sin(k * Math.PI)) + side * 0.036 * (1 - k) ** 0.8 * (1 + 0.5 * Math.sin(k * Math.PI)); return [(bx + nx * u - ny * v) * R, (by + ny * u + nx * v) * R]; };
+    g.beginPath();
+    for (let i = 0; i <= 14; i++) g[i ? 'lineTo' : 'moveTo'](...p(i / 14, -1));
+    for (let i = 14; i >= 0; i--) g.lineTo(...p(i / 14, 1));
+    g.closePath();
+    return p(1, 0);
+  };
+  const metal = brassLinearGradient(g, -R * 0.8, -R * 0.8, R * 0.8, R * 0.8);
+  g.save(); g.translate(R * 0.014, R * 0.030); g.strokeStyle = g.fillStyle = 'rgba(0,0,0,.5)'; g.lineWidth = R * 0.040; bars(); g.stroke(); for (const f of FLAMES) { flame(f); g.fill(); } g.restore();
+  g.lineWidth = Math.max(0.6, R * 0.012); g.strokeStyle = 'rgba(32,18,5,.95)'; g.fillStyle = metal;
+  for (const f of FLAMES) { flame(f); g.stroke(); g.fill(); }
+  g.lineWidth = R * 0.044; bars(); g.stroke(); g.strokeStyle = metal; g.lineWidth = R * 0.032; bars(); g.stroke();
+  g.strokeStyle = 'rgba(255,240,200,.45)'; g.lineWidth = R * 0.006; bars(); g.stroke();
+  for (const f of FLAMES) { const [x, y] = flame(f); ball(g, x, y, Math.max(0.9, R * 0.014), '#ffffff', '#cfd8f2', '#5a6690'); }
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; drawRivet(g, Math.cos(a) * R * ROAD.r, R * ROAD.y + Math.sin(a) * R * ROAD.r, Math.max(0.7, R * 0.011)); }
+  g.restore();
+}
 const still = () => isReducedMotion();
 
 // Tropical zodiac angle: refLon sits at 9 o'clock (π), increasing counter-clockwise.
@@ -61,6 +108,7 @@ function drawAstrolabe(g, opts) {
     selected = null,
     scrubActive = false,
     detail = 1,
+    hang = 0, reach = R * 4, now = 0, swing = 0, rete = 1,
   } = opts;
   if (R < 4) return { hits: [], alidadePts: null };
 
@@ -79,43 +127,16 @@ function drawAstrolabe(g, opts) {
   const houseR = biWheel ? R * 0.50 : R * 0.65;
   const webR = biWheel ? R * 0.45 : R * 0.60;
 
-  // Grounded soft directional shadow + tight contact AO rim matching the candle holder
   g.save();
-  const cast = g.createRadialGradient(cx + R * 0.055, cy + R * 0.07, R * 0.45, cx + R * 0.055, cy + R * 0.07, R * 1.18);
-  cast.addColorStop(0, 'rgba(6,4,10,.50)');
-  cast.addColorStop(0.68, 'rgba(6,4,10,.26)');
-  cast.addColorStop(1, 'rgba(6,4,10,0)');
-  g.fillStyle = cast;
-  g.beginPath();
-  g.arc(cx + R * 0.055, cy + R * 0.07, R * 1.18, 0, Math.PI * 2);
-  g.fill();
-  const ao = g.createRadialGradient(cx, cy + R * 0.015, R * 0.84, cx, cy + R * 0.015, R * 1.07);
-  ao.addColorStop(0, 'rgba(4,2,6,.72)');
-  ao.addColorStop(0.7, 'rgba(4,2,6,.42)');
-  ao.addColorStop(1, 'rgba(4,2,6,0)');
-  g.fillStyle = ao;
-  g.beginPath();
-  g.arc(cx, cy + R * 0.015, R * 1.07, 0, Math.PI * 2);
-  g.fill();
-
-  // Top decorative brass throne / shackle (Persian astrolabe silhouette)
-  const throneY = cy - R * 0.96;
-  g.fillStyle = brassLinearGradient(g, cx - R * 0.18, throneY - R * 0.12, cx + R * 0.18, throneY + R * 0.08);
-  g.beginPath();
-  g.moveTo(cx - R * 0.19, cy - R * 0.92);
-  g.quadraticCurveTo(cx - R * 0.12, throneY - R * 0.08, cx, throneY - R * 0.11);
-  g.quadraticCurveTo(cx + R * 0.12, throneY - R * 0.08, cx + R * 0.19, cy - R * 0.92);
-  g.closePath();
-  g.fill();
-  g.strokeStyle = 'rgba(42,26,8,.8)';
-  g.lineWidth = Math.max(0.8, R * 0.006);
-  g.stroke();
-  // Suspension ring loop
-  g.strokeStyle = '#d4b06b';
-  g.lineWidth = Math.max(1.5, R * 0.016);
-  g.beginPath();
-  g.arc(cx, throneY - R * 0.155, R * 0.055, 0, Math.PI * 2);
-  g.stroke();
+  if (swing) { g.translate(cx, cy - R * 1.5); g.rotate(swing); g.translate(-cx, -(cy - R * 1.5)); }
+  if (hang < 1) { // resting on the cloth
+    const cast = g.createRadialGradient(cx + R * 0.07, cy + R * 0.10, R * 0.7, cx + R * 0.07, cy + R * 0.10, R * 1.42);
+    cast.addColorStop(0, `rgba(4,2,6,${0.8 * (1 - hang)})`); cast.addColorStop(0.62, `rgba(4,2,6,${0.42 * (1 - hang)})`); cast.addColorStop(1, 'rgba(4,2,6,0)');
+    g.fillStyle = cast; g.beginPath(); g.arc(cx + R * 0.07, cy + R * 0.10, R * 1.42, 0, Math.PI * 2); g.fill();
+  }
+  const sunNow = skyBodies.find((b) => b.name === 'Sun')?.lon ?? 277, moonNow = skyBodies.find((b) => b.name === 'Moon')?.lon ?? 0;
+  const turn = -(sunNow * 13 + moonNow) * RAD; // the works turn with the days
+  drawCase(g, cx, cy, R, { hang, reach, wind: turn });
 
   // Outer engraved mater bezel (tropical zodiac rim — scrubs time in sky/natal modes)
   g.beginPath();
@@ -136,11 +157,18 @@ function drawAstrolabe(g, opts) {
   g.arc(cx, cy, R * 0.955, 0, Math.PI * 2);
   g.stroke();
 
-  // Dark inner mater plate
+  // The well: gears under a smoked plate, clear when it is only lying there and darker once a chart is on it
   g.beginPath();
   g.arc(cx, cy, zodiacIn, 0, Math.PI * 2);
-  g.fillStyle = brassRadialGradient(g, cx, cy, zodiacIn, 'plate');
+  g.fillStyle = brassRadialGradient(g, cx, cy, zodiacIn, 'dark');
   g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, zodiacIn, 0, Math.PI * 2); g.clip();
+  drawTrain(g, cx, cy, R, TRAIN, turn);
+  const smoke = g.createRadialGradient(cx, cy, zodiacIn * 0.3, cx, cy, zodiacIn), dim = mix(0.80, 0.08, rete);
+  smoke.addColorStop(0, `rgba(12,8,14,${dim})`); smoke.addColorStop(1, `rgba(10,5,4,${Math.min(0.9, dim + 0.35)})`);
+  g.fillStyle = smoke; g.fillRect(cx - R, cy - R, R * 2, R * 2);
+  g.restore();
+  drawRete(g, cx, cy, R, -sunNow * RAD, rete);
 
   // Degree ticks & 12 zodiac signs on outer rim
   const zOffset = Math.PI + refLon * RAD;
@@ -161,8 +189,7 @@ function drawAstrolabe(g, opts) {
       g.save();
       g.translate(cx + Math.cos(m) * mr, cy + Math.sin(m) * mr);
       let rot = m + Math.PI / 2;
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot += Math.PI;
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot -= Math.PI;
+      if (Math.cos(rot) < 0) rot += Math.PI; // never upside down
       g.rotate(rot);
       g.textAlign = 'center';
       g.textBaseline = 'middle';
@@ -203,7 +230,7 @@ function drawAstrolabe(g, opts) {
   }
 
   // Concentric engraved plate rings
-  g.strokeStyle = 'rgba(220,190,126,.34)';
+  g.strokeStyle = `rgba(220,190,126,${0.34 * (1 - rete)})`;
   g.lineWidth = Math.max(0.8, R * 0.005);
   for (const r of [innerTrackR, houseR, webR]) {
     g.beginPath();
@@ -212,10 +239,18 @@ function drawAstrolabe(g, opts) {
   }
 
   // Central sky/aspect web background
+  g.globalAlpha = 1 - rete;
   g.beginPath();
   g.arc(cx, cy, webR, 0, Math.PI * 2);
-  g.fillStyle = 'rgba(12,10,18,.75)';
+  g.fillStyle = 'rgba(10,8,16,.55)';
   g.fill();
+  if (rete >= 1) { // on the table it is only itself: no chart laid out yet
+    g.globalAlpha = 1;
+    drawRivet(g, cx, cy, Math.max(1.6, R * 0.055)); ball(g, cx, cy, Math.max(0.8, R * 0.026), '#ffb3b8', '#a81f34', '#3f0711');
+    drawGlass(g, cx, cy, R * 0.998, 1);
+    g.restore();
+    return { hits: [], alidadePts: null };
+  }
 
   // Compute bodies & aspects for the active mode
   let innerList = [];
@@ -304,7 +339,7 @@ function drawAstrolabe(g, opts) {
       const matchBody = selected?.kind === 'body' && (selected.body.name === asp.a || selected.body.name === asp.b);
       const strong = isSel || matchBody || asp.orb < 1.5;
       g.strokeStyle = asp.colour || '#e6c882';
-      g.globalAlpha = isSel ? 1 : matchBody ? 0.9 : selected ? 0.16 : strong ? 0.78 : 0.38;
+      g.globalAlpha = (1 - rete) * (isSel ? 1 : matchBody ? 0.9 : selected ? 0.16 : strong ? 0.78 : 0.38);
       g.lineWidth = isSel ? Math.max(2.2, R * 0.014) : strong ? Math.max(1.3, R * 0.008) : Math.max(0.8, R * 0.004);
       g.beginPath();
       g.moveTo(x1, y1);
@@ -314,7 +349,7 @@ function drawAstrolabe(g, opts) {
       const my = (y1 + y2) / 2;
       hits.push({ x: mx, y: my, r: Math.max(12, R * 0.048), p: 4, kind: 'aspect', asp });
     }
-    g.globalAlpha = 1;
+    g.globalAlpha = 1 - rete;
   }
 
   // Ascendant horizon pointers
@@ -373,7 +408,7 @@ function drawAstrolabe(g, opts) {
   const drawTrack = (list, trackR, tickTargetR, shape, markerScale = 1, alphaMul = 1) => {
     const spread = spreadMarkers(list, R > 130 ? 9 : 12);
     g.save();
-    g.globalAlpha = alphaMul;
+    g.globalAlpha = alphaMul * (1 - rete);
     for (const { b, drawLon } of spread) {
       const trueA = wheelAngle(b.lon, refLon);
       const drawA = wheelAngle(drawLon, refLon);
@@ -442,11 +477,15 @@ function drawAstrolabe(g, opts) {
     drawTrack(outerList, outerMidR, outerRingOut, mode === 'pair' ? 'diamond' : 'circle', 0.92, smooth(plateDrop));
   }
 
-  // Central domed brass pivot pin (al-qutb)
+  // Central pivot pin (al-qutb, the pole)
+  g.globalAlpha = 1;
   drawRivet(g, cx, cy, Math.max(3, R * 0.036));
+  drawGlass(g, cx, cy, R * 0.998, 0.7);
   g.restore();
   return { hits, alidadePts };
 }
+
+export const __draw = drawAstrolabe; // for checking the drawing on its own
 
 export function initAstrolabe() {
   const stage = document.getElementById('stage');
@@ -511,7 +550,7 @@ export function initAstrolabe() {
   window.__MM_ASTROLABE__ = {
     place: bring,
     remove,
-    open: (mode = 'sky') => {
+    open: (mode = 'natal') => {
       if (!anchor) bring();
       setTimeout(() => open(mode), 0);
     },
@@ -610,9 +649,9 @@ export function initAstrolabe() {
   peek.addEventListener('pointerup', letGo);
   peek.addEventListener('pointercancel', letGo);
   peek.addEventListener('contextmenu', (e) => e.preventDefault());
-  peek.addEventListener('click', () => { if (!skipTap) open('sky'); skipTap = false; });
+  peek.addEventListener('click', () => { if (!skipTap) open(); skipTap = false; });
 
-  function open(initialMode = 'sky') {
+  function open(initialMode = 'natal') {
     if (view) return null;
     const from = tableSpot() || { cx: innerWidth / 2, cy: innerHeight * 0.55, R: 110 };
     const deck = document.getElementById('deck-canvas');
@@ -661,9 +700,9 @@ export function initAstrolabe() {
     let otherChart = null;
 
     const state = view = {
-      t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS * 0.72,
+      t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS,
       tall: false, moment: getSkyMoment(), sky: cachedSky,
-      mode: initialMode === 'transits' ? 'natal' : initialMode,
+      mode: initialMode === 'pair' ? 'pair' : 'natal',
       showTransits: true, plateDrop: 1, dropStart: 0,
       alidadeLon: 0, selected: null, hits: [], alidadePts: null, drag: null, skyAz: 0, raf: 0,
     };
@@ -739,7 +778,7 @@ export function initAstrolabe() {
           switchMode('natal');
           startFlightTo(new Date(next.instant), state.moment, 1850);
         },
-        onForget: () => { record = null; refreshCharts(); switchMode('sky'); },
+        onForget: () => { record = null; refreshCharts(); switchMode('natal'); },
       });
     };
     const editOther = () => {
@@ -753,7 +792,7 @@ export function initAstrolabe() {
     };
 
     const renderTabs = () => {
-      bar.el.hidden = state.mode === 'pair' || (state.mode === 'natal' && !state.showTransits);
+      bar.el.hidden = !natalChart || state.mode === 'pair' || !state.showTransits;
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
       const mkBtn = (label, pressed, go) => {
@@ -764,22 +803,24 @@ export function initAstrolabe() {
         b.addEventListener('click', go);
         me.appendChild(b);
       };
-      mkBtn('The sky', state.mode === 'sky', () => { setTall(false); switchMode('sky'); });
+      if (!natalChart) {
+        mkBtn('Add your birth details', null, editBirth);
+        mkBtn('See today’s sky', null, () => { close(); setTimeout(() => window.__MM_ORRERY__?.place?.({ openNow: true }), LIFT_MS + 80); });
+        me.firstChild.classList.add('is-main');
+        me.children[held]?.focus();
+        return;
+      }
       mkBtn('Your chart', state.mode === 'natal', () => { setTall(false); switchMode('natal'); });
-      mkBtn('Connection', state.mode === 'pair', () => { setTall(false); switchMode('pair'); });
-      if (state.mode === 'natal' && natalChart) {
-        mkBtn(state.showTransits ? 'Transits: on' : 'Transits: off', state.showTransits, () => {
+      mkBtn('With someone else', state.mode === 'pair', () => { setTall(false); switchMode('pair'); });
+      if (state.mode === 'natal') {
+        mkBtn(state.showTransits ? 'This day’s sky: on' : 'This day’s sky: off', state.showTransits, () => {
           state.showTransits = !state.showTransits;
           if (state.showTransits) triggerDrop();
           renderTabs();
           updateSheet();
         });
         mkBtn('Edit', null, editBirth);
-      } else if (state.mode === 'pair' && natalChart) {
-        mkBtn(otherChart ? `Edit ${other.name}` : 'Add someone', null, editOther);
-      } else if (!natalChart && state.mode === 'sky') {
-        mkBtn('Add birth details', null, editBirth);
-      }
+      } else mkBtn(otherChart ? `Edit ${other.name}` : 'Add someone', null, editOther);
       me.children[held]?.focus();
     };
 
@@ -872,10 +913,10 @@ export function initAstrolabe() {
         put('.meaning-meta', `${longDay(state.moment)} · Tropical zodiac`);
       } else if (state.mode === 'natal') {
         if (!natalChart) {
-          put('.meaning-card-title', 'Your chart & transits');
-          put('.meaning-keywords-line', 'Birth chart bi-wheel');
-          put('.sky-blurb', 'Add your birth details to mount your natal plate inside and watch today’s transit ring turn around it on the same zodiac.');
-          put('.meaning-copy', 'Your birth details stay strictly on this device. Only the town name is sent out to find its coordinates and time zone.');
+          put('.meaning-card-title', 'Your birth chart');
+          put('.meaning-keywords-line', 'What this astrolabe is for');
+          put('.sky-blurb', 'People have held the sky in their hand with one of these for well over a thousand years. This one holds yours. Tell it when and where you were born, and it sets the sky you arrived under.');
+          put('.meaning-copy', 'Once it’s set, turn the rim to see how any day touches your chart, or lay someone else’s chart beside it.\n\nYour birth details stay on this device. Only the town name is sent out, to find where it is and its time zone.');
           put('.meaning-guidance', '');
           put('.meaning-context', '');
           put('.meaning-meta', '');
@@ -884,33 +925,33 @@ export function initAstrolabe() {
           const moon = natalChart.bodies.find((b) => b.name === 'Moon');
           const inner = natalChart.bodies.filter((b) => !(b.name === 'Moon' && natalChart.moonUnsure));
           const tr = state.showTransits ? findAspects(inner, state.sky.bodies, 4) : [];
-          put('.meaning-card-title', state.showTransits ? 'Your chart + Transits' : 'Your birth chart');
+          put('.meaning-card-title', state.showTransits ? 'Your chart, and this day’s sky' : 'Your birth chart');
           put('.meaning-keywords-line', [
             `Sun ${formatDeg(sun.lon)}`,
             !natalChart.moonUnsure ? `Moon ${formatDeg(moon.lon)}` : '',
             natalChart.asc !== null ? `ASC ${formatDeg(natalChart.asc)}` : 'No birth time',
           ].filter(Boolean).join(' · '));
           put('.sky-blurb', state.showTransits
-            ? (tr.length ? `Transit ${tr[0].b} ${tr[0].verb} your natal ${tr[0].a} (${tr[0].orb.toFixed(1)}°). Spin the outer ring to travel through time.` : 'No close transits on this day. Spin the outer brass ring to step forward or back.')
-            : `Born in ${record.place.name}. Turn transits on to layer the current sky around your plate.`);
+            ? (tr.length ? `${tr[0].b} in the sky ${tr[0].verb} the ${tr[0].a} you were born with (${tr[0].orb.toFixed(1)}° off exact). Turn the outer ring to move through time.` : 'Nothing in the sky lines up closely with your chart on this day. Turn the outer ring to move through time.')
+            : `Born in ${record.place.name}. Turn today’s sky on to see it around your chart.`);
           put('.meaning-copy', [
             placementsText(natalChart, 'Your natal placements'),
             state.showTransits && tr.length ? `\nActive transits on ${longDay(state.moment)}\n${tr.slice(0, 8).map((c) => `Transit ${c.b} ${c.verb} natal ${c.a} (${c.orb.toFixed(1)}°): ${c.meaning}`).join('\n')}` : '',
           ].filter(Boolean).join('\n'));
           put('.meaning-guidance', natalChart.timeUnknown ? 'Without a birth time there is no rising sign or house wheel, and the Moon is left out if it changed signs that day.' : '');
-          put('.meaning-context', 'Inner plate = your birth sky. Outer brass ring = active date on the exact same tropical zodiac.');
+          put('.meaning-context', 'The inner plate is the sky you were born under. The outer ring is the sky on the date shown.');
           put('.meaning-meta', `${record.place.name} · Whole Sign houses · Tropical zodiac`);
         }
       } else if (state.mode === 'pair') {
         if (!natalChart) {
-          put('.meaning-card-title', 'Connection bi-wheel');
+          put('.meaning-card-title', 'Your chart beside theirs');
           put('.meaning-keywords-line', 'Add your birth chart first');
-          put('.sky-blurb', 'Add your own birth details first, then lay a second person’s chart plate over the pivot.');
+          put('.sky-blurb', 'Add your own birth details first, then someone else’s.');
           put('.meaning-copy', '');
         } else if (!otherChart) {
-          put('.meaning-card-title', 'Connection bi-wheel');
+          put('.meaning-card-title', 'Your chart beside theirs');
           put('.meaning-keywords-line', 'Two charts on one zodiac');
-          put('.sky-blurb', 'Lay a second engraved plate onto the central pivot to compare two charts honestly — on the same tropical zodiac, never rotated.');
+          put('.sky-blurb', 'Lay a second plate over yours and see where the two of you touch.');
           put('.meaning-copy', 'Add someone only if they are fine with it. Their details stay strictly on this device and never go out with a card reading.');
         } else {
           const list = contacts(natalChart, otherChart, 5);
@@ -1072,22 +1113,13 @@ export function initAstrolabe() {
       }
 
       const { go, tilt } = liftStage(state.t);
-      const topPad = W >= 760 ? 64 : 108;
-      const bottomPad = 178;
+      const topPad = W >= 760 ? 80 : 108;
+      // clear of the card as it stands folded, however tall its words make it
+      if (card.dataset.state === 'peek') state.pad = mix(state.pad || 200, card.offsetHeight + 12, 0.12);
+      const bottomPad = Math.min(H * 0.46, state.pad || 200);
       const availH = Math.max(180, H - topPad - bottomPad);
-      const targetR = Math.min(W * 0.45, availH * 0.47, 265);
-      const targetCx = W / 2;
-      const targetCy = topPad + availH / 2;
-      const geom = {
-        cx: mix(from.cx, targetCx, go),
-        cy: mix(from.cy, targetCy, go),
-        R: from.R * (targetR / Math.max(12, from.R)) ** go,
-      };
-      lastGeom = geom;
-
-      if (deck && box && !still()) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: geom.cx, y: geom.cy }, geom.R / Math.max(12, from.R));
-
-      g.clearRect(0, 0, W, H);
+      const targetR = Math.min(W * 0.405, availH * 0.385, 255);
+      const targetCy = topPad + availH * 0.575;
       let drawnBodies = state.sky?.bodies || [];
       let starAz = state.skyAz;
       if (state.flight) {
@@ -1102,22 +1134,11 @@ export function initAstrolabe() {
           bar.preview(smp.simDate);
         }
       }
-      if (tilt > 0.01) {
-        g.save();
-        g.globalAlpha = tilt;
-        const bg = g.createRadialGradient(W / 2, targetCy, targetR * 0.2, W / 2, targetCy, Math.max(W, H) * 0.85);
-        bg.addColorStop(0, '#191420');
-        bg.addColorStop(0.55, '#0c0c18');
-        bg.addColorStop(1, '#05060d');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, W, H);
-        paintStars(g, stars, (a, elv) => {
-          const x = W / 2 + ((a % 360) - 180) * (W / 180);
-          const y = H * 0.9 - (elv + 10) * (H / 95);
-          return x >= -5 && x <= W + 5 && y >= -5 && y <= H + 5 ? { x, y } : null;
-        }, starAz, now, still());
-        g.restore();
-      }
+      const geom = liftWatch(g, { W, H, from, to: { cx: W / 2, cy: targetCy, R: targetR }, go, tilt, now, stars, az: starAz, still: still(), deck, box });
+      lastGeom = geom;
+      // The star plate clears once there is a chart to read under it, and closes again on the way down
+      const rete = natalChart && state.dir > 0 && state.t > 0.8 ? 0.1 : 1;
+      state.rete = still() ? rete : mix(state.rete ?? 1, rete, 0.07);
       const drawnWheel = drawAstrolabe(g, {
         ...geom,
         mode: state.mode,
@@ -1129,7 +1150,9 @@ export function initAstrolabe() {
         alidadeLon: state.alidadeLon,
         selected: state.selected,
         scrubActive: state.drag?.kind === 'scrub',
-        detail: smooth((state.t - 0.35) / 0.65),
+        detail: 1,
+        reach: H, now: still() ? 0 : now,
+        rete: state.rete > 0.985 ? 1 : state.rete,
       });
       state.hits = drawnWheel.hits;
       state.alidadePts = drawnWheel.alidadePts;

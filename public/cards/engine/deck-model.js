@@ -52,6 +52,12 @@ export function fisherYatesShuffle(items, rng = defaultRandom) {
 let topOrder = 1;
 
 export class DeckModel {
+  // While the crow is taking someone through a reading, only as many cards as that reading uses
+  limit = 0;
+  room() {
+    return this.limit ? this.limit - this.tableIds.length - this.jumperAirIds.length - (this.heldCardId ? 1 : 0) : Infinity;
+  }
+
   // One count for every deck on the table, so the card touched last lies on top of all of them
   _onTop() {
     topOrder = Math.max(topOrder, this.tableZCounter) + 1;
@@ -64,6 +70,7 @@ export class DeckModel {
 
   // Weekly draw limits, when the page sets them up (table/paid-preview.js). Without them, nothing is limited.
   _closed(quiet = false) {
+    if (this.room() < 1) { if (!quiet) this.onFull?.(this.limit); return true; }
     return globalThis.mmDraws?.closed(this.manifest, quiet) === true;
   }
 
@@ -274,7 +281,7 @@ export class DeckModel {
       const multiRoll = this.rng();
       if (clamped > 0.72 && multiRoll < 0.24) count = 2;
       if (clamped > 0.88 && multiRoll < 0.07) count = 3;
-      count = Math.min(count, maxJumpers, this.deckIds.length);
+      count = Math.max(0, Math.min(count, maxJumpers, this.deckIds.length, this.room()));
 
       for (let k = 0; k < count; k++) {
         // Jumpers typically slip from the upper half or middle of the deck
@@ -303,7 +310,7 @@ export class DeckModel {
     // Randomize card identities before selecting without another orientation roll.
     // The continuous shuffle already handles orientation changes.
     this.shuffleDeck({ allowReversals: false });
-    const safeCount = this._closed(true) ? 0 : Math.max(0, Math.min(2, count, this.deckIds.length));
+    const safeCount = this._closed(true) ? 0 : Math.max(0, Math.min(2, count, this.deckIds.length, this.room()));
     const jumpers = [];
     for (let k = 0; k < safeCount; k++) {
       const minIdx = Math.floor(this.deckIds.length * 0.28);

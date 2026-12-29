@@ -1,32 +1,33 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=256';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=258';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=65';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=93';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=67';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=95';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=141';
-import { DeckGestureController } from './input/gesture-controller.js?v=100';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=143';
+import { DeckGestureController } from './input/gesture-controller.js?v=102';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=470';
+import { TableDrawerController } from '../table/drawer.js?v=472';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=362';
+import { TABLE_TOOLS } from '../table/tools.js?v=364';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=141';
-import { initShareSpread } from './share-spread.js?v=131';
-import { initJournal } from '../journal/journal.js?v=4';
-import { createCrowProp } from './render/crow-prop.js?v=93';
-import { initWick } from '../table/wick.js?v=93';
+import { TableMats } from './render/table-mats.js?v=143';
+import { initShareSpread } from './share-spread.js?v=133';
+import { initJournal } from '../journal/journal.js?v=6';
+import { createCrowProp } from './render/crow-prop.js?v=95';
+import { LIMITS } from '../table/sitting.js?v=6';
+import { initWick } from '../table/wick.js?v=95';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=362';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=364';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -719,6 +720,11 @@ async function initTarotCards() {
   let firstSit = guideStep === 'start';
   if (firstSit) guideStep = 'done';
   let wick = null;
+  const boxesOut = () => [
+    ...tableTools.filter((t) => getToolById(t.id)?.kind === 'dice-box').map((t) => ({ x: t.x, y: t.y, ...getToolWorldSize(getToolById(t.id)) })),
+    ...[window.__MM_ASTROLABE__?.spot, window.__MM_VOLVELLE__?.spot].filter(Boolean).map((p) => ({ x: p.x, y: p.y, w: 1.35, h: 1.35 })),
+  ];
+  let openDice = null; // opens a dice box that is out on the table
   // Set while the day's card is still to be pulled, so it follows whichever deck is chosen.
   let dayWanted = false;
   // The card keeps its slot once drawn; skipping the day takes the spread away with the banner.
@@ -1202,7 +1208,7 @@ async function initTarotCards() {
     model.getCard(saved.id).reversed = saved.reversed;
     const card = model.drawTopCard({ faceUp: saved.seen, force: true });
     if (!card) return;
-    sim.placeDrawnCard(card.id);
+    sim.placeDrawnCard(card.id, sittingSpot());
     card.faceUp = saved.seen; // placing in a slot turns a card down
   }
   // Gathering on the day's spread is a reset: the slot is open again, even with another deck.
@@ -1299,6 +1305,7 @@ async function initTarotCards() {
     if (inspected && inspected.zone === CARD_ZONES.ON_TABLE && inspected.faceUp) {
       const switchedCard = activeMeaningCardId !== inspected.id;
       activeMeaningCardId = inspected.id;
+      if (wick?.sitting) looked.add(inspected.id);
       meaningStandalone = false;
       meaningGuideNoteEl.hidden = true;
       if (switchedCard) deckDetour = false;
@@ -1349,6 +1356,7 @@ async function initTarotCards() {
     // Every deck knows where the others' cards lie, so a card set down on them rests on top
     const every = () => [...(deckOnTable ? [{ model, sim }] : []), ...parked.values()];
     for (const d of every()) {
+      d.sim.blocked = boxesOut;
       d.sim.otherCards = () => every().filter((o) => o.sim !== d.sim).flatMap((o) => o.model.tableIds.map((c) => {
         const b = o.sim.bodies.get(c), card = o.model.getCard(c);
         return b && card ? { x: b.tableX, y: b.tableY, rot: card.tableRotation || 0, order: card.tableOrder || 0, topZ: (b.restZ || b.stackSupportZ || 0) + CARD_T } : null;
@@ -1774,8 +1782,7 @@ async function initTarotCards() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
-      const maxJumpers = ['one', 'welcome'].includes(wick?.sitting) ? (model.tableIds.length ? 0 : 1)
-        : guideStep === 'shuffle' ? (guideJumperId ? 0 : 1)
+      const maxJumpers = guideStep === 'shuffle' ? (guideJumperId ? 0 : 1)
         : guideStep === 'setdown' ? 0 : fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
       const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
       if (!fromContinuous) {
@@ -1812,7 +1819,7 @@ async function initTarotCards() {
     throwTopCard({ dirX = 0, dirY = -1 } = {}) {
       const card = model.throwTopCard({ faceUp: false });
       if (!card) {
-        showToast('No cards left in deck.', 2000);
+        if (!model.getRemainingDeckCount()) showToast('No cards left in deck.', 2000);
         return;
       }
       sim.launchThrownCard(card.id, { dirX, dirY });
@@ -1876,10 +1883,10 @@ async function initTarotCards() {
       }
       const card = model.drawTopCard({ fromCutPile: model.isCutOpen, faceUp: false });
       if (!card) {
-        showToast('No cards left in deck.', 2000);
+        if (!model.getRemainingDeckCount()) showToast('No cards left in deck.', 2000);
         return;
       }
-      sim.placeDrawnCard(card.id);
+      sim.placeDrawnCard(card.id, sittingSpot());
       audio.playCardSlide(0.7);
       notifyCardDrawnForGuide(card);
       updateHud();
@@ -1888,7 +1895,7 @@ async function initTarotCards() {
     pickCardFromFan(cardId) {
       const card = model.pickFromFan(cardId, { hold: false, faceUp: false });
       if (!card) return;
-      sim.placeDrawnCard(card.id);
+      sim.placeDrawnCard(card.id, sittingSpot());
       audio.playCardSlide(0.65);
       notifyCardDrawnForGuide(card);
       updateHud();
@@ -2536,7 +2543,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=22').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=24').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2567,7 +2574,9 @@ async function initTarotCards() {
     }
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
+      if (id === 'journal') { if (tableDrawer?.isOpen) tableDrawer.close(); readingJournal.open(); return false; }
       recordRecent(id, TABLE_TOOLS);
+      dispatchEvent(new CustomEvent('mm:placed', { detail: id }));
       if (tableDrawer?.isOpen) tableDrawer.close();
       // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
@@ -2593,7 +2602,8 @@ async function initTarotCards() {
     }
     const tool = getToolById(id);
     if (!tool) return;
-    if (tool.kind !== 'deck') dispatchEvent(new CustomEvent('mm:did', { detail: 'dice' }));
+    if (tool.kind !== 'deck' && !opts?.quiet) dispatchEvent(new CustomEvent('mm:did', { detail: 'dice' }));
+    if (!opts?.quiet) dispatchEvent(new CustomEvent('mm:placed', { detail: id }));
     // Swapping decks on the day's spread stays on it, card drawn or not. Read before the old deck
     // is put away, which resets the spread.
     // The featured slot is never the day's spread: it opens the deck to be explored.
@@ -2897,6 +2907,7 @@ async function initTarotCards() {
         boxView.classList.add('is-open');
       }
     }
+    openDice = openBox;
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);
       ensureBoxView();
@@ -4344,6 +4355,49 @@ async function initTarotCards() {
     .flatMap((d) => d.model.tableIds.map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '' })))
     .filter((t) => t.card && t.body).sort((a, b) => (a.card.drawnAt || 0) - (b.card.drawnAt || 0));
   // 'card' is the last one laid; 'card:0' the first, and so on
+  // Cards that have been picked up and looked at during a sitting
+  const looked = new Set();
+  // Something else has the reader's attention, so he keeps out of it
+  const busy = () => Boolean(deckLoading || tableDrawer?.isOpen || sim.isInspectingCard || document.body.classList.contains('box-open') || document.querySelector('body > .sky') ||
+      meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
+      document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden]), .candle-sheet'));
+  function limitCards(kind) {
+    looked.clear();
+    const n = LIMITS[kind] || 0;
+    for (const m of [model, ...[...parked.values()].map((d) => d.model)]) {
+      m.limit = n;
+      m.onFull = (most) => showToast(most === 1 ? 'This reading uses one card.' : `This reading uses ${most === 3 ? 'three' : most} cards.`, 2600);
+    }
+  }
+  // Three cards side by side across the open cloth, in the order they were drawn
+  function rowOf(n, wide = CARD_W) {
+    const r = renderer.canvas.getBoundingClientRect(), up = renderer.isPortrait;
+    const at = (x) => renderer.screenToTable(x, r.top + r.height * (up ? 0.515 : 0.52), 0);
+    const inner = up ? 8 : Math.max(24, (r.width - 760) / 2);
+    const lo = at(r.left + inner).x + wide / 2, hi = at(r.right - inner).x - wide / 2;
+    const gap = Math.min(wide * 1.09, (hi - lo) / Math.max(1, n - 1)), mid = (lo + hi) / 2, y = at(r.left + r.width / 2).y;
+    return Array.from({ length: n }, (_, i) => ({ x: mid + (i - (n - 1) / 2) * gap, y }));
+  }
+  // Where the next card of a guided reading goes: in its own place in front of the reader, unless the deck is there
+  function sittingSpot() {
+    const n = wick?.sitting && model.limit;
+    if (!n || activeSpreadId !== 'free') return null;
+    const home = sim.getDeckHome?.() || { x: 0, y: 0 };
+    const spot = rowOf(n)[Math.max(0, Math.min(n, model.tableIds.length) - 1)];
+    return Math.abs(home.x - spot.x) < CARD_W && Math.abs(home.y - spot.y) < CARD_H * 0.94 ? null : spot;
+  }
+  function layInOrder() {
+    const laid = tableCards(), row = rowOf(laid.length, laid.some((t) => t.card.sideways) ? CARD_H : CARD_W);
+    laid.forEach((t, i) => {
+      t.body.tableX = row[i].x;
+      t.body.tableY = row[i].y;
+      t.card.tableRotation = t.card.reversed ? Math.PI : 0;
+      model.bringToTop(t.card.id);
+    });
+    audio.playCardSlide(0.6);
+    updateHud();
+  }
+  const diceOut = () => tableTools.find((t) => getToolById(t.id)?.kind === 'dice-box');
   const cardNamed = (name) => { const all = tableCards(); return all[name === 'card' ? all.length - 1 : Number(name.slice(5))]?.body; };
   // Where the deck goes in his first lesson: up out of the way, between the candle and the crow
   const upTop = () => { const r = renderer.canvas.getBoundingClientRect(); return renderer.isPortrait ? renderer.screenToTable(r.left + r.width * 0.47, r.top + 165) : renderer.screenToTable(r.left + r.width / 2, r.top + 120); };
@@ -4410,6 +4464,7 @@ async function initTarotCards() {
             const b = deckOnTable && sim.bodies.get(model.deckIds[0]);
             return b ? { x: b.x, y: b.y, rz: b.rz, w: CARD_W, h: CARD_H } : null;
           }
+          if (name === 'dice') { const t = diceOut(), z = t && getToolWorldSize(getToolById(t.id)); return t ? { x: t.x, y: t.y, rz: 0, w: z.w, h: z.h } : null; }
           if (name === 'spot') { const p = upTop(); return { x: p.x, y: p.y, rz: 0, w: CARD_W, h: CARD_H, soft: 0.4 }; }
           const c = name === 'candle' && wickCandle?.state;
           return c ? { x: c.x, y: c.y, rz: 0, w: 1.3, h: 1.3 } : null;
@@ -4425,19 +4480,44 @@ async function initTarotCards() {
         firstSit = false;
         saveGuideDone();
         if (sim.isInspectingCard) sim.setInspectedCard(null);
-        if (kind === 'book') return false;
+        if (kind === 'book' || kind === 'around') return false;
+        if (!deckOnTable) placeTool(activeDeckId || 'rws-1909'); // he needs a deck to read from
+        limitCards(kind);
         const down = cardsOnTable();
         if (kind === 'talk' && down) { model.upright = false; return false; }
         if (down) actions.gatherAll();
         if (activeSpreadId !== 'free') actions.selectSpread('free');
         if (kind === 'welcome') { renderer.resetCamera(); const c = centerSpot(activeDeckId); sim.setDeckHome(c.x, c.y, false); }
+        else { // the cards go where a deck in the middle would be, so he moves it up
+          renderer.resetCamera();
+          const up = upTop(), home = sim.getDeckHome();
+          if (home.y < up.y - 0.4 && Math.abs(home.x - up.x) < 3) sim.setDeckHome(up.x, up.y, false);
+        }
         model.upright = first && kind !== 'talk';
         if (model.upright) for (const id of model.deckIds) model.getCard(id).reversed = false;
         return true;
       },
-      ended() { model.upright = false; updateHud(); },
+      ended() { model.upright = false; limitCards(); updateHud(); },
+      // What a line does on the table as he says it
+      run: {
+        lay: layInOrder,
+        turn(i) {
+          const t = tableCards()[i];
+          if (t && !t.card.faceUp) setTimeout(() => { if (!t.card.faceUp && wick?.sitting) actions.flipCard(t.card.id); }, 450);
+        },
+        // The reading is over, so he clears it before he sets the dice down
+        dice() {
+          if (cardsOnTable()) actions.gatherAll();
+          setTimeout(() => { if (!diceOut()) placeTool('tarot', { quiet: true }); }, 700);
+        },
+      },
       act: {
         decks() { tableDrawer?.open(); tableDrawer?.showDecksPage(); },
+        dice() {
+          if (!diceOut()) placeTool('tarot', { quiet: true });
+          setTimeout(() => { const t = diceOut(); if (t) openDice?.(t); }, 350);
+        },
+        journal: () => readingJournal.open(),
         sheet: () => openTableReading(),
         // A talk goes into the journal with what each of them said
         keep(sit) {
@@ -4468,13 +4548,17 @@ async function initTarotCards() {
           const b = cardNamed(name);
           return b ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [b.tableX + i * CARD_W / 2, b.tableY + j * CARD_H / 2, 0.1])) : null;
         }
+        if (name === 'dice') {
+          const t = diceOut(), z = t && getToolWorldSize(getToolById(t.id));
+          return t ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [t.x + i * z.w / 2, t.y + j * z.h / 2, 0.8])) : null;
+        }
         const c = wickCandle?.state;
         return name === 'candle' && c ? { ...around([[c.x - 0.6, c.y, 0], [c.x + 0.6, c.y, 0], [c.x, c.y, 4.4]]), round: '999px' } : null;
       },
       crow: createCrowProp(renderer).then((crow) => {
         renderer.crow = crow;
         // He looks in from an upper corner of whatever the reader is looking at, below the settings button
-        let low = false;
+        let low = false, back = 0, resting = true;
         const side = 1; // always from the right (Matthew)
         crow.home = () => {
           const r = renderer.canvas.getBoundingClientRect(), w = Math.min(r.width, 700);
@@ -4485,12 +4569,14 @@ async function initTarotCards() {
           // He comes in low, by his words, then walks up to his usual place
           const paper = low && document.querySelector('#wick .wick-say:not([hidden])')?.getBoundingClientRect();
           const y = low ? (paper?.top || r.bottom - 215) - 62 : r.top + 150 - 20 * near;
-          const p = renderer.screenToTable((side > 0 ? r.right : r.left) - side * w * (low ? 0.2 : 0.14 - 0.06 * near), y, z);
+          back += ((resting ? 1 : 0) - back) * 0.06; // eases in and out of the edge of the view
+          const p = renderer.screenToTable((side > 0 ? r.right : r.left) - side * w * (low ? 0.2 : 0.14 - 0.06 * near - 0.105 * back), y + 26 * back, z);
           return { x: p.x, y: p.y, z };
         };
         return {
           crow,
           place(isLow) { low = isLow; },
+          rest(on) { resting = on; },
           show() {
             crow.visible = true;
             // His lantern stands out in the far upper corner of the table on his side, as far as the view will wander
@@ -4509,20 +4595,39 @@ async function initTarotCards() {
         };
       }),
       state: () => {
-        if (!deckOnTable || deckLoading || tableDrawer?.isOpen || sim.isInspectingCard ||
-          meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
-          document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])')) return null;
-        const laid = tableCards(), cards = laid.map((t) => t.card), up = cards.filter((c) => c.faceUp), several = new Set(laid.map((t) => t.deck)).size > 1;
+        if (busy()) return null;
+        const laid = deckOnTable || parked.size ? tableCards() : [], cards = laid.map((t) => t.card), up = cards.filter((c) => c.faceUp), several = new Set(laid.map((t) => t.deck)).size > 1;
         const c = wickCandle?.state;
         return {
           deck: activeDeckId, deckName: deckManifest?.name || '', inHand: sim.isInHand, shuffles: model.shuffleCount, moves: deckMoves,
           cards: laid.map(({ card, deck }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '' })),
           onTable: cards.length, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
           decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,
-          candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit),
+          candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit), dice: Boolean(diceOut()),
+          looked: cards.filter((x) => looked.has(x.id)).length,
         };
       },
     });
+    // What this place is, said once over the settled table, before he says hello
+    function arrive(then) {
+      const words = document.createElement('div');
+      words.className = 'arrival';
+      words.setAttribute('role', 'status');
+      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">Everyone has the gift. Learn to hear it.</p><p>Explore spiritual practices from around the world, as you develop your own.</p>';
+      document.body.append(words);
+      requestAnimationFrame(() => requestAnimationFrame(() => words.classList.add('is-in')));
+      let gone = false;
+      const go = () => {
+        if (gone) return;
+        gone = true;
+        removeEventListener('pointerdown', go, true);
+        removeEventListener('keydown', go, true);
+        words.classList.remove('is-in');
+        setTimeout(() => { words.remove(); then(); }, 650);
+      };
+      setTimeout(() => { addEventListener('pointerdown', go, true); addEventListener('keydown', go, true); }, 700);
+      setTimeout(go, 6200);
+    }
     // Once a new reader's table has settled, he sits down with them
     if (firstSit) {
       const wait = setInterval(() => {
@@ -4530,7 +4635,13 @@ async function initTarotCards() {
         if (!deckOnTable || deckLoading || document.body.classList.contains('table-arriving') || document.body.classList.contains('table-intro')) return;
         clearInterval(wait);
         if (cardsOnTable()) { firstSit = false; saveGuideDone(); return; }
-        wick.sit('welcome');
+        arrive(() => {
+          const free = setInterval(() => {
+            if (firstSit && busy()) return;
+            clearInterval(free);
+            if (firstSit) wick.sit('welcome');
+          }, 200);
+        });
       }, 300);
     }
   }, 0);
@@ -4851,8 +4962,8 @@ async function initTarotCards() {
       if (candle) items.push({ id: 'candle', x: candle.x, y: candle.y, box: { l: 0.7, r: 0.7, b: 0.7, t: 0.9 } });
       if (coins) items.push({ id: 'coins', x: coins.x, y: coins.y, box: { l: 1.25, r: 1.25, b: 1.3, t: 0.9 } });
       if (orrery) items.push({ id: 'orrery', x: orrery.x, y: orrery.y, box: { l: 2.3, r: 2.3, b: 1.0, t: Math.min(5.2, upright(orrery.x, orrery.y, 3.6)) } });
-      if (astrolabe) items.push({ id: 'astrolabe', x: astrolabe.x, y: astrolabe.y, box: { l: 1.35, r: 1.35, b: 1.35, t: 1.35 } });
-      if (volvelle) items.push({ id: 'volvelle', x: volvelle.x, y: volvelle.y, box: { l: 1.0, r: 1.0, b: 1.0, t: 1.0 } });
+      if (astrolabe) items.push({ id: 'astrolabe', x: astrolabe.x, y: astrolabe.y, box: { l: 0.72, r: 1.25, b: 0.72, t: 1.0 } });
+      if (volvelle) items.push({ id: 'volvelle', x: volvelle.x, y: volvelle.y, box: { l: 0.68, r: 1.2, b: 0.68, t: 0.95 } });
       if (moonRite) items.push(...moonRite.items);
       const bd = sim.bounds;
       const card = { l: sim.cardW / 2, r: sim.cardW / 2, b: sim.cardH / 2, t: sim.cardH / 2 };

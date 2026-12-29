@@ -8,14 +8,14 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=3';
+} from './brass.js?v=5';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=2';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=4';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=3';
+} from './sky-date.js?v=5';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, placeForm, buildTimeFlight,
@@ -378,7 +378,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=14', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=16', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -751,7 +751,7 @@ export function initObservatory() {
     };
     const openAstrolabe = (mode) => {
       close();
-      setTimeout(() => window.__MM_ASTROLABE__?.open?.(mode), still() ? 40 : 420);
+      setTimeout(() => window.__MM_ASTROLABE__?.open?.(mode), still() ? 40 : LIFT_MS + 80);
     };
     const editPlace = () => {
       if (!state.sky || el.querySelector('.sky-birth')) return;
@@ -862,39 +862,9 @@ export function initObservatory() {
           refreshCurrentView(true);
         }
       });
-      if (!chart) {
-        button('Add birth details', null, editBirth);
-      } else {
-        button(isToday() ? 'You today' : 'You then', showing === 'you', () => {
-          setTall(false);
-          const live = getSkyMoment();
-          if (Math.abs(state.moment.getTime() - live.getTime()) > 60_000) {
-            showing = 'you';
-            applyMoment(live, true, false);
-          } else {
-            showYou();
-          }
-        });
-        button('Your chart', showing === 'chart', () => {
-          showing = 'chart';
-          if (record && Math.abs(state.moment.getTime() - record.instant) > 60_000) {
-            applyMoment(new Date(record.instant), true, false);
-          } else {
-            showChart();
-          }
-          setTall(true);
-        });
-        button('Connection', showing === 'pair', () => { setTall(false); showPair(); });
-        if (showing === 'chart') {
-          button('Replay birth sky', null, startBirthSequence);
-          button('Open flat Astrolabe', null, () => openAstrolabe('natal'));
-        } else if (showing === 'pair') {
-          button(theirs ? `Edit ${other.name}` : 'Add someone', null, editOther);
-          button('Open flat Astrolabe', null, () => openAstrolabe('pair'));
-        } else {
-          button('Edit', null, editBirth);
-        }
-      }
+      // The orrery is the sky itself, on any day. What it means for one person is the astrolabe's work.
+      button('Your birth chart', null, () => openAstrolabe());
+      if (chart) button('The sky you were born under', null, startBirthSequence);
       if (state.horizonMode && skyPlace && showing === 'sky') button('Location', null, editPlace);
       me.children[held]?.focus();
     };
@@ -1092,8 +1062,7 @@ export function initObservatory() {
       bar.el.hidden = false;
       state.az = az0();
       readChart();
-      if (chart) showYou();
-      else showSky();
+      showSky(); // it opens on the sky; a birth chart is the astrolabe's
     }).catch(() => say({ title: 'The sky is out of reach', keys: 'Check your connection and try again.', copy: 'The planet tables did not load.' }));
 
     // Pointer handling: outer zodiac rim = spin-to-scrub time; elsewhere = pan sky & rings.

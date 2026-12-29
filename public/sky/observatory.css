@@ -40,161 +40,35 @@
 .sky .sky-birth button { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); }
 .sky .sky-birth .sky-main { background: #f4f1ff; color: #14121f; font-weight: 600; }
 .sky-error:empty { display: none; }
-/* Mechanical split-flap flip calendar (`MMM | DD | YYYY`) */
+/* The calendar: a worn brass date plate, three enamel drums behind its windows, and a cog at each end to turn them */
 .sky-date { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: calc(100% - 16px); position: relative; z-index: 15; }
 .sky-date[hidden] { display: none; }
-.sky-flip-row { display: inline-flex; align-items: center; gap: 8px; }
-.sky-flip-rig { display: inline-flex; align-items: center; position: relative; }
-.sky-flip-case {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 6px;
-  border-radius: 11px;
-  border: 1px solid rgba(255,240,212,.18);
-  background:
-    radial-gradient(rgba(255,255,255,.04) 0.5px, transparent 0.7px) 0 0 / 3px 3px,
-    linear-gradient(180deg, #323036 0%, #1d1b20 55%, #161519 100%);
-  box-shadow:
-    0 8px 22px rgba(0,0,0,.58),
-    inset 0 1px 0 rgba(255,255,255,.14),
-    inset 0 -2px 3px rgba(0,0,0,.78);
-  cursor: pointer;
-  touch-action: none;
-}
-.sky-flip-case:focus-visible { outline: 2px solid #f4d892; outline-offset: 2px; }
-.sky-flap-unit {
-  position: relative;
-  padding: 2px;
-  border-radius: 7px;
-  background: #08070a;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,.92), 0 1px 0 rgba(255,255,255,.07);
-  cursor: ns-resize;
-  touch-action: none;
-}
-.sky-flap-unit.is-month { width: 62px; }
-.sky-flap-unit.is-day { width: 46px; }
-.sky-flap-unit.is-year { width: 68px; }
-.sky-flap-card {
-  --flap-ms: 185ms;
-  position: relative;
-  width: 100%;
-  height: 38px;
-  perspective: 260px;
-  font: 800 18px/1 Inter, "Arial Black", system-ui, sans-serif;
-  letter-spacing: 0.03em;
-  color: #f3eee3;
-  font-variant-numeric: tabular-nums;
-}
-.sky-flap-half {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50%;
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.sky-flap-half span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 200%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-shadow: 0 1px 1px rgba(0,0,0,.55);
-}
-.sky-flap-half.is-top-static,
-.sky-flap-half.is-top-leaf {
-  top: 0;
-  border-radius: 5px 5px 0 0;
-  background: linear-gradient(180deg, #25232a 0%, #151419 100%);
-  transform-origin: 50% 100%;
-}
-.sky-flap-half.is-top-static span,
-.sky-flap-half.is-top-leaf span { top: 0; }
-.sky-flap-half.is-bottom-static,
-.sky-flap-half.is-bottom-leaf {
-  bottom: 0;
-  border-radius: 0 0 5px 5px;
-  background: linear-gradient(180deg, #111015 0%, #1e1d24 100%);
-  box-shadow: 0 2px 0 #09080b;
-  transform-origin: 50% 0%;
-}
-.sky-flap-half.is-bottom-static span,
-.sky-flap-half.is-bottom-leaf span { bottom: 0; }
-.sky-flap-half.is-top-leaf { z-index: 3; visibility: hidden; }
-.sky-flap-half.is-bottom-leaf { z-index: 4; visibility: hidden; transform: rotateX(90deg); }
-.sky-flap-card.is-flipping .is-top-leaf {
-  visibility: visible;
-  animation: flapTopDrop calc(var(--flap-ms) * 0.5) cubic-bezier(.55,.06,.68,.19) forwards;
-}
-.sky-flap-card.is-flipping .is-bottom-leaf {
-  visibility: visible;
-  animation: flapBottomDrop calc(var(--flap-ms) * 0.5) cubic-bezier(.22,.61,.36,1) calc(var(--flap-ms) * 0.5) forwards;
-}
-@keyframes flapTopDrop {
-  0% { transform: rotateX(0deg); filter: brightness(1); }
-  100% { transform: rotateX(-90deg); filter: brightness(0.45); }
-}
-@keyframes flapBottomDrop {
-  0% { transform: rotateX(90deg); filter: brightness(0.55); }
-  100% { transform: rotateX(0deg); filter: brightness(1); }
-}
-.sky-flap-seam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(50% - 0.75px);
-  height: 1.5px;
-  background: rgba(5,4,8,.92);
-  box-shadow: 0 1px 0 rgba(255,255,255,.06);
-  z-index: 5;
-  pointer-events: none;
-}
-.sky-flap-pin {
-  position: absolute;
-  top: -2px;
-  left: calc(50% - 1.5px);
-  width: 3px;
-  height: 7px;
-  border-radius: 0 0 2px 2px;
-  background: linear-gradient(180deg, #434048, #141318);
-  box-shadow: 0 1px 2px rgba(0,0,0,.85);
-  z-index: 6;
-  pointer-events: none;
-}
-/* Knurled side thumbwheels */
-.sky .sky-flip-wheel {
-  position: relative;
-  width: 15px;
-  min-width: 15px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid rgba(255,240,212,.14);
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 28%, rgba(0,0,0,.42) 100%),
-    repeating-linear-gradient(180deg, #413e47 0 2px, #17161b 2px 4px);
-  box-shadow: 0 4px 10px rgba(0,0,0,.55);
-  touch-action: none;
-}
-.sky .sky-flip-wheel::after { content: ""; position: absolute; inset: -6px -8px; }
-.sky .sky-flip-wheel.is-left { border-radius: 5px 0 0 5px; border-right: 0; margin-right: -1px; }
-.sky .sky-flip-wheel.is-right { border-radius: 0 5px 5px 0; border-left: 0; margin-left: -1px; }
-.sky .sky-flip-wheel:active { filter: brightness(1.22); }
+.sky-flip-row { display: inline-flex; align-items: center; gap: 20px; }
+.sky-flip-rig { display: inline-flex; align-items: center; position: relative; margin-left: 16px; }
+.sky-flip-case { position: relative; z-index: 1; flex: none; width: 252px; height: 58px; background: url("/sky/calendar-plate.webp") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 6px 12px rgba(0,0,0,.55)); cursor: pointer; touch-action: none; }
+.sky-flip-case:focus-visible { outline: 2px solid #f4d892; outline-offset: 3px; border-radius: 10px; }
+.sky-drum { position: absolute; top: 10px; height: 37px; overflow: hidden; border-radius: 3px; background: #ecdab2; cursor: ns-resize; touch-action: none; font: 700 20px/37px Georgia, "Times New Roman", serif; letter-spacing: .04em; color: #2a1808; font-variant-numeric: lining-nums tabular-nums; text-align: center; }
+.sky-drum.is-month { left: 30px; width: 62px; }
+.sky-drum.is-day { left: 100px; width: 46px; }
+.sky-drum.is-year { left: 154px; width: 68px; }
+.sky-drum-roll { display: flex; flex-direction: column; will-change: transform; }
+.sky-drum-roll span { flex: none; display: block; height: 37px; text-shadow: 0 1px 0 rgba(255,250,232,.7); }
+/* the curve of the drum, the shadow of the window over it, and a hairline crack or two in the enamel */
+.sky-drum::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(97deg, transparent 63%, rgba(80,46,16,.28) 63.4%, transparent 64.2%), linear-gradient(180deg, rgba(24,10,0,.86) 0, rgba(40,20,4,.34) 17%, rgba(60,34,10,.05) 36%, rgba(255,252,240,.24) 50%, rgba(60,34,10,.05) 64%, rgba(40,20,4,.38) 83%, rgba(24,10,0,.9) 100%); box-shadow: inset 0 3px 5px rgba(20,8,0,.7), inset 2px 0 4px rgba(20,8,0,.35), inset -2px 0 4px rgba(20,8,0,.35); }
+/* Cogs, half hidden behind the plate */
+.sky .sky-flip-wheel { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; touch-action: none; }
+.sky .sky-flip-wheel span { position: absolute; inset: 0; background: url("/sky/calendar-cog.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.sky .sky-flip-wheel.is-left { left: -20px; }
+.sky .sky-flip-wheel.is-right { right: -20px; }
+.sky .sky-flip-wheel::before { content: ""; position: absolute; inset: -4px -6px; }
+.sky .sky-flip-wheel::after { content: ""; position: absolute; z-index: 1; top: 50%; width: 7px; height: 7px; margin-top: -4.5px; border: solid #1d0f03; border-width: 0 0 2.4px 2.4px; filter: drop-shadow(0 1px 0 rgba(255,236,190,.75)); }
+.sky .sky-flip-wheel.is-left::after { left: 7px; transform: rotate(45deg); }
+.sky .sky-flip-wheel.is-right::after { right: 7px; transform: rotate(-135deg); }
+.sky .sky-flip-wheel:active span { filter: brightness(1.22); }
 .sky .sky-flip-wheel[aria-disabled="true"] { opacity: .38; cursor: default; }
-.sky .sky-today-btn {
-  box-sizing: border-box;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.22);
-  background: rgba(20,18,34,.78);
-  color: #f4f1ff;
-  font: 600 12.5px Inter, system-ui, sans-serif;
-}
-.sky .sky-today-btn[aria-pressed="true"] { background: #f4f1ff; color: #14121f; }
+/* A little brass tag on the end */
+.sky .sky-today-btn { box-sizing: border-box; height: 36px; padding: 0 13px; border: 1px solid rgba(222,184,112,.6); border-radius: 7px; background: linear-gradient(180deg, #3a2814, #22160a); box-shadow: inset 0 1px 0 rgba(255,232,180,.22), 0 4px 10px rgba(0,0,0,.45); color: #f3e2ba; font: 700 14px Georgia, "Times New Roman", serif; letter-spacing: .02em; }
+.sky .sky-today-btn[aria-pressed="true"] { border-color: #3a230a; background: linear-gradient(165deg, #ecd096, #b48a49 48%, #8d6833 70%, #c69d5a); box-shadow: inset 0 1px 0 rgba(255,246,214,.75), inset 0 -2px 3px rgba(50,26,4,.4), 0 4px 10px rgba(0,0,0,.45); color: #241405; text-shadow: 0 1px 0 rgba(255,240,200,.55); }
 /* Jump popover */
 .sky-date-popover {
   display: flex;
@@ -203,7 +77,7 @@
   padding: 10px;
   border-radius: 14px;
   border: 1px solid rgba(232,202,138,.34);
-  background: rgba(18,16,24,.94);
+  background: rgba(30,19,10,.96);
   box-shadow: 0 14px 36px rgba(0,0,0,.68);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -240,7 +114,7 @@
   padding: 0 14px;
   border-radius: 10px;
   border: 0;
-  background: #f4d892;
+  background: #f4ecdd;
   color: #19130b;
   font: 700 13px Inter, system-ui, sans-serif;
 }
@@ -249,12 +123,11 @@
 .sky-date-note:empty { display: none; }
 .sky-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 480px) {
-  .sky-flap-unit.is-month { width: 54px; }
-  .sky-flap-unit.is-day { width: 40px; }
-  .sky-flap-unit.is-year { width: 60px; }
-  .sky-flap-card { height: 34px; font-size: 16px; }
-  .sky .sky-today-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+  .sky-flip-row { gap: 18px; }
+  .sky .sky-today-btn { padding: 0 10px; font-size: 13px; }
 }
+@media (max-width: 374px) { .sky-flip-row { transform: scale(.9); } }
+@media (max-width: 340px) { .sky-flip-row { transform: scale(.82); } }
 @media (min-width: 760px) {
   .sky-date { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
   .sky-volvelle .sky-jumps, .sky-hours, .sky-cinema-hud { margin-top: 16px; }

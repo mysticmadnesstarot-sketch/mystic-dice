@@ -7,359 +7,153 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, brassLinearGradient, brassRadialGradient, makeBrassTextures,
-  drawRivet, drawEngravedTicks, moonGlobeCanvas, playBrassTick,
-} from './brass.js?v=3';
+  drawEngravedTicks, moonGlobeCanvas, playBrassTick,
+} from './brass.js?v=5';
 import {
-  LIFT_MS, clamp, smooth, mix, liftStage, starField, paintNight, paintStars, carryTable, restTable,
-} from './look-up.js?v=2';
+  LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
+} from './look-up.js?v=4';
 import {
   dateBar, dayKey, momentOf, longDay, shortDateTime, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=3';
+} from './sky-date.js?v=5';
+import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=2';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
-const WORLD_R = 0.95; // compact palm-sized flat dial (diameter 1.90 vs Astrolabe 2.60, Orrery 4.10)
+const WORLD_R = 0.56; // a pocket watch: about as wide as a card with its case on
 const still = () => isReducedMotion();
 const lonAngle = (lon) => Math.PI - norm(lon) * RAD; // 0° Aries at 9 o'clock, counter-clockwise (matches Astrolabe)
 
-/** Draws the flat circular brass Lunar Volvelle centered at (cx, cy) with outer radius R. */
-function drawVolvelle(g, { cx, cy, R, info, detail = 1, alpha = 1, scrubActive = false }) {
+// The movement behind the dial. The first wheel is driven by time; the rest are turned by its teeth.
+const TRAIN = [
+  { x: -0.36, y: 0.33, r: 0.235, teeth: 34, tone: 'brass', spokes: 5, z: 1 },
+  { x: -0.02, y: 0.535, r: 0.165, teeth: 24, tone: 'copper', spokes: 4, z: 2 },
+  { x: 0.33, y: 0.40, r: 0.215, teeth: 31, tone: 'brass', spokes: 6, z: 1 },
+  { x: 0.52, y: 0.10, r: 0.14, teeth: 20, tone: 'steel', spokes: 4, z: 2 },
+  { x: 0.43, y: -0.30, r: 0.27, teeth: 39, tone: 'brass', spokes: 5, z: 1 },
+  { x: 0.03, y: -0.52, r: 0.175, teeth: 25, tone: 'copper', spokes: 5, z: 2 },
+  { x: -0.50, y: -0.10, r: 0.15, teeth: 22, tone: 'steel', spokes: 4, z: 0, free: -1.6 },
+];
+
+const annulus = (g, cx, cy, r0, r1) => { g.beginPath(); g.arc(cx, cy, r1, 0, Math.PI * 2); g.arc(cx, cy, r0, 0, Math.PI * 2, true); };
+const upright = (a) => { const r = a + Math.PI / 2; return Math.cos(r) < 0 ? r + Math.PI : r; }; // never upside down
+
+/** The moon dial, drawn as an old pocket watch: signs on the rim, the month in enamel, its own gears, and the Moon in the window. */
+function drawVolvelle(g, { cx, cy, R, info, detail = 1, alpha = 1, scrubActive = false, hang = 0, reach = R * 4, now = 0, swing = 0 }) {
   if (R < 4 || alpha <= 0) return;
   g.save();
   g.globalAlpha = alpha;
+  if (swing) { g.translate(cx, cy - R * 1.5); g.rotate(swing); g.translate(-cx, -(cy - R * 1.5)); }
+  const at = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
   const tx = makeBrassTextures(g, cx, cy, Math.max(0.28, R / 210));
-  const rimW = R * 0.14;
-  const ageR = R * 0.77;
-  const ageW = R * 0.13;
-  const plateR = R * 0.69;
-  const apR = R * 0.34;
+  const rimIn = R * 0.855, ageOut = R * 0.835, ageIn = R * 0.715, wellR = R * 0.70, apR = R * 0.385, close = R > 110;
+  const sunLon = info?.sunLon ?? 275, moonLon = info?.moonLon ?? 15, phaseAngle = info?.phaseAngle ?? norm(moonLon - sunLon);
+  const nnLon = info?.northNodeLon ?? 350, sunA = lonAngle(sunLon), moonA = lonAngle(moonLon);
+  const turn = -(moonLon + sunLon * 13) * RAD; // the gears turn with the days
 
-  // Grounded soft directional shadow + tight contact AO rim matching the candle holder
-  const cast = g.createRadialGradient(cx + R * 0.055, cy + R * 0.07, R * 0.45, cx + R * 0.055, cy + R * 0.07, R * 1.18);
-  cast.addColorStop(0, 'rgba(6,4,10,.50)');
-  cast.addColorStop(0.68, 'rgba(6,4,10,.26)');
-  cast.addColorStop(1, 'rgba(6,4,10,0)');
-  g.fillStyle = cast;
-  g.beginPath();
-  g.arc(cx + R * 0.055, cy + R * 0.07, R * 1.18, 0, Math.PI * 2);
-  g.fill();
-  const ao = g.createRadialGradient(cx, cy + R * 0.015, R * 0.84, cx, cy + R * 0.015, R * 1.07);
-  ao.addColorStop(0, 'rgba(4,2,6,.72)');
-  ao.addColorStop(0.7, 'rgba(4,2,6,.42)');
-  ao.addColorStop(1, 'rgba(4,2,6,0)');
-  g.fillStyle = ao;
-  g.beginPath();
-  g.arc(cx, cy + R * 0.015, R * 1.07, 0, Math.PI * 2);
-  g.fill();
+  if (hang < 1) { // resting on the cloth
+    const cast = g.createRadialGradient(cx + R * 0.07, cy + R * 0.10, R * 0.7, cx + R * 0.07, cy + R * 0.10, R * 1.42);
+    cast.addColorStop(0, `rgba(4,2,6,${0.8 * (1 - hang)})`); cast.addColorStop(0.62, `rgba(4,2,6,${0.42 * (1 - hang)})`); cast.addColorStop(1, 'rgba(4,2,6,0)');
+    g.fillStyle = cast; g.beginPath(); g.arc(cx + R * 0.07, cy + R * 0.10, R * 1.42, 0, Math.PI * 2); g.fill();
+  }
+  drawCase(g, cx, cy, R, { hang, reach, wind: turn });
 
-  // Outer brass bezel (stationary zodiac ring)
-  g.beginPath();
-  g.arc(cx, cy, R, 0, Math.PI * 2);
-  g.fillStyle = brassLinearGradient(g, cx - R, cy - R, cx + R, cy + R);
-  g.fill();
-  tx((p) => { g.fillStyle = p; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill(); });
+  // The well, and the movement in it
+  g.beginPath(); g.arc(cx, cy, wellR + R * 0.02, 0, Math.PI * 2); g.fillStyle = brassRadialGradient(g, cx, cy, wellR, 'dark'); g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, wellR, 0, Math.PI * 2); g.clip();
+  g.strokeStyle = 'rgba(222,184,112,.10)'; g.lineWidth = Math.max(0.5, R * 0.006);
+  for (let q = 0.42; q < 0.7; q += 0.022) { g.beginPath(); g.arc(cx, cy, R * q, 0, Math.PI * 2); g.stroke(); }
+  drawTrain(g, cx, cy, R, TRAIN, turn);
+  drawBalance(g, cx - R * 0.28, cy - R * 0.475, R * 0.135, now ? Math.sin(now / 200) * 1.5 : 0.4);
+  // the light falls away toward the edge of the well
+  const deep = g.createRadialGradient(cx, cy, wellR * 0.62, cx, cy, wellR); deep.addColorStop(0, 'rgba(8,3,0,.10)'); deep.addColorStop(1, 'rgba(8,3,0,.62)');
+  g.fillStyle = deep; g.fillRect(cx - R, cy - R, R * 2, R * 2);
+  g.restore();
 
-  // Outer milled edge highlight & shadow
-  g.strokeStyle = 'rgba(255,244,205,.65)';
-  g.lineWidth = Math.max(1, R * 0.008);
-  g.beginPath();
-  g.arc(cx, cy, R * 0.992, 0, Math.PI * 2);
-  g.stroke();
-  g.strokeStyle = 'rgba(38,24,8,.85)';
-  g.lineWidth = Math.max(1.2, R * 0.012);
-  g.beginPath();
-  g.arc(cx, cy, R * 0.96, 0, Math.PI * 2);
-  g.stroke();
-
-  // Inner well background
-  const wellR = R - rimW;
-  g.beginPath();
-  g.arc(cx, cy, wellR, 0, Math.PI * 2);
-  g.fillStyle = brassRadialGradient(g, cx, cy, wellR, 'plate');
-  g.fill();
-
-  // Zodiac divisions & degree ticks on outer bezel
-  const zMid = R - rimW * 0.52;
-  drawEngravedTicks(g, cx, cy, wellR, wellR + rimW * 0.24, 5, 30, Math.PI, 'rgba(42,24,8,.72)');
-  drawEngravedTicks(g, cx, cy, R - rimW * 0.2, R - rimW * 0.03, 10, 30, Math.PI, 'rgba(42,24,8,.62)');
-  g.strokeStyle = 'rgba(45,28,8,.82)';
-  g.lineWidth = Math.max(0.8, R * 0.006);
+  // The signs, engraved round the rim
+  annulus(g, cx, cy, rimIn, R); g.fillStyle = brassLinearGradient(g, cx - R, cy - R, cx + R, cy + R); g.fill('evenodd');
+  tx((p) => { g.fillStyle = p; annulus(g, cx, cy, rimIn, R); g.fill('evenodd'); });
+  g.strokeStyle = 'rgba(38,24,8,.85)'; g.lineWidth = Math.max(0.8, R * 0.008);
+  for (const q of [rimIn, R * 0.975]) { g.beginPath(); g.arc(cx, cy, q, 0, Math.PI * 2); g.stroke(); }
+  drawEngravedTicks(g, cx, cy, rimIn, rimIn + R * 0.026, 5, 30, Math.PI, 'rgba(42,24,8,.78)');
   for (let i = 0; i < 12; i++) {
-    const a = lonAngle(i * 30);
-    g.beginPath();
-    g.moveTo(cx + Math.cos(a) * wellR, cy + Math.sin(a) * wellR);
-    g.lineTo(cx + Math.cos(a) * R * 0.96, cy + Math.sin(a) * R * 0.96);
-    g.stroke();
-    if (detail >= 0.5) {
-      const m = lonAngle(i * 30 + 15);
-      const x = cx + Math.cos(m) * zMid;
-      const y = cy + Math.sin(m) * zMid;
-      g.save();
-      g.translate(x, y);
-      let rot = m + Math.PI / 2;
-      if (Math.cos(m) < 0 && detail > 0.7) {
-        // Keep labels upright around the bottom half
-      }
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot += Math.PI;
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot -= Math.PI;
-      g.rotate(rot);
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      if (R > 120) {
-        g.font = `700 ${Math.max(8, R * 0.043)}px Georgia, serif`;
-        g.fillStyle = '#261708';
-        g.fillText(`${SIGNS[i].glyph} ${SIGNS[i].name.slice(0, 3).toUpperCase()}`, 0, 0);
-      } else {
-        g.font = `700 ${Math.max(7, R * 0.075)}px Georgia, serif`;
-        g.fillStyle = '#261708';
-        g.fillText(SIGNS[i].glyph, 0, 0);
-      }
-      g.restore();
-    }
+    const a = lonAngle(i * 30), m = lonAngle(i * 30 + 15);
+    g.strokeStyle = 'rgba(45,28,8,.85)'; g.lineWidth = Math.max(0.8, R * 0.007);
+    g.beginPath(); g.moveTo(...at(a, rimIn)); g.lineTo(...at(a, R * 0.975)); g.stroke();
+    if (detail < 0.4) continue;
+    g.save(); g.translate(...at(m, R * 0.922)); g.rotate(upright(m)); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `700 ${close ? Math.max(9, R * 0.052) : R * 0.088}px Georgia, serif`;
+    const word = close ? `${SIGNS[i].glyph} ${SIGNS[i].name.slice(0, 3).toUpperCase()}` : SIGNS[i].glyph;
+    g.fillStyle = 'rgba(255,244,208,.55)'; g.fillText(word, 0, R * 0.005); g.fillStyle = '#231405'; g.fillText(word, 0, 0);
+    g.restore();
   }
 
-  // Twelve brass bezel rivets at sign cusps
-  for (let i = 0; i < 12; i++) {
-    const a = lonAngle(i * 30);
-    drawRivet(g, cx + Math.cos(a) * (R - rimW * 0.09), cy + Math.sin(a) * (R - rimW * 0.09), Math.max(1.2, R * 0.013));
-  }
-
-  const sunLon = info?.sunLon ?? 275;
-  const moonLon = info?.moonLon ?? 15;
-  const phaseAngle = info?.phaseAngle ?? norm(moonLon - sunLon);
-  const nnLon = info?.northNodeLon ?? 350;
-  const snLon = norm(nnLon + 180);
-  const sunA = lonAngle(sunLon);
-  const moonA = lonAngle(moonLon);
-
-  // Rotating lunar age ring (0 = New aligns directly with the Sun's longitude!)
-  g.beginPath();
-  g.arc(cx, cy, ageR + ageW / 2, 0, Math.PI * 2);
-  g.arc(cx, cy, ageR - ageW / 2, 0, Math.PI * 2, true);
-  g.fillStyle = scrubActive
-    ? brassLinearGradient(g, cx - ageR, cy - ageR, cx + ageR, cy + ageR, false)
-    : brassLinearGradient(g, cx - ageR, cy - ageR, cx + ageR, cy + ageR, true);
-  g.fill('evenodd');
-  tx((p) => {
-    g.fillStyle = p;
-    g.beginPath();
-    g.arc(cx, cy, ageR + ageW / 2, 0, Math.PI * 2);
-    g.arc(cx, cy, ageR - ageW / 2, 0, Math.PI * 2, true);
-    g.fill('evenodd');
-  });
-  g.strokeStyle = 'rgba(244,218,154,.48)';
-  g.lineWidth = Math.max(0.8, R * 0.005);
-  g.beginPath();
-  g.arc(cx, cy, ageR + ageW / 2, 0, Math.PI * 2);
-  g.stroke();
-  g.beginPath();
-  g.arc(cx, cy, ageR - ageW / 2, 0, Math.PI * 2);
-  g.stroke();
-
-  // Age tick marks (0..29 days, CCW from Sun pointer so Moon pointer reads exact lunar age!)
+  // The month, in old cream enamel: it turns so that NEW always stands with the Sun
+  annulus(g, cx, cy, ageIn, ageOut); const en = g.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.2, cx, cy, R * 0.86);
+  en.addColorStop(0, scrubActive ? '#fffaf0' : '#f7ecd2'); en.addColorStop(1, scrubActive ? '#f3e2bd' : '#dcc598'); g.fillStyle = en; g.fill('evenodd');
+  g.save(); annulus(g, cx, cy, ageIn, ageOut); g.clip('evenodd'); // hairline cracks and a stain
+  g.strokeStyle = 'rgba(96,62,28,.28)'; g.lineWidth = Math.max(0.4, R * 0.0035);
+  for (const [a, b, c] of [[0.5, 0.62, 0.56], [2.2, 2.38, 2.24], [3.9, 3.96, 3.88], [5.3, 5.46, 5.42]]) { g.beginPath(); g.moveTo(...at(a, ageOut)); g.lineTo(...at((a + c) / 2, (ageIn + ageOut) / 2 + R * 0.012)); g.lineTo(...at(b, ageIn)); g.stroke(); }
+  g.restore();
+  g.strokeStyle = 'rgba(44,25,7,.9)'; g.lineWidth = Math.max(0.8, R * 0.010);
+  for (const q of [ageIn, ageOut]) { g.beginPath(); g.arc(cx, cy, q, 0, Math.PI * 2); g.stroke(); }
   for (let d = 0; d < 30; d++) {
+    const a = sunA - (d / SYNODIC_DAYS) * Math.PI * 2, five = d % 5 === 0;
+    g.strokeStyle = five ? '#2b1a09' : 'rgba(43,26,9,.72)'; g.lineWidth = five ? Math.max(1, R * 0.010) : Math.max(0.6, R * 0.005);
+    g.beginPath(); g.moveTo(...at(a, ageOut - R * 0.004)); g.lineTo(...at(a, ageOut - R * (five ? 0.034 : 0.022))); g.stroke();
+  }
+  for (const [d, word] of close ? [[0, 'NEW'], [3.7, '4'], [7.38, 'HALF'], [11.1, '11'], [14.77, 'FULL'], [18.5, '18'], [22.15, 'HALF'], [25.8, '26']] : [[0, '●'], [7.38, '◐'], [14.77, '○'], [22.15, '◑']]) {
     const a = sunA - (d / SYNODIC_DAYS) * Math.PI * 2;
-    const major = d === 0 || d === 7 || d === 15 || d === 22;
-    const r0 = ageR + ageW * (major ? 0.45 : 0.25);
-    const r1 = ageR - ageW * (major ? 0.15 : -0.02);
-    g.strokeStyle = major ? '#f6e1ae' : 'rgba(244,224,174,.52)';
-    g.lineWidth = major ? Math.max(1.2, R * 0.009) : Math.max(0.6, R * 0.004);
-    g.beginPath();
-    g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-    g.stroke();
-    if (R > 110 && (d === 0 || d === 4 || d === 7 || d === 11 || d === 15 || d === 19 || d === 22 || d === 26)) {
-      const label = d === 0 ? 'NEW' : d === 15 ? 'FULL' : String(d);
-      const lx = cx + Math.cos(a) * (ageR - ageW * 0.05);
-      const ly = cy + Math.sin(a) * (ageR - ageW * 0.05);
-      g.save();
-      g.translate(lx, ly);
-      let rot = a + Math.PI / 2;
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot += Math.PI;
-      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot -= Math.PI;
-      g.rotate(rot);
-      g.font = `700 ${Math.max(7, R * 0.036)}px Georgia, serif`;
-      g.fillStyle = d === 0 || d === 15 ? '#fff2cc' : 'rgba(244,228,190,.88)';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(label, 0, 0);
-      g.restore();
-    }
+    g.save(); g.translate(...at(a, ageIn + R * 0.040)); g.rotate(upright(a)); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `700 ${close ? Math.max(8, R * 0.047) : R * 0.085}px Georgia, serif`; g.fillStyle = word === 'FULL' ? '#8c1f22' : '#2b1a09'; g.fillText(word, 0, 0); g.restore();
   }
 
-  // Dark inner dial plate with eclipse-zone arcs around the Lunar Nodes
-  g.beginPath();
-  g.arc(cx, cy, plateR, 0, Math.PI * 2);
-  g.fillStyle = brassRadialGradient(g, cx, cy, plateR, 'dark');
-  g.fill();
-
-  // Concentric engraved starlight rings inside plate
-  g.strokeStyle = 'rgba(218,186,120,.22)';
-  g.lineWidth = Math.max(0.7, R * 0.004);
-  for (const frac of [0.88, 0.72, 0.56]) {
-    g.beginPath();
-    g.arc(cx, cy, plateR * frac, 0, Math.PI * 2);
-    g.stroke();
-  }
-
-  // Subtle stippled ±17° eclipse-season arcs around North & South Nodes
-  for (const nodeLon of [nnLon, snLon]) {
-    const a = lonAngle(nodeLon);
-    g.strokeStyle = 'rgba(224,139,111,.42)';
-    g.lineWidth = Math.max(3, R * 0.036);
-    g.beginPath();
-    g.arc(cx, cy, plateR * 0.89, a - 17 * RAD, a + 17 * RAD);
-    g.stroke();
-    g.strokeStyle = 'rgba(246,196,138,.65)';
-    g.lineWidth = Math.max(0.8, R * 0.006);
-    g.setLineDash([3, 3]);
-    g.beginPath();
-    g.arc(cx, cy, plateR * 0.89, a - 17 * RAD, a + 17 * RAD);
-    g.stroke();
-    g.setLineDash([]);
-  }
-
-  // Brass Dragon Hand (North Node head ↔ South Node curled tail)
+  // The dragon hand: where the Moon's path crosses the Sun's, and eclipses can fall
   const nnA = lonAngle(nnLon);
-  const snA = lonAngle(snLon);
-  const handR = plateR * 0.96;
-  g.save();
-  g.strokeStyle = 'rgba(0,0,0,.45)';
-  g.lineWidth = Math.max(2.5, R * 0.028);
-  g.beginPath();
-  g.moveTo(cx + Math.cos(snA) * handR * 0.95, cy + Math.sin(snA) * handR * 0.95 + 2);
-  g.lineTo(cx + Math.cos(nnA) * handR, cy + Math.sin(nnA) * handR + 2);
-  g.stroke();
-  g.strokeStyle = brassLinearGradient(g, cx + Math.cos(snA) * handR, cy + Math.sin(snA) * handR, cx + Math.cos(nnA) * handR, cy + Math.sin(nnA) * handR);
-  g.lineWidth = Math.max(2, R * 0.02);
-  g.beginPath();
-  g.moveTo(cx + Math.cos(snA) * handR * 0.93, cy + Math.sin(snA) * handR * 0.93);
-  g.lineTo(cx + Math.cos(nnA) * handR * 0.98, cy + Math.sin(nnA) * handR * 0.98);
-  g.stroke();
-  // Dragon head (North Node spear)
-  g.save();
-  g.translate(cx + Math.cos(nnA) * handR, cy + Math.sin(nnA) * handR);
-  g.rotate(nnA);
-  g.fillStyle = '#e8c882';
-  g.strokeStyle = '#3b280e';
-  g.lineWidth = Math.max(0.7, R * 0.005);
-  const hd = R * 0.048;
-  g.beginPath();
-  g.moveTo(hd * 1.15, 0);
-  g.lineTo(-hd * 0.6, -hd * 0.52);
-  g.lineTo(-hd * 0.25, 0);
-  g.lineTo(-hd * 0.6, hd * 0.52);
-  g.closePath();
-  g.fill();
-  g.stroke();
-  g.restore();
-  // Dragon tail (South Node crescent)
-  g.save();
-  g.translate(cx + Math.cos(snA) * handR * 0.93, cy + Math.sin(snA) * handR * 0.93);
-  g.rotate(snA);
-  g.strokeStyle = '#c8ae78';
-  g.lineWidth = Math.max(1.2, R * 0.012);
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(R * 0.036, -R * 0.024);
-  g.moveTo(0, 0);
-  g.lineTo(R * 0.036, R * 0.024);
-  g.stroke();
-  g.restore();
-  g.restore();
-
-  // Central beveled Moon phase aperture
-  g.beginPath();
-  g.arc(cx, cy, apR + R * 0.042, 0, Math.PI * 2);
-  g.fillStyle = brassLinearGradient(g, cx - apR, cy - apR, cx + apR, cy + apR);
-  g.fill();
-  g.beginPath();
-  g.arc(cx, cy, apR + R * 0.012, 0, Math.PI * 2);
-  g.fillStyle = '#070914';
-  g.fill();
-
-  const moonSize = R > 120 ? 256 : 128;
-  const disc = moonGlobeCanvas(moonSize, phaseAngle, 0.2);
-  g.save();
-  g.beginPath();
-  g.arc(cx, cy, apR, 0, Math.PI * 2);
-  g.clip();
-  g.drawImage(disc, cx - apR, cy - apR, apR * 2, apR * 2);
-  // Subtle glass dome sheen
-  const sheen = g.createRadialGradient(cx - apR * 0.35, cy - apR * 0.38, 1, cx - apR * 0.1, cy - apR * 0.1, apR * 1.15);
-  sheen.addColorStop(0, 'rgba(255,255,255,.18)');
-  sheen.addColorStop(0.55, 'rgba(255,255,255,0)');
-  sheen.addColorStop(1, 'rgba(6,8,20,.38)');
-  g.fillStyle = sheen;
-  g.fillRect(cx - apR, cy - apR, apR * 2, apR * 2);
-  g.restore();
-
-  // Engraved degree markers around the aperture bezel
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4;
-    drawRivet(g, cx + Math.cos(a) * (apR + R * 0.027), cy + Math.sin(a) * (apR + R * 0.027), Math.max(1, R * 0.008));
+  g.save(); g.translate(cx, cy); g.rotate(nnA); g.lineCap = 'round';
+  for (const [colour, w, dy] of [['rgba(0,0,0,.5)', 0.034, 0.016], ['#8a4b2c', 0.026, 0], ['#d99a6c', 0.009, -0.003]]) {
+    g.strokeStyle = colour; g.lineWidth = Math.max(1, R * w); g.beginPath(); g.moveTo(-R * 0.66, R * dy); g.lineTo(R * 0.60, R * dy); g.stroke();
   }
+  g.fillStyle = '#c17a4c'; g.strokeStyle = '#33170a'; g.lineWidth = Math.max(0.6, R * 0.007);
+  g.beginPath(); g.moveTo(R * 0.70, 0); g.quadraticCurveTo(R * 0.62, -R * 0.05, R * 0.55, -R * 0.045); g.lineTo(R * 0.58, 0); g.lineTo(R * 0.55, R * 0.045); g.quadraticCurveTo(R * 0.62, R * 0.05, R * 0.70, 0); g.fill(); g.stroke();
+  g.strokeStyle = '#c17a4c'; g.lineWidth = Math.max(1, R * 0.020); g.beginPath(); g.arc(-R * 0.62, -R * 0.034, R * 0.034, Math.PI * 0.5, Math.PI * 1.9); g.stroke();
+  g.restore();
 
-  // Sun pointer arm (extends from aperture bezel to outer zodiac ring)
-  const drawPointer = (angle, len, colour, glyph, sizeFactor) => {
-    const px = cx + Math.cos(angle) * len;
-    const py = cy + Math.sin(angle) * len;
-    const bx = cx + Math.cos(angle) * (apR + R * 0.042);
-    const by = cy + Math.sin(angle) * (apR + R * 0.042);
-    g.save();
-    g.strokeStyle = 'rgba(0,0,0,.55)';
-    g.lineWidth = Math.max(2, R * 0.022);
-    g.beginPath();
-    g.moveTo(bx, by + 1.5);
-    g.lineTo(px, py + 1.5);
-    g.stroke();
-    g.strokeStyle = colour;
-    g.lineWidth = Math.max(1.4, R * 0.015);
-    g.beginPath();
-    g.moveTo(bx, by);
-    g.lineTo(px, py);
-    g.stroke();
-    // Tip badge
-    const tipR = Math.max(5.5, R * sizeFactor);
-    const badgeX = cx + Math.cos(angle) * (wellR - tipR * 0.45);
-    const badgeY = cy + Math.sin(angle) * (wellR - tipR * 0.45);
-    ball(g, badgeX, badgeY, tipR, '#ffffff', colour, '#3a2a12');
-    if (R > 95) {
-      g.font = `700 ${Math.max(9, tipR * 1.15)}px Georgia, serif`;
-      g.fillStyle = '#1b1208';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(glyph, badgeX, badgeY + 0.5);
+  // Sun and Moon hands, out to the signs
+  const hand = (a, light, mid, dark, tip) => {
+    g.save(); g.translate(cx, cy); g.rotate(a);
+    for (const [fill, dy] of [['rgba(0,0,0,.42)', R * 0.016], [null, 0]]) {
+      g.beginPath(); g.moveTo(apR * 0.9, dy - R * 0.022); g.quadraticCurveTo(R * 0.55, dy - R * 0.030, R * 0.63, dy - R * 0.010); g.lineTo(R * 0.875, dy); g.lineTo(R * 0.63, dy + R * 0.010); g.quadraticCurveTo(R * 0.55, dy + R * 0.030, apR * 0.9, dy + R * 0.022); g.closePath();
+      if (fill) g.fillStyle = fill; else { const f = g.createLinearGradient(0, -R * 0.03, 0, R * 0.03); f.addColorStop(0, light); f.addColorStop(0.5, mid); f.addColorStop(1, dark); g.fillStyle = f; }
+      g.fill();
     }
-    // Outer notch arrow pointing straight onto the zodiac scale
-    const ox = cx + Math.cos(angle) * (wellR + rimW * 0.06);
-    const oy = cy + Math.sin(angle) * (wellR + rimW * 0.06);
-    g.fillStyle = colour;
-    g.beginPath();
-    g.moveTo(ox, oy);
-    g.lineTo(ox - Math.cos(angle - 0.35) * R * 0.04, oy - Math.sin(angle - 0.35) * R * 0.04);
-    g.lineTo(ox - Math.cos(angle + 0.35) * R * 0.04, oy - Math.sin(angle + 0.35) * R * 0.04);
-    g.closePath();
-    g.fill();
-    g.restore();
+    g.strokeStyle = 'rgba(18,9,2,.8)'; g.lineWidth = Math.max(0.6, R * 0.005); g.stroke();
+    g.translate(R * 0.585, 0); g.rotate(-a); tip(R * 0.068); g.restore();
   };
+  const badge = (r, light, mid, dark) => { g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.arc(r * 0.1, r * 0.2, r * 1.06, 0, 7); g.fill(); ball(g, 0, 0, r, light, mid, dark); g.strokeStyle = 'rgba(20,10,2,.85)'; g.lineWidth = Math.max(0.7, r * 0.10); g.stroke(); };
+  hand(sunA, '#ffeab0', '#d9a441', '#6e4711', (r) => {
+    g.fillStyle = '#e0ac4a'; g.strokeStyle = 'rgba(40,22,4,.8)'; g.lineWidth = Math.max(0.5, r * 0.07); g.beginPath();
+    for (let k = 0; k < 24; k++) { const q = r * (k % 2 ? 1.0 : 1.55), a = k * Math.PI / 12; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill(); g.stroke(); badge(r, '#fff3c9', '#e7b04a', '#7a4d12');
+  });
+  hand(moonA, '#f2f5fb', '#a8b0c2', '#4a5162', (r) => { badge(r * 1.1, '#ffffff', '#b9c0d0', '#434a5c'); g.fillStyle = '#1d2436'; g.beginPath(); g.arc(0, 0, r * 0.68, Math.PI * 0.5, Math.PI * 1.5); g.arc(r * 0.30, 0, r * 0.74, Math.PI * 1.42, Math.PI * 0.58, true); g.fill(); });
 
-  drawPointer(sunA, wellR, '#f6c85f', '☉', 0.056);
-  drawPointer(moonA, wellR, '#e3e8f4', '☽', 0.058);
-
-  // Subtle scrub ring cue in close-up
-  if (R > 120) {
-    g.save();
-    g.font = `600 ${Math.max(9, R * 0.033)}px Inter, system-ui, sans-serif`;
-    g.fillStyle = 'rgba(244,228,190,.68)';
-    g.textAlign = 'center';
-    g.fillText(scrubActive ? 'TURNING TIME' : 'DRAG DIAL TO TURN', cx, cy + apR + R * 0.12);
-    g.restore();
+  // The window in the middle, and the Moon as it stands
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.arc(cx + R * 0.012, cy + R * 0.026, apR + R * 0.055, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(cx, cy, apR + R * 0.048, 0, Math.PI * 2); g.fillStyle = brassLinearGradient(g, cx - apR, cy - apR, cx + apR, cy + apR); g.fill();
+  tx((p) => { g.fillStyle = p; g.beginPath(); g.arc(cx, cy, apR + R * 0.048, 0, Math.PI * 2); g.fill(); });
+  g.strokeStyle = 'rgba(32,18,5,.85)'; g.lineWidth = Math.max(0.7, R * 0.008); g.beginPath(); g.arc(cx, cy, apR + R * 0.048, 0, Math.PI * 2); g.stroke();
+  for (let i = 0; i < 6; i++) { // blued screws
+    const a = (i * Math.PI) / 3 + 0.35, [x, y] = at(a, apR + R * 0.026), r = Math.max(1, R * 0.015);
+    ball(g, x, y, r, '#9fb6f2', '#33509c', '#0c1738'); g.strokeStyle = '#070e24'; g.lineWidth = r * 0.36; g.beginPath(); g.moveTo(x - r * 0.8 * Math.cos(i * 2.1), y - r * 0.8 * Math.sin(i * 2.1)); g.lineTo(x + r * 0.8 * Math.cos(i * 2.1), y + r * 0.8 * Math.sin(i * 2.1)); g.stroke();
   }
-
+  g.beginPath(); g.arc(cx, cy, apR + R * 0.004, 0, Math.PI * 2); g.fillStyle = '#060814'; g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, apR, 0, Math.PI * 2); g.clip();
+  g.drawImage(moonGlobeCanvas(close ? 256 : 128, phaseAngle, 0.2), cx - apR * 0.97, cy - apR * 0.97, apR * 1.94, apR * 1.94); g.restore();
+  drawGlass(g, cx, cy, R * 0.998, 1);
   g.restore();
 }
+
+export const __draw = drawVolvelle; // for checking the drawing on its own
 
 export function initVolvelle() {
   const stage = document.getElementById('stage');
@@ -571,7 +365,7 @@ export function initVolvelle() {
     const me = card.querySelector('.sky-me');
     const stars = starField();
     const state = view = {
-      t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS * 0.72,
+      t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS,
       tall: false, moment: getSkyMoment(), info: cachedInfo, scrub: null, skyAz: 0, raf: 0,
     };
 
@@ -653,7 +447,7 @@ export function initVolvelle() {
       put('.sky-blurb', `The Moon is in ${mSign.name}, a mood of ${mSign.theme}. Spin the brass dial to move through the lunar month.`);
       put('.meaning-copy', lines.join('\n'));
       put('.meaning-guidance', [eclipseNote, houseNote].filter(Boolean).join('\n\n'));
-      put('.meaning-context', 'A volvelle is a paper or brass wheel calculator developed across medieval Islamic and European astronomy to track lunar age, phases and eclipse nodes by turning concentric discs. The Dragon Hand points from the North Node to the South Node, where the Moon’s path crosses the Sun’s. The dates and phases above are calculated; the mood notes are modern reflection.');
+      put('.meaning-context', 'A volvelle is a set of turning discs that does the arithmetic of the sky for you. Medieval astronomers in the Islamic world and in Europe made them in paper and brass to follow the Moon’s age, its phases and its eclipses. The copper hand, called the dragon, points from the North Node to the South Node, where the Moon’s path crosses the Sun’s. The dates and phases above are calculated; the mood notes are modern reflection.');
       put('.meaning-meta', `${longDay(state.moment)} · Tropical zodiac · Calculated via Astronomy Engine`);
 
       me.replaceChildren();
@@ -675,9 +469,9 @@ export function initVolvelle() {
           });
         });
       }
-      mkBtn('Open Astrolabe', () => {
+      mkBtn('Your birth chart', () => {
         close();
-        setTimeout(() => window.__MM_ASTROLABE__?.open?.('sky'), 260);
+        setTimeout(() => window.__MM_ASTROLABE__?.open?.(), LIFT_MS + 80);
       });
       if (announce) {
         el.querySelector('.sky-said').textContent = `${info.phaseName}, ${info.lit}% lit, ${formatDeg(info.moonLon)} on ${longDay(state.moment)}.`;
@@ -815,22 +609,13 @@ export function initVolvelle() {
       if (state.dir < 0 && state.t <= 0) { done(); return; }
 
       const { go, tilt } = liftStage(state.t);
-      const topPad = W >= 760 ? 96 : 148;
-      const bottomPad = 178;
+      const topPad = W >= 760 ? 122 : 148;
+      // clear of the card as it stands folded, however tall its words make it
+      if (card.dataset.state === 'peek') state.pad = mix(state.pad || 200, card.offsetHeight + 12, 0.12);
+      const bottomPad = Math.min(H * 0.46, state.pad || 200);
       const availH = Math.max(180, H - topPad - bottomPad);
-      const targetR = Math.min(W * 0.44, availH * 0.48, 250);
-      const targetCx = W / 2;
-      const targetCy = topPad + availH / 2;
-      const geom = {
-        cx: mix(from.cx, targetCx, go),
-        cy: mix(from.cy, targetCy, go),
-        R: from.R * (targetR / Math.max(12, from.R)) ** go,
-      };
-      lastGeom = geom;
-
-      if (deck && box && !still()) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: geom.cx, y: geom.cy }, geom.R / Math.max(12, from.R));
-
-      g.clearRect(0, 0, W, H);
+      const targetR = Math.min(W * 0.385, availH * 0.385, 240);
+      const targetCy = topPad + availH * 0.575;
       let drawnInfo = state.info;
       let starAz = state.skyAz;
       if (state.flight && state.info) {
@@ -853,23 +638,9 @@ export function initVolvelle() {
           bar.preview(smp.simDate);
         }
       }
-      if (tilt > 0.01) {
-        g.save();
-        g.globalAlpha = tilt;
-        const bg = g.createRadialGradient(W / 2, targetCy, targetR * 0.2, W / 2, targetCy, Math.max(W, H) * 0.85);
-        bg.addColorStop(0, '#181424');
-        bg.addColorStop(0.55, '#0b0c18');
-        bg.addColorStop(1, '#05060d');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, W, H);
-        paintStars(g, stars, (a, elv) => {
-          const x = W / 2 + ((a % 360) - 180) * (W / 180);
-          const y = H * 0.9 - (elv + 10) * (H / 95);
-          return x >= -5 && x <= W + 5 && y >= -5 && y <= H + 5 ? { x, y } : null;
-        }, starAz, now, still());
-        g.restore();
-      }
-      drawVolvelle(g, { ...geom, info: drawnInfo, detail: smooth((state.t - 0.35) / 0.65), scrubActive: Boolean(state.scrub) });
+      const geom = liftWatch(g, { W, H, from, to: { cx: W / 2, cy: targetCy, R: targetR }, go, tilt, now, stars, az: starAz, still: still(), deck, box });
+      lastGeom = geom;
+      drawVolvelle(g, { ...geom, info: drawnInfo, detail: 1, scrubActive: Boolean(state.scrub), reach: H, now: still() ? 0 : now });
 
       el.querySelector('.sky-top').style.opacity = String(smooth(state.t));
       card.dataset.state = state.t > 0.9 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';

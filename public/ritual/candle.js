@@ -184,22 +184,33 @@ export function initTableCandle({ renderer, drawer }) {
   const toolId = () => (candle?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle');
 
   function closeSheet() { dropMatch(); if (sheet) lookBack(); sheet?.remove(); sheet = null; }
-  // While its card is open the candle stands in the middle of what the card leaves in view
+  // While its card is open the whole candle stands in what the card leaves in view, foot to flame.
   let looking = null;
   function lookAtCandle() {
     const cam = renderer.camera;
     if (!candle || !sheet || !cam) return;
-    const r = renderer.canvas.getBoundingClientRect(), top = Math.max(r.top, document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0);
-    const p = renderer.screenToTable(r.left + r.width / 2, (top + Math.max(top + 160, sheet.getBoundingClientRect().top)) / 2, CANDLE.h * 0.34);
-    if (!p) return;
-    looking ||= { x: cam.targetPanX, y: cam.targetPanY };
-    cam.targetPanX = looking.toX = cam.panX + (candle.x - p.x);
-    cam.targetPanY = looking.toY = cam.panY + (candle.y - p.y);
+    const r = renderer.canvas.getBoundingClientRect(), top = Math.max(r.top, document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0) + 16;
+    // offsetTop: where the card will come to rest, not where it is while it slides in
+    const under = Math.max(top + 150, sheet.offsetTop - 14), cx = r.left + r.width / 2, cy = (top + under) / 2;
+    const tip = flameZ(candle) + 0.85, half = tip / 2;
+    let { zoom, panX, panY } = cam;
+    // Try the view out before moving to it: step back until foot and flame both fit, then centre them
+    for (let i = 0; i < 9; i++) {
+      renderer._applyCameraMatrix(zoom, panX, panY, 0, 0);
+      const a = clientOf(0), b = clientOf(tip), mid = a && b && renderer.screenToTable((a.x + b.x) / 2, (a.y + b.y) / 2, half), at = renderer.screenToTable(cx, cy, half);
+      if (!mid || !at) break;
+      panX += mid.x - at.x; panY += mid.y - at.y;
+      const fit = (under - top) / Math.max(1, Math.abs(a.y - b.y));
+      if (fit < 1) zoom = Math.max(0.3, zoom * Math.max(0.6, fit));
+    }
+    renderer._applyCameraMatrix(cam.zoom, cam.panX, cam.panY, renderer.sim.handLift, renderer.sim.inspectLift);
+    looking ||= { x: cam.targetPanX, y: cam.targetPanY, zoom: cam.targetZoom };
+    cam.targetPanX = looking.toX = panX; cam.targetPanY = looking.toY = panY; cam.targetZoom = looking.toZoom = zoom;
   }
   function lookBack() {
     const cam = renderer.camera, was = looking;
     looking = null;
-    if (was && cam.targetPanX === was.toX && cam.targetPanY === was.toY) { cam.targetPanX = was.x; cam.targetPanY = was.y; } // unless they moved the view themselves
+    if (was && cam.targetPanX === was.toX && cam.targetPanY === was.toY && cam.targetZoom === was.toZoom) { cam.targetPanX = was.x; cam.targetPanY = was.y; cam.targetZoom = was.zoom; } // unless they moved the view themselves
   }
   function setTall(on) {
     tall = on; if (!sheet) return;

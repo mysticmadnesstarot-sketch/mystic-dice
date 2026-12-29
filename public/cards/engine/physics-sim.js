@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=65';
+import { CARD_ZONES } from './deck-model.js?v=67';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -919,7 +919,9 @@ export class DeckPhysicsSim {
     // Take the first place with no card on it, counting cards laid by decks resting beside this one.
     const laid = this.model.tableIds.filter((id) => id !== forId).map((id) => this.bodies.get(id))
       .filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY })).concat(this.restingSpots || []);
-    const covered = (p) => laid.filter((c) => Math.abs(c.x - p.x) < Math.min(CARD_W * 0.8, spacingX * 0.8) && Math.abs(c.y - p.y) < CARD_H * 0.62).length;
+    // Dice boxes and instruments take up cloth too
+    const boxed = (p) => (this.blocked?.() || []).some((b) => Math.abs(b.x - p.x) < (b.w + CARD_W) * 0.44 && Math.abs(b.y - p.y) < (b.h + CARD_H) * 0.44);
+    const covered = (p) => (boxed(p) ? 2 : 0) + laid.filter((c) => Math.abs(c.x - p.x) < Math.min(CARD_W * 0.8, spacingX * 0.8) && Math.abs(c.y - p.y) < CARD_H * 0.62).length;
     let best = null;
     for (let slot = 0; slot < cols * 2; slot++) {
       const p = spotFor(slot);

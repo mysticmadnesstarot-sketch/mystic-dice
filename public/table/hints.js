@@ -40,9 +40,25 @@ export const NEVER = [
   { id: 'info', point: 'deck', when: (s, m) => s.sameDeck >= 3 && !m.did.info, text: 'There’s a story behind this deck. Pick it up, then pull the panel up to read it.' },
   { id: 'decks', point: 'drawer', when: (s) => s.sameDeck >= 5, text: 'You’ve been with this deck a while. There are others in the drawer if you want a change.' },
   { id: 'candle', point: 'candle', when: (s, m) => s.candleUnlit && !m.did.candle, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
-  { id: 'journal', when: (s, m) => m.finished >= 2 && !m.did.journal, text: 'You can keep a reading and write what you saw. Your journal’s in Settings.' },
+  { id: 'journal', when: (s, m) => m.finished >= 2 && !m.did.journal, point: 'drawer', text: 'You can keep a reading and write what you saw. Your journal’s in the drawer, under Objects.' },
   { id: 'dice', point: 'drawer', when: (s, m) => m.finished >= 2 && !m.did.dice, text: 'There are dice in that drawer too. Tap a box and cast.' },
 ];
+
+// The first time something is set out: what it is, and what to do with it.
+const DICE = 'Dice for divination. Ask something, cast them, and read which ones land and where. Tap the box to open it.';
+export const WHAT = {
+  orrery: 'That’s an orrery, a little machine of the heavens. It shows where the planets are, tonight or any night you like. Tap it and look up.',
+  astrolabe: 'That’s an astrolabe. People carried them for well over a thousand years to read the sky. This one draws your birth chart.',
+  volvelle: 'That’s a volvelle, a wheel for keeping time with the moon. It knows her phase, her sign, and when she’s next full.',
+  'intention-candle': 'That candle’s for letting something go. Tap it, name what you’re done with, and strike a match.',
+  'candle-clarity': 'That candle’s for clarity. Tap it, name what you want to see more clearly, and strike a match.',
+  'iching-coins': 'Three coins for the I Ching, the old Chinese Book of Changes. Toss them six times and they build a figure to read.',
+  arcane: DICE, tarot: DICE, zodiac: DICE,
+  iching: 'The I Ching as cards: sixty-four figures from the old Chinese Book of Changes. Draw one and sit with it.',
+  'elder-futhark': 'Runes, cut into wood and stone by the old Germanic peoples. Each one’s a letter and a word, like hail, gift or day. Draw a few.',
+  ogham: 'Ogham, the first writing in Ireland, cut along the edges of stones. Tradition gives each letter a tree. Draw a few.',
+  geomancy: 'Geomancy: sixteen figures made of dots, once drawn in sand to answer a question. Draw one, or a few.',
+};
 
 export const GESTURES = [
   { id: 'fan', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Swipe sideways across the deck to fan it out.' },
@@ -78,6 +94,7 @@ export function remember(old, now) {
   const m = { seen: [], used: {}, tipped: {}, sat: {}, did: {}, later: {}, laterAt: 0, finished: 0, threes: 0, visits: 0, ...(old || {}) };
   m.since ||= old ? now - WEEK : now; // someone he already knew has been here a while
   m.visits += 1;
+  m.met ||= {};
   delete m.nap; delete m.level;
   return m;
 }
