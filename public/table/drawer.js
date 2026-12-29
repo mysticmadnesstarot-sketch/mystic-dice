@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=384';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=387';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=28';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=278';
+import { showDeckIntro } from './deck-intro.js?v=31';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=281';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=95';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=98';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=2';
@@ -50,15 +50,15 @@ const YEAR_AT_END = / (1[4-9]|20)\d\ds?$/;
 const yearLine = item => item.shortLabel?.match(YEAR_AT_END)?.[0].trim() || (yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? yearOf(item) : '');
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
-export const CATEGORIES = [['cards', 'Cards'], ['tools', 'Tools'], ['bundles', 'Bundles']];
+export const CATEGORIES = [['cards', 'Cards'], ['tools', 'Objects'], ['bundles', 'Bundles']];
 // The tabs people had before, and where those things are now
 const MOVED = { today: 'cards', sky: 'tools', other: 'tools' };
 const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
-// Tools, a shelf at a time
+// Objects, a shelf at a time (dice boxes first)
 const TOOL_SHELVES = [
+  ['Dice', (i) => i.kind === 'dice-box'],
   ['Mats', (i) => Boolean(i.mat)],
   ['The sky', (i) => SKY_INSTRUMENTS.has(i.id)],
-  ['Dice', (i) => i.kind === 'dice-box'],
   ['Tiles, runes and coins', (i) => i.pile || i.id === 'iching-coins'],
   ['Candles', (i) => i.kind === 'ritual' && !i.mat && !SKY_INSTRUMENTS.has(i.id) && i.id !== 'iching-coins'],
 ];

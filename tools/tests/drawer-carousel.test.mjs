@@ -10,8 +10,8 @@ assert(starred.label==='Favorites' && starred.favorites.map(t=>t.id).join()==='z
 const listed=pages.flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'every tool is listed once');
 assert(cardsPage.flat().every(t=>categoryOf(t)==='cards') && toolsPage.flat().every(t=>categoryOf(t)==='tools'),'tools sit in their section');
-assert(toolsPage.shelves.map(s=>s.name).join()==='Mats,The sky,Dice,Tiles, runes and coins,Candles','the tools have their shelves');
-assert(toolsPage.shelves[1].rows.length===1 && toolsPage.shelves[1].rows[0].length===3,'the three sky tools share a row');
+assert(toolsPage.shelves.map(s=>s.name).join()==='Dice,Mats,The sky,Tiles, runes and coins,Candles','the tools have their shelves');
+assert(toolsPage.shelves[2].rows.length===1 && toolsPage.shelves[2].rows[0].length===3,'the three sky tools share a row');
 const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
 assert(cardsPage.featured.id==='game-of-hope-1799' && cardsPage.label==='Start here' && cardsPage.favorites.length>1,'new visitors get starters where favorites go');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
