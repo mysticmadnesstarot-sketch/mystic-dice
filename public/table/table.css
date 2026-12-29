@@ -1824,3 +1824,5 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .fab-label { color: #f6eedd; text-shadow: 0 0 5px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 1px 2px #000; }
 /* Dark glass under the four buttons, so their icons hold up over a bright part of the mat even where blur is off */
 .fab-btn { background-color: rgba(16,14,22,.5); }
+/* A mat's place is the shape of the folded cloth */
+.drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(8,3,1,.62), rgba(14,6,2,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }

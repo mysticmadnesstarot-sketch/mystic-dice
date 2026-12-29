@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=370';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=371';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=14';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=264';
+import { showDeckIntro } from './deck-intro.js?v=15';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=265';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=81';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=82';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
@@ -56,11 +56,11 @@ const MOVED = { today: 'cards', sky: 'tools', other: 'tools' };
 const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
 // Tools, a shelf at a time
 const TOOL_SHELVES = [
+  ['Mats', (i) => Boolean(i.mat)],
   ['The sky', (i) => SKY_INSTRUMENTS.has(i.id)],
   ['Dice', (i) => i.kind === 'dice-box'],
   ['Tiles, runes and coins', (i) => i.pile || i.id === 'iching-coins'],
   ['Candles', (i) => i.kind === 'ritual' && !i.mat && !SKY_INSTRUMENTS.has(i.id) && i.id !== 'iching-coins'],
-  ['Mats', (i) => Boolean(i.mat)],
 ];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
@@ -374,7 +374,7 @@ export class TableDrawerController {
           <div class="cubby-well" style="--tool-w:${dm.width * grow};--tool-h:${dm.height * grow}">
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}${item.kind === 'ritual' ? ' is-prop' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
-          <div class="drawer-item-title">${rows.category === 'cards' ? (item.shortLabel || item.label).replace(YEAR_AT_END, '') : item.shortLabel || item.label}</div>
+          <div class="drawer-item-title">${rows.category === 'cards' ? (item.shortLabel || item.label).replace(YEAR_AT_END, '') : item.mat ? (item.shortLabel || item.label).replace(/ mat$/i, '') : item.shortLabel || item.label}</div>
           ${rows.category === 'cards' ? `<div class="drawer-item-year">${yearLine(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');

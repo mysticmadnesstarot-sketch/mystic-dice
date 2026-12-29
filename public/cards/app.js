@@ -1,35 +1,35 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=264';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=265';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=73';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=101';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=74';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=102';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=149';
-import { DeckGestureController } from './input/gesture-controller.js?v=108';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=150';
+import { DeckGestureController } from './input/gesture-controller.js?v=109';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=478';
+import { TableDrawerController } from '../table/drawer.js?v=479';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=370';
+import { TABLE_TOOLS } from '../table/tools.js?v=371';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=149';
-import { initShareSpread } from './share-spread.js?v=139';
-import { initJournal } from '../journal/journal.js?v=12';
+import { TableMats } from './render/table-mats.js?v=150';
+import { initShareSpread } from './share-spread.js?v=140';
+import { initJournal } from '../journal/journal.js?v=13';
 import { initJournalSync } from '../journal/sync.js?v=1';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=11';
-import { createCrowProp } from './render/crow-prop.js?v=101';
-import { LIMITS } from '../table/sitting.js?v=12';
-import { initWick } from '../table/wick.js?v=101';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=12';
+import { createCrowProp } from './render/crow-prop.js?v=102';
+import { LIMITS } from '../table/sitting.js?v=13';
+import { initWick } from '../table/wick.js?v=102';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=370';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=371';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2141,7 +2141,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=30').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=31').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2295,7 +2295,7 @@ async function initTarotCards() {
         if (guideLocksDrawer()) return false;
         if (isOut(id)) { putAwayTool(id); return; }
         if (placeTool(id, opts && (opts.via === 'drag' || opts.focus) ? opts : null) === false) return false;
-        showDrawerTipOnce();
+        if (!tableDrawer?.isOpen) showDrawerTipOnce(); // not over an open drawer, after a mat
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open,
         // except for the featured deck, which opens in focus on the table.
         if ((ONE_TOOL || opts?.focus) && tableDrawer && tableDrawer.isOpen) tableDrawer.close();

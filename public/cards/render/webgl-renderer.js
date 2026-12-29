@@ -1,11 +1,12 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=101';
+import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=102';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=73';
+import { CARD_ZONES } from '../engine/deck-model.js?v=74';
 import { getDiceBoxCanvases } from '../../table/wood.js?v=76';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
@@ -253,6 +254,7 @@ const FRAG_SRC = `
   uniform float uLinen;
   uniform vec2 uLinenFreq;
   uniform float uLinenDetail;
+  uniform float uDissolve;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -393,7 +395,7 @@ const FRAG_SRC = `
     lit += vec3(0.18, 0.14, 0.07) * uHighlight;
 
     gl_FragColor = vec4(lit, base.a);
-  }
+${DISSOLVE_GLSL}  }
 `;
 
 const SHADOW_VERT_SRC = `
@@ -1026,6 +1028,7 @@ export class WebGLDeckRenderer {
       uLinen: gl.getUniformLocation(this.cardProg, 'uLinen'),
       uLinenFreq: gl.getUniformLocation(this.cardProg, 'uLinenFreq'),
       uLinenDetail: gl.getUniformLocation(this.cardProg, 'uLinenDetail'),
+      uDissolve: gl.getUniformLocation(this.cardProg, 'uDissolve'),
     };
 
     this.shadowProg = linkProgram(gl, SHADOW_VERT_SRC, SHADOW_FRAG_SRC);
@@ -1910,6 +1913,11 @@ export class WebGLDeckRenderer {
   // Helpers for things that lie flat on the cloth (render/table-mats.js).
   flatMatrix(x, y, w, h, rot) {
     return buildBoxModelMatrix(x, y, 0, 0, 0, rot, w, h, 0.004, this._flatMat || (this._flatMat = new Float32Array(16))) || this._flatMat;
+  }
+  /** Wisps coming off a mat as it goes (render/mat-dissolve.js). */
+  matWisps(tex, x, y, side, turn, t) {
+    if (this._wisps === undefined) { try { this._wisps = new MatWisps(this.gl, linkProgram); } catch (_) { this._wisps = null; } }
+    this._wisps?.draw(tex, this.viewProj, x, y, side, turn, t, this.canvas.height * 1.5);
   }
   useFlat() {
     const gl = this.gl;
