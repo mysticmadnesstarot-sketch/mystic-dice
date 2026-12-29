@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=64';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=92';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=134';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=135';
 import { DeckGestureController } from './input/gesture-controller.js?v=99';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=463';
+import { TableDrawerController } from '../table/drawer.js?v=464';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=355';
+import { TABLE_TOOLS } from '../table/tools.js?v=356';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=134';
-import { initShareSpread } from './share-spread.js?v=124';
+import { TableMats } from './render/table-mats.js?v=135';
+import { initShareSpread } from './share-spread.js?v=125';
 import { initJournal } from '../journal/journal.js?v=3';
-import { createCrowProp } from './render/crow-prop.js?v=86';
-import { initWick } from '../table/wick.js?v=86';
+import { createCrowProp } from './render/crow-prop.js?v=87';
+import { initWick } from '../table/wick.js?v=87';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=355';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=356';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

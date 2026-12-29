@@ -1,0 +1,361 @@
+# Ten backs from each deck's own art, 2026-12-28 (Claude). A record of how they were drawn, not a build step.
+# ten.py (helpers), then r1 to r4 in order; each later round replaces the functions it names. The last definition of each back is the one in use.
+
+# ==== ten.py
+# Ten backs from each deck's own art. Run: python3 ten.py [deck ...]; writes /tmp/bk/r/<deck>.png
+import math,json,sys,random
+import numpy as np, cv2
+from PIL import Image,ImageDraw,ImageFilter
+ROOT='/home/claude/mystic-dice/public/cards/decks/'; S=2
+def art(d,f):
+    return Image.open(f'{ROOT}{d}/cards/{f}.webp').convert('RGB')
+def dims(d):
+    w,h=Image.open(f'{ROOT}{d}/back-v1.webp').size; k=(750 if w>h else 600)/w; return round(w*k),round(h*k)
+def F(im): return np.array(im).astype(np.float32)
+def I(a): return Image.fromarray(np.clip(a,0,255).astype(np.uint8))
+def scaled(im,k): return im.resize((max(1,round(im.width*k)),max(1,round(im.height*k))),Image.LANCZOS)
+def grade(im,sat=1.,con=1.,bri=1.,tint=None,amt=0):
+    a=F(im); g=a.mean(2,keepdims=True); a=g+(a-g)*sat; a=(a-128)*con+128; a*=bri
+    if tint is not None: a=a*(1-amt)+(g*np.array(tint)/160)*amt
+    return I(a)
+def put(W,H,im,k,sx,sy,x,y,bg=(0,0,0)):
+    """im scaled by k (in card px) so its point (sx,sy), fractions, lands on card point (x,y)."""
+    c=Image.new('RGB',(W*S,H*S),bg); m=scaled(im,k*S); c.paste(m,(round(x*S-sx*m.width),round(y*S-sy*m.height))); return c
+def halves(base,cut,soft=0):
+    """base where cut(x,y)>0 (card fractions), its own half turn everywhere else. cut must be odd under a half turn."""
+    a=F(base); h,w=a.shape[:2]; X,Y=np.meshgrid((np.arange(w)+.5)/w,(np.arange(h)+.5)/h); d=cut(X,Y)
+    m=np.clip(d/soft+.5,0,1) if soft else (d>0).astype(np.float32); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.0)[...,None]
+    return I(a*m+a[::-1,::-1]*(1-m)),d
+def seam(im,d,col,w):
+    """a line along the join. d is a signed field in card fractions; w in card px"""
+    gy,gx=np.gradient(d); dist=np.abs(d)/np.maximum(np.hypot(gx,gy),1e-9)/S
+    m=np.clip(w/2-dist+.5,0,1)[...,None]; return I(F(im)*(1-m)+np.array(col,np.float32)*m)
+def rr(W,H,inset,r): 
+    m=Image.new('L',(W*S,H*S),0); ImageDraw.Draw(m).rounded_rectangle([inset*S,inset*S,(W-inset)*S-1,(H-inset)*S-1],r*S,fill=255); return m
+def frame(im,edge,line,inset=20,r=16,lw=3,gap=7,hair=1.2):
+    W,H=im.width//S,im.height//S; c=Image.new('RGB',im.size,edge); c.paste(im,(0,0),rr(W,H,inset,r)); g=ImageDraw.Draw(c)
+    g.rounded_rectangle([inset*S,inset*S,(W-inset)*S,(H-inset)*S],r*S,outline=line,width=round(lw*S))
+    if gap: i=inset-gap; g.rounded_rectangle([i*S,i*S,(W-i)*S,(H-i)*S],(r+gap)*S,outline=line,width=round(hair*S))
+    return c
+def cut(im,lo=26,hi=60,paper=None,keep=None,hole=True):
+    """lift a subject off its paper"""
+    a=F(im); lab=cv2.cvtColor(np.array(im),cv2.COLOR_RGB2LAB).astype(np.float32)
+    p=np.array(paper,np.float32) if paper is not None else np.median(np.concatenate([lab[:30].reshape(-1,3),lab[:,:12].reshape(-1,3)]),0)
+    d=np.sqrt((((lab-p)*[.8,1.3,1.3])**2).sum(2)); al=np.clip((d-lo)/(hi-lo),0,1)
+    solid=(al>.3).astype(np.uint8); n,L,st,_=cv2.connectedComponentsWithStats(cv2.dilate(solid,np.ones((3,3),np.uint8)))
+    ok=np.zeros(n,bool); ok[1:]=st[1:,4]>(keep or 900); al*=ok[L]
+    if hole: # paper-colored patches shut inside the subject belong to it
+        inv=(cv2.morphologyEx((al>.3).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))==0).astype(np.uint8); n,L,st,_=cv2.connectedComponentsWithStats(inv)
+        for i in range(1,n):
+            x,y,w,h,ar=st[i]
+            if x>0 and y>0 and x+w<im.width and y+h<im.height and ar<500: al[L==i]=1
+    al=cv2.GaussianBlur(al.astype(np.float32),(0,0),.6)
+    return Image.fromarray(np.dstack([a,al*255]).astype(np.uint8),'RGBA')
+def stamp(base,fig,x,y,k,rot=0,both=True,mask=None):
+    """fig centered on card point (x,y) at scale k, and again half a turn round"""
+    f=scaled(fig,k*S); f=f.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else f
+    l=Image.new('RGBA',base.size,(0,0,0,0)); l.paste(f,(round(x*S-f.width/2),round(y*S-f.height/2)))
+    if mask is not None: l.putalpha(Image.fromarray((np.array(l.getchannel('A')).astype(np.float32)*mask).astype(np.uint8)))
+    b=base.convert('RGBA'); 
+    if both: b.alpha_composite(l.rotate(180))
+    b.alpha_composite(l); return b.convert('RGB')
+def radial(W,H,inner,outer,p=1.4,cx=.5,cy=.5,rx=.62,ry=.62):
+    X,Y=np.meshgrid((np.arange(W*S)+.5)/(W*S),(np.arange(H*S)+.5)/(H*S)); r=np.clip(np.hypot((X-cx)/rx,(Y-cy)/ry),0,1)**p
+    return I(np.array(inner,np.float32)*(1-r[...,None])+np.array(outer,np.float32)*r[...,None])
+def star(g,x,y,r,col,n=8,inner=.38,a0=0):
+    g.polygon([((x+(r if k%2==0 else r*inner)*math.sin(a0+k*math.pi/n))*S,(y-(r if k%2==0 else r*inner)*math.cos(a0+k*math.pi/n))*S) for k in range(2*n)],fill=col)
+def dots(im,n,seed,cols,rs=(.8,1.3,2),avoid=None):
+    g=ImageDraw.Draw(im); W,H=im.width/S,im.height/S; R=random.Random(seed)
+    for _ in range(n):
+        x,y,r,c=R.uniform(10,W-10),R.uniform(10,H-10),R.choice(rs),R.choice(cols)
+        if avoid and avoid(x/W,y/H): continue
+        for px,py in ((x,y),(W-x,H-y)): g.ellipse([(px-r)*S,(py-r)*S,(px+r)*S,(py+r)*S],fill=c)
+    return im
+def done(d,im,grain=3):
+    W,H=im.width//S,im.height//S; a=F(im.resize((W,H),Image.LANCZOS)); a=(a+a[::-1,::-1])/2 # exact half-turn symmetry
+    n=np.random.default_rng(3).normal(0,1,(H//2,W//2)).astype(np.float32); n=cv2.resize(n,(W,H)); n=(n+n[::-1,::-1])/1.5
+    I(a+n[...,None]*grain).save(f'/tmp/bk/r/{d}.png'); print(d,(W,H))
+B={}
+def back(f): B[f.__name__.replace('_','-')]=f; return f
+
+# ==== r1.py
+exec(open('/tmp/bk/ten.py').read())
+@back
+def audubon_birds():
+    d='audubon-birds'; W,H=dims(d); im=radial(W,H,(44,84,74),(18,42,40))
+    p=art(d,'ab-32-fill').crop((14,60,500,650)); f=cut(p,16,40)
+    im=stamp(im,f,W*.5,H*.29,.86,rot=0); done(d,frame(im,(18,42,40),(214,178,104)))
+@back
+def hokusai_fuji():
+    d='hokusai-fuji'; W,H=dims(d); p=art(d,'fj-01')
+    k=H/p.height; b=put(W,H,p,k,.755,.5,W*.33,H*.5)
+    im,f=halves(b,lambda x,y:.5+.09*np.sin((y-.5)*2*math.pi)-x)
+    im=seam(im,f,(244,236,214),5); done(d,frame(im,(20,58,88),(244,236,214)))
+@back
+def hiroshige_provinces():
+    d='hiroshige-provinces'; W,H=dims(d); p=grade(art(d,'hp-01-whole'),1.5,1.18,1.0); p=I(F(p)*np.array([.82,.98,1.14]))
+    p=p.crop((44,0,500,750)); k=W/p.width; b=put(W,H,p,k,.5,1,W*.5,H*1.0)
+    im,f=halves(b,lambda x,y:y-.5+.06*np.sin(x*2*math.pi+math.pi),soft=.02)
+    done(d,frame(im,(22,44,76),(240,230,206)))
+@back
+def grandville_flowers():
+    d='grandville-flowers'; W,H=dims(d); p=grade(art(d,'gv-07-fill'),1.5,1.1); k=1.75
+    b=put(W,H,p,k,.5,.40,W*.5,H*.5,(236,222,190))
+    im,f=halves(b,lambda x,y:y-.5,soft=.03) if 0 else halves(b,lambda x,y:.5-y,soft=.03)
+    done(d,frame(im,(74,40,66),(222,186,110)))
+@back
+def dulac_tales():
+    d='dulac-tales'; W,H=dims(d); p=art(d,'du-10').crop((66,66,434,616)); k=W/p.width*1.02
+    b=put(W,H,p,k,.5,0,W*.5,0); im,f=halves(b,lambda x,y:.5-y+.05*np.sin((x-.5)*2*math.pi),soft=.03)
+    done(d,frame(im,(18,24,56),(226,190,112)))
+@back
+def yoshitoshi_ghosts():
+    d='yoshitoshi-ghosts'; W,H=dims(d); p=art(d,'gh-06').crop((14,48,425,700)); k=W/p.width
+    b=put(W,H,p,k,.5,0,W*.5,0); im,f=halves(b,lambda x,y:.5-y,soft=.22)
+    a=F(im); a=a*np.array([.62,.66,.80]); a=(a-70)*1.15+62; im=I(a)
+    done(d,frame(im,(26,26,38),(226,214,184)))
+@back
+def temple_flora():
+    d='temple-flora'; W,H=dims(d); p=grade(art(d,'tf-06').crop((24,20,476,602)),1.2,1.12,1.1); k=1.33
+    b=put(W,H,p,k,.47,.53,W*.46,H*.27,(20,28,32)); im,f=halves(b,lambda x,y:.5-y+.08*np.sin((x-.5)*2*math.pi),soft=.12)
+    done(d,frame(im,(18,28,32),(218,172,92)))
+@back
+def redoute_roses():
+    d='redoute-roses'; W,H=dims(d); im=Image.new('RGB',(W*S,H*S),(241,232,212)); p=art(d,'ro-18-fill').crop((10,0,470,628)); f=cut(p,14,34)
+    top=np.linspace(1,0,H*S)[:,None]; m=(np.linspace(0,1,H*S)[:,None]<.5).astype(np.float32)
+    im=stamp(im,f,W*.40,H*.375,.92); im=stamp(im,f,W*.40,H*.375,.92,mask=m)
+    done(d,frame(im,(122,28,48),(241,232,212)),2)
+@back
+def hevelius_sky():
+    d='hevelius-sky'; W,H=dims(d); p=art(d,'hv-25'); g=F(p.convert('L')); bg=cv2.GaussianBlur(g,(0,0),18); ink=np.clip((bg*1.02-g-14)/90,0,1)
+    f=Image.fromarray(np.dstack([np.full_like(g,240),np.full_like(g,230),np.full_like(g,204),ink*255]).astype(np.uint8),'RGBA').crop((20,20,480,330))
+    im=radial(W,H,(36,54,104),(16,22,54)); im=stamp(im,f,W*.40,H*.30,1.0); done(d,frame(im,(16,22,54),(222,190,118)))
+@back
+def cellarius_harmonia():
+    d='cellarius-harmonia'; W,H=dims(d); p=grade(art(d,'ce-05'),1.25,1.12,1.05); k=W/p.width*1.16
+    b=put(W,H,p,k,.503,.4955,W*.5,H*.5); im,f=halves(b,lambda x,y:y-.5,soft=.01); done(d,frame(im,(28,30,58),(226,192,118)))
+for d in (sys.argv[1:] or B): B[d]()
+
+# ==== r2.py
+exec(open('/tmp/bk/r1.py').read().rsplit('for d in',1)[0])
+def poly(size,pts,div,off=(0,0),feather=1.2):
+    m=Image.new('L',(size[0]*4,size[1]*4),0); ImageDraw.Draw(m).polygon([((x/div+off[0])*4,(y/div+off[1])*4) for x,y in pts],fill=255)
+    return cv2.GaussianBlur(np.array(m.resize(size,Image.LANCZOS)).astype(np.float32)/255,(0,0),feather)
+@back
+def audubon_birds():
+    d='audubon-birds'; W,H=dims(d); im=radial(W,H,(52,96,84),(17,40,38))
+    p=art(d,'ab-32-fill').crop((10,50,490,662)); f=cut(p,16,40); a=np.array(f)
+    # snapped ends where the plate stops, instead of a straight cut
+    R=random.Random(4)
+    def snap(x0,x1,y0,y1,right):
+        n=9; ys=[y0+(y1-y0)*i/n for i in range(n+1)]; xs=[(x0+(x1-x0)*i/n)+R.uniform(-5,5) for i in range(n+1)]
+        for y in range(int(y0),int(y1)):
+            x=int(np.interp(y,ys,xs)); a[y,(slice(x,None) if right else slice(None,x)),3]=0
+    snap(468,440,318,430,True); snap(16,30,100,200,False)
+    f=Image.fromarray(a,'RGBA'); k=.94
+    bx,by=262,470 # the middle of the bough both pairs share
+    im=stamp(im,f,W/2-(bx-f.width/2)*k,H/2-(by-f.height/2)*k,k); done(d,frame(im,(17,40,38),(214,178,104)))
+@back
+def hokusai_fuji():
+    d='hokusai-fuji'; W,H=dims(d); p=art(d,'fj-01'); k=H/p.height*1.02; b=put(W,H,p,k,.755,.5,W*.372,H*.5)
+    im,f=halves(b,lambda x,y:.5+.088*np.sin((y-.5)*2*math.pi)-x); im=seam(im,f,(244,236,214),5); done(d,frame(im,(20,58,88),(244,236,214)))
+@back
+def hiroshige_provinces():
+    d='hiroshige-provinces'; W,H=dims(d); p=grade(art(d,'hp-01-whole'),1.5,1.18); p=I(F(p)*np.array([.82,.98,1.14])); p=p.crop((36,0,496,742))
+    b=put(W,H,p,1.36,.47,1,W*.5,H*1.0+10); im,f=halves(b,lambda x,y:y-.5+.045*np.sin((x-.5)*2*math.pi),soft=.006)
+    done(d,frame(im,(22,44,76),(240,230,206)))
+@back
+def grandville_flowers():
+    d='grandville-flowers'; W,H=dims(d); p=grade(art(d,'gv-07-fill'),1.9,1.12); k=1.95
+    P=[(35,180),(50,140),(100,116),(142,130),(150,98),(200,68),(252,70),(288,130),(288,185),(300,158),(350,128),(380,112),(442,115),(440,160),(430,200),(450,222),(480,198),(520,184),(566,225),(564,290),(534,325),(584,335),(599,380),(589,430),(530,441),(497,437),(482,472),(452,480),(457,500),(502,540),(545,600),(565,660),(600,750),(60,850),(225,600),(236,545),(200,548),(150,522),(106,470),(102,440),(122,418),(155,418),(106,390),(96,330),(106,312),(148,308),(56,260)]
+    m=poly(p.size,P,2.5,(100,60),1.6)[...,None]; a=F(p); q=a/np.array([236,222,190])*255; q=np.clip(q*1.04,0,255)*m+255*(1-m)
+    b=put(W,H,I(q),k,.5+0*.01,.372,W*.515,H*.5,(255,255,255)); fig,_=halves(b,lambda x,y:.5-y+.012*np.sin((x-.5)*2*math.pi),soft=.012)
+    im=radial(W,H,(252,241,218),(196,160,190),1.5,rx=.60,ry=.60); g=ImageDraw.Draw(im)
+    ov=Image.new('L',im.size,0); o=ImageDraw.Draw(ov); c=(W*S/2,H*S/2)
+    for i in range(180): # engraver's rays
+        t=i*2*math.pi/180; r0=(150 if i%2 else 210)*S; o.line([c[0]+r0*math.cos(t),c[1]+r0*1.4*math.sin(t),c[0]+1600*math.cos(t),c[1]+1600*math.sin(t)],fill=90,width=2)
+    im.paste((132,84,122),(0,0),ov); im=I(F(im)*F(fig)/255); done(d,frame(im,(72,38,66),(226,190,114)))
+@back
+def dulac_tales():
+    d='dulac-tales'; W,H=dims(d); p=grade(art(d,'du-10'),1.08,1.05).crop((66,66,434,616)); k=(W-24)/p.width
+    b=put(W,H,p,k,.5,0,W*.5,12); im,f=halves(b,lambda x,y:.5-y+.05*np.sin((x-.5)*2*math.pi),soft=.02); done(d,frame(im,(18,24,56),(226,190,112)))
+@back
+def yoshitoshi_ghosts():
+    d='yoshitoshi-ghosts'; W,H=dims(d); p=art(d,'gh-06').crop((14,48,425,700)); k=W/p.width*1.02
+    b=put(W,H,p,k,.52,0,W*.5,0); a=F(b); g=a.mean(2,keepdims=True); a=g+(a-g)*.9
+    Y,X=np.mgrid[0:H*S,0:W*S]; glow=np.exp(-(((X/(W*S)-.66)/.24)**2+((Y/(H*S)-.30)/.17)**2))[...,None]
+    a=(a*np.array([.60,.66,.82])-58)*1.35+30; a=a*(.86+.62*glow); im,f=halves(I(a),lambda x,y:.5-y+.10*np.sin((x-.5)*2*math.pi),soft=.05)
+    q=art(d,'gh-32'); hal=Image.new('RGB',im.size,0); figs=[]
+    for box in ((160,130,222,232),(98,182,158,300),(14,292,78,398),(28,545,96,645),(356,40,420,165)):
+        c=q.crop(box); lab=cv2.cvtColor(np.array(c),cv2.COLOR_RGB2LAB).astype(np.float32); al=np.clip((lab[...,2]-146)/14,0,1); al=cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+        n,L,st,_=cv2.connectedComponentsWithStats((al>.3).astype(np.uint8)); i=1+int(np.argmax(st[1:,4])); al=al*(cv2.dilate((L==i).astype(np.uint8),np.ones((3,3),np.uint8))); figs.append(Image.fromarray(np.dstack([np.array(c),cv2.GaussianBlur(al,(0,0),.6)*255]).astype(np.uint8),'RGBA'))
+    spots=((0,.115,.205,1.25),(1,.90,.115,1.05),(2,.50,.10,.95),(4,.13,.415,1.05),(3,.50,.455,.9))
+    G=np.zeros((H*S,W*S),np.float32)
+    for i,x,y,s in spots:
+        for u,v in ((x,y),(1-x,1-y)): G+=np.exp(-(((X/S-u*W)/(62*s))**2+((Y/S-v*H)/(74*s))**2))
+    im=I(F(im)+np.clip(G,0,1)[...,None]*np.array([120,58,14]))
+    for i,x,y,s in spots: im=stamp(im,figs[i],x*W,y*H,s)
+    done(d,frame(im,(24,24,38),(226,214,184)))
+@back
+def temple_flora():
+    d='temple-flora'; W,H=dims(d); p=grade(art(d,'tf-06').crop((24,20,476,602)),1.25,1.14,1.1); a=F(p); l=a.mean(2,keepdims=True); warm=np.clip((a[...,:1]-a[...,2:]-18)/40,0,1)*np.clip((l-46)/40,0,1); warm=np.maximum(warm,np.clip((l-110)/40,0,1)); warm=cv2.GaussianBlur(warm[...,0],(0,0),1.6)[...,None]
+    p=I(a*warm+(l*np.array([.62,.98,1.10])*.92)*(1-warm)); k=1.33
+    b=put(W,H,p,k,.47,.53,W*.46,H*.27,(20,28,32)); im,f=halves(b,lambda x,y:.5-y+.08*np.sin((x-.5)*2*math.pi),soft=.10); done(d,frame(im,(14,28,36),(218,172,92)))
+@back
+def redoute_roses():
+    d='redoute-roses'; W,H=dims(d); im=Image.new('RGB',(W*S,H*S),(243,233,212)); p=art(d,'ro-18-fill').crop((10,0,470,628)); f=cut(p,20,44)
+    m=(np.linspace(0,1,H*S)[:,None]<.5).astype(np.float32); X,Y,k=W*.415,H*.385,.99
+    im=stamp(im,f,X,Y,k); im=stamp(im,f,X,Y,k,mask=m); done(d,frame(im,(122,28,48),(243,233,212)),2)
+@back
+def hevelius_sky():
+    d='hevelius-sky'; W,H=dims(d); p=art(d,'hv-25'); g=F(p.convert('L')); bg=cv2.GaussianBlur(cv2.dilate(g,np.ones((15,15))),(0,0),14); ink=np.clip((bg*.96-g-12)/85,0,1)
+    P=[(158,50),(240,92),(252,108),(348,96),(334,150),(290,190),(284,232),(312,240),(400,222),(480,200),(590,222),(615,170),(640,130),(700,84),(718,62),(772,88),(832,118),(884,190),(876,236),(850,222),(828,244),(804,266),(842,318),(880,342),(918,314),(908,360),(850,356),(796,312),(766,276),(716,294),(712,396),(690,425),(778,412),(798,480),(840,530),(832,590),(772,592),(780,540),(758,470),(752,480),(764,510),(744,564),(712,604),(650,618),(618,584),(690,556),(702,528),(600,502),(500,494),(400,466),(366,422),(300,452),(200,434),(146,372),(140,290),(186,248),(222,236),(212,184),(186,140)]
+    m=poly(p.size,P,2,(0,0),.7); f=np.array([58,86,150])[None,None]*(1-ink[...,None])+np.array([246,236,208])[None,None]*ink[...,None]
+    fig=Image.fromarray(np.dstack([f,m*255]).astype(np.uint8),'RGBA').crop((66,22,464,314)); im=radial(W,H,(38,58,112),(13,18,48)); q=ImageDraw.Draw(im,'RGBA'); cx,cy=W/2*S,H/2*S
+    for r in (70,150,230,310,390): q.ellipse([cx-r*S,cy-r*S,cx+r*S,cy+r*S],outline=(222,190,118,90),width=2)
+    for i in range(12):
+        t=i*math.pi/6; q.line([cx+70*S*math.cos(t),cy+70*S*math.sin(t),cx+900*S*math.cos(t),cy+900*S*math.sin(t)],fill=(222,190,118,70),width=2)
+    dots(im,150,8,[(246,236,208),(222,190,118),(150,170,214)]); q=ImageDraw.Draw(im)
+    for x,y,r in ((.83,.13,13),(.93,.36,8),(.70,.07,6),(.06,.50,9),(.60,.10,5),(.95,.10,6)):
+        star(q,x*W,y*H,r,(236,204,128)); star(q,W-x*W,H-y*H,r,(236,204,128),a0=math.pi)
+    im=stamp(im,fig,W*.365,H*.315,1.16); done(d,frame(im,(13,18,48),(222,190,118)))
+@back
+def cellarius_harmonia():
+    d='cellarius-harmonia'; W,H=dims(d); p=grade(art(d,'ce-05'),1.35,1.12,1.06); k=W/p.width*1.145
+    b=put(W,H,p,k,.503,.4955,W*.5,H*.5); im,f=halves(b,lambda x,y:y-.5,soft=.008); g=ImageDraw.Draw(im); x,y=W/2,H/2
+    for r,c in ((46,(150,96,30)),(43,(236,186,72))): star(g,x,y,r+14,c,n=16,inner=.62)
+    g.ellipse([(x-25)*S,(y-25)*S,(x+25)*S,(y+25)*S],fill=(250,214,112),outline=(140,84,26),width=3); star(g,x,y,18,(176,70,34),n=8,inner=.4)
+    done(d,frame(im,(28,30,58),(226,192,118),inset=14,gap=5))
+if __name__=='__main__':
+    for d in (sys.argv[1:] or B): B[d]()
+
+# ==== r3.py
+exec(open('/tmp/bk/r2.py').read().rsplit("if __name__",1)[0])
+def done(d,im,grain=3,avg=False):
+    W,H=im.width//S,im.height//S; a=F(im.resize((W,H),Image.LANCZOS)); t=H//2; a[H-t:]=a[:t][::-1,::-1] # the lower half is the upper half turned round
+    n=np.random.default_rng(3).normal(0,1,(H//2,W//2)).astype(np.float32); n=cv2.resize(n,(W,H)); n=(n+n[::-1,::-1])/1.5
+    I(a+n[...,None]*grain).save(f'/tmp/bk/r/{d}.png'); print(d,(W,H))
+@back
+def audubon_birds():
+    d='audubon-birds'; W,H=dims(d); im=radial(W,H,(56,102,88),(17,40,38))
+    p=art(d,'ab-32-fill').crop((10,50,490,662)); f=cut(p,16,40); a=np.array(f); h,w=a.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); R=np.random.default_rng(5)
+    def snap(px,py,nx,ny,x0,x1,y0,y1,amp=5): # a broken end, square to the limb, where the plate stops
+        t=(X-px)*-ny+(Y-py)*nx; jag=np.interp(t,np.arange(-90,91,6),R.uniform(-amp,amp,31)); q=(X-px)*nx+(Y-py)*ny+jag; al=a[...,3].astype(np.float32); box=(X>=x0)&(X<x1)&(Y>=y0)&(Y<y1); a[...,3]=np.where(box,al*np.clip(-q+.5,0,1),al)
+    snap(442,352,.86,-.50,360,480,300,470); snap(98,572,-.62,.78,30,200,480,612); snap(24,130,-.55,-.83,0,60,80,210,3)
+    f=Image.fromarray(a,'RGBA'); im=stamp(im,f,W*.5,H*.287,.90); done(d,frame(im,(17,40,38),(214,178,104)))
+@back
+def hiroshige_provinces():
+    d='hiroshige-provinces'; W,H=dims(d); p=grade(art(d,'hp-01-whole'),1.5,1.18); p=I(F(p)*np.array([.82,.98,1.14])); p=p.crop((36,0,496,738))
+    b=put(W,H,p,1.60,.46,1,W*.5,H*1.0+12); im,f=halves(b,lambda x,y:y-.5+.03*np.sin((x-.5)*2*math.pi),soft=.006); done(d,frame(im,(22,44,76),(240,230,206)))
+@back
+def grandville_flowers():
+    d='grandville-flowers'; W,H=dims(d); p=grade(art(d,'gv-07-fill'),1.9,1.12); k=1.95
+    P=[(35,180),(50,140),(100,116),(142,130),(150,98),(200,68),(252,70),(288,130),(288,185),(300,158),(350,128),(380,112),(442,115),(440,160),(430,200),(450,222),(480,198),(520,184),(566,225),(564,290),(534,325),(584,335),(599,380),(589,430),(530,441),(497,433),(482,462),(462,472),(440,472),(446,492),(470,520),(500,560),(545,610),(565,660),(600,750),(60,850),(230,600),(236,556),(226,520),(222,500),(205,540),(150,522),(106,470),(102,440),(122,418),(155,418),(106,390),(96,330),(106,312),(148,308),(56,260)]
+    m=poly(p.size,P,2.5,(100,60),1.2)[...,None]; a=F(p); q=np.clip(a/np.array([236,222,190])*266,0,255); q=q*m+255*(1-m)
+    b=put(W,H,I(q),k,.5,.372,W*.515,H*.5,(255,255,255)); fig,_=halves(b,lambda x,y:.5-y+.012*np.sin((x-.5)*2*math.pi),soft=.012)
+    im=radial(W,H,(253,243,222),(192,156,190),1.5,rx=.60,ry=.60); ov=Image.new('L',im.size,0); o=ImageDraw.Draw(ov); c=(W*S/2,H*S/2)
+    for i in range(180):
+        t=i*2*math.pi/180; r0=(150 if i%2 else 210)*S; o.line([c[0]+r0*math.cos(t),c[1]+r0*1.4*math.sin(t),c[0]+1600*math.cos(t),c[1]+1600*math.sin(t)],fill=90,width=2)
+    im.paste((132,84,122),(0,0),ov); im=I(F(im)*F(fig)/255); done(d,frame(im,(72,38,66),(226,190,114)))
+@back
+def yoshitoshi_ghosts():
+    d='yoshitoshi-ghosts'; W,H=dims(d); p=art(d,'gh-06').crop((14,48,425,700)); k=W/p.width*1.02
+    b=put(W,H,p,k,.52,0,W*.5,0); a=F(b); g=a.mean(2,keepdims=True); a=g+(a-g)*1.0
+    Y,X=np.mgrid[0:H*S,0:W*S]; glow=np.exp(-(((X/(W*S)-.66)/.24)**2+((Y/(H*S)-.30)/.17)**2))[...,None]
+    a=(a*np.array([.58,.66,.86])-62)*1.45+26; a=a*(.80+.72*glow); im,f=halves(I(a),lambda x,y:.5-y+.10*np.sin((x-.5)*2*math.pi),soft=.05)
+    q=art(d,'gh-32'); box=(352,34,424,170); c=scaled(q.crop(box),3); lab=cv2.cvtColor(np.array(c),cv2.COLOR_RGB2LAB).astype(np.float32); 
+    al=np.clip((lab[...,2]-140)/10,0,1); al=cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8)); n,L,st,_=cv2.connectedComponentsWithStats((al>.5).astype(np.uint8)); i=1+int(np.argmax(st[1:,4])); al=cv2.GaussianBlur(((L==i)*255).astype(np.float32),(0,0),1.6)
+    fl=Image.fromarray(np.dstack([np.clip(F(c)*1.08+np.array([16,6,-8]),0,255),al]).astype(np.uint8),'RGBA'); bb=fl.getchannel('A').getbbox(); fl=fl.crop(bb); fl.save('/tmp/bk/flame.png')
+    spots=((.135,.44,120),(.895,.105,96)); G=np.zeros((H*S,W*S),np.float32)
+    for x,y,s in spots:
+        for u,v in ((x,y),(1-x,1-y)): G+=np.exp(-(((X/S-u*W)/(s*.62))**2+((Y/S-v*H)/(s*.72))**2))
+    im=I(F(im)+np.clip(G,0,1)[...,None]*np.array([92,44,8]))
+    for x,y,s in spots: im=stamp(im,fl,x*W,y*H,s/fl.height)
+    done(d,frame(im,(24,24,38),(226,214,184)))
+@back
+def redoute_roses():
+    d='redoute-roses'; W,H=dims(d); im=Image.new('RGB',(W*S,H*S),(243,233,212)); p=art(d,'ro-18-fill').crop((10,0,470,628)); f=cut(p,18,40)
+    m=(np.linspace(0,1,H*S)[:,None]<.5).astype(np.float32); X,Y,k=W*.415,H*.392,.965
+    im=stamp(im,f,X,Y,k); im=stamp(im,f,X,Y,k,mask=m); done(d,frame(im,(122,28,48),(243,233,212)),2)
+@back
+def hevelius_sky():
+    d='hevelius-sky'; W,H=dims(d); p=scaled(art(d,'hv-25'),2); g=F(p.convert('L')); pap=cv2.GaussianBlur(cv2.dilate(cv2.resize(g,(500,408)),np.ones((21,21))),(0,0),16); pap=cv2.resize(pap,p.size); t=np.clip((g/pap-.22)/.66,0,1)**.9
+    P=[(158,50),(240,92),(252,108),(348,96),(334,150),(290,190),(284,232),(312,240),(400,222),(480,200),(590,222),(615,170),(640,130),(700,84),(718,62),(772,88),(832,118),(884,190),(876,236),(850,222),(828,244),(804,266),(842,318),(880,342),(918,314),(908,360),(850,356),(796,312),(766,276),(716,294),(712,396),(690,425),(778,412),(798,480),(840,530),(832,590),(772,592),(780,540),(758,470),(752,480),(764,510),(744,564),(712,604),(650,618),(618,584),(690,556),(702,528),(600,502),(500,494),(400,466),(366,422),(300,452),(200,434),(146,372),(140,290),(186,248),(222,236),(212,184),(186,140)]
+    m=poly(p.size,P,1,(0,0),1.0); f=np.array([20,30,72])[None,None]*(1-t[...,None])+np.array([244,232,200])[None,None]*t[...,None]
+    fig=Image.fromarray(np.dstack([f,m*255]).astype(np.uint8),'RGBA').crop((132,44,928,628)); im=radial(W,H,(40,62,118),(13,18,48)); q=ImageDraw.Draw(im,'RGBA'); cx,cy=W/2*S,H/2*S
+    for r in (70,150,230,310,390): q.ellipse([cx-r*S,cy-r*S,cx+r*S,cy+r*S],outline=(222,190,118,120),width=2)
+    for i in range(12):
+        a=i*math.pi/6; q.line([cx+70*S*math.cos(a),cy+70*S*math.sin(a),cx+900*S*math.cos(a),cy+900*S*math.sin(a)],fill=(222,190,118,90),width=2)
+    dots(im,130,8,[(246,236,208),(222,190,118),(150,170,214)]); q=ImageDraw.Draw(im)
+    for x,y,r in ((.80,.17,15),(.93,.36,8),(.68,.09,7),(.055,.60,9),(.90,.10,6),(.18,.74,7)): star(q,x*W,y*H,r,(236,204,128)); star(q,W-x*W,H-y*H,r,(236,204,128),a0=math.pi)
+    im=stamp(im,fig,W*.325,H*.302,.55); done(d,frame(im,(13,18,48),(222,190,118)))
+if __name__=='__main__':
+    for d in (sys.argv[1:] or B): B[d]()
+
+# ==== r4.py
+exec(open('/tmp/bk/r2.py').read().rsplit("if __name__",1)[0])
+def done(d,im,grain=3,avg=False):
+    W,H=im.width//S,im.height//S; a=F(im.resize((W,H),Image.LANCZOS)); t=H//2; a[H-t:]=a[:t][::-1,::-1] # the lower half is the upper half turned round
+    n=np.random.default_rng(3).normal(0,1,(H//2,W//2)).astype(np.float32); n=cv2.resize(n,(W,H)); n=(n+n[::-1,::-1])/1.5
+    I(a+n[...,None]*grain).save(f'/tmp/bk/r/{d}.png'); print(d,(W,H))
+def frame(im,edge,line,inset=20,r=16,lw=3,gap=7,hair=1.2):
+    w,h=im.size; m=Image.new('L',im.size,0); i=inset*S; ImageDraw.Draw(m).rounded_rectangle([i,i,w-1-i,h-1-i],r*S,fill=255); c=Image.new('RGB',im.size,edge); c.paste(im,(0,0),m); g=ImageDraw.Draw(c)
+    g.rounded_rectangle([i,i,w-1-i,h-1-i],r*S,outline=line,width=round(lw*S)); j=(inset-gap)*S; g.rounded_rectangle([j,j,w-1-j,h-1-j],(r+gap)*S,outline=line,width=round(hair*S)); return c
+@back
+def audubon_birds():
+    d='audubon-birds'; W,H=dims(d); im=radial(W,H,(56,102,88),(17,40,38))
+    p=art(d,'ab-32-fill').crop((10,50,490,662)); f=cut(p,16,40); a=np.array(f); h,w=a.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); R=np.random.default_rng(5)
+    def snap(px,py,nx,ny,x0,x1,y0,y1,amp=5): # a broken end, square to the limb, where the plate stops
+        t=(X-px)*-ny+(Y-py)*nx; jag=np.interp(t,np.arange(-90,91,6),R.uniform(-amp,amp,31)); q=(X-px)*nx+(Y-py)*ny+jag; al=a[...,3].astype(np.float32); box=(X>=x0)&(X<x1)&(Y>=y0)&(Y<y1); a[...,3]=np.where(box,al*np.clip(-q+.5,0,1),al)
+    snap(442,352,.86,-.50,360,480,300,470); snap(98,572,-.62,.78,30,200,480,612); snap(24,130,-.55,-.83,0,60,80,210,3)
+    f=Image.fromarray(a,'RGBA'); im=stamp(im,f,W*.5,H*.297,.85); done(d,frame(im,(17,40,38),(214,178,104)))
+@back
+def hiroshige_provinces():
+    d='hiroshige-provinces'; W,H=dims(d); p=grade(art(d,'hp-01-whole'),1.5,1.18); p=I(F(p)*np.array([.82,.98,1.14])); p=p.crop((36,0,496,738))
+    b=put(W,H,p,1.60,.46,1,W*.5,H*1.0+12); im,f=halves(b,lambda x,y:y-.5+.03*np.sin((x-.5)*2*math.pi),soft=.006); done(d,frame(im,(22,44,76),(240,230,206)))
+@back
+def grandville_flowers():
+    d='grandville-flowers'; W,H=dims(d); p=grade(art(d,'gv-07-fill'),1.9,1.12); k=1.95
+    P=[(35,180),(50,140),(100,116),(142,130),(150,98),(200,68),(252,70),(288,130),(288,185),(300,158),(350,128),(380,112),(442,115),(440,160),(430,200),(450,222),(480,198),(520,184),(566,225),(564,290),(534,325),(584,335),(599,380),(589,430),(530,441),(497,433),(482,462),(462,472),(440,472),(446,492),(470,520),(500,560),(545,610),(565,660),(600,750),(60,850),(230,600),(236,556),(226,520),(222,500),(205,540),(150,522),(106,470),(102,440),(122,418),(155,418),(106,390),(96,330),(106,312),(148,308),(56,260)]
+    m=poly(p.size,P,2.5,(100,60),1.2)[...,None]; a=F(p); q=np.clip(a/np.array([236,222,190])*266,0,255); q=q*m+255*(1-m)
+    b=put(W,H,I(q),k,.5,.372,W*.515,H*.5,(255,255,255)); fig,_=halves(b,lambda x,y:.5-y+.012*np.sin((x-.5)*2*math.pi),soft=.012)
+    im=radial(W,H,(253,243,222),(192,156,190),1.5,rx=.60,ry=.60); ov=Image.new('L',im.size,0); o=ImageDraw.Draw(ov); c=(W*S/2,H*S/2)
+    for i in range(180):
+        t=i*2*math.pi/180; r0=(150 if i%2 else 210)*S; o.line([c[0]+r0*math.cos(t),c[1]+r0*1.4*math.sin(t),c[0]+1600*math.cos(t),c[1]+1600*math.sin(t)],fill=90,width=2)
+    im.paste((132,84,122),(0,0),ov); im=I(F(im)*F(fig)/255); done(d,frame(im,(72,38,66),(226,190,114)))
+@back
+def yoshitoshi_ghosts():
+    d='yoshitoshi-ghosts'; W,H=dims(d); p=art(d,'gh-06').crop((14,48,425,700)); k=W/p.width*1.02
+    b=put(W,H,p,k,.52,0,W*.5,0); a=F(b); g=a.mean(2,keepdims=True); a=g+(a-g)*1.0
+    Y,X=np.mgrid[0:H*S,0:W*S]; glow=np.exp(-(((X/(W*S)-.66)/.24)**2+((Y/(H*S)-.30)/.17)**2))[...,None]
+    a=(a*np.array([.58,.66,.86])-62)*1.45+26; a=a*(.80+.72*glow); im,f=halves(I(a),lambda x,y:.5-y+.10*np.sin((x-.5)*2*math.pi),soft=.05)
+    q=art(d,'gh-32'); box=(352,34,424,170); c=scaled(q.crop(box),3); lab=cv2.cvtColor(np.array(c),cv2.COLOR_RGB2LAB).astype(np.float32); 
+    al=np.clip((lab[...,2]-140)/10,0,1); al=cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8)); n,L,st,_=cv2.connectedComponentsWithStats((al>.5).astype(np.uint8)); i=1+int(np.argmax(st[1:,4])); al=cv2.GaussianBlur(((L==i)*255).astype(np.float32),(0,0),1.6)
+    fl=Image.fromarray(np.dstack([np.clip(F(c)*1.08+np.array([16,6,-8]),0,255),al]).astype(np.uint8),'RGBA'); bb=fl.getchannel('A').getbbox(); fl=fl.crop(bb); fl.save('/tmp/bk/flame.png')
+    spots=((.135,.44,120),(.895,.105,96)); G=np.zeros((H*S,W*S),np.float32)
+    for x,y,s in spots:
+        for u,v in ((x,y),(1-x,1-y)): G+=np.exp(-(((X/S-u*W)/(s*.62))**2+((Y/S-v*H)/(s*.72))**2))
+    im=I(F(im)+np.clip(G,0,1)[...,None]*np.array([92,44,8]))
+    for x,y,s in spots: im=stamp(im,fl,x*W,y*H,s/fl.height)
+    done(d,frame(im,(24,24,38),(226,214,184)))
+@back
+def redoute_roses():
+    d='redoute-roses'; W,H=dims(d); im=Image.new('RGB',(W*S,H*S),(243,233,212)); p=art(d,'ro-18-fill').crop((10,0,470,628)); f=cut(p,18,40)
+    m=(np.linspace(0,1,H*S)[:,None]<.5).astype(np.float32); X,Y,k=W*.415,H*.392,.965
+    im=stamp(im,f,X,Y,k); im=stamp(im,f,X,Y,k,mask=m); done(d,frame(im,(122,28,48),(243,233,212)),2)
+@back
+def hevelius_sky():
+    d='hevelius-sky'; W,H=dims(d); p=scaled(art(d,'hv-25'),2); g=F(p.convert('L')); pap=cv2.GaussianBlur(cv2.dilate(cv2.resize(g,(500,408)),np.ones((21,21))),(0,0),16); pap=cv2.resize(pap,p.size); t=np.clip((g/pap-.22)/.66,0,1)**.9
+    P=[(158,50),(240,92),(252,108),(348,96),(334,150),(290,190),(284,232),(312,240),(400,222),(480,200),(590,222),(615,170),(640,130),(700,84),(718,62),(772,88),(832,118),(884,190),(876,236),(850,222),(828,244),(804,266),(842,318),(880,342),(918,314),(908,360),(850,356),(796,312),(766,276),(716,294),(712,396),(690,425),(778,412),(798,480),(840,530),(832,590),(772,592),(780,540),(758,470),(752,480),(764,510),(744,564),(712,604),(650,618),(618,584),(690,556),(702,528),(600,502),(500,494),(400,466),(366,422),(300,452),(200,434),(146,372),(140,290),(186,248),(222,236),(212,184),(186,140)]
+    m=poly(p.size,P,1,(0,0),.6); inside=m>.5; edge=cv2.distanceTransform(inside.astype(np.uint8),cv2.DIST_L2,5); yy,xx=np.mgrid[0:t.shape[0],0:t.shape[1]]; far=np.where((xx>775)&(yy>225)&(yy<366),40,np.where(yy>400,9,13)); pale=((t>.74)&inside&(edge<far))|~inside
+    n,L=cv2.connectedComponents(cv2.erode(pale.astype(np.uint8),np.ones((4,4),np.uint8))); m=cv2.GaussianBlur((inside&~(cv2.dilate((L==L[0,0]).astype(np.uint8),np.ones((3,3),np.uint8))>0)).astype(np.float32),(0,0),1.0)
+    q=(m>.4).astype(np.uint8); n,L,st,_=cv2.connectedComponentsWithStats(q); m*=(L==1+int(np.argmax(st[1:,4]))); f=np.array([20,30,72])[None,None]*(1-t[...,None])+np.array([244,232,200])[None,None]*t[...,None]
+    fig=Image.fromarray(np.dstack([f,m*255]).astype(np.uint8),'RGBA').crop((132,44,928,628)); im=radial(W,H,(40,62,118),(13,18,48)); q=ImageDraw.Draw(im,'RGBA'); cx,cy=W/2*S,H/2*S
+    for r in (70,150,230,310,390): q.ellipse([cx-r*S,cy-r*S,cx+r*S,cy+r*S],outline=(222,190,118,120),width=2)
+    for i in range(12):
+        a=i*math.pi/6; q.line([cx+70*S*math.cos(a),cy+70*S*math.sin(a),cx+900*S*math.cos(a),cy+900*S*math.sin(a)],fill=(222,190,118,90),width=2)
+    dots(im,130,8,[(246,236,208),(222,190,118),(150,170,214)]); q=ImageDraw.Draw(im)
+    for x,y,r in ((.80,.17,15),(.93,.36,8),(.68,.09,7),(.055,.60,9),(.90,.10,6),(.18,.74,7)): star(q,x*W,y*H,r,(236,204,128)); star(q,W-x*W,H-y*H,r,(236,204,128),a0=math.pi)
+    im=stamp(im,fig,W*.325,H*.302,.55); done(d,frame(im,(13,18,48),(222,190,118)))
+if __name__=='__main__':
+    for d in (sys.argv[1:] or B): B[d]()
