@@ -77,7 +77,7 @@ assert(/right here/.test(seen.at(-1).text) && !seen.at(-1).line.ask.some(([id]) 
 // The drawer, page by page, landing on the decks and letting go
 all = heard(sitDown('tour', {}), at(0, 0, { drawer: true }));
 everything.push(...all);
-assert(all.map((x) => x.line.do?.[1]).join() === 'today,other,sky,cards,' && all.every((x) => x.tap && x.line.low && x.point === 'shelf') && all.at(-1).tap === 'Start exploring', 'ends on the decks, at their own pace');
+assert(all.map((x) => x.line.do?.[1]).join() === 'journal,tools,cards,' && all.every((x) => x.tap && x.line.low && x.point === 'shelf') && all.at(-1).tap === 'Start exploring', 'ends on the decks, at their own pace');
 for (const o of [options(at(0, 0)), options(at(2, 2)), options(at(0, 0), true), options({ ...at(2, 2), canTalk: true })]) { assert(o.ask.length >= 2 && o.ask.length <= 5, 'a short list'); everything.push(o, ...o.ask.map(([, text]) => ({ text }))); }
 
 // Hints: stuck

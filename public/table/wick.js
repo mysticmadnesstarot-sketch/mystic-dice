@@ -1,10 +1,10 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { initParchment } from './parchment.js?v=79';
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=9';
-import { askCrow, cardsFor } from './talk.js?v=7';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=7';
+import { initParchment } from './parchment.js?v=80';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=10';
+import { askCrow, cardsFor } from './talk.js?v=8';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=8';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -113,6 +113,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   let hint = null;       // the hint on the paper, when it is one
   let stuck = null;      // something they need a hand with, once their hands are off the table
   let quiet = false;     // sent away: no more suggestions this visit
+  let gone = false;      // out by his lantern until they call him back
   let suggested = false; // his one suggestion of the visit
   let finishedAt = 0;    // when a reading last ended
   let owed = null;       // something he will say once the table is theirs again: 'around', 'here', or a tool's name
@@ -128,7 +129,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   glow.setAttribute('aria-hidden', 'true');
   host.appendChild(glow);
   let pointing = null, lightAt = null, aimBox = null, lit = null;
-  const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-fab-actions', gather: 'btn-gather', drawer: 'drawer-handle' };
+  const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-fab-actions', gather: 'btn-gather', drawer: 'drawer-handle', crow: 'btn-crow' };
   setInterval(() => {
     let at = null;
     if (pointing && !say.hidden && !root.hidden) {
@@ -233,7 +234,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
 
   // ---------- Sitting with the reader ----------
   function sitWith(kind, { full = false, opening = '' } = {}) {
-    quiet = false;
+    quiet = gone = false;
     hint = stuck = owed = null;
     root.classList.toggle('is-tour', kind === 'tour');
     const first = !['book', 'around', 'tour'].includes(kind) && (full || !mem.sat[kind]);
@@ -366,7 +367,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   function offer(more = false) {
     const s = state();
     if (!s) return;
-    quiet = false;
+    quiet = gone = false;
     hint = owed = null;
     const { text, ask: choices } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
     if (!say.hidden && !leaving) saying = { line: null };
@@ -379,15 +380,18 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     e.stopPropagation();
     if (sit) {
       mark(sit.kind);
-      if (mem.sat.around) { getUp(); return; }
+      if (mem.sat.around) { gone = true; getUp(); return; }
       mark('around');
-      getUp('The table’s yours. I’ll be right here at the edge. Tap me any time.');
+      gone = true;
+      getUp('The table’s yours. I’ll be over by my lantern if you want me.');
+      pointing = 'crow';
       return;
     }
-    if (hint) { if (!mem.seen.includes(hint.id)) mem.seen.push(hint.id); save(); quiet = true; }
+    if (hint) { if (!mem.seen.includes(hint.id)) mem.seen.push(hint.id); save(); }
+    quiet = gone = true;
     getUp();
   });
-  const outside = (e) => !root.contains(e.target);
+  const outside = (e) => !root.contains(e.target) && !e.target.closest?.('#btn-crow');
   addEventListener('pointerdown', (e) => { if (outside(e)) { down += 1; touched = performance.now(); if (saying?.menu && !sit) getUp(); } }, { capture: true, passive: true });
   for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = Math.max(0, down - 1); touched = performance.now(); }, { capture: true, passive: true });
   for (const t of ['keydown', 'wheel']) addEventListener(t, (e) => { if (outside(e)) touched = performance.now(); }, { capture: true, passive: true });
@@ -398,8 +402,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   function follow() {
     if (!body) return;
     if (!say.hidden) said = performance.now();
-    // Always at the edge of the table. With something to say he leans in; otherwise he keeps back and out of the way.
-    body.crow.perched = true;
+    // At the edge of the table, or out by his lantern once they've sent him off. With something to say he leans in;
+    // otherwise he keeps back and out of the way.
+    body.crow.perched = !gone || !say.hidden;
     body.rest?.(!sit && say.hidden);
     say.style.right = '8px';
     say.style.top = body.sayTop() + 'px';
@@ -499,6 +504,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     tried(id) {
       if (sit || helped.has(id) || mem.seen.includes(`stuck-${id}`)) return;
       stuck = tries.add(id, performance.now()) || stuck;
+    },
+    /** The crow button: brings him in from wherever he is, and asks what they'd like. */
+    call() {
+      if (sit) { body?.crow.hop(); return; }
+      if (saying?.menu && !say.hidden && !leaving) getUp(); else offer();
     },
     solved(id) { tries.solved(id); if (stuck === id) stuck = null; },
   };

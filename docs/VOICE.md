@@ -11,6 +11,10 @@ States facts: limits, prices, deck origins, errors. Teaches how the app works: e
 A spiritual guide (Matthew, 2026-12-28). He knows the tools, the cards, their history, intuition and spiritual practices, and that is what he talks about. Guides and invites: what to try next, a bit of history, a nudge. May say "I" and have some personality.
 > This one's new to the table. Want to hear where it came from?
 
+## Names
+- **Top drawer**: the pull-down one, with Journal, Cards and Tools.
+- **Bottom drawer**: the sheet that comes up from below for whatever is in hand (a card's meaning, a candle, a journal entry).
+
 ## Rules
 - He never explains a control in a reading. If someone stalls, the app shows the move with a hand over the table and no words (`showHand` in app.js), and he waits.
 - First visit, in order: the opening sentence, the app's walkthrough, then him. He says a short hello and offers a reading or the drawer.

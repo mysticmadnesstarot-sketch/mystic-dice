@@ -1,6 +1,6 @@
 // Run from repo root: node tools/tests/journal.test.mjs
 import fs from 'node:fs';
-import { makeEntry, readingFrom, findKept, mergeEntry, groupByMonth, searchEntries, repeatLine, journalText, entryText, tableKey, trouble } from '../../public/journal/store.js';
+import { dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, growEntry, isNewAsk, makeEntry, readingFrom, findKept, mergeEntry, groupByMonth, searchEntries, repeatLine, journalText, entryText, tableKey, trouble } from '../../public/journal/store.js';
 const assert = (v, m) => { if (!v) throw Error(m); };
 
 const rws = { id: 'rws-1909', name: 'Rider-Waite-Smith' }, oz = { id: 'jtow-pocket', name: 'Oz & Wonderland Pocket' };
@@ -59,6 +59,16 @@ assert(repeatLine([...book.slice(1), e('6', at(2026, 12, 21), [tower(14)])], now
 assert(repeatLine([], now) === '' && repeatLine(book.slice(1), now) === '', 'quiet when nothing repeats');
 const renamed = [e('7', at(2026, 12, 1), [tower(21)]), e('8', at(2026, 12, 2), [tower(22)]), e('9', at(2026, 12, 3), [lay('major-16-tower', 'The Falling Tower', 23)])];
 assert(repeatLine(renamed, now) === 'The Falling Tower has come up 3 times this month', 'a renamed card is still one card');
+
+// A day is a spread: its own page number, its entries in order, and days that can be stepped through
+const days = [e('a1', at(2026, 12, 3), [tower(1)]), e('a2', at(2026, 12, 3) + 5e6, [tower(2)]), e('a3', at(2026, 12, 10), [tower(3)])];
+assert(daysIn(days).join() === '2026-12-10,2026-12-03' && entriesOn(days, '2026-12-03').map((x) => x.id).join() === 'a1,a2', 'days with something on them, and what is on one');
+assert(dayNumber(days, '2026-12-03') === 1 && dayNumber(days, '2026-12-10') === 8 && dayNumber(days, '2026-12-01') === 0 && dayNumber([], '2026-12-01') === 0, 'pages are numbered from the first day kept');
+assert(dayFrom('2026-12-31', 1) === '2027-01-01' && dayFrom('2026-03-09', -1) === '2026-03-08' && dayOf(momentOn('2026-11-01')) === '2026-11-01', 'stepping over the new year and clock changes');
+// Readings land by themselves: the entry grows, and a card put back stays in the record
+const grown = growEntry({ ...e('g', at(2026, 12, 3), [tower(1)]), note: 'mine' }, makeEntry({ entries: [fool(2)], spread: null, question: '', id: 'x' }));
+assert(grown.id === 'g' && grown.note === 'mine' && grown.cards.length === 2, 'both cards are on record and the note stays');
+assert(!isNewAsk({ question: '', reading: null }, { question: 'What now?', reading: null }) && isNewAsk({ question: 'A', reading: { x: 1 } }, { question: 'B', reading: { x: 2 } }), 'a new question about the same cards is its own entry');
 
 // The download
 const text = journalText([own, { ...read, note: 'My note' }], now);

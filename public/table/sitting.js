@@ -87,9 +87,8 @@ const AROUND = [
 
 // The drawer is open the whole way through, and he looks up into it from the bottom corner. It ends with it open on the decks.
 const TOUR = [
-  { do: ['drawer', 'today'], text: 'This is your drawer. Everything in it is a way to ask, and some of these ways are very old.' },
-  { do: ['drawer', 'other'], text: 'People have cast dice, coins and tiles to ask for guidance for thousands of years. The journal’s for what comes up when you do.' },
-  { do: ['drawer', 'sky'], text: 'And they’ve always looked up. The astrolabe holds the sky you were born under, and the moon dial keeps time with the Moon.' },
+  { do: ['drawer', 'journal'], text: 'This is your drawer, and the book in it is your journal. It already knows today’s sky, and your readings land beside it. In time you’ll see your own patterns.' },
+  { do: ['drawer', 'tools'], text: 'These are the other ways to ask. People have cast dice, coins and tiles for guidance for thousands of years, and they’ve always looked up at the sky.' },
   { do: ['drawer', 'cards'], text: 'Then the cards. Tarot started as a game in Italy, almost six hundred years ago. Every deck in here has its own story and its own way of speaking.' },
   { tap: 'Start exploring', text: 'That’s plenty to explore, so I’ll let you get to it. Take out anything that calls to you.' },
 ].map((l) => ({ point: 'shelf', low: true, tap: true, ...l }));
@@ -99,7 +98,7 @@ export function options(s, more = false) {
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
   const look = s.toured ? ['decks', 'Look through the decks'] : ['tour', 'A quick look at the drawer and tools'];
   if (more) return { text: 'What kind?', ask: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...talk('Talk a spread through')] };
-  if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Keep them in my journal'], ['more', 'Start a new reading'], look] };
+  if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Write about these cards'], ['more', 'Start a new reading'], look] };
   return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['journal', 'Open my journal'], ['walk', 'Show me how the table works']] };
 }
 

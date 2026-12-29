@@ -8,7 +8,8 @@ export const ENTRY_VERSION = 1;
 
 const clean = (s) => String(s || '').trim();
 const drawKey = (c) => `${c.deck}/${c.id}/${c.drawn || 0}`;
-const dayOf = (at) => { const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/** The local day a moment falls on, 'YYYY-MM-DD'. A day is one spread of the journal. */
+export const dayOf = (at) => { const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const monthOf = (at) => dayOf(at).slice(0, 7);
 export const longDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 export const shortDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
@@ -46,6 +47,12 @@ export const tableKey = (entries) => entries.filter((e) => e.faceUp).map((e) => 
 export function mergeEntry(old, draft) {
   return { ...old, spread: draft.spread, decks: draft.decks, cards: draft.cards, question: draft.question || old.question, reading: draft.reading || old.reading };
 }
+/** The same, for a reading landing by itself: cards already put back stay in the record, because they were part of it. */
+export function growEntry(old, draft) {
+  const here = new Set(draft.cards.map(drawKey)), away = old.cards.filter((c) => !here.has(drawKey(c)));
+  const decks = [...draft.decks, ...old.decks.filter((d) => away.some((c) => c.deck === d.id) && !draft.decks.some((x) => x.id === d.id))];
+  return { ...mergeEntry(old, draft), decks, cards: [...away, ...draft.cards] };
+}
 const gist = (e) => JSON.stringify([e.spread.id, e.cards.map((c) => [drawKey(c), c.reversed, c.position]).sort(), e.question, e.reading]);
 
 /**
@@ -61,6 +68,25 @@ export function findKept(all, draft) {
     && !(e.reading && draft.reading && JSON.stringify(e.reading) !== JSON.stringify(draft.reading)));
   return entry ? { entry, news: gist(mergeEntry(entry, draft)) !== gist(entry) } : null;
 }
+
+/** The day so many days away from another. */
+export function dayFrom(day, n) { const [y, m, d] = day.split('-').map(Number); return dayOf(new Date(y, m - 1, d + n, 12)); }
+/** A moment on that day, at the time it is now: where something written about an earlier day belongs. */
+export function momentOn(day, now = new Date()) { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, now.getHours(), now.getMinutes(), now.getSeconds()).getTime(); }
+/** Everything from one day, in the order it happened. */
+export const entriesOn = (entries, day) => entries.filter((e) => dayOf(e.at) === day).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+/** The days with something on them, newest first. */
+export const daysIn = (entries) => [...new Set(entries.map((e) => dayOf(e.at)))].sort().reverse();
+/** Pages are numbered from the first day anything was kept. */
+export function dayNumber(entries, day) {
+  const first = daysIn(entries).at(-1);
+  if (!first || day < first) return 0;
+  const noon = (k) => new Date(`${k}T12:00:00Z`).getTime();
+  return Math.round((noon(day) - noon(first)) / 864e5) + 1;
+}
+/** Whether the same cards were asked something new, or read again: that is its own entry, not a change to the last one. */
+export const isNewAsk = (old, draft) => Boolean((old.reading && draft.question && old.question !== draft.question)
+  || (old.reading && draft.reading && JSON.stringify(old.reading) !== JSON.stringify(draft.reading)));
 
 export function groupByMonth(entries) {
   const months = new Map();

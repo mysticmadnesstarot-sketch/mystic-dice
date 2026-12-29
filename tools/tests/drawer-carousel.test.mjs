@@ -3,18 +3,19 @@ import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerArro
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
-const cats=pages.map(p=>p.category);
-assert(cats.join()==='sky,today,other,cards','one page per section: Astrology, Today, Objects, Cards');
-const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']}).find(p=>p.category==='today');
-assert(starred.label==='Favorites' && starred.flat().map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
-const listed=pages.filter(p=>p.category!=='today').flatMap(p=>p.flat());
-assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'the library lists every tool once');
-assert(listed.every(t=>pages.find(p=>p.category!=='today'&&p.flat().includes(t)).category===categoryOf(t)),'tools sit in their section');
+assert(pages.map(p=>p.category).join()==='journal,cards,tools','three tabs: Journal, Cards, Tools');
+const cardsPage=pages[1], toolsPage=pages[2];
+const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[1];
+assert(starred.label==='Favorites' && starred.favorites.map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
+const listed=pages.flatMap(p=>p.flat());
+assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'every tool is listed once');
+assert(cardsPage.flat().every(t=>categoryOf(t)==='cards') && toolsPage.flat().every(t=>categoryOf(t)==='tools'),'tools sit in their section');
+assert(toolsPage.shelves.map(s=>s.name).join()==='The sky,Dice,Tiles, runes and coins,Candles,Mats','the tools have their shelves');
+assert(toolsPage.shelves[0].rows.length===1 && toolsPage.shelves[0].rows[0].length===3,'the three sky tools share a row');
 const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
-const home=pages.find(p=>p.category==='today');
-assert(home.featured.id==='game-of-hope-1799' && home.label==='Start here' && home.length===1,'new visitors get starters under the featured deck');
+assert(cardsPage.featured.id==='game-of-hope-1799' && cardsPage.label==='Start here' && cardsPage.favorites.length>1,'new visitors get starters where favorites go');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
-assert(planShelf(expanded).filter(p=>p.category!=='today').flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
+assert(planShelf(expanded).flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
 for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
   const {peek,pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
   assert(peek===0&&pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
@@ -56,7 +57,7 @@ if(!globalThis.performance)globalThis.performance={now:()=>Date.now()};
 globalThis.document=new Target();
 const drawer=Object.create(TableDrawerController.prototype);
 drawer.drawerEl=new Target();drawer.shelfEl=new Target();drawer.trackEl=new Target();
-const two=[Object.assign([[{id:'rws-1909'}]],{category:'today'}),Object.assign([[{id:'zodiac'}]],{category:'tarot'})];
+const two=[Object.assign([[{id:'rws-1909'}]],{category:'cards'}),Object.assign([[{id:'zodiac'}]],{category:'tools'})];
 drawer.pages=two;drawer.pageEls=two.map(()=>new Target());drawer.pipEls=two.map(p=>Object.assign(new Target(),{tabCategory:p.category}));
 drawer.pageIndex=0;drawer.isOpen=true;drawer.carouselMetrics=drawerMetrics(390,844);
 drawer.facePreview={remove(){},hide(){},prepare(){},show(){return true;}};
@@ -137,4 +138,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: sections, featured and favorites, six viewport sizes, swipe/peek, tabs, tap and drag.');
+console.log('PASS: three tabs, featured and favorites, tool shelves, six viewport sizes, swipe/peek, tabs, tap and drag.');

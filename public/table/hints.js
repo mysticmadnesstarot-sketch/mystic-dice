@@ -40,7 +40,7 @@ export const NEVER = [
   { id: 'info', point: 'deck', when: (s, m) => s.sameDeck >= 3 && !m.did.info, text: 'There’s a story behind this deck. Pick it up, then pull the panel up to read it.' },
   { id: 'decks', point: 'drawer', when: (s) => s.sameDeck >= 5, text: 'You’ve been with this deck a while. There are others in the drawer if you want a change.' },
   { id: 'candle', point: 'candle', when: (s, m) => s.candleUnlit && !m.did.candle, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
-  { id: 'journal', when: (s, m) => m.finished >= 2 && !m.did.journal, point: 'drawer', text: 'You can keep a reading and write what you saw. Your journal’s in the drawer, under Objects.' },
+  { id: 'journal', when: (s, m) => m.finished >= 2 && !m.did.journal, point: 'drawer', text: 'Your readings are landing in your journal. It’s in the drawer, with room to write what you saw.' },
   { id: 'dice', point: 'drawer', when: (s, m) => m.finished >= 2 && !m.did.dice, text: 'There are dice in that drawer too. Tap a box and cast.' },
 ];
 

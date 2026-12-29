@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=261';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=262';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1236,19 +1236,6 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 62, height: 165, depth: 30 },
     thumbUrl: '/ritual/candle-clarity.webp',
     edgeColor: '#3a2a20',
-    shopId: null,
-  },
-  {
-    id: 'journal', // opens the reading journal; it never sits on the cloth
-    addedOn: '2026-12-28',
-    kind: 'ritual',
-    row: 'boxes',
-    label: 'Your Journal',
-    shortLabel: 'Journal',
-    subtitle: 'Readings you’ve kept',
-    dimensionsMm: { width: 117, height: 165, depth: 24 },
-    thumbUrl: '/journal/book.webp',
-    edgeColor: '#4a2228',
     shopId: null,
   },
   {

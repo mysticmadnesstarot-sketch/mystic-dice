@@ -1,8 +1,10 @@
-// The private reading journal, in two parts. Writing is quick: a small sheet over the table, like a card's meaning
-// (writeSheet). The journal is the book those entries go into, for reading back through (openJournal).
-// "Keep this reading" in the reading sheet puts an entry there too.
+// The journal. Every day is one spread of an old book: the left page is that day's sky, already filled in, and the
+// right page is the reader's, with the cards they turned and what they wrote. It lies open in the drawer in miniature
+// (mini) and comes up full size when tapped (openBook). Writing happens in a small sheet over the table, like a card's
+// meaning (writeSheet), and lands on the day's page. Readings land there by themselves (watch).
 // Everything here stays in this browser. No tracking calls, no requests.
-import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames } from './store.js?v=1';
+import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber } from './store.js?v=2';
+import { loadNatal } from '../sky/natal.js?v=5';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -49,23 +51,61 @@ addEventListener('pagehide', () => openNotes.forEach((n) => n.flush()));
 document.addEventListener('visibilitychange', () => { if (document.hidden) openNotes.forEach((n) => n.flush()); });
 
 // ---------- Drawings and the Moon ----------
-const PEN = '<svg viewBox="0 0 24 24"><path d="M20.5 3.5C13 4 8 8.500 6 15.500l-2.500 5M6 15.500c4.500.500 9-1.500 11-5.500l-3 .200 4.500-2.200c1-1.500 1.700-3 2-4.500M8.500 12.500L14 8"/></svg>';
-const BOOK = '<svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.400"/></svg>';
-const CREST = '<svg viewBox="0 0 160 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"><path d="M4 22h46M110 22h46"/><path d="M12 18.500h30M118 18.500h30" stroke-width=".600"/><circle cx="80" cy="22" r="10"/><circle cx="80" cy="22" r="7.600" stroke-width=".600"/></g><g fill="currentColor"><path d="M80 1l1.900 8.300h-3.800zM80 43l1.900-8.300h-3.800zM101 22l-8.300 1.900v-3.800zM59 22l8.300 1.900v-3.800zM94.800 7.200l-4.500 7.200-2.700-2.700zM94.800 36.800l-4.500-7.200-2.700 2.700zM65.200 7.200l4.500 7.200 2.700-2.700zM65.200 36.800l4.500-7.200 2.700 2.700z"/><path d="M82.800 16.200a6 6 0 1 0 0 11.600 4.700 4.700 0 1 1 0-11.600z"/><path d="M52 22l3-1.400 3 1.400-3 1.400zM102 22l3-1.400 3 1.400-3 1.400z"/><circle cx="4" cy="22" r="1.800"/><circle cx="156" cy="22" r="1.800"/></g></svg>';
-const RULE = '<svg viewBox="0 0 220 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".900"><path d="M6 8h84M130 8h84"/></g><g fill="currentColor"><path d="M110 1l1.700 5.300L117 8l-5.300 1.700L110 15l-1.700-5.300L103 8l5.300-1.700z"/><path d="M96.500 4.500a4 4 0 1 0 0 7 3.200 3.200 0 1 1 0-7zM123.500 4.500a4 4 0 1 1 0 7 3.200 3.200 0 1 0 0-7z"/><circle cx="6" cy="8" r="1.500"/><circle cx="214" cy="8" r="1.500"/></g></svg>';
+const PEN = '<svg viewBox="0 0 24 24"><path d="M20.5 3.5C13 4 8 8.500 6 15.5l-2.500 5M6 15.5c4.5.500 9-1.500 11-5.5l-3 .200 4.5-2.200c1-1.500 1.700-3 2-4.5M8.500 12.500L14 8"/></svg>';
+const BOOK = '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.500 4.800v13.400c3.500-.3 6.5.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.5 14 5 12 6.5zM12 6.5v13.400"/></svg>';
+const CREST = '<svg viewBox="0 0 160 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"><path d="M4 22h46M110 22h46"/><path d="M12 18.500h30M118 18.500h30" stroke-width=".600"/><circle cx="80" cy="22" r="10"/><circle cx="80" cy="22" r="7.600" stroke-width=".600"/></g><g fill="currentColor"><path d="M80 1l1.900 8.300h-3.800zM80 43l1.900-8.300h-3.800zM101 22l-8.300 1.900v-3.800zM59 22l8.300 1.900v-3.800zM94.800 7.200l-4.5 7.200-2.700-2.700zM94.800 36.800l-4.5-7.200-2.700 2.700zM65.200 7.200l4.5 7.200 2.700-2.700zM65.200 36.800l4.5-7.200 2.700 2.700z"/><path d="M82.800 16.200a6 6 0 1 0 0 11.600 4.700 4.700 0 1 1 0-11.600z"/><path d="M52 22l3-1.400 3 1.400-3 1.400zM102 22l3-1.400 3 1.400-3 1.400z"/><circle cx="4" cy="22" r="1.800"/><circle cx="156" cy="22" r="1.800"/></g></svg>';
+const RULE = '<svg viewBox="0 0 220 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".900"><path d="M6 8h84M130 8h84"/></g><g fill="currentColor"><path d="M110 1l1.700 5.300L117 8l-5.300 1.700L110 15l-1.700-5.300L103 8l5.300-1.700z"/><path d="M96.5 4.5a4 4 0 1 0 0 7 3.200 3.200 0 1 1 0-7zM123.500 4.5a4 4 0 1 1 0 7 3.200 3.200 0 1 0 0-7z"/><circle cx="6" cy="8" r="1.500"/><circle cx="214" cy="8" r="1.500"/></g></svg>';
 /** The Moon as it stood: 0 new, 180 full. Lit from the right as it grows. */
 const moonDraw = (angle) => {
   const k = Math.cos(angle * Math.PI / 180), rx = (Math.abs(k) * 10).toFixed(2);
   return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#3b3047"/><path transform="scale(${angle < 180 ? 1 : -1} 1)" d="M0 -10A10 10 0 0 1 0 10A${rx} 10 0 0 ${k > 0 ? 0 : 1} 0 -10Z" fill="#fbf3dd"/><circle r="10" fill="none" stroke="#6b4423" stroke-width="1"/></svg>`;
 };
 let sky = null;
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/day.js?v=1')]).then(async ([m, d]) => ({ m, d, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
-    sky ||= import('../sky/ephemeris.js?v=2').then(async (m) => ({ m, A: await m.loadAstronomy() }));
-    const { m, A } = await sky, t = new Date(at), angle = A.MoonPhase(t);
+    const { m, A } = await skyTables(), t = new Date(at), angle = A.MoonPhase(t);
     return { angle, name: m.phaseNameFromAngle(angle), sign: m.SIGNS[m.signIndex(m.bodyLongitude(A, 'Moon', t))].name };
-  } catch { sky = null; return null; }
+  } catch { return null; }
+}
+/** That day's sky for the left page. Days that are over never change, so they are only worked out once. */
+const skies = new Map();
+async function skyOn(day) {
+  const natal = loadNatal(), key = `${day}|${JSON.stringify(natal)}`;
+  if (skies.has(key)) return skies.get(key);
+  const { d, A } = await skyTables(), found = d.daySky(A, day, { natal });
+  if (!found.today) skies.set(key, found);
+  return found;
+}
+/**
+ * A quill behind the bottom drawer: its feather shows over the edge, and it travels along the line as they type,
+ * back to the margin at the end of each one. What it is writing stays out of sight until it is on the page.
+ */
+const LINE = 34; // letters to a line, more or less
+function quillPen() {
+  const pen = el('div', { className: 'jq-quill' });
+  pen.setAttribute('aria-hidden', 'true');
+  pen.innerHTML = `<svg viewBox="0 0 90 190"><defs><linearGradient id="jqv" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#5a1220"/><stop offset=".48" stop-color="#8f2637"/><stop offset=".52" stop-color="#b5485a"/><stop offset="1" stop-color="#6d1826"/></linearGradient></defs>
+    <path fill="url(#jqv)" d="M22 146C10 112 14 66 34 34 46 15 64 4 80 2c5 20 3 44-6 66l-9 3 6 5c-5 12-12 24-20 34l-10 1 5 6c-8 9-15 18-20 29z"/>
+    <path fill="none" stroke="rgba(255,226,214,.34)" stroke-width=".8" d="M27 128c-4-6-7-11-9-18M31 112c-5-6-10-12-13-19M36 96c-6-6-11-13-14-21M42 80c-6-6-11-12-14-20M49 64c-6-5-11-11-14-18M56 48c-5-5-9-10-11-16M64 33c-4-4-7-8-9-13M31 114c6-1 13-4 19-8M37 97c8-1 16-5 23-10M44 79c8-1 17-5 24-10M52 62c7-1 15-4 22-9M59 45c6-1 12-3 17-7M67 29c4 0 8-2 11-4"/>
+    <path fill="none" stroke="#f3dcc0" stroke-width="2.2" stroke-linecap="round" d="M80 2C58 40 36 92 14 182"/><path fill="#2b2340" d="M17.5 168l-6.5 21 9.5-19z"/></svg>`;
+  let rest = 0;
+  return {
+    el: pen,
+    stand(sheet) { pen.style.setProperty('--edge', `${sheet.offsetHeight + (parseFloat(sheet.style.bottom) || 0)}px`); pen.style.setProperty('--wide', `${sheet.offsetWidth}px`); },
+    write(text, sheet) {
+      this.stand(sheet);
+      const line = text.split('\n').at(-1).length, along = (line % LINE) / LINE;
+      pen.classList.toggle('is-returning', line > 0 && line % LINE === 0);
+      pen.style.setProperty('--along', along.toFixed(3));
+      pen.style.setProperty('--tilt', `${[-5, 3, -2, 6, -4, 2][text.length % 6]}deg`);
+      pen.style.setProperty('--dip', `${[0, -5, -1, -7, -2, -4][text.length % 6]}px`);
+      pen.classList.add('is-writing');
+      clearTimeout(rest);
+      rest = setTimeout(() => pen.classList.remove('is-writing'), 700);
+    },
+  };
 }
 /** Keeps Tab inside a sheet. */
 function trap(e, box) {
@@ -78,13 +118,14 @@ function trap(e, box) {
 /**
  * after: the "Keep" row goes right below this element (the reading sheet's lens). layer: the reading sheet's
  * backdrop. collect() → { entries, spread }. hasDeck(id) and findImage(deckId, cardId) look up today's library.
+ * openSky(what, day) opens the sky tool behind a line on the left page: 'moon', 'sky' or 'you'.
  */
-export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {} }) {
+export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {} }) {
   let reading = null; // the last finished reading, with the table it was written for
   let turn = 0, keepNote = null, noteFor = '', busy = false;
 
   // ---------- In the reading sheet ----------
-  const keepBtn = button('Keep this reading', keep), openBtn = button('Journal', () => openJournal(openBtn));
+  const keepBtn = button('Keep this reading', keep), openBtn = button('Journal', () => openBook({ opener: openBtn }));
   openBtn.setAttribute('aria-haspopup', 'dialog'); openBtn.setAttribute('aria-label', 'Open your journal');
   const status = el('p', { className: 'journal-status' }), noteSpot = el('div');
   const fileBtn = button('Save it as a file instead', () => saveFile(entryText(draft())));
@@ -138,11 +179,39 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   const later = () => { clearTimeout(typing); typing = setTimeout(sync, 250); };
   question.addEventListener('input', later);
   document.getElementById('qclr')?.addEventListener('click', later);
-  for (const o of openers) o?.addEventListener('click', () => openJournal(o));
+  for (const o of openers) o?.addEventListener('click', () => openBook({ opener: o }));
+
+  // ---------- Readings land by themselves ----------
+  // One table, from the first card turned until it is cleared, is one entry that grows as they go.
+  let table = { id: '', key: '', gone: false }, landing = 0, waitingFor = '';
+  const landed = () => { refresh.mini?.(); refresh.book?.(); if (!layer.hidden) sync(); };
+  async function land() {
+    clearTimeout(landing); landing = 0; waitingFor = '';
+    const mine = table, d = draft(), key = tableKey(collect().entries);
+    if (!d.cards.length || mine.gone) return;
+    mine.key = key;
+    try {
+      const all = await journal.all();
+      const old = mine.id ? all.find((e) => e.id === mine.id) : findKept(all, d)?.entry;
+      if (mine.id && !old) { mine.gone = true; return; } // they took it out of the journal, so it stays out
+      const kept = old && !isNewAsk(old, d) ? await journal.change(old.id, (e) => growEntry(e, d)) : await journal.add(d).then(() => d);
+      mine.id = kept?.id || '';
+      landed();
+    } catch { /* storage is off here: they are told if they try to write */ }
+  }
+  /** Called whenever the table changes. Waits for a moment of quiet, so a card turned by accident can be put back. */
+  function watch() {
+    const key = tableKey(collect().entries);
+    if (!key) { if (table.id || table.key || landing) { clearTimeout(landing); landing = 0; waitingFor = ''; table = { id: '', key: '', gone: false }; } return; }
+    if (key === table.key || key === waitingFor) return;
+    clearTimeout(landing);
+    waitingFor = key;
+    landing = setTimeout(land, 3000);
+  }
 
   // ---------- Writing: a small sheet over the table ----------
   let writing = null, unsent = ''; // words left in a sheet that was closed without saving
-  const refresh = { book: null };
+  const refresh = { book: null, mini: null };
 
   /** entry: change what was written before. draft: something new, with its cards and reading ready. With neither, whatever is on the table. */
   async function writeSheet({ entry = null, draft: fresh = null, opener = null } = {}) {
@@ -160,14 +229,15 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const said = el('p', { className: 'jq-said', textContent: broken });
     said.setAttribute('role', 'status');
     const save = el('button', { type: 'button', className: 'jq-save', textContent: 'Save to journal', onclick: keepIt });
-    const book = entry ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openJournal(opener); } });
+    const book = entry || refresh.book ? '' : el('button', { type: 'button', className: 'jq-book', onclick: async () => { shut(); await openBook({ opener }); } });
     if (book) { book.innerHTML = BOOK; book.setAttribute('aria-label', 'Open your journal'); book.title = 'Open your journal'; }
     const strip = cards.length ? el('div', { className: 'jq-cards' }, ...cards.slice(0, 12).map((c) => picture(c))) : '';
     const sheet = el('section', { className: 'meaning-card jq' }, el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, title, close), when), el('div', { className: 'meaning-card-body' }, strip, area, said, el('div', { className: 'jq-foot' }, book, save)));
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'jq-title');
-    const back = writing = el('div', { className: 'sheet-backdrop jq-back' }, sheet);
+    const quill = quillPen(), back = writing = el('div', { className: 'sheet-backdrop jq-back' }, quill.el, sheet);
     moonOn(of.at).then((m) => { if (m) when.textContent = `${shortDate(of.at)} · ${m.name} · Moon in ${m.sign}`; });
     const ready = () => { save.disabled = !area.value.trim() && !cards.length; };
+    area.addEventListener('input', () => quill.write(area.value.slice(0, area.selectionStart), sheet));
     area.addEventListener('input', () => { said.textContent = ''; ready(); });
     ready();
 
@@ -184,13 +254,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         unsent = '';
         dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
         shut(true);
+        refresh.mini?.(kept?.id);
         if (refresh.book) await refresh.book(kept?.id || ''); else notify('Saved to your journal.');
         if (!layer.hidden) { noteFor = '?'; sync(); }
       } catch (err) { said.textContent = trouble(err); save.disabled = false; }
     }
     // The phone's keyboard comes up over the page, so the sheet rides on top of it
     const vv = window.visualViewport;
-    const lift = () => { sheet.style.bottom = `${vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0}px`; };
+    const lift = () => { sheet.style.bottom = `${vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0}px`; quill.stand(sheet); };
     const keys = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !save.disabled) { e.preventDefault(); keepIt(); return; }
@@ -206,6 +277,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       sheet.dataset.state = 'hidden';
       setTimeout(() => back.remove(), 340);
       back.classList.add('is-leaving');
+      const paper = opener?.closest?.('.journal-scroll');
+      if (paper) paper.style.paddingBottom = '';
       opener?.focus?.({ preventScroll: true });
     }
     let pull = null;
@@ -221,6 +294,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     sheet.dataset.state = 'hidden';
     void sheet.offsetWidth;
     sheet.dataset.state = 'expanded';
+    quill.stand(sheet);
+    // In the book, the page slides up so the spot being written in sits right above the drawer, under the pen
+    const paper = refresh.book && opener?.closest?.('.journal-scroll');
+    if (paper) {
+      paper.style.paddingBottom = `${sheet.offsetHeight + 40}px`;
+      const spot = opener.getBoundingClientRect(), line = opener.classList.contains('journal-lines') ? spot.top + 36 : spot.bottom;
+      paper.scrollBy?.({ top: line - (innerHeight - sheet.offsetHeight) + 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
     area.focus({ preventScroll: true });
     area.setSelectionRange(area.value.length, area.value.length);
   }
@@ -245,21 +326,168 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     return box;
   }
 
-  async function openJournal(opener, entryId = '') {
+  const icon = (label, svg, onclick, className = '') => { const b = el('button', { type: 'button', className: `journal-icon ${className}`, onclick, title: label }); b.innerHTML = svg; b.setAttribute('aria-label', label); return b; };
+  const today = () => dayOf(Date.now());
+  const named = (e) => e.question || e.note.split('\n')[0] || e.cards.map((c) => c.name).join(', ') || 'An entry';
+  const drawn = (e) => (e.cards.length ? `${e.cards.length} ${e.cards.length === 1 ? 'card' : 'cards'} · ${deckNames(e)}` : 'A thought');
+  const read = async () => { try { return await journal.all(); } catch { return null; } };
+
+  // ---------- The two pages of a day ----------
+  /** Left: the day itself. Filled in before they write a word. */
+  function skyPage(day) {
+    const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
+    const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' });
+    const lines = el('div', { className: 'journal-stars' });
+    const line = (what, { text, more }) => el('button', { type: 'button', className: 'journal-star', onclick: () => openSky(what, day) }, el('span', { textContent: text }), more ? el('small', { textContent: more }) : '');
+    const part = (title, kids) => el('section', {}, el('h3', { textContent: title }), ...kids);
+    skyOn(day).then((s) => {
+      moon.innerHTML = moonDraw(s.moon.angle);
+      phase.textContent = `${s.moon.name}, in ${s.moon.sign}`;
+      const quiet = el('p', { className: 'journal-quiet', textContent: 'A quiet sky.' });
+      const you = s.you === null
+        ? [el('button', { type: 'button', className: 'journal-invite', textContent: 'Add your birth details', onclick: () => openSky('you', day) }), el('p', { className: 'journal-quiet', textContent: 'and see how each day meets your chart.' })]
+        : s.you.length ? s.you.map((x) => line('you', x)) : [el('p', { className: 'journal-quiet', textContent: 'Nothing pressing on your chart.' })];
+      lines.replaceChildren(part('In the sky', s.sky.length ? s.sky.map((x) => line(/Moon|eclipse/.test(x.text) ? 'moon' : 'sky', x)) : [quiet]), part('For you', you));
+    }).catch(() => { phase.textContent = ''; lines.replaceChildren(el('p', { className: 'journal-quiet', textContent: 'The sky can’t be worked out just now.' })); });
+    const date = new Date(noon);
+    return [el('div', { className: 'journal-scroll' }, moon,
+      el('h2', { className: 'journal-date', tabIndex: -1 }, el('small', { textContent: isToday ? `Today, ${date.toLocaleDateString(undefined, { weekday: 'long' })}` : date.toLocaleDateString(undefined, { weekday: 'long' }) }), date.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })),
+      phase, el('div', { className: 'journal-rule', innerHTML: RULE }), lines)];
+  }
+
+  /** Right: theirs. Every reading and note from the day, and room for more. */
+  function yourPage(day, all, { changed = () => {} } = {}) {
+    const isToday = day === today(), list = entriesOn(all, day);
+    const add = el('button', { type: 'button', className: 'journal-lines', onclick: () => writeSheet({ opener: add, draft: makeEntry({ entries: [], spread: null, question: '', now: isToday ? Date.now() : momentOn(day), id: newId() }) }) },
+      el('span', { textContent: list.length ? 'Write something more…' : isToday ? 'What’s on your mind today?' : 'What do you remember of this day?' }));
+    const item = (e) => {
+      const r = e.reading, gone = e.decks.filter((d) => !hasDeck(d.id)), box = el('article', { className: 'journal-item' });
+      box.dataset.id = e.id;
+      const edit = icon(e.note ? 'Change what you wrote' : 'Write about this', PEN, () => writeSheet({ entry: e, opener: edit }), 'is-pen');
+      const cancel = button('Keep it', () => no()), failed = el('p', { className: 'journal-status' });
+      const no = () => { sure.hidden = true; confirming = null; bin.focus(); };
+      const bin = icon('Take this out of your journal', '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12.2h8.4L17 7M10.4 10.5v5.6M13.6 10.5v5.6"/></svg>', () => { sure.hidden = false; confirming = no; cancel.focus(); sure.scrollIntoView?.({ block: 'nearest' }); }, 'is-bin');
+      failed.setAttribute('role', 'status');
+      const yes = button('Delete for good', async () => { try { await journal.remove(e.id); confirming = null; changed(e); refresh.mini?.(); } catch { failed.textContent = 'That didn’t work, and the entry is still here. Try again in a moment.'; } });
+      const sure = el('div', { className: 'journal-sure', hidden: true }, el('p', { textContent: 'Delete this entry? It can’t be brought back.' }), el('div', { className: 'journal-row' }, cancel, yes), failed);
+      sure.setAttribute('role', 'group'); sure.setAttribute('aria-label', 'Confirm deleting this entry');
+      const cards = e.cards.length ? el('ul', { className: `journal-cards${e.cards.length > 3 ? ' is-many' : ''}` }, ...e.cards.map((c) => el('li', {}, picture(c),
+        el('span', { className: 'journal-card-label' }, c.position ? el('small', { textContent: c.position }) : '', el('span', { textContent: c.name }), c.reversed ? el('small', { textContent: 'reversed' }) : '',
+          e.decks.length > 1 ? el('small', { textContent: e.decks.find((d) => d.id === c.deck)?.name || '' }) : '')))) : '';
+      const more = r ? el('details', { className: 'journal-reading' }, el('summary', { textContent: r.title && r.title !== e.spread.name ? r.title : 'The reading' }), r.summary ? el('p', { textContent: r.summary }) : '',
+        ...r.sections.flatMap((x) => [el('h4', { textContent: x.title }), x.cards && x.cards !== x.title ? el('p', { className: 'journal-about', textContent: x.cards }) : '', el('p', { textContent: x.text })]),
+        r.chart ? el('p', { className: 'journal-about', textContent: 'This reading drew on your birth chart. Your birth details aren’t kept in this entry, though the reading’s own words may mention your signs.' }) : '') : '';
+      box.append(el('div', { className: 'journal-head' }, bin, el('p', { className: 'journal-meta', textContent: [clock(e.at), e.spread.id === 'free' ? '' : e.spread.name, deckNames(e)].filter(Boolean).join(' · ') }), edit), sure,
+        ...(e.question ? [el('p', { className: 'journal-question', textContent: e.question })] : []), cards,
+        ...(e.note ? [el('p', { className: 'journal-note-text', textContent: e.note })] : e.cards.length ? [el('button', { type: 'button', className: 'journal-invite', textContent: e.cards.length === 1 ? 'What did you see in it?' : 'What did you see in them?', onclick: () => writeSheet({ entry: e, opener: edit }) })] : []),
+        more, ...(gone.length ? [el('p', { className: 'journal-about', textContent: `${gone.map((d) => d.name).join(' and ')} ${gone.length === 1 ? 'is' : 'are'} no longer in Divinary. Your entry stays as you kept it.` })] : []));
+      return box;
+    };
+    const n = dayNumber(all, day);
+    return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }),
+      ...list.flatMap((e, i) => (i ? [el('div', { className: 'journal-rule', innerHTML: RULE }), item(e)] : [item(e)])),
+      list.length ? '' : el('p', { className: 'journal-empty', textContent: isToday ? 'Nothing here yet. Cards you turn over land on this page on their own.' : 'Nothing kept from this day.' }), add),
+    el('span', { className: 'journal-n', textContent: n || '' })];
+  }
+  let confirming = null;
+
+  /** Turns a page over between two spreads. Both sides of the leaf are real pages, so nothing changes under the turn. */
+  function turnLeaf(book, left, right, next, back) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !book.animate;
+    if (calm) { left.replaceChildren(...next.left); right.replaceChildren(...next.right); return; }
+    const front = (back ? left : right).cloneNode(true), under = el('section', { className: (back ? right : left).className });
+    const leaf = el('div', { className: `journal-turning ${back ? 'is-back' : 'is-on'}` }, front, under);
+    leaf.setAttribute('aria-hidden', 'true'); leaf.inert = true;
+    if (back) { under.append(...next.right.map((n) => n.cloneNode(true))); left.replaceChildren(...next.left); } else { under.append(...next.left.map((n) => n.cloneNode(true))); right.replaceChildren(...next.right); }
+    book.append(leaf);
+    const settle = () => { leaf.remove(); if (back) right.replaceChildren(...next.right); else left.replaceChildren(...next.left); };
+    leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${back ? 180 : -180}deg)` }], { duration: 620, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }).finished.then(settle, settle);
+  }
+
+  // ---------- Lying open in the drawer ----------
+  /** A working miniature of the book. Swipe or use the arrows to go through the days, tap a page to bring it up. */
+  let miniGone = null;
+  function mini(host) {
+    miniGone?.abort(); miniGone = new AbortController(); // the drawer lays its pages out again now and then
+    const { signal } = miniGone;
+    let day = today(), all = [], busyTurn = 0;
+    const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
+    const book = el('div', { className: 'journal-book is-mini' }, left, right, el('span', { className: 'journal-fold' }));
+    const stand = el('div', { className: 'journal-stand' }, book);
+    const label = el('p', { className: 'journal-when' });
+    label.setAttribute('role', 'status');
+    const earlier = icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => go(-1)), later = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => go(1));
+    const write = el('button', { type: 'button', className: 'journal-write', textContent: 'Write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId() }) }) });
+    host.replaceChildren(stand, el('div', { className: 'journal-under' }, earlier, label, later), write);
+    stand.tabIndex = 0; stand.setAttribute('role', 'button');
+    left.inert = right.inert = true; // a picture of the pages until it is picked up
+    const caption = () => {
+      const d = new Date(momentOn(day)), t = today();
+      label.textContent = day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      stand.setAttribute('aria-label', `Open your journal at ${longDate(d)}`);
+      later.disabled = day >= t;
+    };
+    const pages = () => ({ left: skyPage(day), right: yourPage(day, all) });
+    function go(n) {
+      const to = dayFrom(day, n);
+      if (to > today() || performance.now() < busyTurn) return;
+      busyTurn = performance.now() + 640;
+      day = to; caption();
+      turnLeaf(book, left, right, pages(), n < 0);
+    }
+    const paint = async (id) => {
+      all = (await read()) || [];
+      const e = id && all.find((x) => x.id === id);
+      if (e) day = dayOf(e.at);
+      const p = pages(); left.replaceChildren(...p.left); right.replaceChildren(...p.right); caption();
+    };
+    // The pages are full-size ones shrunk to fit, so the miniature always matches
+    const fit = () => {
+      const w = host.clientWidth;
+      if (!w) return;
+      const k = Math.min(w / 760, Math.max(0.36, (Math.min(innerHeight * 0.54, 430) - 128) / 500)); // room for the day and Write under it
+      book.style.transform = `scale(${k})`;
+      stand.style.width = `${Math.round(760 * k)}px`; stand.style.height = `${Math.round(500 * k)}px`;
+    };
+    if (window.ResizeObserver) { const seen = new ResizeObserver(fit); seen.observe(host); signal.addEventListener('abort', () => seen.disconnect()); }
+    addEventListener('resize', fit, { signal });
+    fit();
+    // A sideways swipe on the book turns its pages. Past today there is nothing to turn to, so the drawer takes it.
+    let from = null, moved = false;
+    stand.takesSwipe = (dx) => dx > 0 || day < today();
+    stand.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; moved = false; });
+    stand.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) moved = true; });
+    addEventListener('pointerup', (e) => {
+      if (!from) return;
+      const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      from = null;
+      if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) && stand.takesSwipe(dx)) go(dx < 0 ? 1 : -1);
+    }, { signal });
+    addEventListener('pointercancel', () => { from = null; }, { signal });
+    const open = (side) => openBook({ opener: stand, day, side });
+    stand.addEventListener('click', (e) => { if (moved) { moved = false; return; } const r = stand.getBoundingClientRect(); open(e.clientX < r.left + r.width / 2 ? 'sky' : 'yours'); });
+    stand.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('yours'); } });
+    refresh.mini = (id) => paint(id);
+    refresh.miniDay = (d) => { if (d !== day) { day = d; paint(); } };
+    paint();
+    /** Each time the drawer opens it is lying open at today again. */
+    return () => { day = today(); paint(); };
+  }
+
+  // ---------- Picked up ----------
+  async function openBook({ opener = null, day = today(), side = 'yours' } = {}) {
     if (sheet) return;
     await keepNote?.flush();
     if (sheet) return;
     dispatchEvent(new CustomEvent('mm:did', { detail: 'journal' }));
-    const icon = (label, svg, onclick, className = '') => { const b = el('button', { type: 'button', className: `journal-icon ${className}`, onclick, title: label }); b.innerHTML = svg; b.setAttribute('aria-label', label); return b; };
+    const wide = matchMedia('(min-width: 900px)');
+    const left = el('section', { className: 'journal-leaf is-sky' }), right = el('section', { className: 'journal-leaf is-yours' });
+    left.setAttribute('aria-label', 'The day'); right.setAttribute('aria-label', 'Your page');
 
-    // Left page: what is in the book
+    // The contents, over the left page
     const title = el('h2', { className: 'journal-title', id: 'journal-title', textContent: 'Your Journal', tabIndex: -1 });
-    const crest = el('div', { className: 'journal-crest', innerHTML: CREST });
-    const search = el('input', { type: 'search', className: 'journal-search', placeholder: 'A card, a deck, a word', autocomplete: 'off', enterKeyHint: 'search', hidden: true });
+    const search = el('input', { type: 'search', className: 'journal-search', placeholder: 'A card, a deck, a word', autocomplete: 'off', enterKeyHint: 'search' });
     search.setAttribute('aria-label', 'Search your journal');
-    const find = icon('Search your journal', '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>', () => { search.hidden = !search.hidden; find.setAttribute('aria-expanded', String(!search.hidden)); if (search.hidden) { search.value = ''; paint(); } else search.focus(); });
-    find.setAttribute('aria-expanded', 'false');
-    const pen = icon('Write a new entry', PEN, () => writeSheet({ opener: pen }), 'is-pen');
     const repeat = el('p', { className: 'journal-repeat' }), found = el('p', { className: 'vh' }), months = el('div', { className: 'journal-months' });
     found.setAttribute('role', 'status');
     const download = icon('Download everything as a text file', '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>', async () => {
@@ -267,137 +495,131 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     });
     const about = el('p', { className: 'journal-about', textContent: 'Kept only on this device, in this browser. Clearing your browser data removes it, so download a copy now and then.' });
     const keepRow = el('div', { className: 'journal-copy' }, about, download);
-    const list = el('div', { className: 'journal-scroll' }, crest, title, search, months, repeat, found, keepRow);
-    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-tools' }, pen, find), list);
+    const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, el('div', { className: 'journal-crest', innerHTML: CREST }), title, search, months, repeat, found, keepRow));
     contents.setAttribute('aria-label', 'Contents');
 
-    // Right page: one entry
-    const page = el('section', { className: 'journal-leaf is-entry' });
-    page.setAttribute('aria-label', 'Entry');
     const close = icon('Close journal', '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', () => shut(), 'is-close');
-    const book = el('div', { className: 'journal-book' }, contents, page, el('span', { className: 'journal-fold' }), el('span', { className: 'journal-ribbon' }), close);
-    book.dataset.at = 'contents';
-    book.setAttribute('role', 'dialog'); book.setAttribute('aria-modal', 'true'); book.setAttribute('aria-labelledby', 'journal-title');
+    const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>', () => (book.dataset.at === 'contents' ? showDay(shown.day, shown.side) : showContents()), 'is-list');
+    const back = icon('Earlier', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => step(-1)), on = icon('Later', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => step(1));
+    const which = el('span', { className: 'journal-dots' }, el('i', {}), el('i', {}));
+    const book = el('div', { className: 'journal-book' }, contents, left, right, el('span', { className: 'journal-fold' }), el('span', { className: 'journal-ribbon' }), list, close, el('div', { className: 'journal-foot' }, back, which, on));
+    book.setAttribute('role', 'dialog'); book.setAttribute('aria-modal', 'true'); book.setAttribute('aria-label', 'Your journal');
     sheet = el('div', { className: 'sheet-backdrop journal' }, book);
-    months.append(el('p', { className: 'journal-empty', textContent: 'Opening your journal…' }));
-    keepRow.hidden = repeat.hidden = find.hidden = true;
+    let all = [], shown = { day, side };
 
-    const wide = matchMedia('(min-width: 900px)');
-    let all = [], confirming = null, shown = '', scroll = 0;
-    const inOrder = () => [...all].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
-    const pageOf = (e) => inOrder().findIndex((x) => x.id === e.id) + 1;
-    const named = (e) => e.question || e.note.split('\n')[0] || e.cards.map((c) => c.name).join(', ') || 'An entry';
-    const drawn = (e) => (e.cards.length ? `${e.cards.length} ${e.cards.length === 1 ? 'card' : 'cards'} · ${deckNames(e)}` : 'A thought');
+    const entered = (part, from) => { if (!from) return; part.classList.remove('is-turning', 'from-left'); void part.offsetWidth; part.classList.add('is-turning'); part.classList.toggle('from-left', from < 0); };
+    /** from: which way they came, so the page arrives from that side. */
+    function showDay(to, toSide = 'yours', from = 0, focusId = '') {
+      const other = to !== shown.day || !left.firstChild;
+      confirming = null;
+      book.dataset.at = 'day'; book.dataset.side = toSide;
+      list.setAttribute('aria-expanded', 'false');
+      if (other || focusId) {
+        const next = { left: skyPage(to), right: yourPage(to, all, { changed: async () => { await load(); showDay(shown.day, shown.side, 0, '-'); } }) };
+        if (wide.matches && from && left.firstChild && !focusId) turnLeaf(book, left, right, next, from < 0);
+        else { left.replaceChildren(...next.left); right.replaceChildren(...next.right); }
+      }
+      shown = { day: to, side: toSide };
+      if (!wide.matches) entered(toSide === 'sky' ? left : right, from);
+      back.setAttribute('aria-label', wide.matches ? 'The day before' : toSide === 'sky' ? 'The day before' : 'This day’s sky');
+      on.setAttribute('aria-label', wide.matches || toSide === 'yours' ? 'The day after' : 'Your page');
+      on.disabled = to >= today() && (wide.matches || toSide === 'yours');
+      if (focusId && focusId !== '-') right.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView?.({ block: 'start' });
+      for (const b of months.querySelectorAll('.journal-line')) b.toggleAttribute('aria-current', b.dataset.day === to);
+    }
+    // On a phone the pages run on: the sky, your page, the next day's sky. With both pages in view a step is a day.
+    let turned = 0;
+    function step(n) {
+      if (writing || performance.now() < turned) return;
+      if (book.dataset.at === 'contents') { if (n > 0) showDay(shown.day, shown.side, 1); return; }
+      let to = shown.day, s = shown.side;
+      if (wide.matches) to = dayFrom(to, n);
+      else if (n > 0) { if (s === 'sky') s = 'yours'; else { s = 'sky'; to = dayFrom(to, 1); } } else if (s === 'yours') s = 'sky'; else { s = 'yours'; to = dayFrom(to, -1); }
+      if (to > today()) return;
+      turned = performance.now() + (wide.matches ? 640 : 200);
+      showDay(to, s, n);
+      refresh.miniDay?.(to);
+    }
 
-    const row = (e) => {
-      const n = pageOf(e), day = new Date(e.at), b = el('button', { type: 'button', className: 'journal-line', onclick: () => showEntry(e, true) });
-      b.dataset.id = e.id;
-      b.setAttribute('aria-label', `${longDate(e.at)}. ${named(e)}. ${drawn(e)}. Page ${n}.`);
-      if (e.id === shown) b.setAttribute('aria-current', 'true');
+    const row = (d) => {
+      const list = entriesOn(all, d), date = new Date(momentOn(d)), b = el('button', { type: 'button', className: 'journal-line', onclick: () => showDay(d, 'yours', 1, search.value.trim() ? searchEntries(list, search.value)[0]?.id || '' : '') });
+      const readings = list.filter((e) => e.cards.length).length, notes = list.length - readings;
+      const what = list.length ? named(list.find((e) => e.question || e.note) || list[0]) : 'Today';
+      const sub = list.length === 1 ? drawn(list[0]) : list.length ? [readings && `${readings} ${readings === 1 ? 'reading' : 'readings'}`, notes && `${notes} ${notes === 1 ? 'note' : 'notes'}`].filter(Boolean).join(', ') : 'Still being written';
+      b.dataset.day = d;
+      b.setAttribute('aria-label', `${longDate(date)}. ${what}. ${sub}.`);
+      b.toggleAttribute('aria-current', d === shown.day);
       const glyph = el('span', { className: 'journal-moon' });
-      moonOn(e.at).then((m) => { if (m) glyph.innerHTML = moonDraw(m.angle); });
-      b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: day.getDate() }), day.toLocaleDateString(undefined, { weekday: 'short' })),
-        el('span', { className: 'journal-what' }, el('span', { textContent: named(e) }), el('small', { textContent: drawn(e) })), el('span', { className: 'journal-leader' }), el('span', { className: 'journal-n', textContent: n }));
+      moonOn(date).then((m) => { if (m) glyph.innerHTML = moonDraw(m.angle); });
+      b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: date.getDate() }), date.toLocaleDateString(undefined, { weekday: 'short' })),
+        el('span', { className: 'journal-what' }, el('span', { textContent: what }), el('small', { textContent: sub })), el('span', { className: 'journal-leader' }), el('span', { className: 'journal-n', textContent: dayNumber(all, d) || 1 }));
       return b;
     };
     function paint() {
-      const hits = searchEntries(all, search.value), asked = search.value.trim();
-      find.hidden = keepRow.hidden = !all.length;
+      const asked = search.value.trim(), hits = searchEntries(all, search.value), days = daysIn(hits), t = today();
+      if (!asked && !days.includes(t)) days.unshift(t);
+      search.hidden = keepRow.hidden = !all.length;
       const said = asked ? '' : repeatLine(all);
       repeat.textContent = said ? `${said}.` : ''; repeat.hidden = !said;
-      found.textContent = asked ? `${hits.length} ${hits.length === 1 ? 'entry' : 'entries'} found` : '';
-      months.replaceChildren(...groupByMonth(hits).map((m) => el('section', {}, el('h3', { textContent: m.label }), ...m.entries.map(row))));
-      if (!hits.length) months.append(el('p', { className: 'journal-empty', textContent: all.length ? 'Nothing in your journal matches that.' : 'Nothing written yet. Tap the pen whenever something comes up, with cards on the table or without.' }));
+      found.textContent = asked ? `${days.length} ${days.length === 1 ? 'day' : 'days'} found` : '';
+      const groups = groupByMonth(days.map((d) => ({ at: momentOn(d), day: d })));
+      months.replaceChildren(...groups.map((m) => el('section', {}, el('h3', { textContent: m.label }), ...m.entries.map((x) => row(x.day)))));
+      if (!days.length) months.append(el('p', { className: 'journal-empty', textContent: 'Nothing in your journal matches that.' }));
+    }
+    function showContents() {
+      confirming = null;
+      book.dataset.at = 'contents';
+      list.setAttribute('aria-expanded', 'true');
+      on.disabled = false;
+      paint();
+      title.focus({ preventScroll: true });
     }
     let wait = 0;
     search.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(paint, 120); });
-
     async function load() {
-      try { all = await journal.all(); paint(); return true; } catch {
-        find.hidden = pen.hidden = keepRow.hidden = repeat.hidden = true;
-        months.replaceChildren(el('p', { className: 'journal-empty', textContent: 'Your journal can’t be opened here. This browser isn’t letting Divinary use its storage. Private windows often do this, and so can a full device.' }));
-        return false;
-      }
-    }
-    function showList(focusRow) {
-      confirming = null;
-      book.dataset.at = 'contents';
-      list.scrollTop = scroll;
-      if (focusRow) (months.querySelector(`[data-id="${CSS.escape(shown)}"]`) || title).focus({ preventScroll: true });
-    }
-    // Nothing chosen yet: the facing page waits
-    function blank() {
-      shown = '';
-      page.replaceChildren(el('div', { className: 'journal-blank' }, el('div', { className: 'journal-crest', innerHTML: CREST }), el('p', { textContent: 'Your first entry goes here.' })));
-    }
-
-    function showEntry(e, turn = false) {
-      scroll = list.scrollTop;
-      shown = e.id; confirming = null;
-      const r = e.reading, gone = e.decks.filter((d) => !hasDeck(d.id)), order = inOrder(), at = order.findIndex((x) => x.id === e.id);
-      const sky = el('p', { className: 'journal-sky' }), moon = el('span', { className: 'journal-moon is-big' });
-      const when = [e.spread.id === 'free' ? '' : e.spread.name, deckNames(e), clock(e.at)].filter(Boolean).join(' · ');
-      moonOn(e.at).then((m) => { if (m) { moon.innerHTML = moonDraw(m.angle); sky.textContent = `${m.name}, in ${m.sign}`; } });
-      const cards = e.cards.length ? el('ul', { className: `journal-cards${e.cards.length > 3 ? ' is-many' : ''}` }, ...e.cards.map((c) => el('li', {}, picture(c),
-        el('span', { className: 'journal-card-label' }, c.position ? el('small', { textContent: c.position }) : '', el('span', { textContent: c.name }), c.reversed ? el('small', { textContent: 'reversed' }) : '',
-          e.decks.length > 1 ? el('small', { textContent: e.decks.find((d) => d.id === c.deck)?.name || '' }) : '')))) : '';
-      const edit = icon(e.note ? 'Change what you wrote' : 'Write about this', PEN, () => writeSheet({ entry: e, opener: edit }), 'is-pen');
-      const bin = icon('Delete this entry', '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.8h4V7M7 7l.8 12.2h8.4L17 7M10.4 10.5v5.6M13.6 10.5v5.6"/></svg>', () => { foot.hidden = true; sure.hidden = false; confirming = no; cancel.focus(); }, 'is-bin');
-      const no = () => { sure.hidden = true; foot.hidden = false; confirming = null; bin.focus(); };
-      const cancel = button('Keep it', no), failed = el('p', { className: 'journal-status' });
-      failed.setAttribute('role', 'status');
-      const yes = button('Delete for good', async () => {
-        try { await journal.remove(e.id); await load(); found.textContent = 'Entry deleted.'; const next = order[at + 1] || order[at - 1]; if (wide.matches && next) showEntry(next); else { blank(); showList(true); } paint(); } catch { failed.textContent = 'That didn’t work, and the entry is still here. Try again in a moment.'; }
-      });
-      const sure = el('div', { className: 'journal-sure', hidden: true }, el('p', { textContent: 'Delete this entry? It can’t be brought back.' }), el('div', { className: 'journal-row' }, cancel, yes), failed);
-      sure.setAttribute('role', 'group'); sure.setAttribute('aria-label', 'Confirm deleting this entry');
-      const step = (n, label, d) => { const to = order[at + n], b = icon(label, `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`, () => showEntry(to, true)); b.disabled = !to; return b; };
-      const foot = el('div', { className: 'journal-foot' }, bin, el('span', { className: 'journal-turn' }, step(-1, 'Earlier entry', 'M14.5 5.5L8 12l6.5 6.5'), el('span', { textContent: at + 1 }), step(1, 'Later entry', 'M9.5 5.5L16 12l-6.5 6.5')), edit);
-      const back = icon('Back to contents', '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>', () => showList(true), 'is-back');
-      const h = el('h2', { className: 'journal-date', tabIndex: -1, textContent: longDate(e.at) });
-      page.replaceChildren(back, moon, el('div', { className: 'journal-scroll' }, h, sky, el('p', { className: 'journal-meta', textContent: when }),
-        ...(e.question ? [el('p', { className: 'journal-question', textContent: e.question })] : []), cards,
-        ...(e.note ? [el('div', { className: 'journal-rule', innerHTML: RULE }), el('p', { className: 'journal-note-text', textContent: e.note })] : e.cards.length ? [el('button', { type: 'button', className: 'journal-invite', textContent: 'What did you see in them?', onclick: () => writeSheet({ entry: e, opener: edit }) })] : []),
-        ...(r ? [el('div', { className: 'journal-rule', innerHTML: RULE }), el('div', { className: 'journal-reading' }, el('h3', { textContent: r.title && r.title !== e.spread.name ? r.title : 'The reading' }), r.summary ? el('p', { textContent: r.summary }) : '',
-          ...r.sections.flatMap((x) => [el('h4', { textContent: x.title }), x.cards && x.cards !== x.title ? el('p', { className: 'journal-about', textContent: x.cards }) : '', el('p', { textContent: x.text })]),
-          r.chart ? el('p', { className: 'journal-about', textContent: 'This reading drew on your birth chart. Your birth details aren’t kept in this entry, though the reading’s own words may mention your signs.' }) : '')] : []),
-        ...(gone.length ? [el('p', { className: 'journal-about', textContent: `${gone.map((d) => d.name).join(' and ')} ${gone.length === 1 ? 'is' : 'are'} no longer in Divinary. Your entry stays as you kept it.` })] : [])),
-        foot, sure);
-      for (const b of months.querySelectorAll('.journal-line')) b.toggleAttribute('aria-current', b.dataset.id === e.id);
-      if (turn) { book.dataset.at = 'entry'; page.classList.remove('is-turning'); void page.offsetWidth; page.classList.add('is-turning'); h.focus({ preventScroll: true }); }
+      const got = await read();
+      all = got || [];
+      if (!got) about.textContent = 'This browser isn’t letting Divinary use its storage, so nothing can be kept here. Private windows often do this, and so can a full device.';
     }
 
     const keys = (e) => {
       if (writing) return; // the writing sheet is on top and has its own keys
       if (e.key === 'Escape') {
         e.stopPropagation(); e.preventDefault();
-        if (confirming) confirming(); else if (book.dataset.at === 'entry' && !wide.matches) showList(true); else shut();
+        if (confirming) confirming(); else if (book.dataset.at === 'contents') showDay(shown.day, shown.side); else shut();
         return;
       }
+      if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.activeElement !== search) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Tab') trap(e, sheet);
     };
     function shut() {
       if (!sheet) return;
       const going = sheet;
-      sheet = null; refresh.book = null;
+      sheet = null; refresh.book = null; confirming = null; shutBook = null;
       document.removeEventListener('keydown', keys, true);
       going.remove();
       document.body.classList.remove('journal-open');
       opener?.focus?.({ preventScroll: true });
       if (!layer.hidden) { noteFor = '?'; sync(); } // the entry may have changed or gone, so its note is laid out again
     }
+    shutBook = shut;
+    // Swipe through the pages; up and down still scrolls them
+    let swipe = null;
+    book.addEventListener('pointerdown', (e) => { swipe = e.isPrimary === false ? null : { x: e.clientX, y: e.clientY, at: performance.now() }; });
+    book.addEventListener('pointercancel', () => { swipe = null; });
+    book.addEventListener('touchend', (e) => { const t = e.changedTouches[0]; if (swipe && t) { const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y; swipe = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1); } }, { passive: true });
     sheet.addEventListener('keydown', (e) => e.stopPropagation()); // letters typed here aren't table shortcuts
     sheet.addEventListener('click', (e) => { if (e.target === sheet) shut(); });
     document.addEventListener('keydown', keys, true);
     document.body.append(sheet);
     document.body.classList.add('journal-open');
-    blank();
-    title.focus({ preventScroll: true });
-    refresh.book = async (id) => { await load(); const e = all.find((x) => x.id === id); if (e) showEntry(e, true); paint(); };
-    if (!(await load()) || !sheet) return;
-    const e = all.find((x) => x.id === entryId) || inOrder().at(-1);
-    if (e) { showEntry(e, Boolean(entryId)); paint(); }
+    refresh.book = async (id = '') => { await load(); if (!sheet) return; const e = all.find((x) => x.id === id); if (book.dataset.at === 'contents') { paint(); return; } showDay(e ? dayOf(e.at) : shown.day, e ? 'yours' : shown.side, 0, id || '-'); };
+    await load();
+    if (!sheet) return;
+    showDay(day, side);
+    (side === 'sky' && !wide.matches ? left : right).querySelector('h2')?.focus({ preventScroll: true });
   }
+  let shutBook = null;
 
   /** Opens the writing sheet on the cards on the table, with what was said about them if anything. */
   async function write(parts, opener = null) {
@@ -408,10 +630,16 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   return {
     sync: () => sync(),
     write,
+    watch,
+    /** The table is about to be cleared: anything still waiting lands now. */
+    settle: () => { if (landing) land(); },
+    /** Lays the book open in the drawer. Returns what to call each time the drawer opens. */
+    mini,
     /** A new entry, about whatever is on the table. */
     note: (opener) => writeSheet({ opener }),
-    open: (opener) => openJournal(opener),
+    open: (opener) => openBook({ opener }),
+    close: () => shutBook?.(),
     /** Remembers a finished reading and the cards it was written for. */
-    readingDone(entries, parts) { reading = { key: tableKey(entries), kept: readingFrom(parts) }; sync(); },
+    readingDone(entries, parts) { reading = { key: tableKey(entries), kept: readingFrom(parts) }; land().then(() => sync()); },
   };
 }

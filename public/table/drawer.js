@@ -1,20 +1,18 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=367';
-import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=368';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
-import { showDeckIntro } from './deck-intro.js?v=11';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=261';
+import { showDeckIntro } from './deck-intro.js?v=12';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=262';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=78';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=79';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
 /**
- * Top pull-down tool drawer for the unified table.
- * Two-row pages keep the growing catalog readable; swipe to the next
- * or previous page, or choose a pip.
+ * The top drawer: Journal, Cards and Tools, side by side. Swipe between them or tap a name.
+ * Cards opens first, with the day's pull and the featured deck over one long list of decks.
  *
  * Interactions:
  * - Tap the header drawer handle or pull down from the top header -> open drawer
@@ -24,13 +22,11 @@ import { getDiceBoxCanvases } from './wood.js?v=76';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
+// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes, tile piles and the rest are Tools.
 const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'sascha-schneider', 'halloween-cards', 'thought-forms', 'spirit-photographs', 'fearsome-creatures', 'night-parade', 'dance-of-death', 'infernal-dictionary', 'seals-and-spirits', 'rackham-ink', 'blake-dante', 'hilma-af-klint', 'svyatki-oracle', 'harry-clarke', 'simeon-solomon', 'posada-street', 'aldrovandi-monsters', 'lilac-fairy', 'bloch-fishes', 'redoute-lilies', 'wonder-clock', 'bamberg-apocalypse', 'leiden-aratea', 'dore-bible', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'jeu-de-la-main', 'petit-etteilla', 'petit-oracle', 'oracle-des-dames', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'petit-sorcier', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
-// Shown under the featured deck to someone with no history yet.
-const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-// Mock-up of deck shelves (system tabs, filter chips, years, search). Test and local builds only for now.
-const SHELVES = true;
+// Shown where favorites go, to someone who hasn't starred a deck yet.
+const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'jtow-2e', 'marseille-dodal', 'sola-busca'];
 const LENORMAND = new Set(['lenormand-daveluy', 'game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
 const FORTUNE = new Set(['pairraud', 'french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
 const MMTC = new Set(['jtow-pocket', 'jtow-2e']);
@@ -50,61 +46,53 @@ const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FU
 const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
-export const CATEGORIES = SHELVES ? [['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['cards', 'Cards'], ['bundles', 'Bundles']]
-  : [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const CATEGORIES = [['journal', 'Journal'], ['cards', 'Cards'], ['tools', 'Tools'], ['bundles', 'Bundles']];
+// The tabs people had before, and where those things are now
+const MOVED = { today: 'cards', sky: 'tools', other: 'tools' };
 const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
-const SKY_COMPANIONS = ['zodiac', 'celestial-tiles', 'urania-mirror', 'hevelius-sky', 'cellarius-harmonia', 'leiden-aratea', 'yoshitoshi-moon'];
-const SKY_ORDER_DESKTOP = { astrolabe: 0, orrery: 1, volvelle: 2 };
-const SKY_ORDER_MOBILE = { orrery: 0, astrolabe: 1, volvelle: 2 };
+// Tools, a shelf at a time
+const TOOL_SHELVES = [
+  ['The sky', (i) => SKY_INSTRUMENTS.has(i.id)],
+  ['Dice', (i) => i.kind === 'dice-box'],
+  ['Tiles, runes and coins', (i) => i.pile || i.id === 'iching-coins'],
+  ['Candles', (i) => i.kind === 'ritual' && !i.mat && !SKY_INSTRUMENTS.has(i.id) && i.id !== 'iching-coins'],
+  ['Mats', (i) => Boolean(i.mat)],
+];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
-export const categoryOf = item => SKY_INSTRUMENTS.has(item.id) ? 'sky' : item.kind !== 'deck' || item.pile ? 'other'
-  : SHELVES ? 'cards' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
+export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'tools' : 'cards';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
 
-/** Pages left to right: Favorites (one swipe back from home), Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
-export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [], bundles = [] } = {}) {
+/** Pages left to right: Journal, Cards, Tools. Cards carries the featured deck and the favorites; Tools carries its shelves. */
+export function planShelf(items, { recentIds = [], todayId = null, desktop = false, favoriteIds = [], bundles = [] } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
-  const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
   // Rows that fit across the drawer; a section is one page that scrolls, however long it gets.
   const fit = (list, most = desktop ? 7 : 5, roomMm = desktop ? 620 : 440) => {
     const rows = [];
     let row = [], used = 0;
     for (const item of list) {
-      if (row.length && (apart(item) !== apart(row[0]) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+      if (row.length && (row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
       row.push(item);
       used += widthMm(item);
     }
     if (row.length) rows.push(row);
     return rows;
   };
-  const library = category => {
-    const order = category === 'sky' ? (desktop ? SKY_ORDER_DESKTOP : SKY_ORDER_MOBILE) : null;
-    const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => (order ? (order[a.id] ?? 9) - (order[b.id] ?? 9) : 0)
-        || shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
-        || (SHELVES && category !== 'other' && category !== 'sky' ? oursFirst(a) - oursFirst(b) : 0));
-    if (!list.length) return [];
-    const made = page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : category === 'sky' ? fit(list, 7, desktop ? 620 : 460) : fit(list));
-    if (category === 'sky') {
-      const companions = SKY_COMPANIONS.map(id => byId.get(id)).filter(Boolean);
-      if (companions.length) made.companions = fit(companions, desktop ? 7 : 5, desktop ? 620 : 440);
-    }
-    return [made];
-  };
-  const featured = byId.get(todayId) || null;
+  const cards = Object.assign(fit(byYear(items.filter(item => categoryOf(item) === 'cards'))), { category: 'cards' });
+  cards.featured = byId.get(todayId) || null;
   // Favorites, most recently used first; ones not used lately keep the order they were starred in.
   const rank = id => { const at = recentIds.indexOf(id); return at < 0 ? recentIds.length : at; };
   const starred = [...favoriteIds].sort((a, b) => rank(a) - rank(b)).map(id => byId.get(id)).filter(Boolean);
-  const shown = starred.length ? starred : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== featured);
-  const today = page('today', starred.length ? fit(shown) : fit(shown).slice(0, 1));
-  today.featured = featured;
-  today.label = starred.length ? 'Favorites' : 'Start here';
+  cards.label = starred.length ? 'Favorites' : 'Start here';
+  cards.favorites = starred.length ? starred : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== cards.featured);
+  const rest = items.filter(item => categoryOf(item) === 'tools');
+  const shelves = TOOL_SHELVES.map(([name, on]) => ({ name, rows: fit(rest.filter(on), 5, desktop ? 620 : 480) })).filter(shelf => shelf.rows.length);
+  const tools = Object.assign(shelves.flatMap(shelf => shelf.rows), { category: 'tools', shelves });
   // Each bundle is its own short run of rows under its name and price.
   const sets = bundles.map(b => ({ name: b.name, cents: b.cents, rows: fit(b.decks.map(id => byId.get(id)).filter(Boolean)) }));
-  const shop = sets.length ? [Object.assign(page('bundles', sets.flatMap(set => set.rows)), { sets })] : [];
-  return [...library('sky'), today, ...library('other'), ...library('cards'), ...library('tarot'), ...library('oracle'), ...shop];
+  const shop = sets.length ? [Object.assign(sets.flatMap(set => set.rows), { category: 'bundles', sets })] : [];
+  return [Object.assign([], { category: 'journal' }), cards, tools, ...shop];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -115,9 +103,6 @@ export function shelfSize({ width, height }) {
   return { width: width * k, height: height * k };
 }
 
-const shelfOrder = item => item.mat ? 3 : item.kind === 'dice-box' ? 0 : item.kind === 'ritual' ? 1 : 2;
-// Dice boxes and altar mats each keep rows of their own.
-const apart = item => item.mat ? 'mat' : item.kind === 'dice-box' ? 'box' : '';
 function ritualSize({ width, height }, most) {
   const k = Math.min(1, most / height);
   return { width: width * k, height: height * k };
@@ -171,6 +156,7 @@ export class TableDrawerController {
     onPutAwayDeck,
     onPlaceTool,
     onPutAwayTool,
+    layJournal,
   }) {
     this.headerEl = headerEl;
     this.handleEl = handleEl;
@@ -183,6 +169,7 @@ export class TableDrawerController {
     this.onPlaceDeck = onPlaceTool || onPlaceDeck;
     this.onPutAwayDeck = onPutAwayDeck;
     this.onPutAwayTool = onPutAwayTool;
+    this.layJournal = layJournal; // (host) => lays the journal open there; answers what to call each time the drawer opens
     this.onTable = new Set();
 
     this.isOpen = false;
@@ -215,12 +202,13 @@ export class TableDrawerController {
   // What the first page depends on: the date and the recent tools.
   _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()} ${bundleList().length}`; }
 
-  _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
+  _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'cards') ?? 0); }
 
-  // The drawer opens on the section you were last looking at, and on Today the first time.
+  // The drawer opens on the section you were last looking at, and on Cards the first time.
   _openIndex() {
     let last = this.lastSection;
     if (!last) try { last = localStorage.getItem('mm_drawer_section'); } catch (_) {}
+    last = MOVED[last] || last;
     const index = last ? this.pages?.findIndex(page => page.category === last) ?? -1 : -1;
     return index >= 0 ? index : this._homeIndex();
   }
@@ -228,7 +216,7 @@ export class TableDrawerController {
   // The first rows only: touching any other deck starts loading its faces before the tap is done.
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
-    const ids = [page.featured, ...page.flat().slice(0, 12)].filter(Boolean)
+    const ids = [page.featured, ...(page.favorites || []).slice(0, 5), ...page.flat().slice(0, 12)].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
@@ -281,7 +269,7 @@ export class TableDrawerController {
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
     this._warmCurrentPage();
-    if (this.pages?.[this.pageIndex]?.category === 'sky') this.skyCallout?.refresh();
+    this.openJournalToday?.();
   }
 
   close() {
@@ -349,7 +337,7 @@ export class TableDrawerController {
     this.pageIndex = 0;
     this.pages = planShelf(this.items, {
       recentIds: readRecents(), todayId: featuredDeck(this.items), desktop: Boolean(this.desktopMedia?.matches),
-      pulled: Boolean(dayCard()), favoriteIds: readFavorites(), bundles: bundleList(),
+      favoriteIds: readFavorites(), bundles: bundleList(),
     });
     this.recentKey = this._shelfKey();
     this.pageEls = [];
@@ -375,7 +363,7 @@ export class TableDrawerController {
       };
       const makeTile = (item, grow = 1) => {
         // The small pieces keep their own height; only the Astrology brass instruments stand tall.
-        const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, rows.category === 'sky' && SKY_INSTRUMENTS.has(item.id) ? 400 : 165) : shelfSize(item.dimensionsMm);
+        const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, item.id === 'orrery' ? 200 : 165) : shelfSize(item.dimensionsMm);
         const w = Math.round(dm.width * pxPerMm * grow);
         const h = Math.round(dm.height * pxPerMm * grow);
         const tile = document.createElement('div');
@@ -395,50 +383,23 @@ export class TableDrawerController {
           ${rows.category === 'cards' && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
-        tool.appendChild(this._toolFace(item, w, h, rows.category !== 'today'));
+        tool.appendChild(this._toolFace(item, w, h, item !== rows.featured));
         this._bindItemInteractions(tile, item);
         markTile(tile, item, this.items && featuredDeck(this.items));
         return tile;
       };
+      // The day's pull and the featured deck side by side, at the top of the cards.
+      let showcase = null;
       if (rows.featured) {
-        pageEl.classList.add('is-today');
-      }
-      if (rows.category === 'sky') {
-        this.skyCallout = buildSkyCallout({
-          onOpenOrrery: () => { this.close(); window.__MM_ORRERY__?.place({ openNow: true }); },
-          onOpenVolvelle: () => { this.close(); window.__MM_VOLVELLE__?.place({ openNow: true }); },
-        });
-        pageEl.appendChild(this.skyCallout.el);
-      }
-      // Today: the day's pull and the featured deck side by side, recents on the shelf below.
-      let rowHome = pageEl;
-      if (rows.featured) {
-        const grid = document.createElement('div');
-        grid.className = 'drawer-today';
+        showcase = document.createElement('div');
+        showcase.className = 'drawer-today';
         const daily = document.createElement('div');
         daily.className = 'drawer-today-daily';
         daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
         spot.append(makeLabel('Today’s featured deck'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE), pxPerMm));
-        grid.append(daily, spot);
-        rowHome = document.createElement('div');
-        rowHome.className = 'drawer-today-recent';
-        rowHome.style.setProperty('--fav-cols', Math.max(5, ...rows.map(r => r.length)));
-        pageEl.append(grid, rowHome);
-      }
-      if (rows.label) rowHome.appendChild(makeLabel(rows.label));
-      if (rows.category === 'favorites' && !rows.length) {
-        const empty = document.createElement('p');
-        empty.className = 'drawer-empty';
-        empty.textContent = 'Pick up a deck and tap its star to keep it here.';
-        rowHome.appendChild(empty);
-      }
-      if (rows.category === 'today' && rows.label === 'Start here') {
-        const hint = document.createElement('p');
-        hint.className = 'drawer-hint';
-        hint.textContent = 'Tap a deck’s star and your favorites land here.';
-        pageEl.appendChild(hint);
+        showcase.append(daily, spot);
       }
       const addRow = (row, home) => {
         const rowEl = document.createElement('div');
@@ -458,28 +419,17 @@ export class TableDrawerController {
         }
         home.appendChild(rowEl);
       };
-      if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow);
-      else if (rows.sets) this._bundleShelves(pageEl, rows.sets, addRow);
-      else for (const row of rows) addRow(row, rowHome);
-      if (rows.companions?.length) {
-        const sub = makeLabel('Celestial tools');
-        sub.classList.add('drawer-sky-companions-label');
-        rowHome.appendChild(sub);
-        for (const row of rows.companions) addRow(row, rowHome);
+      if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow, showcase);
+      else if (rows.sets) this._shelves(pageEl, rows.sets.map(set => ({ ...set, name: `${set.name.replace(/ bundle$/, '')} · ${set.rows.flat().length} decks · $${(set.cents / 100).toFixed(2)}` })), addRow);
+      else if (rows.shelves) this._shelves(pageEl, rows.shelves, addRow);
+      else if (rows.category === 'journal') {
+        pageEl.classList.add('is-journal');
+        this.journalEl = document.createElement('div');
+        this.journalEl.className = 'journal-lying';
+        pageEl.appendChild(this.journalEl);
+        this.openJournalToday = this.layJournal?.(this.journalEl);
       }
       this.trackEl.appendChild(pageEl);
-    }
-    // One shelf edge for the whole drawer, at the height Today needs; it stays put while the sections slide.
-    this.shelfSizer?.disconnect();
-    const grid = this.trackEl.querySelector('.drawer-today');
-    if (grid && window.ResizeObserver) {
-      this.shelfSizer = new ResizeObserver(() => {
-        const recent = this.trackEl.querySelector('.drawer-today-recent');
-        if (!recent?.offsetHeight) return; // drawer not laid out yet
-        const top = recent.getBoundingClientRect().top - this.shelfEl.getBoundingClientRect().top;
-        this.shelfEl.style.setProperty('--shelf', Math.round(top) + 'px');
-      });
-      this.shelfSizer.observe(grid);
     }
     // Named tabs stand where the page dots were.
     this.pipsEl = document.createElement('div');
@@ -516,27 +466,27 @@ export class TableDrawerController {
     this.setOnTable([...this.onTable]);
   }
 
-  // Every bundle with its price and the decks inside it, in one scrolling list.
-  _bundleShelves(pageEl, sets, addRow) {
+  // Named shelves in one scrolling list: the tools, or the bundles with their prices.
+  _shelves(pageEl, shelves, addRow) {
     pageEl.classList.add('is-cards');
     const home = document.createElement('div');
     home.className = 'drawer-page-body';
     pageEl.scroller = home;
-    for (const set of sets) {
+    for (const shelf of shelves) {
       const label = document.createElement('div');
       label.className = 'drawer-page-label';
-      label.textContent = `${set.name.replace(/ bundle$/, '')} · ${set.rows.flat().length} decks · $${(set.cents / 100).toFixed(2)}`;
+      label.textContent = shelf.name;
       home.appendChild(label);
-      for (const row of set.rows) addRow(row, home);
+      for (const row of shelf.rows) addRow(row, home);
     }
     pageEl.append(home);
   }
 
-  // Search box and section names above the cards. The decks run in one list under a heading for each kind;
-  // a name scrolls to its heading, and you can carry on browsing from there.
-  _shelfFilters(pageEl, rows, addRow) {
+  // The day's showcase, then search and the section names, then every deck in one list under a heading for each kind,
+  // favorites first. The showcase scrolls away; search and the names stop at the top and stay. A name scrolls to its heading.
+  _shelfFilters(pageEl, rows, addRow, showcase = null) {
     const all = rows.flat();
-    // Runes and tiles live under Objects, but someone searching for them here should find them.
+    // Runes and tiles live under Tools, but someone searching for them here should find them.
     const searchable = [...all, ...this.items.filter(item => item.pile)];
     pageEl.classList.add('is-cards');
     const bar = document.createElement('div');
@@ -553,7 +503,9 @@ export class TableDrawerController {
     chips.setAttribute('aria-label', 'Jump to a kind of deck');
     const home = document.createElement('div');
     home.className = 'drawer-page-body';
-    pageEl.scroller = home; // search and section names stay put while the decks scroll
+    pageEl.scroller = home;
+    const sections = [[rows.label, null], ...KINDS];
+    const top = () => (showcase && !showcase.hidden ? showcase.offsetHeight : 0); // where the bar comes to rest
     const most = this.desktopMedia?.matches ? 7 : 5;
     const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home); };
     const headings = [];
@@ -561,8 +513,9 @@ export class TableDrawerController {
     const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
     let current = null;
     const mark = () => {
+      bar.classList.toggle('is-stuck', home.scrollTop > top());
       let at = headings.length ? 0 : -1;
-      if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + 40) at = i; }); // not laid out yet: the top
+      if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + bar.offsetHeight + 40) at = i; }); // not laid out yet: the top
       if (at >= 0 && home.scrollTop > 0 && home.scrollTop + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
       const button = chips.children[at] || null;
       if (button === current) return;
@@ -575,25 +528,37 @@ export class TableDrawerController {
       this.cancelPreviewGesture?.();
       this._dismissPreview();
       this.facePreview.remove?.();
-      home.innerHTML = '';
+      for (const el of [...home.children]) if (el !== bar && el !== showcase) el.remove();
       headings.length = 0;
       const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : null;
+      if (showcase) showcase.hidden = Boolean(found);
       if (found) lay(found);
-      else for (const [name, fits] of KINDS) {
+      else for (const [name, fits] of sections) {
         const label = document.createElement('div');
         label.className = 'drawer-page-label';
         label.textContent = name;
         headings.push(label);
         home.appendChild(label);
-        lay(all.filter(fits));
+        lay(fits ? all.filter(fits) : rows.favorites);
+        if (!fits && rows.label === 'Start here') {
+          const hint = document.createElement('p');
+          hint.className = 'drawer-hint';
+          hint.textContent = 'Tap a deck’s star and your favorites land here.';
+          home.appendChild(hint);
+        }
       }
-      if (found && !found.length) home.innerHTML = '<p class="drawer-empty">No deck matches that.</p>';
+      if (found && !found.length) {
+        const none = document.createElement('p');
+        none.className = 'drawer-empty';
+        none.textContent = 'No deck matches that.';
+        home.appendChild(none);
+      }
       home.scrollTop = 0;
       current = undefined;
       mark();
       this.setOnTable([...this.onTable]);
     };
-    KINDS.forEach(([name], i) => {
+    sections.forEach(([name], i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'drawer-chip';
@@ -603,14 +568,15 @@ export class TableDrawerController {
         this.cancelPreviewGesture?.();
         this._dismissPreview();
         const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        home.scrollTo({ top: i ? offsetOf(headings[i]) : 0, behavior: calm ? 'auto' : 'smooth' });
+        home.scrollTo({ top: offsetOf(headings[i]) - bar.offsetHeight, behavior: calm ? 'auto' : 'smooth' });
       });
       chips.appendChild(button);
     });
     home.addEventListener('scroll', mark, { passive: true });
     search.addEventListener('input', show);
     bar.append(search, chips);
-    pageEl.append(bar, home);
+    home.append(...(showcase ? [showcase, bar] : [bar]));
+    pageEl.append(home);
     show();
   }
 
@@ -640,7 +606,6 @@ export class TableDrawerController {
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
-  showTodayPage() { this._goToPage(this._homeIndex()); }
   showPage(category) { const at = this.pages.findIndex(page => page.category === category); if (at >= 0) this._goToPage(at); }
   showDecksPage() { this._goToPage(this.pages.findIndex(page => page.category === 'cards')); }
 
@@ -660,7 +625,6 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     const category = this.pages[this.pageIndex].category;
-    this.shelfEl.classList.toggle('is-today', category === 'today');
     this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
     if (this.navButtons) {
       this.navButtons[0].disabled = this.pageIndex === 0;
@@ -671,7 +635,6 @@ export class TableDrawerController {
     this.lastSection = category;
     try { localStorage.setItem('mm_drawer_section', category); } catch (_) {}
     this._warmCurrentPage();
-    if (category === 'sky') this.skyCallout?.refresh();
   }
 
   _bindCarousel() {
@@ -688,13 +651,14 @@ export class TableDrawerController {
       globalThis.cancelAnimationFrame?.(coasting);
       const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
       swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now(), page, top: page?.scrollTop || 0,
-        scrolls: Boolean(page && page.scrollHeight > page.clientHeight + 4), trail: [] };
+        scrolls: Boolean(page && page.scrollHeight > page.clientHeight + 4), trail: [], own: e.target.closest('.journal-stand') };
     });
     window.addEventListener('pointermove', e => {
       if (!swipe || swipe.id !== e.pointerId) return;
       const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
       if (!swipe.axis && Math.hypot(dx,dy) > 12) {
         if (Math.abs(dx) > Math.abs(dy)*1.05) {
+          if (swipe.own?.takesSwipe?.(dx)) { swipe = null; return; } // the open journal turns its own pages
           swipe.axis = 'x';
           this.cancelPreviewGesture?.();
           this._dismissPreview();
