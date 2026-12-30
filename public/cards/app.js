@@ -1,38 +1,38 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=327';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=331';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=69';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=9';
+import { getSpreadById } from './data/spreads.js?v=73';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=13';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=137';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=169';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=141';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=173';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=221';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=225';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=181';
+import { DeckGestureController } from './input/gesture-controller.js?v=185';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=548';
+import { TableDrawerController } from '../table/drawer.js?v=552';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=433';
-import { refreshDiceBox } from '../table/wood.js?v=109';
+import { TABLE_TOOLS } from '../table/tools.js?v=437';
+import { refreshDiceBox } from '../table/wood.js?v=113';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=217';
-import { initShareSpread } from './share-spread.js?v=203';
-import { initJournal } from '../journal/journal.js?v=77';
+import { TableMats } from './render/table-mats.js?v=221';
+import { initShareSpread } from './share-spread.js?v=207';
+import { initJournal } from '../journal/journal.js?v=81';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=74';
-import { createCrowProp } from './render/crow-prop.js?v=164';
-import { LIMITS } from '../table/sitting.js?v=80';
-import { initWick } from '../table/wick.js?v=176';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=78';
+import { createCrowProp } from './render/crow-prop.js?v=168';
+import { LIMITS } from '../table/sitting.js?v=84';
+import { initWick } from '../table/wick.js?v=180';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=433';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=437';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2391,7 +2391,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=94').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=98').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();

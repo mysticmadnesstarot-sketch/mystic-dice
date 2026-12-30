@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=154';
+import { createLanternProp } from './lantern-prop.js?v=158';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -262,7 +262,7 @@ export function createCrowProp(renderer) {
     const lantern = createLanternProp(renderer);
     let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
     let walkTurn = 0; // how far he has turned from the table to face where he is walking
-    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0;
+    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, peckAt = -9, last = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
     // heading is which way he faces across the table, roll tips his flank toward the reader.
     // He watches the reader's finger or mouse, then goes back to minding his own business
@@ -304,6 +304,7 @@ export function createCrowProp(renderer) {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
       at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, face: 0, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
+      peck() { peckAt = last; }, // something to eat: three quick dips of the head
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
         const r = SIZE * SHAPE.scale * crow.size * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
@@ -364,6 +365,9 @@ export function createCrowProp(renderer) {
         add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
         add('Neck1', jab * 0.05, 0, 0); add('Neck2', jab * 0.03, 0, 0); add('Head', -jab * 0.19, 0, 0); // and the beak tips up as he goes
         add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
+        const ate = time - peckAt - 0.55; // once it has landed
+        const dip = !still && ate >= 0 && ate < 1.35 ? Math.abs(Math.sin((ate / 1.35) * Math.PI * 3)) : 0;
+        add('Neck1', dip * 0.3, 0, 0); add('Neck2', dip * 0.22, 0, 0); add('Head', dip * 0.18, 0, 0);
         pose(local);
         const since = time - hopAt;
         const lean = !still && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;

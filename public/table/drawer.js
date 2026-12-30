@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=433';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=437';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=77';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=327';
+import { showDeckIntro } from './deck-intro.js?v=81';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=331';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=145';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=149';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=109';
+import { getDiceBoxCanvases } from './wood.js?v=113';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -819,7 +819,21 @@ export class TableDrawerController {
     const slot = document.createElement('div');
     slot.className = 'drawer-featured-slot';
     slot.style.setProperty('--card-h', Math.round(shelfSize(item.dimensionsMm).height * pxPerMm * SHOWCASE) + 'px');
-    slot.append(tile, fan);
+    // What today's pick gives them, and the way straight to it: this deck has no draw limit today.
+    const offer = document.createElement('div');
+    offer.className = 'drawer-featured-offer';
+    const words = document.createElement('p');
+    words.textContent = 'Unlimited draws today';
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.textContent = 'Draw with it';
+    go.addEventListener('click', () => {
+      if (!this.isOpen) return;
+      if (this.onTable.has(item.id)) return this.close();
+      this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+    });
+    offer.append(words, go);
+    slot.append(tile, fan, offer);
     el.append(slot, name);
     return el;
   }

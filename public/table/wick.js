@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=80';
-import { askCrow, cardsFor } from './talk.js?v=73';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=74';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=84';
+import { askCrow, cardsFor } from './talk.js?v=77';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=78';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -24,6 +24,9 @@ const CSS = `
 #wick .wick-ask button{min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600}
 #wick .wick-hush{min-width:32px;height:32px;margin-top:-6px;background:none;font-size:20px;opacity:.7}
 #wick.is-talking .wick-bird{animation:wickHop .5s ease}
+.wick-treat{position:absolute;z-index:14;width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6));animation:wickTreat 2.1s ease-in forwards}
+.wick-treat svg{display:block;width:100%;height:100%}
+@keyframes wickTreat{0%{opacity:0;transform:translateY(-90px) rotate(-40deg)}8%{opacity:1}24%{transform:translateY(0) rotate(20deg)}30%{transform:translateY(-7px) rotate(26deg)}36%{transform:translateY(0) rotate(30deg)}52%{transform:scale(1) rotate(30deg)}68%{transform:scale(.7) rotate(30deg)}84%{opacity:1;transform:scale(.4) rotate(30deg)}100%{opacity:0;transform:scale(0) rotate(30deg)}}
 @keyframes wickHop{40%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){#wick.is-talking .wick-bird{animation:none}}
 @media (min-width:700px){#wick{left:20px;bottom:24px}}
@@ -350,6 +353,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (what === 'told') { rest(); return; }
     if (what === 'twelve') { getUp(); window.dispatchEvent(new Event('mm:twelve')); return; }
     if (what === 'nottonight') { getUp('Another night, then.'); return; }
+    if (what === 'treat') { treat(); return; }
     if (what === 'chart') { // flips in place, so what they're typing stays
       setWantsChart(!wantsChart());
       ask.querySelector('button span:last-child').textContent = chartLabel(wantsChart());
@@ -387,6 +391,25 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     }
     if (reading && !mem.sat.around) { mark(sit.kind); sitWith('around'); return; } // the first time, he shows them what else there is
     getUp(reading ? 'Good sitting with you.' : sit?.kind === 'around' ? 'I’ll be right here at the edge of the table. Tap me any time, for an idea or a hand.' : '');
+  }
+  // A treat for him: it drops beside his beak, he pecks it up, and says thank you.
+  const THANKS = ['For me? Thank you.', 'Mm. That’s a good one.', 'Birds remember who feeds them, you know.', 'I’ll put a little by for later. Thank you.'];
+  let treats = 0, eating = 0;
+  function treat() {
+    const words = THANKS[treats++ % THANKS.length], at = body?.box();
+    getUp();
+    clearTimeout(eating);
+    const still = state()?.still || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!at || still) { getUp(words); return; }
+    host.querySelector('.wick-treat')?.remove();
+    const nut = document.createElement('span');
+    nut.className = 'wick-treat';
+    nut.setAttribute('aria-hidden', 'true');
+    nut.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.5C17 6 19.5 10.5 18.5 15.5 17.5 19.8 15 21.5 12 21.5S6.5 19.8 5.500 15.500C4.500 10.500 7 6 12 2.500Z" fill="#a8683a"/><path d="M12 5.500v13M9 8.500c-1.500 3-1.800 6-.5 9M15 8.500c1.500 3 1.800 6 .5 9" fill="none" stroke="#6b3c1f" stroke-width="1" stroke-linecap="round"/></svg>';
+    Object.assign(nut.style, { left: at.left - at.width * .08 + 'px', top: at.top + at.height * .62 + 'px' });
+    host.appendChild(nut);
+    body.crow.peck?.();
+    eating = setTimeout(() => { nut.remove(); getUp(words); }, 2100);
   }
   function next() {
     if (saying?.line?.tap && saying.tap === true && sit.kind === 'talk' || saying?.line?.input === 'said') sit.said.push({ who: 'crow', text: saying.text });
