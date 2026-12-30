@@ -4,7 +4,7 @@
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 // The pouch itself is rendered in WebGL (rune-bag-prop.js) with the table's exact camera & lighting;
 // `.rune-bag` is a transparent projected hit target carrying the accessibility label and count badge.
-import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=3';
+import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=4';
 
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
@@ -627,15 +627,15 @@ export function createRuneCast({
     const entry = activeRunesEntry();
     const s = state();
     const overlay = Boolean(isOverlayOpen());
-    const live = Boolean(
+    const onTable3D = Boolean(
       entry &&
-      !overlay &&
       (entry.isParked || (renderer.deckVisible && !entry.sim.isInHand && !entry.sim.isInspectingCard))
     );
+    const uiLive = onTable3D && !overlay;
     const out = entry ? entry.model.tableIds.length + entry.model.jumperAirIds.length + (entry.model.heldCardId ? 1 : 0) : 0;
 
-    bag.hidden = note.hidden = !live;
-    if (!live) {
+    bag.hidden = note.hidden = !uiLive;
+    if (!onTable3D) {
       spill = null;
       bagMotion = null;
       prevBx = prevRotZ = prevVx = 0;
@@ -644,6 +644,7 @@ export function createRuneCast({
       renderer.setRuneBag?.(null);
       return drop();
     }
+    if (!uiLive && held) drop();
 
     let spillWx = 0;
     let spillWy = 0;
