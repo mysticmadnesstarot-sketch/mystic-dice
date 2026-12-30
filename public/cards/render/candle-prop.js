@@ -156,7 +156,7 @@ export function drip(profile, [turn, from, len, thick]) {
   });
   const corner = (i, j) => {
     const p = rows[i], a = (j / RING) * Math.PI * 2, s = Math.sin(p.t), c = Math.cos(p.t);
-    const front = Math.cos(a), side = Math.sin(a), d = p.out + p.r * front * 0.85, w = p.r * side;
+    const front = Math.cos(a), side = Math.sin(a), d = p.out + p.r * front * 0.65, w = p.r * side;
     const lean = rows[Math.min(STEPS, i + 1)].r - rows[Math.max(0, i - 1)].r, nz = lean / (len / STEPS * 2 || 1);
     return [(d * s + w * c) * U, (-d * c + w * s) * U, p.h * U, front * s + side * c, -front * c + side * s, nz, 0.5, 0.5];
   };
@@ -167,16 +167,28 @@ export function drip(profile, [turn, from, len, thick]) {
   }
   return out;
 }
-// Down the taper, there from the first lighting.
+// An unlit candle is clean. Each run starts partway through the burn and lengthens from there.
+// Down the taper, first to show.
 const RUNS = [[-0.55, 293, 118, 3.1], [-0.2, 291, 54, 2.5], [0.34, 292, 171, 3.4], [0.8, 290, 78, 2.7], [1.5, 293, 132, 3],
   [2.4, 291, 96, 2.8], [-1.35, 292, 66, 2.6], [-2.3, 290, 145, 3.2], [3.3, 292, 108, 2.9]];
-// These join them as it burns down.
+// These join them further down the burn.
 const LATE_RUNS = [[0.05, 292, 190, 3.6], [-0.9, 291, 150, 3], [1.1, 292, 184, 3.3], [-0.38, 289, 92, 2.6], [0.58, 289, 44, 2.4]];
 // Over the lip of the cup and down the holder.
 const SPILLS = [[-0.7, 99, 34, 3.6], [-0.25, 98, 20, 3], [0.3, 100, 90, 2.9], [0.75, 98, 27, 3.2], [1.6, 99, 46, 3.4],
   [-1.6, 98, 24, 3], [2.7, 99, 62, 3.6], [-2.6, 98, 38, 3.2]];
 // Where it has reached the cloth: a flat, uneven puddle at the foot of the longest spill.
 const PUDDLE = [[0,4.5],[9,4],[15,2.6],[18,0.6]];
+
+/** How far along one run is, 0 to 1, for a candle this far burnt (0 whole, 1 the stub). */
+export const grown = (melted, from, to) => Math.max(0, Math.min(1, (melted - from) / (to - from)));
+// One group of runs at this point in the burn: they set off one after another between `from` and `to`.
+function runsAt(profile, list, melted, from, to) {
+  return list.flatMap(([turn, top, len, thick], i) => {
+    const begins = from + (to - from) * 0.5 * ((i * 0.37) % 1);
+    const g = grown(melted, begins, to);
+    return g > 0 ? drip(profile, [turn, top, len * (0.1 + 0.9 * g) * 0.9, thick * (0.6 + 0.4 * Math.sqrt(g))]) : [];
+  });
+}
 
 function paint(w, h, draw) {
   const c = document.createElement('canvas');
@@ -249,8 +261,17 @@ export function createCandleProp(renderer) {
   const pool = mesh(lathe(POOL, -250, 160, true));
   const wick = mesh(lathe(WICK, 289, 303, false));
   const holderSkin = HOLDER.slice(0, HOLDER.findIndex(([, h]) => h === 95) + 1);
-  const runs = mesh(RUNS.flatMap((d) => drip(WAX, d))), lateRuns = mesh(LATE_RUNS.flatMap((d) => drip(WAX, d)));
-  const spills = mesh(SPILLS.flatMap((d) => drip([...holderSkin, [23, 101]], d)));
+  // Rebuilt only when the burn has moved on a step.
+  let waxAt = -1, runs = null, spills = null;
+  const runsFor = (melted) => {
+    const step = Math.round(melted * 80);
+    if (step === waxAt) return;
+    for (const m of [runs, spills]) if (m) gl.deleteBuffer(m.vbo);
+    waxAt = step;
+    const k = step / 80;
+    runs = mesh([...runsAt(WAX, RUNS, k, 0.04, 0.75), ...runsAt(WAX, LATE_RUNS, k, 0.5, 0.97)]);
+    spills = mesh(runsAt([...holderSkin, [23, 101]], SPILLS, k, 0.4, 0.95));
+  };
   const puddle = mesh(lathe(PUDDLE, 0, 5, true));
   const textures = {};
   const waxTexture = (name) => (textures[name] ||= renderer._createTextureFromCanvas(waxCanvas(WAXES[name])));
@@ -298,11 +319,16 @@ export function createCandleProp(renderer) {
       gl.uniform1f(at.uMetal, 1); drawMesh(holder);
       gl.uniform1f(at.uMetal, 0);
       if (melted > 0.02) { gl.bindTexture(gl.TEXTURE_2D, melt); gl.uniform1f(at.uWide, 0.72 + 0.34 * Math.sqrt(melted)); drawMesh(pool); gl.uniform1f(at.uWide, 1); }
+      runsFor(melted);
       gl.bindTexture(gl.TEXTURE_2D, run);
       drawMesh(spills);
-      gl.uniform3f(at.uAt, c.x + 41 * U * Math.sin(0.3), c.y - 41 * U * Math.cos(0.3), c.lift || 0); drawMesh(puddle);
-      gl.uniform3f(at.uAt, c.x, c.y, c.lift || 0);
-      gl.uniform1f(at.uDrop, drop); drawMesh(runs); if (melted > 0.25) drawMesh(lateRuns);
+      const pooled = grown(melted, 0.7, 1); // the longest spill has reached the cloth
+      if (pooled > 0) {
+        gl.uniform3f(at.uAt, c.x + 41 * U * Math.sin(0.3), c.y - 41 * U * Math.cos(0.3), c.lift || 0);
+        gl.uniform1f(at.uWide, 0.35 + 0.65 * pooled); drawMesh(puddle); gl.uniform1f(at.uWide, 1);
+        gl.uniform3f(at.uAt, c.x, c.y, c.lift || 0);
+      }
+      gl.uniform1f(at.uDrop, drop); drawMesh(runs);
       gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose'));
       drawMesh(wax);
       gl.uniform3f(at.uAt, c.x, c.y, (c.lift || 0) - drop); gl.uniform1f(at.uDrop, 0); // the wick comes down whole
