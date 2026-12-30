@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=438';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=441';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=82';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=332';
+import { showDeckIntro } from './deck-intro.js?v=85';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=335';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=150';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=153';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=114';
+import { getDiceBoxCanvases } from './wood.js?v=117';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -823,10 +823,10 @@ export class TableDrawerController {
     const offer = document.createElement('div');
     offer.className = 'drawer-featured-offer';
     const words = document.createElement('p');
-    words.textContent = 'Unlimited draws today';
+    words.textContent = 'Unlimited today';
     const go = document.createElement('button');
     go.type = 'button';
-    go.textContent = 'Draw with it';
+    go.textContent = 'Draw from it';
     go.addEventListener('click', () => {
       if (!this.isOpen) return;
       if (this.onTable.has(item.id)) return this.close();

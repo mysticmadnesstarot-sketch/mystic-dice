@@ -1,10 +1,14 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=159';
+import { createLanternProp } from './lantern-prop.js?v=162';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
+// One row a morsel: which way his head turns, how far forward he reaches, how deep he dips. FIRST_BITE and BITE in seconds.
+const MORSELS = [[0.1, 0.12, 1], [-0.35, 0.34, 1.05], [0.45, 0.06, 0.9], [-0.1, 0.55, 1.1], [0.35, 0.4, 1.15], [-0.5, 0.1, 0.95]];
+const FIRST_BITE = 0.9, BITE = 0.7;
+
 export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
@@ -176,6 +180,7 @@ export function createCrowProp(renderer) {
       }
     };
 
+    let tip = null; // the point of the upper bill, and the joint that carries it
     const parts = json.meshes[0].primitives.map((p) => {
       const mat = json.materials[p.material], pbr = mat.pbrMetallicRoughness || {};
       const attrs = {};
@@ -193,6 +198,15 @@ export function createCrowProp(renderer) {
             });
           }
           reshape(a.data, mat.name, lower);
+          if (lower) {
+            const joint = read(p.attributes.JOINTS_0).data, weight = read(p.attributes.WEIGHTS_0).data;
+            for (let v = 0; v < a.count; v++) {
+              if (lower[v] || (tip && a.data[v * 3 + 2] <= tip.at[2])) continue;
+              let top = 0;
+              for (let k = 1; k < 4; k++) if (weight[v * 4 + k] > weight[v * 4 + top]) top = k;
+              tip = { at: [a.data[v * 3], a.data[v * 3 + 1], a.data[v * 3 + 2]], joint: joint[v * 4 + top] };
+            }
+          }
         }
         if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) shaggy(a.data, p);
         const vbo = gl.createBuffer();
@@ -262,7 +276,7 @@ export function createCrowProp(renderer) {
     const lantern = createLanternProp(renderer);
     let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
     let walkTurn = 0; // how far he has turned from the table to face where he is walking
-    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, peckAt = -9, last = 0;
+    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, feast = null, last = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
     // heading is which way he faces across the table, roll tips his flank toward the reader.
     // He watches the reader's finger or mouse, then goes back to minding his own business
@@ -304,7 +318,9 @@ export function createCrowProp(renderer) {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
       at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, face: 0, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
-      peck() { peckAt = last; }, // something to eat: three quick dips of the head
+      // Something to eat: one dip of the beak for each morsel. placed() hears where on the glass each one has to lie
+      // for the beak to meet it, and bitten(i) is called as it does.
+      eat(count, placed, bitten) { feast = { at: null, done: 0, placed, bitten, spots: Array.from({ length: count }, (_, i) => MORSELS[i % MORSELS.length]) }; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
         const r = SIZE * SHAPE.scale * crow.size * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
@@ -357,34 +373,54 @@ export function createCrowProp(renderer) {
         // he only tucks his head once he's back by the light
         dozing = out && !crow.walking ? dozing + dt : 0;
         nap += ((dozing > 1.5 || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
+        // Eating, he holds still but for the pecks, so the beak lands where the morsels were put
+        if (feast) { head = [0, 0, 0]; swing = 0; }
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
-        const local = sample(clip, still ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
-        const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
-        add('Neck1', 0.07, 0, 0); add('Head', 0.02, 0, 0); // head held level, leaning in
-        add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
-        add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
-        add('Neck1', jab * 0.05, 0, 0); add('Neck2', jab * 0.03, 0, 0); add('Head', -jab * 0.19, 0, 0); // and the beak tips up as he goes
-        add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
-        const ate = time - peckAt - 0.55; // once it has landed
-        const dip = !still && ate >= 0 && ate < 1.35 ? Math.abs(Math.sin((ate / 1.35) * Math.PI * 3)) : 0;
-        add('Neck1', dip * 0.3, 0, 0); add('Neck2', dip * 0.22, 0, 0); add('Head', dip * 0.18, 0, 0);
-        pose(local);
         const since = time - hopAt;
-        const lean = !still && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
-        const back = -lean;
+        const lean = !still && !feast && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
         const step = crow.walking ? Math.abs(Math.sin(gait)) * 0.12 : 0;
         const waddle = crow.walking && !still ? Math.sin(gait) * 0.13 : 0;
-        const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
-        if (jab) { // the lean goes toward the thing itself
-          const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
-          const dx = (to.x - p[0]) * crow.side, dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
-          p[0] += (dx / far) * jab * 0.16; p[1] += (dy / far) * jab * 0.16; p[2] -= jab * 0.05;
+        /** Sets his bones and returns where the whole bird goes. bite: the morsel he is reaching for, d: how far down he is. */
+        const stance = (bite, d) => {
+          const local = sample(clip, still || feast ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
+          const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
+          const [turned, reach, depth] = bite || [0, 0, 0];
+          add('Neck1', 0.07, 0, 0); add('Head', 0.02, 0, 0); // head held level, leaning in
+          add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
+          add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
+          add('Neck1', jab * 0.05, 0, 0); add('Neck2', jab * 0.03, 0, 0); add('Head', -jab * 0.19, 0, 0); // and the beak tips up as he goes
+          add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
+          add('Neck1', d * depth * 0.3, d * turned * 0.4, 0); add('Neck2', d * depth * 0.22, d * turned * 0.3, 0); add('Head', d * depth * 0.42, d * turned * 0.3, 0);
+          pose(local);
+          const p = [crow.at.x + Math.cos(crow.heading) * (d * reach - lean), crow.at.y + Math.sin(crow.heading) * (d * reach - lean), crow.at.z + step - d * depth * 0.22];
+          if (jab) { // the lean goes toward the thing itself
+            const to = renderer.screenToTable(crow.point.x, crow.point.y, 0.5);
+            const dx = (to.x - p[0]) * crow.side, dy = to.y - p[1], far = Math.hypot(dx, dy) || 1;
+            p[0] += (dx / far) * jab * 0.16; p[1] += (dy / far) * jab * 0.16; p[2] -= jab * 0.05;
+          }
+          const head_ = world[byName.Head];
+          return modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away) + walkTurn + waddle, crow.roll * (1 - away) + waddle * 0.6, [head_[12], head_[13], head_[14]]);
+        };
+        let bite = null, d = 0;
+        if (feast && !(feast.at === null && crow.walking)) { // he finishes walking up first
+          if (feast.at === null) {
+            feast.at = time;
+            feast.placed(feast.spots.map((spot) => {
+              const m = stance(spot, 1), [x, y, z] = tip.at, row = (r) => { const o = (tip.joint * 3 + r) * 4; return bones[o] * x + bones[o + 1] * y + bones[o + 2] * z + bones[o + 3]; };
+              const [a_, b_, c_] = [row(0), row(1), row(2)];
+              return renderer.projectWorldToScreen(m[0] * a_ + m[4] * b_ + m[8] * c_ + m[12], m[1] * a_ + m[5] * b_ + m[9] * c_ + m[13], m[2] * a_ + m[6] * b_ + m[10] * c_ + m[14]);
+            }));
+          }
+          const gone = time - feast.at - FIRST_BITE, i = Math.floor(gone / BITE);
+          if (i >= 0 && i < feast.spots.length) { bite = feast.spots[i]; d = Math.sin(Math.min(1, (gone - i * BITE) / (BITE * 0.8)) * Math.PI); }
+          while (feast.done < feast.spots.length && gone >= (feast.done + 0.4) * BITE) feast.bitten(feast.done++);
         }
-        const head_ = world[byName.Head];
+        const model = stance(bite, d);
+        if (feast && feast.at !== null && time - feast.at > FIRST_BITE + feast.spots.length * BITE) feast = null;
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
-        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away) + walkTurn + waddle, crow.roll * (1 - away) + waddle * 0.6, [head_[12], head_[13], head_[14]]));
+        gl.uniformMatrix4fv(at.uModel, false, model);
         gl.uniform4fv(at.uBones, bones);
         gl.uniform3fv(at.uEye, renderer.eyePos);
         gl.uniform1f(at.uCut, away > 0.35 ? -1 : 0.135); // the whole bird once he's out in the open
