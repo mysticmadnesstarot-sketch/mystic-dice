@@ -14,13 +14,15 @@ export function initAccount(items, { beforeSignOut = async () => {} } = {}) {
   const row = $('row'), panel = $('panel'), emailForm = $('email'), codeForm = $('code'), signedIn = $('in'), note = $('note');
   if (!row) return null;
   let journal = false; // whether this server can keep a journal
+  let limits = false;
+  window.addEventListener('mm:pay', (e) => { limits = Boolean(e.detail?.ready); show(); });
   let email = null, pending = '', timer = 0, codes = false, googleId = '', drawn = false, told = null;
   const say = (text = '') => { note.textContent = text; };
   const show = () => {
     $('label').textContent = email || 'Account';
     $('toggle').textContent = email ? 'Manage' : 'Sign in';
-    // The draw and reading limits are on dev copies only, so live keeps the old line.
-    $('sub').textContent = email ? 'Signed in' : /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname)
+    // The draw and reading limits start when payments open.
+    $('sub').textContent = email ? 'Signed in' : limits
       ? 'Free: 10 draws a week in more decks, plus 3 AI readings a day' : 'Keep your Recent tools on any device';
     row.classList.toggle('is-in', Boolean(email));
     emailForm.hidden = !codes || Boolean(email) || Boolean(pending);

@@ -269,7 +269,13 @@ const BONUS_READINGS = 3;
 const bonusKey = k => 'welcome-bonus:' + k;
 const validEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-// Dev copies only, for now: signed out gets one reading to try, a free account gets the daily ones.
+// Signed out gets one reading to try, a free account gets the daily ones. On dev copies always; on live
+// from the moment payments are open (the same switch as tools/pay.src.mjs), so there is nothing else to flip.
+const paymentsOpen = (req) => {
+  const key = (typeof ENV === 'undefined' ? '' : ENV.STRIPE_SECRET_KEY) || '';
+  const liveHost = /(^|\.)divinary\.app$|^cast\.mysticmadnesstarot\.com$|^mystic-dice\.pages\.dev$/.test(new URL(req.url).hostname);
+  return Boolean(key) && ((/^(sk|rk)_test_/.test(key) && !liveHost) || ENV.STRIPE_LIVE_OK === 'yes');
+};
 async function signedIn(req) {
   const db = typeof ENV === 'undefined' ? null : ENV.COUNTERS;
   const token = (req.headers.get('cookie') || '').split(';').map(x => x.trim()).find(x => x.startsWith('mm_session='))?.slice(11) || '';
@@ -359,7 +365,7 @@ return async (req, context) => {
     owner = await isOwner(req);
     store = getStore({ name: 'reading-limits', consistency: 'strong' });
     k = prefix + await visitorKey(owner ? 'owner:tester' : context.ip);
-    if (prefix && !owner) {
+    if ((prefix || paymentsOpen(req)) && !owner) {
       const who = await signedIn(req);
       // The one free try is not dated, so it doesn't come back the next morning.
       k = who ? k.slice(0, k.indexOf('/') + 1) + 'acct-' + who.id.slice(0, 24) : prefix + 'trial/' + k.split('/')[1];

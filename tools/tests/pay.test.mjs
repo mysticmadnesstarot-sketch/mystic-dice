@@ -90,3 +90,12 @@ const inBundles = [...src.matchAll(/'batch:[a-z-]+': \{[^\n]*?decks: \[([^\]]*)\
 const freeDecks = list('../pay.src.mjs', 'FREE_DECKS');
 for (const [i, id] of inBundles.entries()) if (inBundles.indexOf(id) !== i || freeDecks.includes(`'${id}'`) || !existsSync(new URL(`../../public/cards/decks/${id}/manifest.json`, import.meta.url))) throw new Error('bad bundle deck ' + id);
 if (!inBundles.length) throw new Error('no bundles found');
+
+// One switch: live shows no locks and keeps the old reading allowance until payments are open.
+const allowanceOn = async (extra) => (await (await reading({ env: { COUNTERS, ...extra }, request: new Request('https://divinary.app/api/account/reading', { headers: { 'cf-connecting-ip': '10.0.0.9' } }) })).json());
+const closed = await allowanceOn({}), held = await allowanceOn({ STRIPE_SECRET_KEY: 'sk_live_x' }), opened = await allowanceOn({ STRIPE_SECRET_KEY: 'sk_live_x', STRIPE_LIVE_OK: 'yes' });
+const testKey = await allowanceOn({ STRIPE_SECRET_KEY: 'sk_test_x' });
+assert(testKey.limit === 3 && !testKey.signin, 'a test key never opens live');
+assert(closed.limit === 3 && !closed.signin && held.limit === 3 && !held.signin, 'live allowance unchanged until payments open');
+assert(opened.limit === 1 && opened.signin === true, 'signed out gets one try once payments are open');
+if (!process.exitCode) console.log('pay: one switch ok');

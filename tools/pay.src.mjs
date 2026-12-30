@@ -63,7 +63,9 @@ const signedByStripe = async (body, header, secret) => {
 export default async (req) => {
   const db = ENV.COUNTERS, secret = ENV.STRIPE_SECRET_KEY || '';
   const test = /^(sk|rk)_test_/.test(secret);
-  const ready = Boolean(db && secret && (test || ENV.STRIPE_LIVE_OK === 'yes'));
+  // A test key never opens the live site: test cards would hand out real memberships there.
+  const liveHost = /(^|\.)divinary\.app$|^cast\.mysticmadnesstarot\.com$|^mystic-dice\.pages\.dev$/.test(new URL(req.url).hostname);
+  const ready = Boolean(db && secret && ((test && !liveHost) || ENV.STRIPE_LIVE_OK === 'yes'));
   const now = Math.floor(Date.now() / 1000);
   const get = async (k) => JSON.parse((await db.prepare('SELECT value FROM counters WHERE key = ? AND expires > ?').bind('acct:' + k, now).first('value')) || 'null');
   const put = (k, v) => db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires=excluded.expires').bind('acct:' + k, JSON.stringify(v), FOREVER).run();

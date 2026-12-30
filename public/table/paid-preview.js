@@ -1,7 +1,7 @@
-// Weekly free draws. Runs only on dev and local copies, and only where payments are set up; live has neither.
-// ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
+// Weekly free draws. Nothing is limited until payments are open (the server's `ready`).
+// Dev and local copies only: ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
-import { showDeckIntro } from './deck-intro.js?v=48';
+import { showDeckIntro } from './deck-intro.js?v=49';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
@@ -10,7 +10,7 @@ let pay = null, today = null;
 
 const mode = (() => {
   try {
-    if (!DEV) return null;
+    if (!DEV) return globalThis.location ? 'on' : null;
     const asked = new URLSearchParams(location.search).get('locks');
     if (asked !== null) localStorage.setItem('mm_locks_preview', asked);
     return localStorage.getItem('mm_locks_preview') || 'on';

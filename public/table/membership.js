@@ -13,8 +13,8 @@ const price = (item) => '$' + (item.cents / 100).toFixed(2) + (item.month ? ' a 
 export function initMembership() {
   const $ = (name) => document.querySelector(`[data-pay-${name}]`);
   const row = $('row'), panel = $('panel'), list = $('list'), note = $('note'), manage = $('manage');
-  // Held to dev and local copies with sign-in, until Matthew releases both.
-  if (!row || !/^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname)) return;
+  // The server decides: until payments are open it answers ready: false and nothing shows or locks.
+  if (!row) return;
   let state = null;
   const say = (text = '') => { note.textContent = text; };
   const go = async (body) => {

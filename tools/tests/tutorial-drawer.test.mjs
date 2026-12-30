@@ -3,14 +3,14 @@ import { readFileSync } from "node:fs";
 
 function assert(c,m){if(!c)throw Error(m)}
 const source = readFileSync(new URL('../../public/cards/app.js', import.meta.url), 'utf8');
-const startup = source.slice(source.indexOf("  let requestedDeckId = 'jtow-pocket';"), source.indexOf('  function saveTableState'));
+const startup = source.slice(source.indexOf("  let requestedDeckId = 'rws-1909';"), source.indexOf('  function saveTableState'));
 function initial(search, kv={}, guideStep='start') {
   const window={location:{search},localStorage:{getItem:k=>kv[k]||null}};
   class URLSearchParams{constructor(s){this.s=s}get(k){return this.s.match(new RegExp('[?&]'+k+'=([^&]+)'))?.[1]||null}}
   const ONE_TOOL=true, ALLOWED_DECK_IDS=new Set(['jtow-pocket','rws-1909']), TABLE_STATE_KEY='state', DECK_STORAGE_KEY='deck';
   return eval(startup+';({requestedDeckId,deckOnTable})');
 }
-assert(initial('').deckOnTable && initial('').requestedDeckId==='jtow-pocket','fresh guide starts Pocket');
+assert(initial('').deckOnTable && initial('').requestedDeckId==='rws-1909','fresh guide starts on the 1909 deck');
 assert(!initial('?set=tarot').deckOnTable,'dice deep link preserved');
 assert(initial('?deck=rws-1909').requestedDeckId==='rws-1909','deck link preserved');
 assert(!initial('',{state:'{"deckId":null}',mm_table_tools_v1:'{"live":null}'}).deckOnTable,'returning empty table preserved');

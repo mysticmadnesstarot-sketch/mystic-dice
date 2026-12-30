@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=298';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=299';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1495,7 +1495,7 @@ export function getToolWorldSize(tool) {
 export function getDefaultTableTools() {
   return [
     // Dev copies limit the Pocket deck, so a first visit there gets the free 1909 deck.
-    { id: /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(globalThis.location?.hostname || '') ? 'rws-1909' : 'jtow-pocket', x: -1.75, y: 2.15 },
+    { id: 'rws-1909', x: -1.75, y: 2.15 },
     { id: 'tarot', x: 0.75, y: 2.15 },
   ];
 }

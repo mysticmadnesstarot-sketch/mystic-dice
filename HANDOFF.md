@@ -1,3 +1,11 @@
+# Handoff · Claude · 2026-12-29 (payments switch)
+
+On `test-preview` only. Payments are now ONE server switch, no host gate in the client:
+- Live (divinary.app, cast, mystic-dice.pages.dev) shows no locks and keeps the old reading allowance until Cloudflare Production has `STRIPE_SECRET_KEY` AND `STRIPE_LIVE_OK="yes"`. A test key never opens live.
+- When open: membership row and deck limits show, signed out gets 1 reading, free account 3 a day, member 10.
+- New visitors start on the 1909 deck everywhere (a push to live changes this).
+- Still needed before charging: Stripe account verification, live webhook to https://divinary.app/api/account/pay, `JOURNAL_KEY`, deck art terms check.
+
 # Handoff · Antigravity · 2026-12-29
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
