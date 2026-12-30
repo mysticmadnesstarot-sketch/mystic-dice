@@ -29,7 +29,7 @@
   .sky .sky-me::-webkit-scrollbar { display: none; }
 }
 .sky .sky-card[data-state="peek"] .meaning-card-top { padding-bottom: 10px; }
-.sky .sky-birth { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 40; box-sizing: border-box; width: min(500px, 100%); max-height: 88dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; border: 1px solid var(--ui-border, rgba(226,238,255,.36)); border-bottom: 0; background: var(--ui-glare, none), var(--ui-surface-reading, linear-gradient(155deg, rgba(22,34,70,.60), rgba(11,16,34,.66))); -webkit-backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85)); backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85)); box-shadow: var(--ui-rim); color: var(--ui-ink, #f8fbff); touch-action: pan-y; }
+.sky .sky-birth { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 40; box-sizing: border-box; width: min(500px, 100%); max-height: 88dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; border: 1px solid var(--ui-border, rgba(255,255,255,.50)); border-bottom: 0; background: var(--ui-surface-reading); -webkit-backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85)); backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85)); box-shadow: var(--ui-rim); color: var(--ui-ink, #f8fbff); touch-action: pan-y; }
 .sky-birth-head { display: flex; justify-content: space-between; align-items: center; }
 .sky-birth h2 { margin: 0; font-size: 18px; }
 .sky-birth p { margin: 0; font-size: 13px; opacity: .8; }
@@ -80,8 +80,8 @@
   gap: 8px;
   padding: 10px;
   border-radius: 14px;
-  border: 1px solid var(--ui-border, rgba(226,238,255,.36));
-  background: var(--ui-glare, none), var(--ui-surface, linear-gradient(155deg, rgba(26,40,82,.44), rgba(12,18,38,.50)));
+  border: 1px solid var(--ui-border, rgba(255,255,255,.50));
+  background: var(--ui-surface);
   box-shadow: var(--ui-rim-float, 0 14px 36px rgba(4,8,24,.50));
   backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85));
   -webkit-backdrop-filter: var(--ui-blur, blur(22px) saturate(1.85));

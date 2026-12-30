@@ -30,7 +30,7 @@ const CSS = `
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
 /* One pane of icon-blue smoked crystal glass, matching every Divinary sheet and control */
-#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-glare,none),var(--ui-surface,linear-gradient(155deg,rgba(26,40,82,.44),rgba(12,18,38,.50)));border:1px solid var(--ui-border,rgba(226,238,255,.36));-webkit-backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,255,255,.76),0 16px 38px rgba(4,8,24,.50));color:var(--ui-ink,#f8fbff);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
+#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,255,255,.50));-webkit-backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,255,255,.84),0 18px 42px rgba(4,8,24,.52));color:var(--ui-ink,#f8fbff);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
 #wick .wick-say.is-out{animation:wickOut .16s ease-in both}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}

@@ -2,6 +2,11 @@
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Exact 1:1 Crystal Aurora match (`media_1798608448436_9630b256.jpg`)
+- **Why live differed before**: the mockup's luminous teal-sky top-left (`#317e8e`) → royal `#1f3a6b` icon-indigo center → sunset-rose bottom-right (`#d46ca0`) glow came from the simulated mat behind ultra-clear glass, body text used airy `DM Sans` Light (`300`), and `Write` floated over the sheet instead of an opaque footer bar.
+- **Fixed (`styles.css?v=144`, `table.css?v=349`, `journal.css?v=12`, `observatory.css?v=61`, `observatory.js?v=80`, `wick.js?v=141`, `app.js?v=9693a`, `index.html`)**: baked `--ui-aurora-teal` + `--ui-aurora-rose` + `--ui-glare` into `--ui-surface` and `--ui-surface-reading`, loaded `DM Sans` weight `300`, brightened white crystal inner rims (`rgba(255,255,255,0.46–0.76)`), upgraded `.sheet-handle` to a luminous highlight, softened `.journal-back` scrim, and removed the opaque slab behind `Write`.
+- **Verified**: `5/5` targeted Node tests pass, `0` version splits, mobile (`390×844`) Journal top/scrolled + desktop (`1280×800`) Drawer/Settings inspected side-by-side against the mockup with `0` JS/CSS errors.
+
 ## 2026-12-29 (Antigravity): Removed purple cast → Icon-Blue Smoked Crystal
 - Replaced plum/violet/pink glass tints across `styles.css?v=143`, `table.css?v=348`, `journal.css?v=11`, `observatory.css?v=60`, `observatory.js?v=79`, `wick.js?v=140`, `app.js?v=9692a`, and `index.html` (`theme-color: #0f162b`) with neutral-cool smoked crystal tinted with `#1f2d5c` icon blue (`R < G < B`, zero plum/pink). Kept diagonal glare, Poetic Italic (`Cormorant Garamond` Italic + `DM Sans`), Smoked Crystal Pill buttons, cool starlight drawer pin-lights, and seafoam `KEEP` / coral-rose `TOSS` tiles.
 - Verified: `5/5` targeted Node tests pass, `0` version splits, `0` plum tints, desktop (`1280×800`) + mobile (`390×844`) screenshots inspected with `0` JS/CSS errors.
