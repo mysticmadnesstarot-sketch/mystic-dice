@@ -72,18 +72,19 @@ export function createRuneCast({
 }) {
   const style = document.createElement('style');
   style.textContent = `
-.rune-bag{position:fixed;left:0;top:0;z-index:6;padding:0;border:0;background:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;will-change:transform}
-.rune-bag .rb-shadow{position:absolute;left:10%;right:10%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.64) 0%,rgba(0,0,0,.30) 56%,transparent 82%);pointer-events:none;transition:transform .16s ease,opacity .16s ease;will-change:transform,opacity}
-.rune-bag .rb-body{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none;transform-origin:50% 35%;will-change:transform;filter:drop-shadow(0 8px 11px rgba(0,0,0,.52));transition:filter .16s ease}
+.rune-bag{position:fixed;left:0;top:0;z-index:6;padding:0;border:0;background:none;perspective:620px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.rune-bag .rb-shadow{position:absolute;left:10%;right:2%;bottom:1%;height:28%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.68) 0%,rgba(0,0,0,.34) 56%,transparent 82%);pointer-events:none;transition:transform .16s ease,opacity .16s ease;will-change:transform,opacity}
+.rune-bag .rb-body{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none;transform-origin:50% 40%;will-change:transform;filter:drop-shadow(5px 9px 10px rgba(0,0,0,.46));transition:filter .16s ease}
 .rune-bag .rb-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
 .rune-bag .rb-tassels{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .rune-bag.is-moving{cursor:grabbing}
-.rune-bag.is-moving .rb-body{filter:drop-shadow(0 18px 16px rgba(0,0,0,.48))}
-.rune-bag.is-moving .rb-shadow{opacity:.42;transform:scale(1.16)}
+.rune-bag.is-moving .rb-body{filter:drop-shadow(10px 18px 16px rgba(0,0,0,.42))}
+.rune-bag.is-moving .rb-shadow{opacity:.36;transform:translate3d(6px,8px,0) scale(1.12)}
 @media (prefers-reduced-motion: reduce){
   .rune-bag .rb-body,.rune-bag .rb-shadow{transition:none;animation:none}
-  .rune-bag.is-held .rb-body{transform:scale(1.04)}
-  .rune-bag.is-moving .rb-body{transform:translateY(-6px) scale(1.06)}
+  .rune-bag .rb-body{transform:rotateX(14deg) scale(1.07,0.91)}
+  .rune-bag.is-held .rb-body{transform:rotateX(14deg) scale(1.09,0.95)}
+  .rune-bag.is-moving .rb-body{transform:translateY(-6px) rotateX(14deg) scale(1.11,0.97)}
 }
 .rune-count{position:absolute;z-index:3;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
 .rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 2px rgba(8,13,30,.65);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -117,6 +118,7 @@ export function createRuneCast({
   const tasselL = { a: KNOT_L.rest, v: 0 };
   const tasselR = { a: KNOT_R.rest, v: 0 };
   const jiggle = { x: 0, vx: 0, y: 0, vy: 0, rot: 0, vrot: 0, skew: 0, vskew: 0, sq: 0, vsq: 0 };
+  const tilt = { x: 14, y: 0 };
   let prevJigX = 0;
   let prevJigRot = 0;
   let prevJigVx = 0;
@@ -128,7 +130,7 @@ export function createRuneCast({
   note.addEventListener('contextmenu', blockMenu);
 
   let held = null; // { id, mode: 'pending'|'gather'|'move', n, t0, x0, y0, dx, dy, trail, holdTimer, tickTimer, parkedTap, startAnchor, shook, lastMoveDir, reversals, lastShakeTickTs }
-  let spill = null; // { t, holdDur, returnDur, startOx, startOy, tipDeg, pourDir }
+  let spill = null; // { t, holdDur, returnDur, startOx, startOy, tipDeg, tipRx, pourDir }
   let shakeTimers = [];
   let pulseTimer = null;
   const lastBagPos = { x: 0, y: 0, size: 110 };
@@ -171,8 +173,8 @@ export function createRuneCast({
 
   function catchStone() {
     if (!reduceMotion()) {
-      jiggle.vy += 46;
-      jiggle.vsq += 1.45;
+      jiggle.vy += 32;
+      jiggle.vsq += 0.42;
     }
     impulseTassels(-2.1, 2.4);
   }
@@ -186,10 +188,10 @@ export function createRuneCast({
         shakeTimers = shakeTimers.filter((id) => id !== tid);
         if (!reduceMotion()) {
           const side = i % 2 === 0 ? -1 : 1;
-          jiggle.vx += side * 86;
-          jiggle.vy -= 52;
-          jiggle.vrot += side * 165;
-          jiggle.vsq += 1.35;
+          jiggle.vx += side * 48;
+          jiggle.vy -= 32;
+          jiggle.vrot += side * 110;
+          jiggle.vsq += 0.40;
         }
         impulseTassels(i % 2 === 0 ? -4.2 : 3.2, i % 2 === 0 ? 3.2 : -4.2);
         if (audio.playStoneRattle) audio.playStoneRattle(0.85, 2 + (i === 1 ? 1 : 0));
@@ -233,10 +235,10 @@ export function createRuneCast({
   function jostle() {
     if (!reduceMotion()) {
       const side = Math.random() < 0.5 ? -1 : 1;
-      jiggle.vx += side * (72 + Math.random() * 28);
-      jiggle.vy -= 55 + Math.random() * 20;
-      jiggle.vrot += side * (145 + Math.random() * 45);
-      jiggle.vsq += 1.4;
+      jiggle.vx += side * (42 + Math.random() * 18);
+      jiggle.vy -= 32 + Math.random() * 14;
+      jiggle.vrot += side * (95 + Math.random() * 35);
+      jiggle.vsq += 0.38;
     }
     impulseTassels(-3.6 - Math.random() * 1.8, 3.8 + Math.random() * 1.9);
   }
@@ -312,7 +314,7 @@ export function createRuneCast({
     const v = view();
     const obs = obstacles() || [];
     const bagAnchor = sim.getDeckAnchor();
-    const allObs = [...obs, { x: bagAnchor.x, y: bagAnchor.y, r: stone.w * 1.85 }];
+    const allObs = [...obs, { x: bagAnchor.x, y: bagAnchor.y, r: stone.w * 2.15 }];
 
     const mid = renderer.projectWorldToScreen(bagAnchor.x, bagAnchor.y, 0.2);
     const size = lastBagPos.size || 110;
@@ -328,14 +330,15 @@ export function createRuneCast({
     }
 
     const pourDir = aimScreenX >= bagScreenX ? 1 : -1;
-    const tipDeg = pourDir * 116;
+    const tipDeg = pourDir * 58;
+    const tipRx = 22;
     const tipRad = (tipDeg * Math.PI) / 180;
-    const mouthScreenX = bagScreenX + Math.sin(tipRad) * size * 0.46;
-    const mouthScreenY = bagScreenY - Math.cos(tipRad) * size * 0.46;
+    const mouthScreenX = bagScreenX + Math.sin(tipRad) * size * 0.42;
+    const mouthScreenY = bagScreenY - Math.cos(tipRad) * size * 0.34;
     const from = renderer.screenToTable(
       clamp(mouthScreenX, v.left + 20, v.left + v.w - 20),
       clamp(mouthScreenY, v.top + 20, v.top + v.h - 20),
-      0.78
+      0.72
     );
 
     const xA = onTable(v.left + 44, v.top + v.h * 0.5).x;
@@ -400,11 +403,12 @@ export function createRuneCast({
         startOx: releaseOx,
         startOy: releaseOy,
         tipDeg,
+        tipRx,
         pourDir,
       };
-      jiggle.vrot += clamp(vx * 90, -240, 240);
-      jiggle.vy -= 55;
-      jiggle.vsq -= 1.4;
+      jiggle.vrot += clamp(vx * 55, -135, 135);
+      jiggle.vy -= 34;
+      jiggle.vsq -= 0.42;
     }
     const whip = clamp(vx !== 0 ? -vx * 6.5 : -pourDir * 4.2, -9.5, 9.5);
     impulseTassels(whip - 2.2, whip + 2.8);
@@ -478,8 +482,8 @@ export function createRuneCast({
     const home = sim.getDeckAnchor();
     for (const id of model.tableIds) { const b = sim.bodies.get(id); if (b) { b.tableX = home.x; b.tableY = home.y; } }
     if (!reduceMotion()) {
-      jiggle.vy += 65;
-      jiggle.vsq += 1.8;
+      jiggle.vy += 42;
+      jiggle.vsq += 0.45;
     }
     impulseTassels(-3.6, 4.1);
     if (audio.playStoneRattle) audio.playStoneRattle(0.85, 3);
@@ -558,7 +562,7 @@ export function createRuneCast({
           } else if (h.mode === 'gather') {
             h.shook = true;
             if (!reduceMotion()) {
-              jiggle.vsq += clamp(speed * 1.4, 0.5, 2.0);
+              jiggle.vsq += clamp(speed * 0.45, 0.2, 0.55);
               impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
             }
             const curShake = activeRunesEntry();
@@ -625,8 +629,8 @@ export function createRuneCast({
     if (h.mode === 'move') {
       endMoveBag?.(e.clientX, e.clientY, false);
       if (!reduceMotion()) {
-        jiggle.vy += 55;
-        jiggle.vsq += 1.5;
+        jiggle.vy += 36;
+        jiggle.vsq += 0.42;
       }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
@@ -640,8 +644,8 @@ export function createRuneCast({
     if (dist >= 28 && speed < 0.24 && !h.shook) {
       endMoveBag?.(e.clientX, e.clientY, false);
       if (!reduceMotion()) {
-        jiggle.vy += 55;
-        jiggle.vsq += 1.5;
+        jiggle.vy += 36;
+        jiggle.vsq += 0.42;
       }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
@@ -697,12 +701,14 @@ export function createRuneCast({
       bagMotion = null;
       prevJigX = prevJigRot = prevJigVx = 0;
       jiggle.vx = jiggle.vy = jiggle.vrot = jiggle.vskew = jiggle.vsq = 0;
+      tilt.x = 14; tilt.y = 0;
       return drop();
     }
 
     let spillOx = 0;
     let spillOy = 0;
     let spillRot = 0;
+    let spillRx = 0;
     let spillSq = 0;
     if (!held && spill) {
       spill.t += dt;
@@ -712,7 +718,8 @@ export function createRuneCast({
         spillOx = spill.startOx + spill.pourDir * 10 * ease;
         spillOy = spill.startOy - 6 * ease;
         spillRot = spill.tipDeg * ease;
-        spillSq = -0.055 * ease;
+        spillRx = spill.tipRx * ease;
+        spillSq = -0.025 * ease;
       } else if (spill.t < spill.holdDur + spill.returnDur) {
         const u = clamp((spill.t - spill.holdDur) / spill.returnDur, 0, 1);
         const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -720,31 +727,33 @@ export function createRuneCast({
         spillOx = (spill.startOx + spill.pourDir * 10) * k;
         spillOy = (spill.startOy - 6) * k;
         spillRot = spill.tipDeg * k;
-        spillSq = -0.055 * k;
+        spillRx = spill.tipRx * k;
+        spillSq = -0.025 * k;
       } else {
         spill = null;
         if (!reduceMotion()) {
-          jiggle.vy += 38;
-          jiggle.vsq += 1.1;
+          jiggle.vy += 28;
+          jiggle.vsq += 0.35;
         }
       }
     }
 
-    const { model, sim } = entry;
+    const v = view();
+    const { sim } = entry;
     const home = sim.getDeckAnchor();
     const stone = sim.cardSize();
     const mid = renderer.projectWorldToScreen(home.x, home.y, 0.2);
     const side = renderer.projectWorldToScreen(home.x + stone.w, home.y, 0.2);
-    const fullness = 0.88 + 0.12 * clamp(model.deckIds.length / 24, 0, 1);
-    const size = clamp(Math.abs(side.x - mid.x) * 2.2 * fullness, 84, 150);
+    const pxPerStone = Math.abs(side.x - mid.x);
+    const size = clamp(pxPerStone * 3.15, 96, Math.min(v.w * 0.42, 320));
     const ox = held ? (held.mode === 'move' ? 0 : (held.dx || 0)) : spillOx;
     const oy = held ? (held.mode === 'move' ? 0 : (held.dy || 0)) : spillOy;
     lastBagPos.x = mid.x + ox;
     lastBagPos.y = mid.y + oy;
     lastBagPos.size = size;
     const tx = Math.round(mid.x - size / 2 + ox);
-    const ty = Math.round(mid.y - size * 0.68 + oy);
-    bag.style.width = `${size}px`;
+    const ty = Math.round(mid.y - size * 0.64 + oy);
+    bag.style.width = `${Math.round(size)}px`;
     bag.style.height = `${Math.round(size * 1.27)}px`;
     bag.style.transform = `translate3d(${tx}px,${ty}px,0)`;
 
@@ -766,26 +775,36 @@ export function createRuneCast({
       tasselL.a = KNOT_L.rest; tasselL.v = 0;
       tasselR.a = KNOT_R.rest; tasselR.v = 0;
       jiggle.vx = jiggle.vy = jiggle.vrot = jiggle.vskew = jiggle.vsq = 0;
+      tilt.x = 14; tilt.y = 0;
       if (rbBody) rbBody.style.transform = '';
       if (rbShadow) { rbShadow.style.transform = ''; rbShadow.style.opacity = ''; }
     } else {
-      // Real inertial physics driven strictly by hand acceleration (no canned wobble when held still)
-      const rotK = 16.0 * 16.0;
-      const rotZeta = 5.0;
+      // Weighty 3D-feel inertial physics driven by hand acceleration (no rubber squash or 2D cartwheel)
+      const rotK = 18.0 * 18.0;
+      const rotZeta = 6.4;
       const bodyK = 21.0 * 21.0;
       const bodyZeta = 6.8;
       const activeMode = held?.mode === 'gather' || held?.mode === 'move';
       const driveScale = held?.mode === 'gather' ? 1.0 : (held?.mode === 'move' ? 0.65 : 0);
       const targetY = held?.mode === 'move' ? -7 : (held?.mode === 'gather' ? -5 : 0);
-      const baseScale = held?.mode === 'move' ? 1.07 : (held?.mode === 'gather' ? 1.06 : 1);
+      const liftScale = held?.mode === 'move' ? 1.07 : (held?.mode === 'gather' ? 1.06 : 1);
+      const baseRx = 14;
+      const baseScaleX = 1.07;
+      const baseScaleY = 0.91;
 
       if (activeMode) {
-        jiggle.vrot += clamp(ax * 0.044 * driveScale, -580, 580) * dt;
-        jiggle.vskew += clamp(-ax * 0.017 * driveScale, -260, 260) * dt;
-        jiggle.vsq += clamp(ay * 0.00062 * driveScale, -8.5, 8.5) * dt;
-        jiggle.vx += clamp(-ax * 0.0055 * driveScale, -200, 200) * dt;
-        jiggle.vy += clamp(-ay * 0.0055 * driveScale, -200, 200) * dt;
+        jiggle.vrot += clamp(ax * 0.028 * driveScale, -360, 360) * dt;
+        jiggle.vskew += clamp(-ax * 0.004 * driveScale, -75, 75) * dt;
+        jiggle.vsq += clamp(ay * 0.00014 * driveScale, -2.2, 2.2) * dt;
+        jiggle.vx += clamp(-ax * 0.0038 * driveScale, -140, 140) * dt;
+        jiggle.vy += clamp(-ay * 0.0038 * driveScale, -140, 140) * dt;
       }
+
+      const txTilt = baseRx + (held ? clamp(-bagMotion.vy * 0.008, -10, 10) : 0) + spillRx;
+      const tyTilt = held ? clamp(bagMotion.vx * 0.010, -12, 12) : 0;
+      const tiltLerp = 1 - Math.exp(-14 * dt);
+      tilt.x += (txTilt - tilt.x) * tiltLerp;
+      tilt.y += (tyTilt - tilt.y) * tiltLerp;
 
       jiggle.vx += (-bodyK * jiggle.x - bodyZeta * jiggle.vx) * dt;
       jiggle.vy += (-bodyK * (jiggle.y - targetY) - bodyZeta * jiggle.vy) * dt;
@@ -795,20 +814,20 @@ export function createRuneCast({
 
       jiggle.x = clamp(jiggle.x + jiggle.vx * dt, -22, 22);
       jiggle.y = clamp(jiggle.y + jiggle.vy * dt, -24, 22);
-      jiggle.rot = clamp(jiggle.rot + jiggle.vrot * dt, -30, 30);
-      jiggle.skew = clamp(jiggle.skew + jiggle.vskew * dt, -15, 15);
-      jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.18, 0.22);
+      jiggle.rot = clamp(jiggle.rot + jiggle.vrot * dt, -18, 18);
+      jiggle.skew = clamp(jiggle.skew + jiggle.vskew * dt, -3.5, 3.5);
+      jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.038, 0.038);
 
       const totalRot = jiggle.rot + spillRot;
-      const totalSq = clamp(jiggle.sq + spillSq, -0.18, 0.22);
-      const sx = baseScale * (1 + totalSq);
-      const sy = baseScale * (1 - totalSq * 0.85);
+      const totalSq = clamp(jiggle.sq + spillSq, -0.055, 0.055);
+      const sx = liftScale * baseScaleX * (1 + totalSq);
+      const sy = liftScale * baseScaleY * (1 - totalSq * 0.85);
       if (rbBody) {
-        rbBody.style.transform = `translate3d(${jiggle.x.toFixed(2)}px,${jiggle.y.toFixed(2)}px,0) rotate(${totalRot.toFixed(2)}deg) skewX(${jiggle.skew.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+        rbBody.style.transform = `translate3d(${jiggle.x.toFixed(2)}px,${jiggle.y.toFixed(2)}px,0) rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg) rotateZ(${totalRot.toFixed(2)}deg) skewX(${jiggle.skew.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
       }
       if (rbShadow && held?.mode !== 'move') {
         const liftFactor = clamp(-jiggle.y / 14, -0.35, 1);
-        rbShadow.style.transform = `translate3d(${(jiggle.x * 0.45).toFixed(2)}px,0,0) scale(${(1 + liftFactor * 0.14 + Math.max(0, totalSq) * 0.35).toFixed(3)})`;
+        rbShadow.style.transform = `translate3d(${(jiggle.x * 0.45 + liftFactor * 5).toFixed(2)}px,${(liftFactor * 7).toFixed(2)}px,0) scale(${(1 + liftFactor * 0.12 + Math.max(0, totalSq) * 0.28).toFixed(3)})`;
         rbShadow.style.opacity = String(clamp(1 - liftFactor * 0.38, 0.42, 1).toFixed(3));
       } else if (rbShadow) {
         rbShadow.style.transform = '';
@@ -836,8 +855,7 @@ export function createRuneCast({
     renderTassel('l', KNOT_L, tasselL);
     renderTassel('r', KNOT_R, tasselR);
 
-    const v = view();
-    const aboveY = Math.round(mid.y - size * 0.68 - 40);
+    const aboveY = Math.round(mid.y - size * 0.64 - 38);
     const noteY = aboveY < v.top + 66 ? Math.round(mid.y + size * 0.60 + 8) : aboveY;
     const padX = Math.min(132, v.w * 0.36);
     const noteX = Math.round(clamp(mid.x, v.left + padX, v.left + v.w - padX));

@@ -97,7 +97,7 @@ export class DeckGestureController {
     const dx = Math.abs(worldPt.x - anchor.x);
     const dy = Math.abs(worldPt.y - anchor.y);
     if (this.model.manifest?.id === 'elder-futhark') {
-      return dx < Math.max(CARD_W * 0.85, 0.78) && dy < Math.max(CARD_H * 0.72, 0.92);
+      return dx < Math.max(CARD_W * 0.85, 0.95) && dy < Math.max(CARD_H * 0.72, 1.05);
     }
     return dx < CARD_W * 0.85 && dy < CARD_H * 0.72;
   }
