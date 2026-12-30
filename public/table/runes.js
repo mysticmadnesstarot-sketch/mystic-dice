@@ -540,6 +540,7 @@ export function createRuneCast({
     const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
 
     // Detect sharp back-and-forth shaking direction reversals (> ~110°)
+    let shookAccent = false;
     if (prevPt) {
       const stepX = e.clientX - prevPt.x;
       const stepY = e.clientY - prevPt.y;
@@ -565,8 +566,7 @@ export function createRuneCast({
               h.n += 1;
               h.lastShakeTickTs = now;
               count.textContent = String(h.n);
-              if (audio.playStoneRattle) audio.playStoneRattle(0.86, 2 + (h.n > 3 ? 1 : 0));
-              else if (audio.playStoneClick) audio.playStoneClick(0.95 + h.n * 0.04);
+              shookAccent = true;
               vibrate(8);
             }
           }
@@ -601,8 +601,9 @@ export function createRuneCast({
 
     if (h.mode === 'move') moveBag?.(e.clientX, e.clientY);
     if ((h.mode === 'move' || h.mode === 'gather') && !h.parkedTap) {
-      if (cur && cur.model.deckIds.length > 1 && speed > 0.10) {
-        audio.playBagShake?.(Math.min(1, speed / 1.0));
+      if (cur && cur.model.deckIds.length > 1 && (shookAccent || speed > 0.10)) {
+        const shakeInt = shookAccent ? Math.min(1, Math.max(0.7, speed / 0.85)) : Math.min(1, speed / 1.0);
+        audio.playBagShake?.(shakeInt);
       }
     }
   });

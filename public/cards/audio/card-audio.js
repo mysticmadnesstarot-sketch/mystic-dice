@@ -8,6 +8,8 @@ export class CardAudioEngine {
   constructor() {
     this.ctx = null;
     this.noiseBuffer = null;
+    this.impactBuffer = null;
+    this._stoneVoices = 0;
     this.enabled = true;
     this.lastScrubSoundTs = 0;
   }
@@ -22,6 +24,7 @@ export class CardAudioEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
       this._buildNoiseBuffer();
+      this._buildImpactBuffer();
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
@@ -57,6 +60,19 @@ export class CardAudioEngine {
       data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.25) * 1.4));
     }
     this.noiseBuffer = buf;
+  }
+
+  /** Dry 65ms white-noise collision transient (dice in cupped hands / ice in a drink mixer). */
+  _buildImpactBuffer() {
+    if (!this.ctx) return;
+    const sampleRate = this.ctx.sampleRate;
+    const length = Math.max(1, Math.floor(sampleRate * 0.065));
+    const buf = this.ctx.createBuffer(1, length, sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3.4);
+    }
+    this.impactBuffer = buf;
   }
 
   _playFilteredNoise({
@@ -323,107 +339,141 @@ export class CardAudioEngine {
     this._playSoftThud({ when: 1.48, freq: 115, gain: 0.065, duration: 0.075 });
   }
 
-  /** Paired inharmonic high triangle/sine mineral partials + crisp contact click (basalt/slate stone tile). */
-  _playStoneTone({ when = 0, freq = 2600, gain = 0.08, decay = 0.026 }) {
+  /**
+   * Dry unpitched noise-impulse tile/stone clack modeled on dice collision synthesis:
+   * crisp hard transient + edge snap + tiny buried body knock (zero high whistling tones).
+   */
+  _playTileClack({ when = 0, strength = 0.75, surface = 'bag' }) {
     if (!this.enabled || !this.ctx) return;
+    if (!this.impactBuffer) this._buildImpactBuffer();
+    if (this._stoneVoices >= 14) return;
+    this._stoneVoices += 1;
+    setTimeout(() => { this._stoneVoices = Math.max(0, this._stoneVoices - 1); }, 90);
+
+    const v = Math.max(0.08, Math.min(1.0, strength));
     const t0 = this.ctx.currentTime + Math.max(0, when);
-    const f1 = Math.max(1500, Math.min(5400, freq));
-    const f2 = f1 * (1.37 + Math.random() * 0.24);
-    const d1 = Math.max(0.016, Math.min(0.042, decay));
-    const d2 = d1 * 0.72;
+    const isMat = surface === 'mat';
 
-    for (const [f, type, gScale, d] of [
-      [f1, 'triangle', 0.85, d1],
-      [f2, 'sine', 0.62, d2],
-    ]) {
+    // 1. Primary hard clack bandpass transient (randomized playback rate for organic tile variety)
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.impactBuffer;
+    src.playbackRate.setValueAtTime(0.80 + Math.random() * 0.45, t0);
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(isMat ? 900 + Math.random() * 750 : 1350 + Math.random() * 1200, t0);
+    bp.Q.setValueAtTime(isMat ? 2.6 + Math.random() * 1.0 : 3.0 + Math.random() * 1.4, t0);
+    const dur1 = isMat ? 0.042 + Math.random() * 0.020 : 0.032 + Math.random() * 0.016;
+    const g1 = this.ctx.createGain();
+    g1.gain.setValueAtTime((isMat ? 0.34 : 0.30) * v, t0);
+    g1.gain.exponentialRampToValueAtTime(0.0008, t0 + dur1);
+    src.connect(bp);
+    bp.connect(g1);
+    g1.connect(this.ctx.destination);
+    src.start(t0);
+    src.stop(t0 + Math.max(0.068, dur1 + 0.01));
+
+    // 2. Crisp hard-edge click (pure short white-noise impulse, NOT a tone)
+    const clickSrc = this.ctx.createBufferSource();
+    clickSrc.buffer = this.impactBuffer;
+    clickSrc.playbackRate.setValueAtTime(0.95 + Math.random() * 0.35, t0);
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'bandpass';
+    hp.frequency.setValueAtTime(isMat ? 2200 + Math.random() * 1200 : 3000 + Math.random() * 1500, t0);
+    hp.Q.setValueAtTime(2.2, t0);
+    const dur2 = isMat ? 0.015 + Math.random() * 0.007 : 0.012 + Math.random() * 0.006;
+    const g2 = this.ctx.createGain();
+    g2.gain.setValueAtTime((isMat ? 0.11 : 0.13) * v, t0);
+    g2.gain.exponentialRampToValueAtTime(0.0008, t0 + dur2);
+    clickSrc.connect(hp);
+    hp.connect(g2);
+    g2.connect(this.ctx.destination);
+    clickSrc.start(t0);
+    clickSrc.stop(t0 + 0.045);
+
+    if (isMat) {
+      // 3. Warm table-wood knock
+      this._playSoftThud({ when: Math.max(0, when), freq: 155 + Math.random() * 55, gain: 0.065 * v, duration: 0.034 });
+    } else {
+      // 3. Ultra-subtle buried hard-body knock (constant freq, no pitch slide, gives dense physical hardness)
       const osc = this.ctx.createOscillator();
-      osc.type = type;
-      osc.frequency.setValueAtTime(f, t0);
-      osc.frequency.exponentialRampToValueAtTime(f * 0.94, t0 + d);
-
-      const env = this.ctx.createGain();
-      env.gain.setValueAtTime(0.0001, t0);
-      env.gain.linearRampToValueAtTime(gain * gScale, t0 + 0.0018);
-      env.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-
-      osc.connect(env);
-      env.connect(this.ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(780 + Math.random() * 600, t0);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.022 * v, t0);
+      og.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.016);
+      osc.connect(og);
+      og.connect(this.ctx.destination);
       osc.start(t0);
-      osc.stop(t0 + d + 0.008);
+      osc.stop(t0 + 0.022);
     }
-
-    // Tight ~7ms high-Q mineral contact snap
-    this._playFilteredNoise({
-      when: Math.max(0, when),
-      duration: 0.008,
-      freqStart: Math.min(5600, 3400 + Math.random() * 2000),
-      freqEnd: 2400 + Math.random() * 700,
-      q: 6.5,
-      gain: gain * 0.9,
-    });
   }
 
-  /** Crisp stone-on-stone clink inside the leather pouch while gathering a handful. */
-  playStoneClick(pitchScale = 1, when = 0) {
+  /** Crisp dry stone-on-stone clack inside the leather pouch. */
+  playStoneClick(_pitchScale = 1, when = 0) {
     if (!this.unlock()) return;
-    const scale = Math.max(0.75, Math.min(1.45, pitchScale));
-    const base = (2100 + Math.random() * 1950) * scale;
-    this._playStoneTone({
-      when,
-      freq: base,
-      gain: 0.068 + Math.random() * 0.018,
-      decay: 0.018 + Math.random() * 0.015,
-    });
-    this._playSoftThud({
-      when,
-      freq: 290 + Math.random() * 80,
-      gain: 0.022,
-      duration: 0.024,
-    });
+    this._playTileClack({ when, strength: 0.68, surface: 'bag' });
+    if (Math.random() < 0.72) {
+      this._playTileClack({ when: Math.max(0, when) + 0.020 + Math.random() * 0.014, strength: 0.28, surface: 'bag' });
+    }
   }
 
-  /** Tight staggered cluster of crisp stone-tile clinks (grabbing, casting, sweeping back). */
-  playStoneRattle(intensity = 0.75, count = 3) {
+  /** Chaotic staggered cluster of dry tile clacks + soft leather swish (like dice shook in hands). */
+  playStoneRattle(intensity = 0.75, count = 4) {
     if (!this.unlock()) return;
     const clampedInt = Math.max(0.25, Math.min(1, intensity));
-    const n = Math.max(1, Math.min(6, Math.round(count)));
+    const n = Math.max(2, Math.min(6, Math.round(count)));
     let t = 0;
     for (let i = 0; i < n; i++) {
-      const freq = 1950 + Math.random() * 2950;
-      this._playStoneTone({
-        when: t,
-        freq,
-        gain: (0.048 + Math.random() * 0.026) * clampedInt * (i === 0 ? 1 : 0.86),
-        decay: 0.016 + Math.random() * 0.019,
-      });
-      t += 0.022 + Math.random() * 0.036;
+      const hitStrength = (0.38 + Math.random() * 0.62) * clampedInt;
+      this._playTileClack({ when: t, strength: hitStrength, surface: 'bag' });
+      t += 0.012 + Math.random() * 0.030;
     }
+    this._playFilteredNoise({
+      duration: 0.065,
+      freqStart: 580,
+      freqEnd: 340,
+      q: 0.9,
+      gain: 0.026 * clampedInt,
+      filterType: 'lowpass',
+    });
   }
 
-  /** Velocity-reactive stone clinking while dragging/shaking the leather pouch (cooldown >= 80ms). */
+  /** Velocity-reactive chaotic tile clacking while shaking the pouch (ice-in-shaker / dice-in-hands feel). */
   playBagShake(intensity = 0.5) {
     if (!this.enabled || !this.unlock()) return;
     const now = performance.now();
-    if (now - (this.lastBagShakeTs || 0) < 82) return;
+    if (now - (this.lastBagShakeTs || 0) < 58) return;
     this.lastBagShakeTs = now;
     const k = Math.max(0.2, Math.min(1, intensity));
-    const hits = k > 0.62 ? 2 : 1;
-    this.playStoneRattle(0.45 + k * 0.5, hits);
+    const hits = k > 0.68 ? 3 : k > 0.36 ? 2 : 1;
+    let t = 0;
+    for (let i = 0; i < hits; i++) {
+      this._playTileClack({ when: t, strength: (0.28 + Math.random() * 0.67) * (0.48 + k * 0.52), surface: 'bag' });
+      t += 0.010 + Math.random() * 0.016;
+    }
+    if (k > 0.55) {
+      this._playFilteredNoise({
+        duration: 0.055,
+        freqStart: 560,
+        freqEnd: 330,
+        q: 0.9,
+        gain: 0.022 * k,
+        filterType: 'lowpass',
+      });
+    }
   }
 
-  /** Crisp mineral clack paired with damped linen thud (softer on secondary micro-bounce). */
+  /** Weighted dry tile landing on the mat/table (like dice rolling flat onto wood/felt). */
   playStoneLand(soft = false) {
     if (!this.unlock()) return;
-    this._playSoftThud({
-      freq: (soft ? 148 : 158) + Math.random() * 22,
-      gain: soft ? 0.032 : 0.078,
-      duration: soft ? 0.036 : 0.058,
-    });
-    this._playStoneTone({
-      freq: (soft ? 2250 : 2100) + Math.random() * (soft ? 950 : 1600),
-      gain: soft ? 0.032 : 0.068,
-      decay: soft ? 0.016 : 0.025,
-    });
+    if (soft) {
+      this._playTileClack({ strength: 0.40, surface: 'mat' });
+    } else {
+      this._playTileClack({ strength: 0.92, surface: 'mat' });
+      if (Math.random() < 0.65) {
+        this._playTileClack({ when: 0.018 + Math.random() * 0.016, strength: 0.34, surface: 'mat' });
+      }
+    }
   }
 
   /** Soft weighted leather/suede thud when setting the moved rune pouch down on the table. */
