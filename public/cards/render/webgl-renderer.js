@@ -1,6 +1,6 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=143';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=145';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,

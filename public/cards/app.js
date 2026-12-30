@@ -3,12 +3,12 @@ import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=112';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=143';
-import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=191';
-import { createRuneCast } from '../table/runes.js?v=7';
-import { DeckGestureController } from './input/gesture-controller.js?v=151';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=113';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=145';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=193';
+import { createRuneCast } from '../table/runes.js?v=10';
+import { DeckGestureController } from './input/gesture-controller.js?v=153';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=62';
 import { initAccount } from '../table/account.js?v=48';
@@ -20,9 +20,9 @@ import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../
 import { TABLE_TOOLS } from '../table/tools.js?v=409';
 import { refreshDiceBox } from '../table/wood.js?v=85';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=191';
-import { initShareSpread } from './share-spread.js?v=178';
-import { initJournal } from '../journal/journal.js?v=52';
+import { TableMats } from './render/table-mats.js?v=193';
+import { initShareSpread } from './share-spread.js?v=179';
+import { initJournal } from '../journal/journal.js?v=53';
 import { initJournalSync } from '../journal/sync.js?v=2';
 import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=50';
 import { createCrowProp } from './render/crow-prop.js?v=140';
@@ -672,13 +672,13 @@ async function initTarotCards() {
     const tableCount = model.tableIds.length;
     const remaining = model.getRemainingDeckCount();
     if (tableCount >= 10 || remaining <= 5) {
-      if (showOneTimeTip('manyCards', 'Tap Gather to restack the deck.', 4200)) return;
+      if (showOneTimeTip('manyCards', bagged() ? 'Tap Gather to return the runes to the bag.' : 'Tap Gather to restack the deck.', 4200)) return;
     }
     if (tableCount >= 3) {
-      if (showOneTimeTip('thirdCard', 'Ready? Read your cards.', 4200)) return;
+      if (showOneTimeTip('thirdCard', bagged() ? 'Ready? Read your runes.' : 'Ready? Read your cards.', 4200)) return;
     }
     if (tableCount >= 2) {
-      showOneTimeTip('secondCard', 'Drag cards to arrange them however you like.', 4200);
+      showOneTimeTip('secondCard', bagged() ? 'Drag runes to arrange them however you like.' : 'Drag cards to arrange them however you like.', 4200);
     }
   }
 
@@ -1142,6 +1142,7 @@ async function initTarotCards() {
     return taken;
   }
   function drawFromEvery() {
+    if (bagged()) { actions.drawTopCard(); return; }
     if (sim.isInHand || !parked.size) { actions.drawTopCard(); return; }
     if (guideStep !== 'done' || (wick?.sitting && wick.sitting !== 'talk')) { actions.drawTopCard(); return; } // these are with one deck
     const mine = sim.reservedSlots;
@@ -1161,6 +1162,7 @@ async function initTarotCards() {
   }
   function shuffleEvery(name, ...args) {
     actions[name](...args);
+    if (bagged()) return;
     if (sim.isInHand || guideStep !== 'done' || !parked.size) return;
     for (const d of parked.values()) {
       if (name === 'bridgeShuffle') {
@@ -1382,6 +1384,11 @@ async function initTarotCards() {
 
     gentleShuffle({ silent = false, live = false, axisX = null, axisY = null } = {}) {
       model.shuffleDeck({ allowReversals: true });
+      if (bagged() && runeCast) {
+        if (!silent) runeCast.shakeBag?.();
+        updateHud();
+        return;
+      }
       if (!live) sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       if (!silent) {
         audio.playGentleShuffleBurst();
@@ -1391,6 +1398,12 @@ async function initTarotCards() {
     },
 
     bridgeShuffle() {
+      if (bagged() && runeCast) {
+        model.shuffleDeck({ allowReversals: true });
+        runeCast.shakeBag?.();
+        updateHud();
+        return;
+      }
       if (model.isFanned) model.unfanDeck();
       model.shuffleDeck({ allowReversals: true });
       sim.triggerShuffleAnimation('bridge', 0.72);
@@ -1493,7 +1506,14 @@ async function initTarotCards() {
     },
 
     drawTopCard() {
-      if (bagged()) { showToast('Hold the rune bag, then flick to cast.', 2200); return; }
+      if (bagged() && runeCast) {
+        if (model.deckIds.length > 0) runeCast.spill?.(1);
+        else {
+          runeCast.poke?.();
+          showToast('All 24 runes are on the mat.', 2000);
+        }
+        return;
+      }
       if (sim.isInHand) {
         actions.throwTopCard({ dirX: 0, dirY: -1 });
         return;
@@ -1555,7 +1575,12 @@ async function initTarotCards() {
     returnCardToDeck(cardId) {
       if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
       if (model.returnCardToDeck(cardId)) {
-        audio.playCardSlide(0.45);
+        if (bagged()) {
+          audio.playStoneClick ? audio.playStoneClick(1.06) : audio.playCardSlide(0.45);
+          runeCast?.catchStone?.();
+        } else {
+          audio.playCardSlide(0.45);
+        }
         updateHud();
       }
     },
