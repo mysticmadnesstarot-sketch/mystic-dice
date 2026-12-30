@@ -283,6 +283,7 @@ export class TableDrawerController {
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
     this.drawerEl.style.transform = '';
     this.drawerEl.classList.add('is-open');
+    for (const p of this.pages || []) p.syncFade?.();
     this.drawerEl.setAttribute('aria-hidden', 'false');
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
@@ -483,6 +484,16 @@ export class TableDrawerController {
       for (const row of shelf.rows) addRow(row, home);
     }
     pageEl.append(home);
+    const syncFade = () => {
+      const y = home.scrollTop;
+      const fadeT = Math.round(Math.min(32, y * 1.6));
+      const fadeB = home.clientHeight > 0 ? Math.round(Math.min(38, Math.max(0, home.scrollHeight - home.clientHeight - y) * 1.5)) : 38;
+      pageEl.style.setProperty('--fade-t', `${fadeT}px`);
+      pageEl.style.setProperty('--fade-b', `${fadeB}px`);
+    };
+    home.addEventListener('scroll', syncFade, { passive: true });
+    pageEl.syncFade = syncFade;
+    syncFade();
   }
 
   // Unified drawer: showcase, headroom sticky search + section pills (hide on scroll down, reveal on scroll up),
@@ -542,6 +553,10 @@ export class TableDrawerController {
         listEl.style.setProperty('--cut-a', `${Math.max(0, cut - 8)}px`);
         listEl.style.setProperty('--cut-b', `${cut + Math.min(6, cut)}px`);
       }
+      const fadeT = stuck ? Math.round(Math.min(32, tucked * 1.6)) : Math.round(Math.min(32, y * 1.6));
+      const fadeB = home.clientHeight > 0 ? Math.round(Math.min(38, Math.max(0, home.scrollHeight - home.clientHeight - y) * 1.5)) : 38;
+      pageEl.style.setProperty('--fade-t', `${fadeT}px`);
+      pageEl.style.setProperty('--fade-b', `${fadeB}px`);
       const probe = y + (barHidden ? 24 : bar.offsetHeight - tucked + 40);
       let at = headings.length ? 0 : -1;
       if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= probe) at = i; });
@@ -553,6 +568,7 @@ export class TableDrawerController {
       if (button) chips.scrollTo?.({ left: button.offsetLeft - (chips.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
     };
     this._markFilters = mark;
+    pageEl.syncFade = mark;
     const jumpTo = (i) => {
       if (i < 0 || !headings[i]) return;
       if (search.value) { search.value = ''; show(); }
