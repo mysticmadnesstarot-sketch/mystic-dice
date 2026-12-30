@@ -1,8 +1,10 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=180';
-import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=17';
+import { createBooksProp } from './books-prop.js?v=3';
+import { createLanternProp } from './lantern-prop.js?v=182';
+import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=19';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
+const READS_FOR = 25; // seconds with his book before he nods off
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
@@ -270,7 +272,7 @@ export function createCrowProp(renderer) {
 
     // A raven's rhythm: holds very still, then turns its head all at once and holds again
     const GLANCES = [[0, 0, 0], [0.1, 0.3, 0.3], [0.05, -0.3, -0.22], [0.3, 0.12, 0], [-0.1, 0.18, 0.4], [0, 0, 0]];
-    const lantern = createLanternProp(renderer), seeds = createSeeds(renderer);
+    const lantern = createLanternProp(renderer), seeds = createSeeds(renderer), books = createBooksProp(renderer);
     let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
     let walkTurn = 0; // how far he has turned from the table to face where he is walking
     let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, feast = null, last = 0;
@@ -325,7 +327,7 @@ export function createCrowProp(renderer) {
         return out;
       },
       draw(time, { lit, lamp }) {
-        if (crow.lantern) lantern.draw(crow.lantern, time);
+        if (crow.lantern) { books.draw(crow.lantern, crow.side, time); lantern.draw(crow.lantern, time); }
         if (!crow.visible || !crow.home || !crow.lantern) return;
         const dt = Math.min(0.1, Math.max(0, time - last));
         last = time;
@@ -363,12 +365,14 @@ export function createCrowProp(renderer) {
         // Listening: head cocked to fix the reader with one eye, held, now and then tipped a little further
         const listening = crow.talking && !out && !crow.walking;
         const cock = !still && Math.floor(time / 6) % 2 ? [-0.04, -0.3, 0.62] : [-0.1, -0.18, 0.44];
-        const want = listening ? cock : about || aim || (!still && lookAt(time)) || glance;
-        head = head.map((v, i) => v + ((out ? 0 : want[i]) - v) * ease);
+        // Out by his lantern he reads for a while first: beak down over the page, sweeping along a line
+        const reading = out && !crow.walking && !still && dozing < READS_FOR;
+        const want = out ? (reading ? [0.5, Math.sin(time * 0.8) * 0.16, 0.08] : [0, 0, 0]) : listening ? cock : about || aim || (!still && lookAt(time)) || glance;
+        head = head.map((v, i) => v + (want[i] - v) * ease);
         swing += ((aim ? -aim[1] * 0.2 : 0) - swing) * ease; // his shoulders follow a little
         // he only tucks his head once he's back by the light
         dozing = out && !crow.walking ? dozing + dt : 0;
-        nap += ((dozing > 1.5 || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
+        nap += ((dozing > READS_FOR || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
         // Eating, he holds still but for the pecks, so the beak lands where the morsels were put
         const eating = feast && feast.at !== null ? peckAt(time - feast.at) : null;
         if (feast) { head = eating?.head || [0, 0, 0]; swing = 0; }
