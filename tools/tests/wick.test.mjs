@@ -21,6 +21,7 @@ assert(l.line.ask.map(([id]) => id).join() === 'tour,one', 'and then one choice,
 sit = sitDown('one', { first: true, pictures: true, shuffles: 4 });
 let s = at(0, 0, { shuffles: 4 });
 for (let i = 0; i < 3; i++) { assert(whereAt(sit, s).tap, 'nothing moves on by itself'); sit.i += 1; }
+assert(whereAt(sit, s).line.ask.map(([id]) => id).join() === 'rev:yes,rev:no', 'then asks about reversals before anything is shuffled'); sit.i += 1;
 assert(/shuffle/i.test(says(sit, s)), 'then asks for a shuffle');
 assert(/set it down|Take your time/.test(says(sit, at(0, 0, { shuffles: 5, inHand: true }))), 'lets them take their time in hand');
 assert(/draw one/.test(says(sit, at(0, 0, { shuffles: 5 }))), 'then one card');
@@ -46,7 +47,7 @@ assert(whereAt(sit, at(0, 0)) === null, 'steps back when the cards are gathered'
 
 // Three, from the pictures
 sit = sitDown('three', { first: true });
-whereAt(sit, at(0, 0));
+whereAt(sit, at(0, 0)); sit.i += 1; // past the reversals question
 assert(says(sit, at(0, 0, { shuffles: 1 })) === 'Now draw three.' && says(sit, at(1, 0)) === 'Two more.' && says(sit, at(2, 0)) === 'One more.', 'counts them out');
 assert(/How do you want to read them/.test(says(sit, at(3, 0))), 'then asks how to read them');
 const booked = { ...sit, lines: [...sit.lines], style: 'guide', i: sit.i + 1 };
@@ -59,7 +60,7 @@ assert(all.slice(1, 4).map((x) => `${x.point} ${x.line.do.join(' ')}`).join() ==
 assert(!all.some((x) => /hope/i.test(x.text)), 'and never says a meaning during the story');
 
 // Talking it through
-sit = sitDown('talk', { laying: true });
+sit = sitDown('talk', { laying: true }); sit.i = 1; // past the reversals question
 assert(/shuffle/.test(says(sit, at(0, 0))), 'lays cards first');
 assert(!whereAt(sit, at(2, 1, { shuffles: 1 })).tap && whereAt(sit, at(2, 2)).tap, 'and waits until they are all face up');
 sit = sitDown('talk', { laying: false });
@@ -124,7 +125,7 @@ const mixState = at(2, 2, { deck: 'elder-futhark', canTalk: true, cards: [{ ...s
 assert(options(mixState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read what’s here|Write about what’s here|Share what’s here', 'calls mixed pieces what’s here');
 assert(options(at(2, 2, { deck: 'rws-1909', canTalk: true })).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read these cards|Write about these cards|Share these cards', 'still calls cards cards');
 const runeThree = heard(Object.assign(sitDown('three', { first: true }), { style: 'pictures' }), at(3, 3, { deck: 'elder-futhark', cards: runeState(3).cards }));
-assert(/Three runes this time/.test(says(sitDown('three', { first: true }), runeState(0))) && runeThree.some((x) => x.tap === 'Next rune'), 'three-rune reading uses rune nouns');
+assert(/Three runes this time/.test(says(Object.assign(sitDown('three', { first: true }), { i: 1 }), runeState(0))) && runeThree.some((x) => x.tap === 'Next rune'), 'three-rune reading uses rune nouns');
 console.log('PASS: the crow waits for them, goes at their pace, helps when they are stuck, and otherwise keeps quiet');
 
 // A clarifying card: offered once a talk ends, waits for one more, then reads it

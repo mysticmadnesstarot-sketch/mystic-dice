@@ -129,3 +129,5 @@ Matthew's design references: antique Persian/Islamic brass astrolabes (openwork 
 ## Team collaboration and evidence
 - Treat each AI's proposal as an informed design review input. Check the intent, compatibility with approved specs, evidence and usability; challenge assumptions. Document adjustments and get Matthew's approval for major changes, scope, prices, data collection or changes to explicit access/free rules.
 - Measure anonymized return visits/daily ritual use, deck discovery, tool usage, and shop referrals before adding expensive systems. App launch, independent decks and the physical-instrument direction are compatible priorities; none requires rewriting functioning features just to match another AI's suggestion.
+
+- The bird teaches itself out of a job: guided readings, repeated, until the reader sees they can read without it or the AI (Matthew, 2026-12-30). Reversals are the reader’s choice, asked before a reading.

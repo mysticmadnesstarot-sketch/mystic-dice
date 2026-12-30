@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=99';
-import { askCrow, cardsFor } from './talk.js?v=92';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=93';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=102';
+import { askCrow, cardsFor } from './talk.js?v=95';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=96';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -56,7 +56,7 @@ const CSS = `
 #wick .wick-ask button.is-leave{margin-top:4px;background:linear-gradient(155deg,rgba(240,246,255,.10),rgba(22,33,70,.20));border-color:rgba(238,245,255,.28);box-shadow:inset 0 1px 0 rgba(248,251,255,.30),0 4px 12px rgba(8,13,30,.20);color:rgba(235,244,255,.72);font-size:13.5px;font-weight:400}
 #wick .wick-ask button:active{transform:scale(.97)}
 @media (hover:hover){
-  #wick .wick-ask button:hover{background:linear-gradient(160deg,rgba(252,254,255,.40) 0%,rgba(232,242,255,.20) 100%);box-shadow:inset 0 1.5px 0 #ffffff,0 0 18px rgba(226,238,255,.34),0 10px 24px rgba(8,13,30,.40);transform:translateX(4px) translateY(-1px)}
+  #wick .wick-ask button:hover{background:linear-gradient(160deg,rgba(252,254,255,.40) 0%,rgba(232,242,255,.20) 100%);box-shadow:inset 0 1.5px 0 #ffffff,0 0 18px rgba(226,238,255,.34),0 10px 24px rgba(8,13,30,.40);transform:translateX(-4px) translateY(-1px)}
   #wick .wick-ask button.is-seen:hover{color:#f8fbff;border-color:rgba(248,251,255,.54)}
   #wick .wick-ask button.is-leave:hover{color:#f8fbff;border-color:rgba(248,251,255,.52)}
   #wick button.wick-hush:hover{background:var(--ui-surface-raised,linear-gradient(155deg,rgba(245,250,255,.26),rgba(31,45,92,.32)));border-color:rgba(255,255,255,.68);opacity:1}
@@ -86,6 +86,10 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}
 /* Avoid permanent transform on .wick-say so child backdrop-filter blurs the live WebGL table */
 .crow-talks .toast-hint{bottom:auto;top:66px;max-width:calc(100vw - 120px)}
+/* On a narrow screen he keeps to the right and takes only the width his words need, so the table shows beside him */
+@media (max-width:899px){#wick.is-sitting:not(.is-tour):not(.can-write) .wick-say{width:fit-content;min-width:200px;max-width:min(300px,calc(100vw - 32px));margin:0 0 0 auto!important}}
+#wick.is-sitting .wick-ask{align-items:flex-end;padding:0 6px 0 0}
+#wick.is-sitting .wick-ask button{text-align:right}
 #wick .wick-form{display:none}
 #wick.can-write .wick-form{display:block;margin:10px 0 -4px}
 #wick .wick-form textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:400 16px/1.35 Figtree,system-ui,sans-serif;resize:none;pointer-events:auto}
@@ -120,7 +124,7 @@ export function refusal(j, pay) {
   };
 }
 
-export function initWick({ host, state, crow, spot, under, lean, begin, ended, hand, act = {}, run = {}, canTalk = false, seasonal = () => null }) {
+export function initWick({ host, state, crow, spot, under, lean, begin, ended, reversals, hand, act = {}, run = {}, canTalk = false, seasonal = () => null }) {
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
   style.textContent = CSS;
@@ -337,6 +341,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       save();
     }
     if (what === 'answer') { sit.answer = which; next(); return; }
+    if (what === 'rev') { reversals?.(which === 'yes'); next(); return; }
     if (what === 'style') { sit.style = which; next(); return; }
     if (hint?.ask && !mem.seen.includes(hint.id)) { mem.seen.push(hint.id); save(); }
     if (what === 'later') {
@@ -615,7 +620,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (s.reversed > 0 && still > 2500 && !mem.seen.includes('reversed')) {
       mem.seen.push('reversed');
       save();
-      giveHint({ id: 'reversed', point: 'card', text: 'That one’s upside down. Reading reversals is your call.' }, s);
+      giveHint({ id: 'reversed', point: 'card', text: 'That one’s upside down. Reading it that way is your call, and it’s best to choose before you start.' }, s);
       return;
     }
     if (suggested) return;

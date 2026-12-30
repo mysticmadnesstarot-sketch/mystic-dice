@@ -65,6 +65,10 @@ const WELCOME = [
     ask: [['tour', 'Show me the drawer'], ['one', 'Guide me through a reading']] },
 ];
 
+// Asked before anything is shuffled: reversals are optional, and best chosen ahead
+const REVERSALS = { skip: handled, text: (s) => `Before we start: are we reading reversals, the ${pieceOf(s).many} that land upside down? It’s your choice, and it’s best made now.`,
+  ask: [['rev:yes', 'Read reversals'], ['rev:no', 'Upright only']] };
+
 // The two ways of reading, asked once the cards are down
 function styled(it) {
   return { text: `How do you want to read ${it}?`, ask: [['style:guide', 'With the guidebook'], ['style:pictures', 'From the pictures']] };
@@ -75,6 +79,7 @@ const ONE = [
   { first: true, tap: true, skip: handled, text: (s) => `Take a moment before we start. What do you want to take away from the ${pieceOf(s).many}?` },
   { first: true, tap: true, skip: handled, text: 'Some guidance, some clarity, a new way to look at something. No need to tell me. Just hold it.' },
   { first: true, tap: true, skip: handled, text: (s) => `The ${pieceOf(s).many} don’t control you. They help you hear what you already know.` },
+  REVERSALS,
   { first: true, ...shuffling('When you’re ready, shuffle.') },
   { first: false, ...shuffling((s) => `One ${pieceOf(s).one}. Hold what you want to take away from it, and shuffle.`) },
   settle,
@@ -97,6 +102,7 @@ const left = (s) => 3 - s.onTable;
 const told = (i) => ({ style: 'guide', point: `card:${i}`, do: ['turn', i], tap: i < 2 ? (s) => `Next ${pieceOf(s).one}` : true, text: (s) => (s.cards[i] ? guidebook(s.cards[i], { brief: true })[0] : '') });
 // He sets the three in the order they came and turns each one as they reach it, so the story opens a card at a time.
 const THREE = [
+  REVERSALS,
   shuffling((s) => `Three ${pieceOf(s).many} this time. Hold what you came with, and shuffle.`),
   settle,
   { point: 'draw', until: (s) => s.onTable >= 3, text: (s) => (left(s) > 2 ? 'Now draw three.' : left(s) > 1 ? 'Two more.' : 'One more.') },
@@ -154,6 +160,7 @@ const BOOK = [
 
 const allUp = (s) => s.onTable > 0 && s.faceUp === s.onTable;
 const TALK = [
+  { ...REVERSALS, laying: true },
   { laying: true, ...shuffling('Hold what’s on your mind, and shuffle.') },
   { laying: true, ...settle },
   { laying: true, point: (s) => (s.onTable && !allUp(s) ? facedown(s) : 'draw'), tap: (s) => (allUp(s) ? 'That’s all of them' : false),

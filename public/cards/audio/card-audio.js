@@ -157,6 +157,23 @@ export class CardAudioEngine {
     }
   }
 
+  // A small handbell, very soft: three strikes, each with a higher partial that dies first
+  playBell() {
+    if (!this.unlock()) return;
+    [0, 0.17, 0.33].forEach((when, i) => {
+      const t0 = this.ctx.currentTime + when;
+      for (const [freq, gain, length] of [[2093, 0.022, 0.55], [2093 * 2.41, 0.008, 0.25]]) {
+        const osc = this.ctx.createOscillator(), env = this.ctx.createGain();
+        osc.frequency.setValueAtTime(freq * (i === 1 ? 0.996 : 1), t0);
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(gain * (i === 2 ? 0.8 : 1), t0 + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+        osc.connect(env); env.connect(this.ctx.destination);
+        osc.start(t0); osc.stop(t0 + length + 0.01);
+      }
+    });
+  }
+
   // Two quick knocks on a box lid
   playKnock() {
     this._playSoftThud({ freq: 210, gain: 0.12, duration: 0.07 });

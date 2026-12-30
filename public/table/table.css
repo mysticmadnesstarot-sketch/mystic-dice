@@ -1732,3 +1732,8 @@ body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .
 .drawer-featured-fav[aria-pressed="true"] svg { fill: currentColor; }
 .drawer-featured-fav:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .drawer-featured-offer { position: relative; top: 9px; }
+
+/* the bell swings from its handle when it's rung */
+#btn-crow.is-ringing svg { transform-origin: 50% 12%; animation: bellRing .75s ease-out; }
+@keyframes bellRing { 0% { transform: rotate(0); } 12% { transform: rotate(18deg); } 28% { transform: rotate(-15deg); } 44% { transform: rotate(11deg); } 60% { transform: rotate(-8deg); } 78% { transform: rotate(4deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { #btn-crow.is-ringing svg { animation-duration: .01s; } }
