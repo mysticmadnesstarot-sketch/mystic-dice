@@ -1,37 +1,37 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=317';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=318';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=127';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=159';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=128';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=160';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=211';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=212';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=171';
+import { DeckGestureController } from './input/gesture-controller.js?v=172';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=538';
+import { TableDrawerController } from '../table/drawer.js?v=539';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=423';
-import { refreshDiceBox } from '../table/wood.js?v=99';
+import { TABLE_TOOLS } from '../table/tools.js?v=424';
+import { refreshDiceBox } from '../table/wood.js?v=100';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=207';
-import { initShareSpread } from './share-spread.js?v=193';
-import { initJournal } from '../journal/journal.js?v=67';
+import { TableMats } from './render/table-mats.js?v=208';
+import { initShareSpread } from './share-spread.js?v=194';
+import { initJournal } from '../journal/journal.js?v=68';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=64';
-import { createCrowProp } from './render/crow-prop.js?v=154';
-import { LIMITS } from '../table/sitting.js?v=70';
-import { initWick } from '../table/wick.js?v=166';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=65';
+import { createCrowProp } from './render/crow-prop.js?v=155';
+import { LIMITS } from '../table/sitting.js?v=71';
+import { initWick } from '../table/wick.js?v=167';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=423';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=424';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2240,6 +2240,7 @@ async function initTarotCards() {
   // Shown once, when a second deck first joins the table: the hand double-taps and the view zooms with it.
   const ZOOM_TIP_KEY = 'mm_mix_zoom_tip';
   let zoomTipWait = null;
+  var quietTable = false;
   var propAt = null; // what is standing at a point on the screen, set once the table's tools can be moved
   // An open patch of table off to one side: clear of decks, cards, the candle, the buttons and the tip's own box
   function openTableSpot(box) {
@@ -2260,6 +2261,7 @@ async function initTarotCards() {
     return best;
   }
   function showZoomTip() {
+    if (quietTable) return;
     try { if (window.localStorage.getItem(ZOOM_TIP_KEY) === '1') return; } catch (_) {}
     if (document.querySelector('.zoom-tip') || zoomTipWait) return;
     // the drawer stays open while tools are placed: wait until it has been closed
@@ -2315,7 +2317,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=84').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=85').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3129,7 +3131,10 @@ async function initTarotCards() {
   });
 
   // The drawer's Today column starts the card of the day the same way the spread menu does.
+  let freshPull = false; // a first visitor's pull: the day's deck takes the other's place, up out of the card's way
   window.addEventListener('mm:daycard', () => {
+    // A first visitor who goes straight for the day's card gets the card. The walkthrough waits for their next visit.
+    if (firstSit) { firstSit = false; finishGuide(); freshPull = true; }
     tableDrawer?.close();
     document.querySelector('[data-spread="daily"]')?.click();
   });
@@ -3139,9 +3144,20 @@ async function initTarotCards() {
       // The day's card always comes from the day's featured deck, so bring that out first.
       // Once pulled, go back to the deck it came from.
       const id = btn.dataset.spread === 'daily' && guideStep === 'done' && (dayCard()?.deck || featuredDeck(TABLE_TOOLS));
-      if (id && ALLOWED_DECK_IDS.has(id) && !(deckOnTable && activeDeckId === id)) {
-        if (isOut(id)) await makeDeckLive(id);
-        else await placeTool(id);
+      if (freshPull && btn.dataset.spread === 'daily') {
+        freshPull = false;
+        if (id && ALLOWED_DECK_IDS.has(id) && activeDeckId !== id) {
+          const was = activeDeckId;
+          await switchDeck(id, { trackDrawer: false });
+          putAwayTool(was);
+        }
+        const c = deckColumn(activeDeckId);
+        sim.setDeckHome(c.x, c.y, false);
+        syncProps();
+        saveTools();
+      } else if (id && ALLOWED_DECK_IDS.has(id) && !(deckOnTable && activeDeckId === id)) {
+        quietTable = true; // no tips over the day's card
+        try { if (isOut(id)) await makeDeckLive(id); else await placeTool(id); } finally { quietTable = false; }
       }
       dayWanted = btn.dataset.spread === 'daily' && !dayCard();
       if (btn.dataset.spread !== 'daily') { actions.selectSpread(btn.dataset.spread); return; }
