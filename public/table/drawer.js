@@ -46,7 +46,7 @@ const isMat = i => Boolean(i.mat);
 const sectionKeywords = item => {
   if (isDiceBox(item)) return 'dice casting box';
   if (isCastingSet(item)) return 'tiles runes coins casting';
-  if (isSky(item)) return 'ritual sky astronomy brass';
+  if (isSky(item)) return 'astrology sky astronomy brass';
   if (isCandle(item)) return 'candle ritual flame';
   if (isMat(item)) return 'altar mat cloth';
   if (isTarot(item)) return 'tarot deck cards';
@@ -96,11 +96,12 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const sections = [
     { name: 'Tarot', id: 'tarot', pureCards: true, items: byYear(items.filter(isTarot)), rows: fitCards(byYear(items.filter(isTarot))) },
     { name: 'Dice & Casting', id: 'dice', pureCards: false, items: [...items.filter(isDiceBox), ...items.filter(isCastingSet)], rows: [...fitTools(items.filter(isDiceBox)), ...fitTools(items.filter(isCastingSet))] },
-    { name: 'Ritual & Sky', id: 'ritual', pureCards: false, items: [...items.filter(isSky), ...items.filter(isCandle)], rows: [...fitTools(items.filter(isSky)), ...fitTools(items.filter(isCandle))] },
+    { name: 'Ritual', id: 'ritual', pureCards: false, items: items.filter(isCandle), rows: fitTools(items.filter(isCandle)) },
     { name: 'Lenormand', id: 'lenormand', pureCards: true, items: byYear(items.filter(isLenormand)), rows: fitCards(byYear(items.filter(isLenormand))) },
     { name: 'Fortune telling', id: 'fortune', pureCards: true, items: byYear(items.filter(isFortune)), rows: fitCards(byYear(items.filter(isFortune))) },
     { name: 'Oracle', id: 'oracle', pureCards: true, items: byYear(items.filter(isOracle)), rows: fitCards(byYear(items.filter(isOracle))) },
     { name: 'Mats', id: 'mats', pureCards: false, items: items.filter(isMat), rows: fitTools(items.filter(isMat)) },
+    { name: 'Astrology', id: 'astrology', pureCards: false, items: items.filter(isSky), rows: fitTools(items.filter(isSky)) },
   ].filter(section => section.rows.length);
   const tools = Object.assign(sections.flatMap(section => section.rows), { category: 'tools', sections });
   tools.featured = byId.get(todayId) || null;
