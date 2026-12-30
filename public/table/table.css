@@ -1725,3 +1725,10 @@ body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .
 /* Poetic Italic display sheet titles + tracked DM Sans Settings kickers */
 .deck-intro-head h2, .journal-sheet .meaning-card-title, .reading-sheet .sheet-title { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.52rem; letter-spacing: 0.01em; text-transform: none; line-height: 1.15; }
 .settings-popover h3 { font-family: var(--font-ui); font-size: 11.5px; letter-spacing: 0.13em; text-transform: uppercase; }
+
+/* the featured deck's star sits in the corner of its panel */
+.drawer-featured-fav { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: #f8fbff; cursor: pointer; }
+.drawer-featured-fav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.drawer-featured-fav[aria-pressed="true"] svg { fill: currentColor; }
+.drawer-featured-fav:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.drawer-featured-offer { position: relative; top: 9px; }

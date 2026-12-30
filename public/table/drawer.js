@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=445';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=448';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=89';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=339';
+import { showDeckIntro } from './deck-intro.js?v=92';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=342';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=157';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=160';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
-import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=121';
+import { readFavorites, isFavorite, toggleFavorite } from './favorites.js?v=2';
+import { getDiceBoxCanvases } from './wood.js?v=124';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -832,8 +832,20 @@ export class TableDrawerController {
       if (this.onTable.has(item.id)) return this.close();
       this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
     });
-    offer.append(words, go);
-    slot.append(tile, fan, offer);
+    offer.append(go, words);
+    // Keep it for later, from the corner of the panel
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'drawer-featured-fav';
+    star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg>';
+    const paint = () => {
+      const on = isFavorite(item.id);
+      star.setAttribute('aria-pressed', String(on));
+      star.setAttribute('aria-label', on ? `Take ${item.label} out of your favorites` : `Add ${item.label} to your favorites`);
+    };
+    star.addEventListener('click', () => { if (this.isOpen) { toggleFavorite(item.id); paint(); } });
+    paint();
+    slot.append(tile, fan, offer, star);
     el.append(slot, name);
     return el;
   }
