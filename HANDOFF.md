@@ -1,3 +1,10 @@
+# Handoff · Claude · 2026-12-30 (dev pushed to live)
+
+`main` = `d626427b` (rune pouch work included), on Matthew's "push to prod".
+- Journal: card of the day leads under the date and asks what they saw; it opens over the journal (which tucks away); aspect marks and advice lines (`public/sky/advice.js`); area tabs; moon in the day bar; list button in the title row. The drawer's daily pull is gone.
+- A first visitor who pulls before the walkthrough starts skips it for that visit.
+- The crow reading stays dev only (`canTalk` = `window.mmDev`); live keeps the old reading panel. Turning it on for live needs Matthew's go-ahead.
+
 # Handoff · Claude · 2026-12-29 (payments switch)
 
 On `test-preview` only. Payments are now ONE server switch, no host gate in the client:
