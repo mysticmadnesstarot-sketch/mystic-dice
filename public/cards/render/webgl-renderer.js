@@ -1,4 +1,5 @@
 import { createCandleProp } from './candle-prop.js?v=7';
+import { createRuneBagProp } from './rune-bag-prop.js?v=2';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=150';
 import {
@@ -604,6 +605,11 @@ export class WebGLDeckRenderer {
   setCandle(candle) {
     this.candle = candle || null;
     if (candle && !this.candleProp) this.candleProp = createCandleProp(this);
+  }
+
+  setRuneBag(bag) {
+    this.runeBag = bag || null;
+    if (bag && !this.runeBagProp) this.runeBagProp = createRuneBagProp(this);
   }
 
   /** Where a standing box's top is on screen: centre, size and turn, in client pixels. */
@@ -2096,6 +2102,12 @@ export class WebGLDeckRenderer {
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.candle) this.candleProp.drawBody(this.candle);
+    if (this.runeBag?.visible) {
+      this.runeBagProp.draw(this.runeBag, {
+        lit: burning,
+        lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9],
+      });
+    }
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 
     // No live deck out: still draw the table props (boxes, resting decks) with their shadows
