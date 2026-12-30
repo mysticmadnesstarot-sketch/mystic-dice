@@ -4,7 +4,7 @@
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 // The pouch itself is rendered in WebGL (rune-bag-prop.js) with the table's exact camera & lighting;
 // `.rune-bag` is a transparent projected hit target carrying the accessibility label and count badge.
-import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=2';
+import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=3';
 
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;

@@ -161,31 +161,28 @@ const PROFILE = [
   [0.806, 0.765, false, 0.49],
   [0.744, 0.855, false, 0.45],
   [0.668, 0.940, false, 0.41],
-  [0.582, 1.020, false, 0.38],
-  [0.500, 1.088, false, 0.35],
-  [0.438, 1.142, false, 0.33],
-  [0.412, 1.178, false, 0.31],
-  [0.408, 1.204, false, 0.30], // cinched drawstring waist
-  [0.422, 1.236, false, 0.29],
-  [0.452, 1.280, false, 0.27],
-  [0.486, 1.334, false, 0.25],
-  [0.518, 1.390, false, 0.23],
-  [0.542, 1.445, false, 0.21], // flared ruffled collar
-  [0.558, 1.495, false, 0.20],
-  [0.560, 1.535, false, 0.19], // rolled soft lip outer
-  [0.546, 1.558, false, 0.18],
-  [0.515, 1.560, false, 0.17], // lip crest
-  [0.482, 1.542, true, 0.16],
-  [0.454, 1.495, true, 0.14], // descending inner suede throat (clear of waist cord!)
-  [0.405, 1.430, true, 0.12],
-  [0.348, 1.350, true, 0.10],
-  [0.300, 1.265, true, 0.08],
-  [0.270, 1.180, true, 0.06],
-  [0.248, 1.090, true, 0.04],
-  [0.218, 1.005, true, 0.025],
-  [0.175, 0.945, true, 0.015],
-  [0.105, 0.912, true, 0.008],
-  [0.00, 0.900, true, 0.00],  // deep dark interior floor
+  [0.545, 1.020, false, 0.38],
+  [0.455, 1.088, false, 0.35],
+  [0.382, 1.142, false, 0.33],
+  [0.352, 1.178, false, 0.31],
+  [0.345, 1.204, false, 0.30], // cinched drawstring waist
+  [0.362, 1.236, false, 0.29],
+  [0.390, 1.280, false, 0.27],
+  [0.418, 1.334, false, 0.25],
+  [0.440, 1.390, false, 0.23],
+  [0.454, 1.445, false, 0.21], // modest flared ruffled cuff
+  [0.460, 1.490, false, 0.20],
+  [0.452, 1.525, false, 0.19], // rolled soft lip outer
+  [0.432, 1.545, false, 0.18],
+  [0.402, 1.546, false, 0.17], // lip crest
+  [0.365, 1.515, true, 0.16],  // sloped gathered inner suede rosette
+  [0.312, 1.455, true, 0.135],
+  [0.245, 1.380, true, 0.105],
+  [0.172, 1.305, true, 0.075],
+  [0.102, 1.240, true, 0.048],
+  [0.046, 1.192, true, 0.022],
+  [0.015, 1.168, true, 0.008],
+  [0.000, 1.160, true, 0.000], // pinched drawstring rosette center
 ];
 
 function smoothstep(e0, e1, x) {
@@ -195,7 +192,7 @@ function smoothstep(e0, e1, x) {
 
 function pleatEnvelope(z, isInner) {
   if (isInner) {
-    return 0.22 + 0.95 * smoothstep(1.02, 1.48, z);
+    return 0.25 + 0.90 * smoothstep(1.16, 1.50, z);
   }
   const baseToBelly = 0.08 + 0.30 * smoothstep(0.06, 0.56, z);
   const waistBoost = 0.62 * smoothstep(0.62, 1.20, z);
@@ -218,7 +215,7 @@ function sampleSurfacePoint(baseR, baseZ, isInner, t) {
   const env = pleatEnvelope(baseZ, isInner) * frontSmooth;
   // Slightly soften peak depth at very bottom edge
   const rScale = baseR < 0.3 ? baseR / 0.3 : 1.0;
-  const r = baseR * slumpAt(t) + p * env * (isInner ? 0.55 : 1.0) * rScale * (0.65 + 0.35 * smoothstep(0.18, 0.85, baseZ));
+  const r = baseR * slumpAt(t) + p * env * (isInner ? 0.70 : 1.0) * rScale * (0.65 + 0.35 * smoothstep(0.18, 0.85, baseZ));
 
   // Organic rim height waviness near the gathered top lip
   const rimEnv = smoothstep(1.22, 1.54, baseZ);
@@ -274,8 +271,9 @@ function buildPouchGeometry() {
       // Ambient occlusion: valley darkening inside pleats, cinched waist crease, grounded base, deep dark interior
       let ao = 1.0;
       if (isInner) {
-        const depthFade = smoothstep(0.92, 1.54, bz);
-        ao = 0.06 + 0.24 * depthFade + Math.min(0.04, pVal * 0.4);
+        const depthFade = smoothstep(1.16, 1.52, bz);
+        const innerPleat = Math.max(0.68, Math.min(1.12, 0.90 + pVal * 3.6));
+        ao = Math.max(0.28, Math.min(0.96, (0.30 + 0.64 * depthFade) * innerPleat));
       } else {
         const pleatAo = Math.max(0.66, Math.min(1.08, 0.90 + pVal * env * 2.5));
         const waistCrease = 1.0 - 0.30 * Math.exp(-Math.pow((bz - 1.20) / 0.065, 2));
@@ -527,11 +525,12 @@ function leatherCanvas() {
   const w = 512, h = 512;
 
   // Base vertical leather gradient aligned with PROFILE v:
-  // v=0..0.16 dark interior suede | v=0.17..0.24 worn lip | v=0.25..0.72 cognac belly | v=0.73..1.0 scuffed base
+  // v=0..0.16 warm gathered inner suede | v=0.17..0.24 worn lip | v=0.25..0.72 cognac belly | v=0.73..1.0 scuffed base
   const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0.00, '#100805');
-  grad.addColorStop(0.12, '#1a0e07');
-  grad.addColorStop(0.155, '#462614');
+  grad.addColorStop(0.00, '#28140a');
+  grad.addColorStop(0.05, '#4a2815');
+  grad.addColorStop(0.11, '#7b4a2a');
+  grad.addColorStop(0.16, '#98623a');
   grad.addColorStop(0.175, '#a86b3e');
   grad.addColorStop(0.22, '#995c34');
   grad.addColorStop(0.30, '#6c3c1f'); // cinched waist darker dye
@@ -547,10 +546,10 @@ function leatherCanvas() {
   let seed = 4219;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  // Soft warm mottling / oiled leather patina (skip deepest throat)
+  // Soft warm mottling / oiled leather patina (including warm inner suede lining)
   for (let i = 0; i < 480; i++) {
     const x = rnd() * w;
-    const y = (0.16 + rnd() * 0.84) * h;
+    const y = (0.02 + rnd() * 0.98) * h;
     const r = 10 + rnd() * 34;
     const rg = g.createRadialGradient(x, y, 0, x, y, r);
     const warm = rnd() < 0.55;
@@ -562,10 +561,10 @@ function leatherCanvas() {
     g.fill();
   }
 
-  // Subtle fine pebble leather grain
+  // Subtle fine pebble / suede leather grain
   for (let i = 0; i < 7200; i++) {
     const x = rnd() * w;
-    const y = (0.16 + rnd() * 0.84) * h;
+    const y = (0.02 + rnd() * 0.98) * h;
     const r = 0.7 + rnd() * 1.4;
     g.fillStyle = rnd() < 0.48 ? 'rgba(210,148,96,0.075)' : 'rgba(20,9,4,0.11)';
     g.beginPath();
