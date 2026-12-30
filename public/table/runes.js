@@ -19,6 +19,7 @@ export function createRuneCast({
   obstacles = () => [],
   moveBag = null,
   endMoveBag = null,
+  putAwayZone = null,
   activateBag = null,
   setFocus = null,
   mixBag = null,
@@ -358,13 +359,14 @@ export function createRuneCast({
     const now = performance.now();
     h.mode = 'gather';
     h.settled = false;
+    h.overPutAway = Boolean(putAwayZone?.(true, h.y0 + h.dy));
     h.lastMotionTs = now;
     h.shakeTravel = 0;
     h.n = Math.min(initialCount, MAX_HANDFUL, entry.model.deckIds.length);
     h.lastShakeTickTs = now;
     jostle();
     count.textContent = String(h.n);
-    count.hidden = false;
+    count.hidden = h.overPutAway;
     if (audio.playStoneRattle) audio.playStoneRattle(0.8, 2 + (h.n > 3 ? 1 : 0));
     else if (audio.playStoneClick) audio.playStoneClick(0.95);
     else audio.playCardLand(false);
@@ -385,6 +387,7 @@ export function createRuneCast({
     h.mode = 'move';
     bag.classList.add('is-moving');
     count.hidden = true;
+    putAwayZone?.(true, h.y0 + h.dy);
     audio.playDeckPickOrSet?.(true);
     vibrate(14);
     if (h.parkedTap) activateBag?.();
@@ -398,6 +401,7 @@ export function createRuneCast({
     clearTimeout(held.settleTimer);
     clearInterval(held.tickTimer);
     if (held.mode === 'move') endMoveBag?.(held.x0 + held.dx, held.y0 + held.dy, true);
+    putAwayZone?.(false);
     held = null;
     bag.classList.remove('is-moving');
     count.hidden = true;
@@ -543,34 +547,40 @@ export function createRuneCast({
 
     // Active motion-driven shaking: stopping clears the count so releasing sets the sack down cleanly
     if (h.mode === 'gather') {
-      const curShake = activeRunesEntry();
-      h.shakeTravel = (h.shakeTravel || 0) + stepLen;
-      if (reversedThisStep || (stepLen >= 4 && speed >= 0.14)) {
-        h.lastMotionTs = now;
-        armGatherSettle(h);
-        if (h.settled && (reversedThisStep && speed >= 0.20) && curShake && !curShake.isParked && curShake.model.deckIds.length) {
-          h.settled = false;
-          h.n = 1;
-          h.shakeTravel = 0;
-          h.lastShakeTickTs = now;
-          bag.classList.remove('is-moving');
-          count.textContent = '1';
-          count.hidden = false;
-          jostle();
-          shookAccent = true;
-          vibrate(8);
-        } else if (!h.settled && curShake && !curShake.isParked && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
-          const revInc = reversedThisStep && speed >= 0.20 && now - (h.lastShakeTickTs || 0) >= 170;
-          const sustainedInc = h.shakeTravel >= 72 && speed >= 0.24 && now - (h.lastShakeTickTs || 0) >= 260;
-          if (revInc || sustainedInc) {
-            h.n += 1;
+      h.overPutAway = Boolean(putAwayZone?.(true, e.clientY));
+      if (h.overPutAway) {
+        count.hidden = true;
+      } else {
+        const curShake = activeRunesEntry();
+        h.shakeTravel = (h.shakeTravel || 0) + stepLen;
+        if (reversedThisStep || (stepLen >= 4 && speed >= 0.14)) {
+          h.lastMotionTs = now;
+          armGatherSettle(h);
+          if (h.settled && (reversedThisStep && speed >= 0.20) && curShake && !curShake.isParked && curShake.model.deckIds.length) {
+            h.settled = false;
+            h.n = 1;
             h.shakeTravel = 0;
             h.lastShakeTickTs = now;
-            count.textContent = String(h.n);
+            bag.classList.remove('is-moving');
+            count.textContent = '1';
+            count.hidden = false;
+            jostle();
             shookAccent = true;
             vibrate(8);
+          } else if (!h.settled && curShake && !curShake.isParked && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
+            const revInc = reversedThisStep && speed >= 0.20 && now - (h.lastShakeTickTs || 0) >= 170;
+            const sustainedInc = h.shakeTravel >= 72 && speed >= 0.24 && now - (h.lastShakeTickTs || 0) >= 260;
+            if (revInc || sustainedInc) {
+              h.n += 1;
+              h.shakeTravel = 0;
+              h.lastShakeTickTs = now;
+              count.textContent = String(h.n);
+              shookAccent = true;
+              vibrate(8);
+            }
           }
         }
+        if (!h.settled && h.n > 0) count.hidden = false;
       }
     }
 
@@ -594,6 +604,7 @@ export function createRuneCast({
         held = null;
         bag.classList.remove('is-moving');
         count.hidden = true;
+        putAwayZone?.(false);
         try { bag.releasePointerCapture?.(e.pointerId); } catch {}
         cast(1, e.clientX, e.clientY, Math.max(0.45, speed), vx, 0, 0);
         return;
@@ -603,7 +614,6 @@ export function createRuneCast({
     // Safety valve: if they held slightly too long and entered move, shaking back & forth switches to gather
     if (h.mode === 'move' && !h.parkedTap && h.reversals.length >= 2 && speed >= 0.24 && e.clientY > 110 && cur?.model.deckIds.length) {
       cur.sim.setDeckHome(h.startAnchor.x, h.startAnchor.y, true);
-      endMoveBag?.(e.clientX, e.clientY, true);
       h.mode = 'pending';
       h.shook = true;
       startGather(h, 2);
@@ -678,6 +688,14 @@ export function createRuneCast({
     const v = view();
     const curForCast = activeRunesEntry();
     const wasInHand = Boolean(curForCast && !curForCast.isParked && curForCast.sim.isInHand);
+    const inPutAway = Boolean(putAwayZone?.(true, e.clientY));
+    if (inPutAway) {
+      if (wasInHand) setFocus?.('table');
+      endMoveBag?.(e.clientX, e.clientY, false);
+      audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
+      return;
+    }
+    putAwayZone?.(false);
     // If shaking stopped before release, clear the cast and set the sack down where it is held
     if (h.settled || h.n <= 0 || (now - (h.lastMotionTs || h.t0) > 520 && speed < 0.22)) {
       if (wasInHand) {
@@ -687,12 +705,12 @@ export function createRuneCast({
         setFocus?.('table');
       } else {
         const curHome = curForCast?.sim?.getDeckAnchor?.();
-        if (curHome && (Math.abs(releaseWx) > 0.01 || Math.abs(releaseWy) > 0.01 || e.clientY < 110)) {
+        if (curHome && (Math.abs(releaseWx) > 0.01 || Math.abs(releaseWy) > 0.01)) {
           endMoveBag?.(
             e.clientX,
             e.clientY,
             false,
-            e.clientY < 110 ? null : { x: curHome.x + releaseWx, y: curHome.y + releaseWy },
+            { x: curHome.x + releaseWx, y: curHome.y + releaseWy },
           );
         }
         audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
@@ -962,7 +980,7 @@ export function createRuneCast({
     }
     else if (held?.mode === 'move') hint.textContent = 'Slide to move · top strip puts away';
     else if (isInHand) hint.textContent = 'Shake back & forth to spill · double-tap to mix';
-    note.hidden = !uiLive || entry.isParked || (!isInHand && !held);
+    note.hidden = !uiLive || entry.isParked || Boolean(held?.mode === 'gather' && held.overPutAway) || (!isInHand && !held);
 
     if (!s.active && entry.isParked && pendingTimers.length) clearPendingCast();
   }
