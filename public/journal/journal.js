@@ -57,7 +57,7 @@ const BOOK = '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.500 4.800v1
 /** The Moon as it stood, in 3D: 24 phases in one strip (tools/art/journal3d/things.py). 0 new, 180 full. */
 const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="background-position:${((Math.round(angle / 15) % 24) / 23) * 100}% 0"></span>`;
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
-const CARD_BACK = '<span class="card-back"><img src="/journal/charms/intuition.webp" alt=""></span>';
+const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
 const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2')]).then(async ([m, t]) => ({ m, t, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */

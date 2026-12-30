@@ -2,6 +2,11 @@
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Matched Journal Card of the Day to top drawer (`ag/journal-daycard-match`)
+- Swapped `CARD_BACK` in `public/journal/journal.js` (`?v=47`) from `/journal/charms/intuition.webp` to the exact black nested-diamond SVG used in `public/table/drawer.js`.
+- Updated `.card-back`, `.day-card .face` (`position: relative; isolation: isolate;` + `margin-bottom: 5px` when holding `.card-back`), and `.journal-book .day-card` (`gap: 18px`) in `public/journal/journal.css` (`?v=14`) to match `.drawer-daycard-face.is-empty` verbatim (gilded stacked bottom edges + breathing teal/violet `dayPulse` halo with reduced-motion fallback). Bumped `app.js?v=9696a` & `index.html`.
+- Verified: `5/5` targeted Node tests pass, `0` version splits across 9 files, mobile (`390×844`) Journal screenshot inspected with `0` JS errors — clean match, no clipping or overlap.
+
 ## 2026-12-29 (Antigravity): Fixed sticky drawer `.drawer-filters` rail (`ag/fix-sticky-drawer-filters`)
 - **Root cause**: `.drawer-filters::after` painted a darker translucent purple box capped at `.drawer-page-body`'s `1240px` width inside the full-viewport `.tool-drawer`, leaving hard left/right cutoffs and a top gap; `isolation: isolate` + `mask-image` prevented `backdrop-filter` from blurring scrolled cards behind `"Search decks"` and the chips.
 - **Fix (`drawer.js?v=514`, `table.css?v=351`, `app.js?v=9695a`, `index.html`)**: hid `.drawer-filters::after` (`display: none`), wrapped deck rows/labels in `.drawer-list` (with negative/matching horizontal gutter so `-7px` titles and `New` badges stay unclipped), and applied a live `mask-image` top dissolve synced to `bar.getBoundingClientRect().bottom - listEl.getBoundingClientRect().top` (and refreshed from `_sizeCarousel()`).
