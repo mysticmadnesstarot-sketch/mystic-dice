@@ -36,7 +36,7 @@
 .journal-body :is(.journal-leaf, .journal-scroll, .day) { display: contents; }
 .journal-body .day-dash { order: 2; }
 .journal-body .is-yours .journal-scroll > * { order: 3; } .journal-body .day > * { order: 4; }
-.journal-body .is-yours .journal-scroll > :is(.day-card, .day-invite) { order: 1; } /* the day's card leads, right under the date */
+.journal-body .is-yours .journal-scroll > :is(.day-card, .day-tile) { order: 1; } /* the day's card leads, right under the date */
 .journal-body .is-yours .journal-title { display: none; }
 .is-desk[data-at="day"] .is-contents, .is-desk[data-at="contents"] :is(.is-sky, .is-yours) { display: none !important; }
 
@@ -134,3 +134,8 @@
 .twelve-dots i.is-open { opacity: .75; border-style: dashed; }
 .twelve-dots i.is-drawn { opacity: 1; font-weight: 700; }
 .journal-body .is-yours .journal-scroll > .twelve-tile { order: 1; }
+
+/* The card and what it asks share one box */
+.journal-book .day-tile { display: grid; gap: 12px; }
+.journal-book .day-tile > .day-card.tile { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.journal-book .day-tile > .day-invite { justify-self: stretch; }

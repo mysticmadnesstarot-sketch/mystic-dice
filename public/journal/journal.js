@@ -6,7 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=9';
+import { adviceFor } from '../sky/advice.js?v=10';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -71,7 +71,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=10')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=11')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -611,7 +611,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       el('small', { textContent: `Twelve Nights · night ${tw.night}` }),
       el('b', { textContent: tw.next ? `Draw ${tw.months[tw.next - 1]}’s card` : 'Caught up for tonight' }),
       el('span', { className: 'twelve-dots' }, ...tw.drawn.map((done, i) => el('i', { textContent: tw.months[i][0], className: done ? 'is-drawn' : i < tw.night ? 'is-open' : '' })))) : '';
-    return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }), cardTile, invite, nights, add, ...list.map(item).reverse(),
+    return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }),
+      invite ? el('div', { className: 'day-tile tile' }, cardTile, invite) : cardTile, nights, add, ...list.map(item).reverse(),
       list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
   }
   let confirming = null;

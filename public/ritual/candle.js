@@ -415,7 +415,7 @@ export function initTableCandle({ renderer, drawer }) {
     };
     const onUp = (e) => {
       if (!from || e.pointerId !== pid) return;
-      if (match) label.textContent = 'It went out. Strike another.';
+      if (match) label.textContent = 'Hold the match a bit longer to light it.';
       drop();
     };
     strip.addEventListener('pointerdown', (e) => {
