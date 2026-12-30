@@ -1583,7 +1583,7 @@ body:has(.tool-drawer.is-open) :is(#btn-crow, #btn-settings) { display: none; }
 @keyframes deck-intro-sink { to { transform: translateY(var(--sink, 100%)); opacity: 1; } }
 @keyframes deck-intro-clear { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .deck-intro-panel, .deck-intro::backdrop { animation: none; } .deck-intro-fan img { transition: none; } }
-.deck-intro-panel { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: max(46dvh, min(340px, 70dvh)); max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); border: 1px solid rgba(255, 255, 255, 0.08); border-top-color: rgba(236, 200, 101, 0.24); border-bottom: 0; border-radius: 22px 22px 0 0; background: rgba(24, 19, 15, 0.96); box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.62); transition: min-height 0.25s ease; }
+.deck-intro-panel { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: max(46dvh, min(340px, 70dvh)); max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); border: 1px solid var(--ui-border); border-top-color: var(--ui-border); border-bottom: 0; border-radius: 22px 22px 0 0; background: var(--ui-surface-reading); box-shadow: 0 -10px 36px rgba(4, 7, 16, 0.62); transition: min-height 0.25s ease; }
 .deck-intro.is-tall .deck-intro-panel { min-height: 78dvh; }
 .deck-intro-head { position: relative; flex-shrink: 0; padding: 0 20px 8px; touch-action: none; cursor: grab; }
 .deck-intro-head h2 { margin: 12px 36px 4px 0; font: 600 1.08rem/1.25 Cinzel, Georgia, serif; }
@@ -1666,28 +1666,42 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 /* Warm smoked glass under the bottom buttons, so their icons hold up over a bright part of the mat even where blur is off */
 .fab-btn { background-color: var(--ui-surface-pill); }
 /* A mat's place is the shape of the folded cloth */
-.drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(8,3,1,.62), rgba(14,6,2,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
+.drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(10,13,24,.62), rgba(18,24,42,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
 /* The same star as the deck's own sheet, in the same corner of its preview: there for everyone, open or locked */
 .deck-intro-head .deck-intro-fav { position: absolute; top: 14px; right: 50px; }
 .deck-intro-head h2 { margin-right: 84px; }
 /* The featured deck says it's open beside its name, where there's room for it */
 .drawer-featured-slot .drawer-lock { display: none; }
 .drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; }
-/* Smoked Warm Glass: one unified UI surface across bottom sheets, drawers, controls, and primary CTAs */
+/* Smoked Midnight Glass: one unified UI surface across drawer, bottom sheets, controls, and app-icon blue CTAs */
+.tool-drawer { background: linear-gradient(180deg, rgba(14, 18, 30, 0.88) 0%, rgba(17, 22, 37, 0.82) 100%); border-bottom: 1px solid var(--ui-border); box-shadow: 0 22px 48px rgba(4, 7, 16, 0.62); -webkit-backdrop-filter: blur(18px) saturate(1.18); backdrop-filter: blur(18px) saturate(1.18); }
+.drawer-wood-clip { display: none; }
+.tool-drawer::before { background: linear-gradient(180deg, rgba(130, 166, 245, 0.08) 0%, rgba(186, 208, 255, 0.02) 46%, rgba(6, 9, 18, 0.22) 100%); box-shadow: inset 0 1px 0 rgba(210, 226, 255, 0.14); }
+.tool-drawer::after { background: radial-gradient(40% 34% at 18% 18%, rgba(145, 180, 255, 0.10), transparent 100%), radial-gradient(46% 34% at 68% 18%, rgba(130, 166, 245, 0.09), transparent 100%), radial-gradient(125% 95% at 50% 24%, transparent 46%, rgba(5, 8, 18, 0.42) 100%); }
+.drawer-bottom-grip { background: linear-gradient(180deg, rgba(22, 28, 46, 0.90), rgba(14, 18, 30, 0.94)); border-top: 1px solid var(--ui-border); box-shadow: inset 0 1px 0 rgba(210, 226, 255, 0.14), 0 8px 22px rgba(4, 7, 16, 0.50); filter: none; }
+.drawer-bottom-grip::before { display: none; }
+.drawer-bottom-grip .drawer-tab[aria-current="true"]::after { background: linear-gradient(180deg, #8db0ff, #3855a8); box-shadow: 0 0 8px rgba(130, 166, 245, 0.55), 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(225, 236, 255, 0.78); }
+.drawer-carousel-page .cubby-well { background: rgba(9, 12, 22, 0.42); box-shadow: inset 0 2px 6px rgba(2, 4, 10, 0.52), inset 0 -1px 0 rgba(186, 208, 255, 0.08); }
+.drawer-carousel-page .drawer-featured-slot .cubby-well { background: none; box-shadow: none; }
+.drawer-daycard-slot, .drawer-featured-slot { background: radial-gradient(120% 58% at 50% 0%, rgba(130, 166, 245, 0.20), rgba(130, 166, 245, 0) 70%), rgba(10, 13, 24, 0.64); box-shadow: inset 0 2px 8px rgba(2, 4, 10, 0.62), inset 0 1px 0 rgba(210, 226, 255, 0.12), inset 0 -1px 0 rgba(186, 208, 255, 0.08); }
+.drawer-daycard-slot::after, .drawer-featured-slot::after { background: #c8dbff; box-shadow: 0 0 8px 2px rgba(130, 166, 245, 0.55), 0 10px 22px 8px rgba(100, 140, 235, 0.16); }
+.drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { background: rgba(10, 13, 24, 0.46); box-shadow: inset 0 3px 8px rgba(2, 4, 10, 0.56), 0 1px 0 rgba(186, 208, 255, 0.10); }
+.drawer-filters::before { display: none; }
+.drawer-filters::after { background: linear-gradient(180deg, rgba(14, 18, 30, 0.92), rgba(16, 21, 35, 0.84)); -webkit-backdrop-filter: blur(14px) saturate(1.16); backdrop-filter: blur(14px) saturate(1.16); box-shadow: inset 0 -1px 0 rgba(186, 208, 255, 0.08); }
 body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--ui-surface-reading); border: 1px solid var(--ui-border); border-bottom: 0; border-radius: 24px 24px 0 0; -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); box-shadow: var(--ui-rim); color: var(--ui-ink); }
 body .glass-sheet { background: var(--ui-surface); }
-body .journal-sheet { --ink: var(--ui-ink); --soft: var(--ui-muted); --line: var(--ui-border); --tile: rgba(255, 240, 214, 0.055); }
-body .drawer-search, body .drawer-chip { background: rgba(28, 21, 16, 0.86); border: 1px solid rgba(255, 232, 194, 0.14); box-shadow: inset 0 1px 0 rgba(255, 238, 206, 0.10), 0 3px 10px rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ui-ink); }
+body .journal-sheet { --ink: var(--ui-ink); --soft: var(--ui-muted); --line: var(--ui-border); --tile: rgba(186, 208, 255, 0.06); }
+body .drawer-search, body .drawer-chip { background: rgba(20, 26, 44, 0.78); border: 1px solid rgba(186, 208, 255, 0.15); box-shadow: inset 0 1px 0 rgba(210, 226, 255, 0.11), 0 3px 10px rgba(4, 7, 16, 0.36); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ui-ink); }
 body .drawer-chip { flex-shrink: 0; }
-body .drawer-search:focus { background: rgba(36, 28, 21, 0.94); border-color: var(--ui-border-strong); box-shadow: inset 0 1px 0 rgba(255, 238, 206, 0.14), 0 0 0 2px rgba(236, 200, 101, 0.16); }
-body .drawer-search::placeholder { color: rgba(241, 232, 216, 0.56); }
-@media (hover: hover) { body .drawer-chip:hover { background: rgba(44, 34, 26, 0.92); border-color: rgba(255, 232, 194, 0.24); box-shadow: none; } }
-body .drawer-chip[aria-current="true"] { background: rgba(236, 200, 101, 0.20); border-color: rgba(236, 200, 101, 0.55); box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22); color: #fff6df; }
-/* Unified primary CTAs: antique gold */
-body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .util-btn, .share-spread-main, .chart-add.share-spread-main, .journal-book .chart-add { background: var(--ui-accent); color: var(--ui-accent-ink); border: 0; font-weight: 600; }
-@media (hover: hover) { body .jq-save:hover, .deck-intro-foot button.is-main:hover, [data-account-row]:not(.is-in) .util-btn:hover, .share-spread-main:hover, .journal-book .chart-add:hover { background: var(--ui-accent-hover); } }
+body .drawer-search:focus { background: rgba(26, 34, 58, 0.90); border-color: var(--ui-border-strong); box-shadow: inset 0 1px 0 rgba(220, 234, 255, 0.15), 0 0 0 2px rgba(130, 166, 245, 0.20); }
+body .drawer-search::placeholder { color: rgba(226, 234, 248, 0.54); }
+@media (hover: hover) { body .drawer-chip:hover { background: rgba(34, 45, 76, 0.88); border-color: rgba(130, 166, 245, 0.34); box-shadow: none; } }
+body .drawer-chip[aria-current="true"] { background: rgba(43, 65, 130, 0.62); border-color: rgba(130, 166, 245, 0.62); box-shadow: inset 0 1px 0 rgba(215, 229, 255, 0.24), 0 0 12px rgba(100, 140, 235, 0.20); color: #f4f7ff; }
+/* Unified primary CTAs: app-icon celestial blue (#1f2d5c family) */
+body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .util-btn, .share-spread-main, .chart-add.share-spread-main, .journal-book .chart-add { background: linear-gradient(180deg, #324c94, #22346b); color: var(--ui-accent-ink); border: 1px solid var(--ui-accent-border); font-weight: 600; }
+@media (hover: hover) { body .jq-save:hover, .deck-intro-foot button.is-main:hover, [data-account-row]:not(.is-in) .util-btn:hover, .share-spread-main:hover, .journal-book .chart-add:hover { background: linear-gradient(180deg, #3c59ad, #293e7d); } }
 /* Unified circular smoked-glass close buttons */
-.deck-intro button.is-close, .jq-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--ui-border); background: var(--ui-surface-pill); box-shadow: inset 0 1px 0 rgba(255, 240, 212, 0.14); color: var(--ui-ink); opacity: 0.9; font-size: 18px; line-height: 1; }
+.deck-intro button.is-close, .jq-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--ui-border); background: var(--ui-surface-pill); box-shadow: inset 0 1px 0 rgba(210, 226, 255, 0.14); color: var(--ui-ink); opacity: 0.9; font-size: 18px; line-height: 1; }
 .deck-intro button.is-close { top: 15px; right: 12px; }
 @media (hover: hover) { .deck-intro button.is-close:hover, .jq-close:hover { background: var(--ui-surface-raised); border-color: var(--ui-border-strong); opacity: 1; } }
 /* Keep sheet titles consistent in small-caps Cinzel */
