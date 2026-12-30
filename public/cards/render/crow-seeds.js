@@ -90,16 +90,18 @@ export function createSeeds(renderer) {
       gl.enableVertexAttribArray(aUv);
       gl.vertexAttribPointer(aAt, 2, gl.FLOAT, false, 16, 0);
       gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
-      // tossed from one hand: they leave together, fly apart, hop once and skid to where they lie
-      const from = spots.reduce((a, p) => [a[0] + p.x / spots.length, a[1] + p.y / spots.length], [0, 0]);
+      // tossed in from your side of the table: they fade in on the way, fly apart, hop once and skid to where they lie
+      const mid = spots.reduce((a, p) => [a[0] + p.x / spots.length, a[1] + p.y / spots.length], [0, 0]);
+      const toward = [rect.left + rect.width / 2 - mid[0], rect.top + rect.height * 0.72 - mid[1]], far = Math.hypot(...toward) || 1;
+      const reach = Math.min(170, far), from = [mid[0] + (toward[0] / far) * reach, mid[1] + (toward[1] / far) * reach];
       spots.forEach((spot, i) => {
         const size = 1 - smooth((t - EATEN[i]) / 0.1); // gone as the beak closes on it
-        const air = Math.min(1, Math.max(0, (t - i * 0.025) / 0.34)), after = Math.min(1, Math.max(0, (t - i * 0.025 - 0.34) / 0.3));
-        const fallen = smooth(air * 4);
+        const air = Math.min(1, Math.max(0, (t - i * 0.025) / 0.45)), after = Math.min(1, Math.max(0, (t - i * 0.025 - 0.45) / 0.25));
+        const fallen = smooth(air / 0.6); // unseen at first, solid a little past halfway
         if (size <= 0 || fallen <= 0) return;
         // they land a little short of their place and slide the rest, hopping once on the way
         const along = 0.82 * air + 0.18 * (1 - (1 - after) ** 2);
-        const height = (1 - air * air) * 55 + Math.sin(Math.PI * after) * (7 + (i % 3) * 3);
+        const height = Math.sin(Math.PI * air) * (45 + (i % 3) * 8) + Math.sin(Math.PI * after) * (7 + (i % 3) * 3);
         const half = (SIZE * 96 / 72 / 2) * size;
         const rest = ((i * 67) % 180 - 90) * Math.PI / 180, spin = (i % 2 ? 1 : -1) * (3.5 + (i % 3));
         const turn = rest + spin * (1 - (0.7 * air + 0.3 * after));
