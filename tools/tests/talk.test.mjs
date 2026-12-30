@@ -22,6 +22,8 @@ let r = await call({ talk: { step: 'start' }, cards, q: 'Should I go?', deckName
 assert(r.j.mode === 'talk' && r.j.left === 0 && /^[a-f0-9]{32}$/.test(r.j.id), 'starts, and counts as the one free reading');
 assert(r.j.talk.cards.length === 2 && r.j.talk.cards[0].lines[0] === 'He’s looking up, not down.', 'tidies what came back');
 assert(sent.messages[0].content.includes('2. The Star (upside down)') && sent.messages[0].content.includes('Should I go?'), 'sends the cards and the question');
+assert(/Never refer to "the guidebook"/.test(sent.system) && /runes for runes/.test(sent.system), 'system prompt forbids guidebook talk and keeps piece nouns');
+assert(sent.messages[0].content.includes('Traditional meaning: Beginnings.') && !/This deck's guidebook/i.test(sent.messages[0].content), 'labels meanings without guidebook phrasing');
 const id = r.j.id;
 assert((await call({ talk: { step: 'start' }, cards })).j.reason === 'limit', 'a second one waits');
 reply = { reply: ['That fits.'], cards: [{ card: 1, lines: ['again'] }, { card: 2, lines: ['Next.'] }], close: { lines: [], ask: '' } };
@@ -39,4 +41,8 @@ sql.exec('DELETE FROM counters');
 reply = { care: 'I’m worried about you.', ...plan, care: 'I’m worried about you.' };
 r = await call({ talk: { step: 'start' }, cards, q: 'x' });
 assert(r.j.talk.care && !r.j.talk.cards.length, 'care comes alone');
+sql.exec('DELETE FROM counters');
+reply = { care: '', cards: [{ card: 1, lines: ['An open torch.'], ask: '' }], close: { lines: ['Warmth.'], ask: '' } };
+r = await call({ talk: { step: 'start' }, cards: [{ name: 'Kenaz', means: 'Light and craft.' }], deckName: 'Elder Futhark Runes' });
+assert(r.j.mode === 'talk' && sent.messages[0].content.includes('Set: Elder Futhark Runes') && sent.messages[0].content.includes('Runes on the table'), 'uses rune phrasing for Elder Futhark Runes');
 console.log('PASS: the conversation starts, answers, ends, and never runs on the live site');

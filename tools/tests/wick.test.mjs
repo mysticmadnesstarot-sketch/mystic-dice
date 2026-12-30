@@ -108,7 +108,7 @@ assert(!words.some((t) => /\bAI\b|manifest|\brub\b|—/i.test(t)), 'voice rules'
 const runeState = (n, up = n) => at(n, up, { deck: 'elder-futhark', canTalk: true, cards: Array.from({ length: n }, () => ({ ...star, faceUp: true, reversed: false, deckId: 'elder-futhark' })) });
 assert(options(runeState(3)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk these runes through|Read these runes|Write about these runes', 'calls multiple runes runes');
 assert(options(runeState(1)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk this rune through|Read this rune|Write about this rune', 'calls one rune this rune');
-assert(options(runeState(0), true).ask[0][1] === 'One rune, with the guidebook', 'offers one rune');
+assert(options(runeState(0), true).ask[0][1] === 'One rune, with its meaning', 'offers one rune');
 const tileState = at(2, 2, { deck: 'celestial-tiles', canTalk: true, cards: [{ ...star, faceUp: true, deckId: 'celestial-tiles' }, { ...star, faceUp: true, deckId: 'celestial-tiles' }] });
 assert(options(tileState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk these tiles through|Read these tiles|Write about these tiles', 'calls tiles tiles');
 const mixState = at(2, 2, { deck: 'elder-futhark', canTalk: true, cards: [{ ...star, faceUp: true, deckId: 'elder-futhark' }, { ...star, faceUp: true, deckId: 'rws-1909' }] });

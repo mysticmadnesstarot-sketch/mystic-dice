@@ -76,11 +76,11 @@ const ONE = [
   { point: 'draw', until: (s) => s.onTable > 0, text: 'When it feels right, draw one.' },
   turning(1, (s) => (s.cards[0]?.jumped ? 'That one jumped out on its own. Turn it over.' : 'There it is. Turn it over.')),
   // Its meaning opens the way it always does. He waits while they read.
-  { point: 'card:0', hand: 'open', until: (s) => s.looked > 0, text: 'Pick it up and stay with it a minute. Its page from the guidebook comes with it.' },
+  { point: 'card:0', hand: 'open', until: (s) => s.looked > 0, text: (s) => (pieceOf(s).one === 'card' ? 'Pick it up and stay with it a minute. Its page from the guidebook comes with it.' : 'Pick it up and stay with it a minute. Its meaning comes with it.') },
   { point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
   { first: true, tap: true, text: 'Nothing here is set in stone. It’s one more way to see where you are, and what you do with it is yours.' },
-  { first: true, tap: true, text: 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' },
-  { pictures: true, text: (s) => (pieceOf(s).one === 'card' ? 'Some people read from the pictures alone, no guidebook. Ever tried it?' : `Some people read the ${pieceOf(s).many} by instinct alone, no guidebook. Ever tried it?`), ask: [['answer:yes', 'Yes'], ['answer:no', 'Not yet']] },
+  { first: true, tap: true, text: (s) => (pieceOf(s).one === 'card' ? 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' : 'That’s the simplest way to read. You hear what the tradition says, and trust it found you at the right time.') },
+  { pictures: true, text: (s) => (pieceOf(s).one === 'card' ? 'Some people read from the pictures alone, no guidebook. Ever tried it?' : `Some people read the ${pieceOf(s).many} by instinct alone, without looking them up. Ever tried it?`), ask: [['answer:yes', 'Yes'], ['answer:no', 'Not yet']] },
   { pictures: true, text: (s, sit) => (sit.answer === 'yes' ? 'Then you know the feeling. Want to do one together?' : 'Want to try one? It only takes a few minutes.'), ask: [['three', 'Let’s do it'], ['later:three', 'Maybe later']] },
   { pictures: false, text: 'Want to keep going?', ask: (s) => [['one', `One more ${pieceOf(s).one}`], ['three', pieceOf(s).one === 'card' ? 'Three, from the pictures' : `Three ${pieceOf(s).many}, from what you see`], ['end', 'That’s all for now']] },
 ];
@@ -92,7 +92,7 @@ const THREE = [
   settle,
   { point: 'draw', until: (s) => s.onTable >= 3, text: (s) => (left(s) > 2 ? 'Now draw three.' : left(s) > 1 ? 'Two more.' : 'One more.') },
   { do: ['lay'], tap: true, text: 'That’s three. I’ll set them in the order they came to you, and turn each one as we get to it.' },
-  { point: 'card:0', do: ['turn', 0], tap: (s) => `Next ${pieceOf(s).one}`, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Leave the guidebook shut. You don’t need it to feel what’s here. What stands out in this one?') },
+  { point: 'card:0', do: ['turn', 0], tap: (s) => `Next ${pieceOf(s).one}`, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Don’t look it up yet. You don’t need notes to feel what’s here. What stands out in this one?') },
   { point: 'card:1', do: ['turn', 1], tap: (s) => `Next ${pieceOf(s).one}`, text: 'Now this one’s beside it. Does the story carry on, or turn?' },
   { point: 'card:2', do: ['turn', 2], tap: true, text: 'And the last. Where does it end up?' },
   { tap: true, text: (s) => `Tell yourself the whole thing, first ${pieceOf(s).one} to last. What does it have to do with what you came in with?` },
@@ -119,7 +119,7 @@ export function options(s, more = false) {
   const p = pieceOf(s);
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
   const look = s.toured ? ['decks', 'Look through the drawer'] : ['tour', 'A quick look at the drawer and tools'];
-  if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}, with the guidebook`], ['three', p.one === 'card' ? 'Three, from the pictures' : `Three ${p.many}, from what you see`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
+  if (more) return { text: 'What kind?', ask: [['one', p.one === 'card' ? 'One card, with the guidebook' : `One ${p.one}, with its meaning`], ['three', p.one === 'card' ? 'Three, from the pictures' : `Three ${p.many}, from what you see`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
   if (s.onTable > 0) {
     const it = these(s);
     return { text: 'What next?', ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
