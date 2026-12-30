@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=50';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=51';
 import { askCrow, cardsFor } from './talk.js?v=45';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=45';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=46';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -347,7 +347,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (l.do && !(sit.ran ??= new Set()).has(l)) { sit.ran.add(l); run[l.do[0]]?.(l.do[1]); }
     place(l.low);
     const input = l.input ? { hint: l.hint, pass: l.pass } : null;
-    speak(text, { choices: l.ask, tap: !input && tap, input, thinking: Boolean(l.wait) });
+    speak(text, { choices: value(l.ask, s, sit), tap: !input && tap, input, thinking: Boolean(l.wait) });
     saying = { line: l, text, tap, at: performance.now() };
     pointing = point;
     lightAt = l.spot ? 'spot' : null;

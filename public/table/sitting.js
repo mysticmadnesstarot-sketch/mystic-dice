@@ -29,8 +29,30 @@ export function guidebook(card, { brief = false } = {}) {
   return advice ? [...lines.slice(0, 3), advice] : lines.slice(0, 3);
 }
 
+const RUNE_DECKS = new Set(['elder-futhark']);
+const TILE_DECKS = new Set(['celestial-tiles', 'animal-arcana']);
+const kindOf = (id) => (RUNE_DECKS.has(id) ? 'rune' : TILE_DECKS.has(id) ? 'tile' : 'card');
+
+/** What the crow calls whatever is currently in hand or on the cloth. */
+export function pieceOf(s) {
+  const ids = s?.onTable > 0 && s.cards?.some((c) => c.deckId)
+    ? [...new Set(s.cards.map((c) => kindOf(c.deckId)))]
+    : [kindOf(s?.deck)];
+  const k = ids.length === 1 ? ids[0] : 'mix';
+  if (k === 'rune') return { one: 'rune', many: 'runes', set: 'runes', mixed: false };
+  if (k === 'tile') return { one: 'tile', many: 'tiles', set: 'tiles', mixed: false };
+  if (k === 'mix') return { one: 'piece', many: 'pieces', set: 'table', mixed: true };
+  return { one: 'card', many: 'cards', set: 'deck', mixed: false };
+}
+
+const these = (s) => {
+  const p = pieceOf(s);
+  if (p.mixed) return 'what’s here';
+  return s.onTable === 1 ? `this ${p.one}` : `these ${p.many}`;
+};
+
 // He never explains a control. `hand` is the move the app shows, without words, if they stall (app.js, showHand).
-const shuffling = (words) => ({ point: 'deck', hand: 'shuffle', text: (s) => (s.inHand ? 'Take your time with it.' : words), until: handled });
+const shuffling = (words) => ({ point: 'deck', hand: 'shuffle', text: (s, sit) => (s.inHand ? 'Take your time with it.' : value(words, s, sit)), until: handled });
 const settle = { hand: 'set', skip: (s) => !s.inHand, until: (s) => !s.inHand, text: 'Keep going as long as you like. When it feels done, set it down.' };
 const facedown = (s) => `card:${Math.max(0, s.cards.findIndex((c) => !c.faceUp))}`;
 const turning = (n, words) => ({ point: facedown, hand: 'turn', until: (s) => s.faceUp >= n, text: words });
@@ -45,11 +67,11 @@ const WELCOME = [
 
 // One card, and one only: the table deals no more while he is reading it (LIMITS).
 const ONE = [
-  { first: true, tap: true, skip: handled, text: 'Take a moment before we start. What do you want to take away from the cards?' },
+  { first: true, tap: true, skip: handled, text: (s) => `Take a moment before we start. What do you want to take away from the ${pieceOf(s).many}?` },
   { first: true, tap: true, skip: handled, text: 'Some guidance, some clarity, a new way to look at something. No need to tell me. Just hold it.' },
-  { first: true, tap: true, skip: handled, text: 'The cards don’t control you. They help you hear what you already know.' },
+  { first: true, tap: true, skip: handled, text: (s) => `The ${pieceOf(s).many} don’t control you. They help you hear what you already know.` },
   { first: true, ...shuffling('When you’re ready, shuffle.') },
-  { first: false, ...shuffling('One card. Hold what you want to take away from it, and shuffle.') },
+  { first: false, ...shuffling((s) => `One ${pieceOf(s).one}. Hold what you want to take away from it, and shuffle.`) },
   settle,
   { point: 'draw', until: (s) => s.onTable > 0, text: 'When it feels right, draw one.' },
   turning(1, (s) => (s.cards[0]?.jumped ? 'That one jumped out on its own. Turn it over.' : 'There it is. Turn it over.')),
@@ -58,22 +80,22 @@ const ONE = [
   { point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
   { first: true, tap: true, text: 'Nothing here is set in stone. It’s one more way to see where you are, and what you do with it is yours.' },
   { first: true, tap: true, text: 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' },
-  { pictures: true, text: 'Some people read from the pictures alone, no guidebook. Ever tried it?', ask: [['answer:yes', 'Yes'], ['answer:no', 'Not yet']] },
+  { pictures: true, text: (s) => (pieceOf(s).one === 'card' ? 'Some people read from the pictures alone, no guidebook. Ever tried it?' : `Some people read the ${pieceOf(s).many} by instinct alone, no guidebook. Ever tried it?`), ask: [['answer:yes', 'Yes'], ['answer:no', 'Not yet']] },
   { pictures: true, text: (s, sit) => (sit.answer === 'yes' ? 'Then you know the feeling. Want to do one together?' : 'Want to try one? It only takes a few minutes.'), ask: [['three', 'Let’s do it'], ['later:three', 'Maybe later']] },
-  { pictures: false, text: 'Want to keep going?', ask: [['one', 'One more card'], ['three', 'Three, from the pictures'], ['end', 'That’s all for now']] },
+  { pictures: false, text: 'Want to keep going?', ask: (s) => [['one', `One more ${pieceOf(s).one}`], ['three', pieceOf(s).one === 'card' ? 'Three, from the pictures' : `Three ${pieceOf(s).many}, from what you see`], ['end', 'That’s all for now']] },
 ];
 
 const left = (s) => 3 - s.onTable;
 // He sets the three in the order they came and turns each one as they reach it, so the story opens a card at a time.
 const THREE = [
-  shuffling('Three cards this time. Hold what you came with, and shuffle.'),
+  shuffling((s) => `Three ${pieceOf(s).many} this time. Hold what you came with, and shuffle.`),
   settle,
   { point: 'draw', until: (s) => s.onTable >= 3, text: (s) => (left(s) > 2 ? 'Now draw three.' : left(s) > 1 ? 'Two more.' : 'One more.') },
   { do: ['lay'], tap: true, text: 'That’s three. I’ll set them in the order they came to you, and turn each one as we get to it.' },
-  { point: 'card:0', do: ['turn', 0], tap: 'Next card', text: 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' },
-  { point: 'card:1', do: ['turn', 1], tap: 'Next card', text: 'Now this one’s beside it. Does the story carry on, or turn?' },
+  { point: 'card:0', do: ['turn', 0], tap: (s) => `Next ${pieceOf(s).one}`, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Leave the guidebook shut. You don’t need it to feel what’s here. What stands out in this one?') },
+  { point: 'card:1', do: ['turn', 1], tap: (s) => `Next ${pieceOf(s).one}`, text: 'Now this one’s beside it. Does the story carry on, or turn?' },
   { point: 'card:2', do: ['turn', 2], tap: true, text: 'And the last. Where does it end up?' },
-  { tap: true, text: 'Tell yourself the whole thing, first card to last. What does it have to do with what you came in with?' },
+  { tap: true, text: (s) => `Tell yourself the whole thing, first ${pieceOf(s).one} to last. What does it have to do with what you came in with?` },
   { text: 'That’s a reading too, and you didn’t need to know a single meaning.', ask: [['book', 'What does the book say?'], ['keep', 'Write it down'], ['end', 'Done']] },
 ];
 
@@ -94,10 +116,14 @@ const TOUR = [
 
 /** What he offers when someone taps him. more: they asked for a reading, so which kind. */
 export function options(s, more = false) {
+  const p = pieceOf(s);
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
-  const look = s.toured ? ['decks', 'Look through the decks'] : ['tour', 'A quick look at the drawer and tools'];
-  if (more) return { text: 'What kind?', ask: [['one', 'One card, with the guidebook'], ['three', 'Three, from the pictures'], ...talk('Talk a spread through')] };
-  if (s.onTable > 0) return { text: 'What next?', ask: [...(s.faceUp ? talk('Talk these cards through') : []), ['sheet', 'Read these cards'], ['keep', 'Write about these cards'], ['more', 'Start a new reading'], look] };
+  const look = s.toured ? ['decks', 'Look through the drawer'] : ['tour', 'A quick look at the drawer and tools'];
+  if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}, with the guidebook`], ['three', p.one === 'card' ? 'Three, from the pictures' : `Three ${p.many}, from what you see`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
+  if (s.onTable > 0) {
+    const it = these(s);
+    return { text: 'What next?', ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
+  }
   return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['lantern', 'I’m good for now']] };
 }
 
@@ -105,7 +131,7 @@ export function options(s, more = false) {
 export const LIMITS = { one: 1, three: 3 };
 
 const BOOK = [
-  { expand: (s) => s.cards.map((c, i) => [c, i]).filter(([c]) => c.faceUp).slice(0, 10).map(([c, i], n, all) => ({ text: guidebook(c, { brief: true })[0], point: `card:${i}`, tap: n < all.length - 1 ? 'Next card' : true })) },
+  { expand: (s) => s.cards.map((c, i) => [c, i]).filter(([c]) => c.faceUp).slice(0, 10).map(([c, i], n, all) => ({ text: guidebook(c, { brief: true })[0], point: `card:${i}`, tap: n < all.length - 1 ? `Next ${pieceOf(s).one}` : true })) },
   { text: 'Does that change your story, or back it up? Either one’s worth knowing.', ask: [['keep', 'Write it down'], ['end', 'Done']] },
 ];
 

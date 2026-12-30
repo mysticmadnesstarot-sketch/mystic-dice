@@ -8,13 +8,18 @@ export const WEEK = 7 * 24 * 3600 * 1000;
 export const QUIET_MS = 15000; // a still table, before he suggests anything
 export const PAUSE_MS = 1800;  // hands off the table, before he helps
 
+const RUNE_SETS = new Set(['elder-futhark']);
+const TILE_SETS = new Set(['celestial-tiles', 'animal-arcana']);
+const noun = (s) => (RUNE_SETS.has(s?.deck) ? 'rune' : TILE_SETS.has(s?.deck) ? 'tile' : 'card');
+const setWord = (s) => (RUNE_SETS.has(s?.deck) || TILE_SETS.has(s?.deck) ? 'set' : 'deck');
+
 /** `n` tries inside `within` ms. Doing the thing it was for clears the count (see `solved`). */
 export const STUCK = {
-  fan: { n: 3, within: 30000, point: 'deck', text: (s) => (s.touch ? 'Slide along the fan, then pull down on the card you want.' : 'Slide along the fan and click the card you want.') },
+  fan: { n: 3, within: 30000, point: 'deck', text: (s) => (s.touch ? `Slide along the fan, then pull down on the ${noun(s)} you want.` : `Slide along the fan and click the ${noun(s)} you want.`) },
   jumper: { n: 8, within: 60000, point: 'draw', text: 'Waiting for one to jump? Shuffle faster, or hold Shuffle and pick Agitate. You can also just draw.' },
   full: { n: 2, within: 120000, point: 'deck', text: 'Table’s full. Drag a deck up to the top to put it away, then bring in the new one.' },
-  flip: { n: 3, within: 25000, point: 'card', text: (s) => (s.touch ? 'Quick swipe, side to side, right across the card. It’ll turn.' : 'Hover over the card and the flip icon turns it.') },
-  unturned: { n: 3, within: 120000, text: (s) => `You can turn them over before you gather. ${s.touch ? 'Swipe across a card.' : 'Use the flip icon on a card.'}` },
+  flip: { n: 3, within: 25000, point: 'card', text: (s) => (s.touch ? `Quick swipe, side to side, right across the ${noun(s)}. It’ll turn.` : `Hover over the ${noun(s)} and the flip icon turns it.`) },
+  unturned: { n: 3, within: 120000, text: (s) => `You can turn them over before you gather. ${s.touch ? `Swipe across a ${noun(s)}.` : `Use the flip icon on a ${noun(s)}.`}` },
   lost: { n: 2, within: 600000, text: 'Want me to show you around the table?', ask: [['walk', 'Show me'], ['end', 'I’m fine']] },
 };
 
@@ -37,8 +42,8 @@ export const NEVER = [
   { id: 'talk', when: (s, m) => s.canTalk && s.faceUp >= 3 && !m.sat.talk, text: 'That’s a good spread. Want to talk it through?', ask: [['talk', 'Let’s do it'], ['end', 'Not now']] },
   { id: 'three', when: (s, m) => m.threes >= 2 && !m.sat.three && !m.later.three && s.onTable === 0, text: 'You like threes. Ever read them as a story, just from the pictures?', ask: [['three', 'Show me'], ['later:three', 'Maybe later']] },
   { id: 'one', when: (s, m) => m.visits >= 3 && !m.finished && !m.sat.one && s.onTable === 0, text: 'Want me to walk you through a reading? It’s quick.', ask: [['one', 'Sure'], ['end', 'Not now']] },
-  { id: 'info', point: 'deck', when: (s, m) => s.sameDeck >= 3 && !m.did.info, text: 'There’s a story behind this deck. Pick it up, then pull the panel up to read it.' },
-  { id: 'decks', point: 'drawer', when: (s) => s.sameDeck >= 5, text: 'You’ve been with this deck a while. There are others in the drawer if you want a change.' },
+  { id: 'info', point: 'deck', when: (s, m) => s.sameDeck >= 3 && !m.did.info, text: (s) => `There’s a story behind this ${setWord(s)}. Pick it up, then pull the panel up to read it.` },
+  { id: 'decks', point: 'drawer', when: (s) => s.sameDeck >= 5, text: (s) => `You’ve been with this ${setWord(s)} a while. There are others in the drawer if you want a change.` },
   { id: 'candle', point: 'candle', when: (s, m) => s.candleUnlit && !m.did.candle, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
   { id: 'journal', when: (s, m) => m.finished >= 2 && !m.did.journal, text: 'Your readings are landing in your journal. It’s the little book at the bottom, with room to write what you saw.' },
   { id: 'dice', point: 'drawer', when: (s, m) => m.finished >= 2 && !m.did.dice, text: 'There are dice in that drawer too. Tap a box and cast.' },
@@ -62,7 +67,7 @@ export const WHAT = {
 
 export const GESTURES = [
   { id: 'fan', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Swipe sideways across the deck to fan it out.' },
-  { id: 'spin', point: 'card', touch: true, when: (s) => s.onTable > 0, text: 'Swipe up or down on a card to turn it the other way up.' },
+  { id: 'spin', point: 'card', touch: true, when: (s) => s.onTable > 0, text: (s) => `Swipe up or down on a ${noun(s)} to turn it the other way up.` },
   { id: 'zoom', when: () => true, text: 'Double-tap the bare cloth to zoom out, and again to come back.' },
   { id: 'bridge', point: 'deck', when: (s) => s.decks > 0, text: 'Double-tap the deck for a bridge shuffle.' },
   { id: 'hold', point: 'shuffle', when: (s) => s.decks > 0, text: 'Press and hold Draw, Shuffle or Gather for more.' },
@@ -72,7 +77,7 @@ export const GESTURES = [
   { id: 'pickup', point: 'deck', when: (s) => s.decks > 0, text: 'Tap the deck to pick it up.' },
   { id: 'move', point: 'deck', when: (s) => s.decks > 0, text: 'Press and hold the deck to move it.' },
   { id: 'rub', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Slide back and forth across the deck to shuffle it.' },
-  { id: 'flip', point: 'card', touch: true, when: (s) => s.onTable > s.faceUp, text: 'Swipe side to side across a card to turn it over.' },
+  { id: 'flip', point: 'card', touch: true, when: (s) => s.onTable > s.faceUp, text: (s) => `Swipe side to side across a ${noun(s)} to turn it over.` },
 ];
 
 /** Something for a quiet table, or null: first what fits them, then the gesture they've gone longest without. */

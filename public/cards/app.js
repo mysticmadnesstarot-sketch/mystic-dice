@@ -25,8 +25,8 @@ import { initJournal } from '../journal/journal.js?v=48';
 import { initJournalSync } from '../journal/sync.js?v=2';
 import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=46';
 import { createCrowProp } from './render/crow-prop.js?v=136';
-import { LIMITS } from '../table/sitting.js?v=50';
-import { initWick } from '../table/wick.js?v=146';
+import { LIMITS } from '../table/sitting.js?v=51';
+import { initWick } from '../table/wick.js?v=147';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=3';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
@@ -4041,8 +4041,8 @@ async function initTarotCards() {
   let wickCandle = null;
   let deckMoves = 0; // times a deck has been carried across the cloth
   // Every card on the cloth, whichever deck it came from, in the order they were drawn
-  const tableCards = () => [{ manifest: deckManifest, model, sim }, ...parked.values()]
-    .flatMap((d) => d.model.tableIds.map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '' })))
+  const tableCards = () => [{ id: activeDeckId, manifest: deckManifest, model, sim }, ...parked.values()]
+    .flatMap((d) => d.model.tableIds.map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '', deckId: d.id || d.manifest?.id || '' })))
     .filter((t) => t.card && t.body).sort((a, b) => (a.card.drawnAt || 0) - (b.card.drawnAt || 0));
   // 'card' is the last one laid; 'card:0' the first, and so on
   // Cards that have been picked up and looked at during a sitting
@@ -4304,7 +4304,7 @@ async function initTarotCards() {
         const c = wickCandle?.state;
         return {
           deck: activeDeckId, deckName: deckManifest?.name || '', inHand: sim.isInHand, shuffles: model.shuffleCount, moves: deckMoves,
-          cards: laid.map(({ card, deck }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '' })),
+          cards: laid.map(({ card, deck, deckId }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '', deckId })),
           onTable: cards.length, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
           decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,
           candleUnlit: Boolean(c && !c.lit), candleLit: Boolean(c?.lit), dice: Boolean(diceOut()), drawer: Boolean(tableDrawer?.isOpen),
