@@ -6,7 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=36';
+import { adviceFor } from '../sky/advice.js?v=38';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -71,7 +71,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=37')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=39')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -528,7 +528,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   /** Left: the day itself, with everything behind it. Filled in before they write a word. */
-  function skyPage(day, all) {
+  function skyPage(day, all, ready = () => {}) {
     const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
     const page = el('div', { className: 'day' }), card = cardBlock(day, all), nights = nightsTile(day);
     // The card and the nights are up at once; the sky fills in around them
@@ -540,7 +540,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       page.replaceChildren(el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
         el('section', { className: 'day-lists' }, list('Keep', d.dos, 'day-do'), list('Toss', d.donts, 'day-dont')),
         rows, soon);
-      setTimeout(() => summary(day, d, dash, card, nights).catch(() => dash.replaceChildren(...[card, nights, el('p', { className: 'journal-quiet', textContent: lost })].filter(Boolean))), 60);
+      setTimeout(() => summary(day, d, dash, card, nights).catch(() => dash.replaceChildren(...[card, nights, el('p', { className: 'journal-quiet', textContent: lost })].filter(Boolean))).finally(ready), 60);
       // The dates take a little longer to find, so they come in after the page is up
       setTimeout(async () => {
         try {
@@ -552,7 +552,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
           if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text))); }
         } catch { rows.append(el('p', { className: 'journal-quiet', textContent: lost })); }
       }, 60);
-    }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
+    }, () => { page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })); ready(); });
     return [el('div', { className: 'journal-scroll' }, dash, page)];
   }
 
@@ -693,7 +693,12 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const at = keepPlace ? [body.scrollTop, left.scrollTop, right.scrollTop] : [0, 0, 0];
       confirming = null; day = to; book.dataset.at = 'day';
       list.setAttribute('aria-expanded', 'false');
-      left.replaceChildren(...skyPage(day, all));
+      // The day is shown whole, once the sky has been worked out, so nothing slides under a thumb as it arrives.
+      // If that is slow, what is here shows anyway.
+      let slow = 0;
+      const ready = () => { clearTimeout(slow); body.classList.remove('is-arriving'); };
+      if (!keepPlace) { body.classList.add('is-arriving'); slow = setTimeout(ready, 6000); }
+      left.replaceChildren(...skyPage(day, all, ready));
       right.replaceChildren(...yourPage(day, all, { changed: async () => { await load(); showDay(day, '', true); } }));
       [body.scrollTop, left.scrollTop, right.scrollTop] = at;
       if (focusId) right.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView?.({ block: 'nearest' });

@@ -142,3 +142,7 @@
 .twelve-slot .face.is-reversed img { transform: rotate(180deg); }
 .twelve-slot .card-back { box-shadow: none; } .twelve-slot .card-back::before { content: none; }
 .twelve-slot i { font-style: normal; font-size: 11px; opacity: .55; } .twelve-slot.is-drawn i { opacity: 1; }
+
+/* the day comes up in one piece */
+.journal-body :is(.day-dash, .day > *, .is-yours .journal-scroll > *) { transition: opacity .18s ease; }
+.journal-body.is-arriving :is(.day-dash, .day > *, .is-yours .journal-scroll > *) { opacity: 0; transition: none; pointer-events: none; }
