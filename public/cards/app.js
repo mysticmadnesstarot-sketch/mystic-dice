@@ -4,11 +4,11 @@ import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=111';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=141';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=142';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=189';
-import { createRuneCast } from '../table/runes.js?v=4';
-import { DeckGestureController } from './input/gesture-controller.js?v=149';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=190';
+import { createRuneCast } from '../table/runes.js?v=5';
+import { DeckGestureController } from './input/gesture-controller.js?v=150';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=62';
 import { initAccount } from '../table/account.js?v=48';
@@ -20,7 +20,7 @@ import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../
 import { TABLE_TOOLS } from '../table/tools.js?v=408';
 import { refreshDiceBox } from '../table/wood.js?v=84';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=189';
+import { TableMats } from './render/table-mats.js?v=190';
 import { initShareSpread } from './share-spread.js?v=177';
 import { initJournal } from '../journal/journal.js?v=51';
 import { initJournalSync } from '../journal/sync.js?v=2';
@@ -996,7 +996,7 @@ async function initTarotCards() {
       d.sim.blocked = boxesOut;
       d.sim.otherCards = () => every().filter((o) => o.sim !== d.sim).flatMap((o) => o.model.tableIds.map((c) => {
         const b = o.sim.bodies.get(c), card = o.model.getCard(c);
-        return b && card ? { x: b.tableX, y: b.tableY, rot: card.tableRotation || 0, order: card.tableOrder || 0, topZ: (b.restZ || b.stackSupportZ || 0) + CARD_T } : null;
+        return b && card ? { x: b.tableX, y: b.tableY, rot: card.tableRotation || 0, order: card.tableOrder || 0, w: o.sim.cardW, h: o.sim.cardH, topZ: (b.restZ || b.stackSupportZ || 0) + (o.sim.cardT || 0.0115) * 0.5 } : null;
       }).filter(Boolean));
     }
     sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, z: b.restZ || 0 })));

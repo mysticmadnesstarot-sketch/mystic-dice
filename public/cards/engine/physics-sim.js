@@ -28,12 +28,14 @@ function clamp(v, lo, hi) {
  * Catches even grazing corner-to-corner overlaps (which a center-distance circle check misses!)
  * so the higher-tableOrder card always claims being cleanly on top with zero z-fighting.
  */
-function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08) {
-  const hw = CARD_W * 0.5 + pad;
-  const hh = CARD_H * 0.5 + pad;
+function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08, bw = CARD_W, bh = CARD_H) {
+  const hwA = CARD_W * 0.5 + pad;
+  const hhA = CARD_H * 0.5 + pad;
+  const hwB = bw * 0.5 + pad;
+  const hhB = bh * 0.5 + pad;
   const dx = bx - ax;
   const dy = by - ay;
-  const maxR = Math.hypot(hw, hh) * 2;
+  const maxR = Math.hypot(hwA, hhA) + Math.hypot(hwB, hhB);
   if (dx * dx + dy * dy > maxR * maxR) return false;
 
   const ca = Math.cos(aRot), sa = Math.sin(aRot);
@@ -48,8 +50,8 @@ function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08) {
     const ux = axes[k][0];
     const uy = axes[k][1];
     const dist = Math.abs(dx * ux + dy * uy);
-    const projA = hw * Math.abs(ca * ux + sa * uy) + hh * Math.abs(-sa * ux + ca * uy);
-    const projB = hw * Math.abs(cb * ux + sb * uy) + hh * Math.abs(-sb * ux + cb * uy);
+    const projA = hwA * Math.abs(ca * ux + sa * uy) + hhA * Math.abs(-sa * ux + ca * uy);
+    const projB = hwB * Math.abs(cb * ux + sb * uy) + hhB * Math.abs(-sb * ux + cb * uy);
     if (dist > projA + projB) return false;
   }
   return true;
@@ -2090,7 +2092,7 @@ export class DeckPhysicsSim {
         b.bend = j.isStone ? 0 : lerp(b.bend || 0, 0, Math.min(1, safeDt * 16));
       }
 
-      const floorZ = CARD_T * 0.5 + 0.02;
+      const floorZ = CARD_T * 0.5 + (j.isStone ? 0.008 : 0.02);
       if (b.z <= floorZ) {
         b.z = floorZ;
         if (j.onLand && j.bounces < 2) j.onLand(j.bounces);
@@ -2189,17 +2191,19 @@ export class DeckPhysicsSim {
       let supportZ = 0.008 + i * 0.0028;
       let overlapsLower = false;
       const rot = (card.tableRotation || 0) + readingTurn(card);
+      const overlapPad = isRigid ? 0.004 : 0.08;
+      const stackGap = isRigid ? 0.006 : Math.max(CARD_T * 1.45, 0.022);
       for (const lower of placedStacks) {
         if (lower.id === this.inspectedCardId) continue;
-        if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
-          supportZ = Math.max(supportZ, lower.topZ + Math.max(CARD_T * 1.45, 0.022));
+        if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad)) {
+          supportZ = Math.max(supportZ, lower.topZ + stackGap);
           overlapsLower = true;
         }
       }
       // Cards from the other decks on the table count too
       for (const lower of strangers) {
-        if (lower.order < card.tableOrder && cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
-          supportZ = Math.max(supportZ, lower.topZ + Math.max(CARD_T * 1.45, 0.022));
+        if (lower.order < card.tableOrder && cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad, lower.w || CARD_W, lower.h || CARD_H)) {
+          supportZ = Math.max(supportZ, lower.topZ + stackGap);
           overlapsLower = true;
         }
       }

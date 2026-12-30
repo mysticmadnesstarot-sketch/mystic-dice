@@ -1,7 +1,6 @@
-import { RuneCloth } from './rune-cloth.js?v=2';
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=141';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=142';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -2096,11 +2095,6 @@ export class WebGLDeckRenderer {
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
-    if (this.runeCloth) { // over the altar mat, under everything that stands or lies on it
-      gl.disable(gl.DEPTH_TEST);
-      (this.runeClothProp ||= new RuneCloth(gl)).draw(this.runeCloth, this.viewProj, { lit: burning, lamp: this.candlePos });
-      gl.enable(gl.DEPTH_TEST);
-    }
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 

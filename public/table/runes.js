@@ -1,6 +1,6 @@
 // Runes aren't dealt like cards. They live in a leather pouch:
 // - Drag smoothly to move the pouch anywhere on the table (or up to the top strip to put it away).
-// - Hold still to gather a handful (up to 9), then flick to cast onto a white linen cloth (or release to tip out).
+// - Hold still to gather a handful (up to 9) while the pouch mixes with a full-bodied jiggle, then flick to cast straight onto the table and altar mat.
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
@@ -73,17 +73,18 @@ export function createRuneCast({
   const style = document.createElement('style');
   style.textContent = `
 .rune-bag{position:fixed;left:0;top:0;z-index:6;padding:0;border:0;background:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;will-change:transform}
-.rune-bag .rb-shadow{position:absolute;left:10%;right:10%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.64) 0%,rgba(0,0,0,.30) 56%,transparent 82%);pointer-events:none;transition:transform .16s ease,opacity .16s ease}
-.rune-bag .rb-body{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 11px rgba(0,0,0,.52));transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease}
+.rune-bag .rb-shadow{position:absolute;left:10%;right:10%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.64) 0%,rgba(0,0,0,.30) 56%,transparent 82%);pointer-events:none;transition:transform .16s ease,opacity .16s ease;will-change:transform,opacity}
+.rune-bag .rb-body{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none;transform-origin:50% 35%;will-change:transform;filter:drop-shadow(0 8px 11px rgba(0,0,0,.52));transition:filter .16s ease}
 .rune-bag .rb-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
 .rune-bag .rb-tassels{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.rune-bag.is-held .rb-body{transform:rotate(-5deg) scale(1.06)}
 .rune-bag.is-moving{cursor:grabbing}
-.rune-bag.is-moving .rb-body{transform:translateY(-7px) scale(1.08);filter:drop-shadow(0 18px 16px rgba(0,0,0,.48))}
+.rune-bag.is-moving .rb-body{filter:drop-shadow(0 18px 16px rgba(0,0,0,.48))}
 .rune-bag.is-moving .rb-shadow{opacity:.42;transform:scale(1.16)}
-.rune-bag.is-jostle .rb-body{animation:runeJostle .19s ease}
-@keyframes runeJostle{0%{transform:rotate(-5deg) scale(1.06)}38%{transform:rotate(-9deg) translateY(-3px) scale(1.10)}72%{transform:rotate(-2deg) scale(1.05)}100%{transform:rotate(-5deg) scale(1.06)}}
-@media (prefers-reduced-motion: reduce){.rune-bag .rb-body,.rune-bag .rb-shadow,.rune-bag.is-jostle .rb-body{transition:none;animation:none}}
+@media (prefers-reduced-motion: reduce){
+  .rune-bag .rb-body,.rune-bag .rb-shadow{transition:none;animation:none}
+  .rune-bag.is-held .rb-body{transform:scale(1.04)}
+  .rune-bag.is-moving .rb-body{transform:translateY(-6px) scale(1.06)}
+}
 .rune-count{position:absolute;z-index:3;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
 .rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 4px rgba(0,0,0,.85);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rune-note button{pointer-events:auto;font:600 12.5px/1 var(--font-ui,"DM Sans",system-ui,sans-serif);letter-spacing:.02em;color:#f8fbff;background:linear-gradient(155deg,rgba(240,246,255,.22),rgba(31,45,92,.46));border:1px solid rgba(238,245,255,.54);box-shadow:inset 0 1px 0 rgba(248,251,255,.72),0 6px 16px rgba(8,13,30,.36);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border-radius:999px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
@@ -103,12 +104,18 @@ export function createRuneCast({
   note.hidden = true;
   document.body.append(bag, note);
   const count = bag.querySelector('.rune-count');
+  const rbBody = bag.querySelector('.rb-body');
+  const rbShadow = bag.querySelector('.rb-shadow');
   const [hint, gatherBtn] = note.children;
   const tEls = {};
   for (const el of bag.querySelectorAll('[data-t]')) tEls[el.dataset.t] = el;
   const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const tasselL = { a: KNOT_L.rest, v: 0 };
   const tasselR = { a: KNOT_R.rest, v: 0 };
+  const jiggle = { x: 0, vx: 0, y: 0, vy: 0, rot: 0, vrot: 0, sq: 0, vsq: 0, phase: 0, energy: 0 };
+  let prevJigX = 0;
+  let prevJigRot = 0;
+  let prevJigVx = 0;
   let bagMotion = null; // { x, y, vx, vy }
 
   // Prevent iOS Safari long-press callout/context menus over the pouch & buttons
@@ -117,9 +124,8 @@ export function createRuneCast({
   note.addEventListener('contextmenu', blockMenu);
 
   let held = null; // { id, mode: 'pending'|'gather'|'move', n, t0, x0, y0, dx, dy, trail, holdTimer, tickTimer, parkedTap }
-  let cloth = null; // { x, y, hw, hh, alpha }
+  let zone = null; // { x, y, hw, hh }
   let sweeping = false;
-  let inTheAir = 0;
   let pendingTimers = [];
   let gatherTimer = null;
   let lastFrameTs = performance.now();
@@ -129,7 +135,6 @@ export function createRuneCast({
   function clearPendingCast() {
     for (const id of pendingTimers) clearTimeout(id);
     pendingTimers = [];
-    inTheAir = 0;
   }
 
   function renderTassel(prefix, cfg, st) {
@@ -163,10 +168,14 @@ export function createRuneCast({
   }
 
   function jostle() {
-    bag.classList.remove('is-jostle');
-    void bag.offsetWidth;
-    bag.classList.add('is-jostle');
-    impulseTassels(-2.9 - Math.random() * 1.4, 3.2 + Math.random() * 1.6);
+    if (!reduceMotion()) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      jiggle.vx += side * (72 + Math.random() * 28);
+      jiggle.vy -= 55 + Math.random() * 20;
+      jiggle.vrot += side * (145 + Math.random() * 45);
+      jiggle.vsq += 1.4;
+    }
+    impulseTassels(-3.6 - Math.random() * 1.8, 3.8 + Math.random() * 1.9);
   }
   renderTassel('l', KNOT_L, tasselL);
   renderTassel('r', KNOT_R, tasselR);
@@ -198,7 +207,7 @@ export function createRuneCast({
     return null;
   }
 
-  function pickClothCenter(aimX, aimY, v, obs) {
+  function pickCastZone(aimX, aimY, v, obs) {
     const sx0 = clamp(aimX, v.minX, Math.max(v.minX, v.maxX));
     const sy0 = clamp(aimY, v.minY, Math.max(v.minY, v.maxY));
     const cands = [{ x: sx0, y: sy0 }];
@@ -220,7 +229,7 @@ export function createRuneCast({
       const hh = Math.abs(onTable(c.x, c.y - v.half * 0.78).y - onTable(c.x, c.y + v.half * 0.78).y) / 2;
       let pen = 0;
       for (const o of obs) {
-        // Softly penalize placing cloth center on top of decks, bag, or candle
+        // Keep the casting zone clear of parked decks, bag, dice boxes, and candle
         const dx = Math.max(0, Math.abs(o.x - mid.x) - hw * 0.75);
         const dy = Math.max(0, Math.abs(o.y - mid.y) - hh * 0.75);
         const dist = Math.hypot(dx, dy);
@@ -267,16 +276,17 @@ export function createRuneCast({
     const bagAnchor = sim.getDeckAnchor();
     const allObs = [...obs, { x: bagAnchor.x, y: bagAnchor.y, r: stone.w * 1.15 }];
 
-    if (!cloth || !model.tableIds.length) {
-      const chosen = pickClothCenter(clientX, clientY, v, allObs);
-      cloth = { x: chosen.x, y: chosen.y, hw: chosen.hw, hh: chosen.hh, alpha: cloth?.alpha || 0 };
+    if (!zone || !model.tableIds.length) {
+      const chosen = pickCastZone(clientX, clientY, v, allObs);
+      zone = { x: chosen.x, y: chosen.y, hw: chosen.hw, hh: chosen.hh };
     }
-    const inX = [cloth.x - Math.max(0, cloth.hw - stone.w * 1.05), cloth.x + Math.max(0, cloth.hw - stone.w * 1.05)];
-    const inY = [cloth.y - Math.max(0, cloth.hh - stone.h * 0.85), cloth.y + Math.max(0, cloth.hh - stone.h * 0.85)];
+    const inX = [zone.x - Math.max(0, zone.hw - stone.w * 1.05), zone.x + Math.max(0, zone.hw - stone.w * 1.05)];
+    const inY = [zone.y - Math.max(0, zone.hh - stone.h * 0.85), zone.y + Math.max(0, zone.hh - stone.h * 0.85)];
     const aim = onTable(clientX, clientY);
     const at = { x: clamp(aim.x, ...inX), y: clamp(aim.y, ...inY) };
     // A handful spreads with its size, and further the harder it is flicked
-    const spread = stone.w * (0.95 + 0.65 * Math.sqrt(n)) * (1 + Math.min(1, speed / 2.0) * 0.65);
+    const minClear = Math.hypot(stone.w, stone.h) * 1.02;
+    const spread = Math.max(stone.w * (1.15 + 0.78 * Math.sqrt(n)), minClear * 0.72 * Math.sqrt(n)) * (1 + Math.min(1, speed / 2.0) * 0.65);
     const taken = model.tableIds.map((id) => sim.bodies.get(id)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY }));
     // Shake the bag
     const ids = model.deckIds;
@@ -285,21 +295,19 @@ export function createRuneCast({
     const countToCast = Math.min(n, ids.length);
     for (let k = 0; k < countToCast; k++) {
       let best = null;
-      for (let t = 0; t < 48; t++) {
+      for (let t = 0; t < 56; t++) {
         const r = spread * Math.sqrt(Math.random());
         const a = Math.random() * Math.PI * 2;
         const p = { x: clamp(at.x + r * Math.cos(a), ...inX), y: clamp(at.y + r * Math.sin(a), ...inY) };
-        const stoneGap = taken.reduce((m, q) => Math.min(m, Math.hypot(p.x - q.x, (p.y - q.y) * (stone.w / stone.h))), 99);
+        const stoneGap = taken.reduce((m, q) => Math.min(m, Math.hypot(p.x - q.x, p.y - q.y)), 99);
         const obsGap = allObs.reduce((m, o) => Math.min(m, Math.hypot(p.x - o.x, p.y - o.y) - (o.r + stone.w * 0.55)), 99);
         const score = obsGap < 0 ? obsGap * 10 - 10 : Math.min(stoneGap, obsGap + stone.w * 0.35);
         if (!best || score > best.score) best = { ...p, score, stoneGap, obsGap };
-        if (stoneGap > stone.w * 1.05 && obsGap > 0.15) break;
+        if (stoneGap > minClear && obsGap > 0.15) break;
       }
       taken.push(best);
-      inTheAir += 1;
       const tid = setTimeout(() => {
         pendingTimers = pendingTimers.filter((id) => id !== tid);
-        inTheAir = Math.max(0, inTheAir - 1);
         const cur = activeRunesEntry();
         if (!cur || cur.model !== model) return;
         const card = model.throwTopCard({ faceUp: Math.random() < 0.55 });
@@ -315,6 +323,11 @@ export function createRuneCast({
       pendingTimers.push(tid);
     }
     vibrate(20);
+    if (!reduceMotion()) {
+      jiggle.vrot += clamp(vx * 90, -240, 240);
+      jiggle.vy -= 70;
+      jiggle.vsq -= 1.6;
+    }
     const whip = clamp(vx !== 0 ? -vx * 6.5 : speed * 3.8, -9.5, 9.5);
     impulseTassels(whip - 2.4, whip + 3.1);
     if (audio.playStoneRattle) audio.playStoneRattle(1.0, Math.min(4, Math.max(2, countToCast)));
@@ -368,7 +381,7 @@ export function createRuneCast({
     clearInterval(held.tickTimer);
     if (held.mode === 'move') endMoveBag?.(held.x0 + held.dx, held.y0 + held.dy, true);
     held = null;
-    bag.classList.remove('is-held', 'is-moving', 'is-jostle');
+    bag.classList.remove('is-held', 'is-moving');
     count.hidden = true;
   }
 
@@ -381,12 +394,17 @@ export function createRuneCast({
     const { model, sim } = entry;
     const home = sim.getDeckAnchor();
     for (const id of model.tableIds) { const b = sim.bodies.get(id); if (b) { b.tableX = home.x; b.tableY = home.y; } }
+    if (!reduceMotion()) {
+      jiggle.vy += 65;
+      jiggle.vsq += 1.8;
+    }
     impulseTassels(-3.6, 4.1);
     if (audio.playStoneRattle) audio.playStoneRattle(0.85, 3);
     else audio.playCardThrow();
     gatherTimer = setTimeout(() => {
       gatherTimer = null;
       sweeping = false;
+      zone = null;
       const cur = activeRunesEntry();
       if (!cur || cur.model !== model) return;
       model.gatherAllToDeck();
@@ -464,11 +482,15 @@ export function createRuneCast({
     clearTimeout(h.holdTimer);
     clearInterval(h.tickTimer);
     held = null;
-    bag.classList.remove('is-held', 'is-moving', 'is-jostle');
+    bag.classList.remove('is-held', 'is-moving');
     count.hidden = true;
 
     if (h.mode === 'move') {
       endMoveBag?.(e.clientX, e.clientY, false);
+      if (!reduceMotion()) {
+        jiggle.vy += 55;
+        jiggle.vsq += 1.5;
+      }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
     }
@@ -479,6 +501,10 @@ export function createRuneCast({
     // Safety valve: if the reader held briefly then gently slid the bag somewhere else, move it instead of casting.
     if (dist >= 28 && speed < 0.24) {
       endMoveBag?.(e.clientX, e.clientY, false);
+      if (!reduceMotion()) {
+        jiggle.vy += 55;
+        jiggle.vsq += 1.5;
+      }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
     }
@@ -520,17 +546,15 @@ export function createRuneCast({
       (entry.isParked || (renderer.deckVisible && !entry.sim.isInHand && !entry.sim.isInspectingCard))
     );
     const out = entry ? entry.model.tableIds.length + entry.model.jumperAirIds.length + (entry.model.heldCardId ? 1 : 0) : 0;
-
-    if (cloth) {
-      const want = entry && (out || inTheAir) && !sweeping ? 1 : 0;
-      const rate = want ? 4.8 : 3.2; // delta-time smooth across 60Hz & 120Hz ProMotion Safari
-      cloth.alpha = clamp(cloth.alpha + (want ? rate : -rate) * dt, 0, 1);
-      if (!out && !inTheAir && cloth.alpha === 0) cloth = null;
-    }
-    renderer.runeCloth = entry && cloth?.alpha > 0 ? cloth : null;
+    if (!out && !pendingTimers.length) zone = null;
 
     bag.hidden = note.hidden = !live;
-    if (!live) { bagMotion = null; return drop(); }
+    if (!live) {
+      bagMotion = null;
+      jiggle.energy = 0;
+      prevJigX = prevJigRot = prevJigVx = 0;
+      return drop();
+    }
 
     const { model, sim } = entry;
     const home = sim.getDeckAnchor();
@@ -559,15 +583,77 @@ export function createRuneCast({
     bagMotion.vx = bagMotion.vx * 0.55 + instVx * 0.45;
     bagMotion.vy = bagMotion.vy * 0.55 + instVy * 0.45;
 
+    let jigAx = 0;
+    let jigRotDelta = 0;
     if (reduceMotion()) {
       tasselL.a = KNOT_L.rest; tasselL.v = 0;
       tasselR.a = KNOT_R.rest; tasselR.v = 0;
+      jiggle.energy = 0;
+      if (rbBody) rbBody.style.transform = '';
+      if (rbShadow) { rbShadow.style.transform = ''; rbShadow.style.opacity = ''; }
     } else {
+      // Full-bodied damped spring layer for impacts (each stone pick, cast recoil, sweep catch, set-down)
+      const jOmega = 22.0;
+      const jK = jOmega * jOmega;
+      const jZeta = 7.5;
+      const targetY = held?.mode === 'move' ? -7 : 0;
+      const targetRot = held?.mode === 'move' ? clamp(bagMotion.vx * 0.012, -10, 10) : 0;
+      const targetSq = held?.mode === 'move' ? -0.02 : 0;
+      jiggle.vx += (-jK * jiggle.x - jZeta * jiggle.vx) * dt;
+      jiggle.vy += (-jK * (jiggle.y - targetY) - jZeta * jiggle.vy) * dt;
+      jiggle.vrot += (-jK * (jiggle.rot - targetRot) - jZeta * jiggle.vrot) * dt;
+      jiggle.vsq += (-jK * (jiggle.sq - targetSq) - jZeta * jiggle.vsq) * dt;
+      jiggle.x = clamp(jiggle.x + jiggle.vx * dt, -18, 18);
+      jiggle.y = clamp(jiggle.y + jiggle.vy * dt, -20, 18);
+      jiggle.rot = clamp(jiggle.rot + jiggle.vrot * dt, -22, 22);
+      jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.18, 0.22);
+
+      // Continuous multi-harmonic mixing shake (figure-8 tumble + leather belly slosh) while gathering stones
+      const targetEnergy = held?.mode === 'gather'
+        ? 0.68 + 0.32 * clamp(held.n / MAX_HANDFUL, 0, 1)
+        : 0;
+      jiggle.energy += (targetEnergy - jiggle.energy) * Math.min(1, dt * (targetEnergy > jiggle.energy ? 10 : 7));
+      const e = jiggle.energy;
+      if (e > 0.002) jiggle.phase += dt * (1.0 + 0.25 * e);
+      const p = jiggle.phase;
+      const mixX = (Math.sin(p * 17.5) * 4.8 + Math.cos(p * 27.0) * 1.9) * e;
+      const mixY = (Math.sin(p * 35.0) * 3.2 - 3.5) * e;
+      const mixRot = (-4.5 + Math.sin(p * 17.5 - 0.55) * 10.5 + Math.sin(p * 29.0) * 3.2) * e;
+      const mixSq = (Math.sin(p * 24.0 + 0.4) * 0.062 + Math.cos(p * 35.0) * 0.025) * e;
+      const mixSkew = Math.cos(p * 17.5) * 3.2 * e;
+
+      const totalX = jiggle.x + mixX;
+      const totalY = jiggle.y + mixY;
+      const totalRot = jiggle.rot + mixRot;
+      const totalSq = clamp(jiggle.sq + mixSq, -0.16, 0.20);
+      const baseScale = held?.mode === 'move' ? 1.07 : (1 + 0.06 * e);
+      const sx = baseScale * (1 + totalSq);
+      const sy = baseScale * (1 - totalSq * 0.85);
+      if (rbBody) {
+        rbBody.style.transform = `translate3d(${totalX.toFixed(2)}px,${totalY.toFixed(2)}px,0) rotate(${totalRot.toFixed(2)}deg) skewX(${mixSkew.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+      }
+      if (rbShadow && held?.mode !== 'move') {
+        const liftFactor = clamp(-totalY / 14, -0.35, 1);
+        rbShadow.style.transform = `translate3d(${(totalX * 0.45).toFixed(2)}px,0,0) scale(${(1 + liftFactor * 0.14 + Math.max(0, totalSq) * 0.35).toFixed(3)})`;
+        rbShadow.style.opacity = String(clamp(1 - liftFactor * 0.38, 0.42, 1).toFixed(3));
+      } else if (rbShadow) {
+        rbShadow.style.transform = '';
+        rbShadow.style.opacity = '';
+      }
+
+      // Feed jiggle horizontal/rotational acceleration directly into the 2-pendulum tassels
+      const jigVx = clamp((totalX - prevJigX) / dt, -1400, 1400);
+      jigAx = clamp((jigVx - prevJigVx) / dt, -18000, 18000);
+      jigRotDelta = clamp((totalRot - prevJigRot) * (Math.PI / 180), -0.35, 0.35);
+      prevJigX = totalX;
+      prevJigVx = jigVx;
+      prevJigRot = totalRot;
+
       const zeta = 3.5;
       const tiltComp = held?.mode === 'gather' ? 0.085 : 0;
       for (const [st, cfg] of [[tasselL, KNOT_L], [tasselR, KNOT_R]]) {
         const rest = cfg.rest + tiltComp;
-        const drive = (-ax * Math.cos(st.a) + ay * Math.sin(st.a)) * 0.0024;
+        const drive = (-(ax + jigAx * 1.15) * Math.cos(st.a) + ay * Math.sin(st.a)) * 0.0024 - (jigRotDelta / dt) * 0.65;
         const acc = -(cfg.omega * cfg.omega) * (st.a - rest) - zeta * st.v + drive;
         st.v = clamp(st.v + acc * dt, -16, 16);
         st.a = clamp(st.a + st.v * dt, -1.15, 1.15);
