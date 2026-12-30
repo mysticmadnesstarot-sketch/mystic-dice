@@ -1,7 +1,7 @@
-import { RuneCloth } from './rune-cloth.js?v=1';
+import { RuneCloth } from './rune-cloth.js?v=2';
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=138';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=139';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -779,9 +779,10 @@ export class WebGLDeckRenderer {
       gl.enableVertexAttribArray(this.shadowLocs.aPos);
       gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+      const bagged = entry.deckId === 'elder-futhark' || model.manifest?.id === 'elder-futhark';
       const bottom = sim.bodies.get(model.deckIds[0]);
       const top = sim.bodies.get(model.deckIds[model.deckIds.length - 1]);
-      if (bottom && top) this._drawShadowQuad(bottom.x, bottom.y, Math.max(0.08, top.z) * 0.55, bottom.rz, w * 1.06, h * 1.06, 0.52);
+      if (!bagged && bottom && top) this._drawShadowQuad(bottom.x, bottom.y, Math.max(0.08, top.z) * 0.55, bottom.rz, w * 1.06, h * 1.06, 0.52);
       for (const id of model.tableIds) {
         const b = sim.bodies.get(id);
         if (b) this._drawShadowQuad(b.x, b.y, b.z + 0.04, b.rz, w * 1.02, h * 1.02, 0.36);
@@ -797,7 +798,7 @@ export class WebGLDeckRenderer {
       const order = this._bridgeOrder(model, sim);
       for (const body of sim.bodies.values()) {
         const card = model.getCard(body.id);
-        if (!card) continue;
+        if (!card || (bagged && card.zone === CARD_ZONES.IN_DECK)) continue;
         if (order) this._depthSlice(order, body.id);
         gl.uniformMatrix4fv(this.cardLocs.uModel, false, buildCardModelMatrixFromBody(body, this.tempModelMat));
         gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
@@ -2097,7 +2098,7 @@ export class WebGLDeckRenderer {
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.runeCloth) { // over the altar mat, under everything that stands or lies on it
       gl.disable(gl.DEPTH_TEST);
-      (this.runeClothProp ||= new RuneCloth(gl)).draw(this.runeCloth, this.viewProj);
+      (this.runeClothProp ||= new RuneCloth(gl)).draw(this.runeCloth, this.viewProj, { lit: burning, lamp: this.candlePos });
       gl.enable(gl.DEPTH_TEST);
     }
     if (this.candle) this.candleProp.drawBody(this.candle);
