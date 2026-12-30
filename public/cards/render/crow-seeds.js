@@ -35,7 +35,7 @@ const ART = [
   ['M12 1.5C17.5 5.5 20 11 19 15.5 18 20.5 15 22.5 12 22.5S6 20.5 5 15.5C4 11 6.5 5.5 12 1.5Z', '#e0a66c', '#a4602f', '#5a2d12', ['M12 5C11 10 11 16 12 20M8.5 9C7.5 12 7.5 15 8.8 18M15.5 9C16.5 12 16.5 15 15.2 18', '#6b3415', 0.8, 0.7]], // almond
   ['M3 17C4 9.5 12 3 21 4.5 21.5 13 14.5 20.5 6.5 20 4.5 19.8 3.2 18.8 3 17Z', '#fbf0cc', '#dcc58c', '#93753d', ['M5.5 17.5C10 14 14.5 10 19 6', '#8f7440', 0.9, 0.8]], // oat
 ];
-const SIZE = 0.36; // table units across a seed, so it keeps its size beside him at any zoom
+const SIZE = 0.28; // table units across a seed, so it keeps its size beside him at any zoom
 /** One seed, lit from the upper left like everything on the table, with its own shadow. 96px square, the seed in the middle 72. */
 function paint([shape, light, mid, dark, [marks, ink, width, alpha]]) {
   const canvas = document.createElement('canvas');
