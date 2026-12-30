@@ -2,6 +2,11 @@
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Fixed sticky drawer `.drawer-filters` rail (`ag/fix-sticky-drawer-filters`)
+- **Root cause**: `.drawer-filters::after` painted a darker translucent purple box capped at `.drawer-page-body`'s `1240px` width inside the full-viewport `.tool-drawer`, leaving hard left/right cutoffs and a top gap; `isolation: isolate` + `mask-image` prevented `backdrop-filter` from blurring scrolled cards behind `"Search decks"` and the chips.
+- **Fix (`drawer.js?v=514`, `table.css?v=351`, `app.js?v=9695a`, `index.html`)**: hid `.drawer-filters::after` (`display: none`), wrapped deck rows/labels in `.drawer-list` (with negative/matching horizontal gutter so `-7px` titles and `New` badges stay unclipped), and applied a live `mask-image` top dissolve synced to `bar.getBoundingClientRect().bottom - listEl.getBoundingClientRect().top` (and refreshed from `_sizeCarousel()`).
+- **Verified**: `5/5` targeted Node tests pass, `0` version splits, `1440×900` desktop (sticky scroll + `Tarot` chip jump) and `390×844` mobile screenshots inspected with `0` JS errors — uniform edge-to-edge Card `01` glass, zero sharp text bleed behind search/chips, crisp `Tarot` heading on chip jump.
+
 ## 2026-12-29 (Antigravity): Exact verbatim Card `01` glass (`ag/exact-card-01-glass`)
 - **What changed**: replaced the baked aurora / raised opacity from `258b1bca` with the exact verbatim CSS from Card `01` (`01 · Smoked Crystal Pill` on `01 · Crystal Dusk` + `Poetic · Italic` + `DM Sans 300`) in `divinary-buttons-board.html`:
   - Removed `--ui-aurora-teal` and `--ui-aurora-rose`; restored `--ui-surface` / `--ui-surface-reading` to translucent `0.26–0.32` opacity (`linear-gradient(155deg, rgba(64,34,78,0.28) 0%, rgba(28,22,52,0.26) 52%, rgba(44,30,68,0.32) 100%)` with diagonal `--ui-glare` and `blur(20px) saturate(1.85) contrast(1.05)`).

@@ -487,11 +487,13 @@ export class TableDrawerController {
     chips.setAttribute('aria-label', 'Jump to a kind of deck');
     const home = document.createElement('div');
     home.className = 'drawer-page-body';
+    const listEl = document.createElement('div');
+    listEl.className = 'drawer-list';
     pageEl.scroller = home;
     const sections = [[rows.label, null], ...KINDS];
     const top = () => (showcase && !showcase.hidden ? showcase.offsetHeight : 0); // where the bar comes to rest
     const most = this.desktopMedia?.matches ? 9 : 5;
-    const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home); };
+    const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), listEl); };
     const headings = [];
     // How far the list must scroll to put a heading at the top
     const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
@@ -500,6 +502,12 @@ export class TableDrawerController {
       const stuck = home.scrollTop > top();
       if (stuck && !bar.classList.contains('is-stuck')) this._matchWood(bar, home);
       bar.classList.toggle('is-stuck', stuck);
+      const cut = stuck ? Math.max(0, Math.ceil(bar.getBoundingClientRect().bottom - listEl.getBoundingClientRect().top)) : 0;
+      listEl.classList.toggle('is-clipped', cut > 0);
+      if (cut > 0) {
+        listEl.style.setProperty('--cut-a', `${Math.max(0, cut - 8)}px`);
+        listEl.style.setProperty('--cut-b', `${cut + Math.min(6, cut)}px`);
+      }
       let at = headings.length ? 0 : -1;
       if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + bar.offsetHeight + 40) at = i; }); // not laid out yet: the top
       if (at >= 0 && home.scrollTop > 0 && home.scrollTop + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
@@ -509,12 +517,13 @@ export class TableDrawerController {
       for (const other of chips.children) other.setAttribute('aria-current', String(other === button));
       if (button) chips.scrollTo?.({ left: button.offsetLeft - (chips.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
     };
+    this._markFilters = mark;
     const show = () => {
       const words = plain(search.value.trim());
       this.cancelPreviewGesture?.();
       this._dismissPreview();
       this.facePreview.remove?.();
-      for (const el of [...home.children]) if (el !== bar && el !== showcase) el.remove();
+      listEl.replaceChildren();
       headings.length = 0;
       const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : null;
       if (showcase) showcase.hidden = Boolean(found);
@@ -524,20 +533,20 @@ export class TableDrawerController {
         label.className = 'drawer-page-label';
         label.textContent = name;
         headings.push(label);
-        home.appendChild(label);
+        listEl.appendChild(label);
         lay(fits ? all.filter(fits) : rows.favorites);
         if (!fits && rows.label === 'Start here') {
           const hint = document.createElement('p');
           hint.className = 'drawer-hint';
           hint.textContent = 'Tap a deck’s star and your favorites land here.';
-          home.appendChild(hint);
+          listEl.appendChild(hint);
         }
       }
       if (found && !found.length) {
         const none = document.createElement('p');
         none.className = 'drawer-empty';
         none.textContent = 'No deck matches that.';
-        home.appendChild(none);
+        listEl.appendChild(none);
       }
       home.scrollTop = 0;
       current = undefined;
@@ -561,7 +570,7 @@ export class TableDrawerController {
     home.addEventListener('scroll', mark, { passive: true });
     search.addEventListener('input', show);
     bar.append(search, chips);
-    home.append(...(showcase ? [showcase, bar] : [bar]));
+    home.append(...(showcase ? [showcase, bar, listEl] : [bar, listEl]));
     pageEl.append(home);
     show();
   }
@@ -589,6 +598,7 @@ export class TableDrawerController {
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
+    this._markFilters?.();
     return metrics;
   }
 

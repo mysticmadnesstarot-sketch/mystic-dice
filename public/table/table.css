@@ -1692,7 +1692,9 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .drawer-featured-name { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14.5px; letter-spacing: 0.01em; color: #fffaf5; }
 .drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { background: rgba(255, 238, 232, 0.08); box-shadow: inset 0 1px 0 rgba(255, 248, 242, 0.46), inset 0 -1px 8px rgba(14, 6, 26, 0.28); }
 .drawer-filters::before { display: none; }
-.drawer-filters::after { background: linear-gradient(155deg, rgba(64, 34, 78, 0.48), rgba(28, 22, 52, 0.52)); -webkit-backdrop-filter: blur(20px) saturate(1.85); backdrop-filter: blur(20px) saturate(1.85); box-shadow: inset 0 -1px 0 rgba(255, 244, 238, 0.18); }
+.drawer-filters::after { display: none; }
+.drawer-list { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--drawer-gutter, 14px)); padding: 0 var(--drawer-gutter, 14px); }
+.drawer-list.is-clipped { -webkit-mask-image: linear-gradient(to bottom, transparent var(--cut-a, 0px), #000 var(--cut-b, 14px)); mask-image: linear-gradient(to bottom, transparent var(--cut-a, 0px), #000 var(--cut-b, 14px)); }
 body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--ui-surface-reading); border: 1px solid var(--ui-border); border-bottom: 0; border-radius: 26px 26px 0 0; -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); box-shadow: var(--ui-rim); color: var(--ui-ink); font-family: var(--font-ui); }
 body .glass-sheet { background: var(--ui-surface); }
 body .journal-sheet { --ink: #fffaf5; --soft: rgba(255, 242, 236, 0.84); --line: rgba(255, 240, 234, 0.24); --tile: rgba(255, 240, 236, 0.10); }
