@@ -5,6 +5,7 @@ import { showDeckIntro } from './deck-intro.js?v=51';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
+const PILES = new Set(['elder-futhark', 'celestial-tiles', 'animal-arcana']);
 const DEV = /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(globalThis.location?.hostname || '');
 let pay = null, today = null;
 
@@ -18,7 +19,7 @@ const mode = (() => {
 })();
 
 const access = (id, featured = today) => {
-  if (!mode || mode === '0' || !pay?.ready) return null;
+  if (!mode || mode === '0' || !pay?.ready || PILES.has(id)) return null;
   const used = mode === 'empty' ? { week: weekOf(), decks: { [id]: WEEKLY_FREE_DRAWS } } : { week: pay.week, decks: pay.draws || {} };
   const bought = pay.owned || [];
   const owned = [...bought.filter((x) => x.startsWith('deck:')).map((x) => x.slice(5)), ...(pay.bundles || []).filter((b) => bought.includes(b.id)).flatMap((b) => b.decks)];

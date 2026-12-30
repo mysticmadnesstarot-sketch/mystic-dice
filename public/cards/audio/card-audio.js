@@ -322,4 +322,49 @@ export class CardAudioEngine {
     }
     this._playSoftThud({ when: 1.48, freq: 115, gain: 0.065, duration: 0.075 });
   }
+
+  /** Crisp stone-on-stone clack inside the leather pouch while gathering a handful. */
+  playStoneClick(pitchScale = 1) {
+    if (!this.unlock()) return;
+    const base = (1380 + Math.random() * 480) * Math.max(0.75, Math.min(1.4, pitchScale));
+    this._playFilteredNoise({
+      duration: 0.022,
+      freqStart: base,
+      freqEnd: base * 0.62,
+      q: 5.5,
+      gain: 0.075,
+    });
+    this._playSoftThud({ freq: 240 + Math.random() * 65, gain: 0.04, duration: 0.032 });
+  }
+
+  /** Weighted stone landing softly on linen cloth (softer on secondary micro-bounce). */
+  playStoneLand(soft = false) {
+    if (!this.unlock()) return;
+    this._playSoftThud({
+      freq: (soft ? 132 : 162) + Math.random() * 28,
+      gain: soft ? 0.038 : 0.088,
+      duration: soft ? 0.042 : 0.068,
+    });
+    this._playFilteredNoise({
+      duration: soft ? 0.024 : 0.036,
+      freqStart: (soft ? 1050 : 1420) + Math.random() * 260,
+      freqEnd: 520,
+      q: 2.6,
+      gain: soft ? 0.024 : 0.056,
+    });
+  }
+
+  /** Soft weighted leather/suede thud when setting the moved rune pouch down on the table. */
+  playBagSet() {
+    if (!this.unlock()) return;
+    this._playSoftThud({ freq: 102, gain: 0.095, duration: 0.095 });
+    this._playFilteredNoise({
+      duration: 0.065,
+      freqStart: 780,
+      freqEnd: 380,
+      q: 0.9,
+      gain: 0.045,
+      filterType: 'lowpass',
+    });
+  }
 }

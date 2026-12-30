@@ -4,23 +4,23 @@ import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=110';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=138';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=139';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=186';
-import { createRuneCast } from '../table/runes.js?v=1';
-import { DeckGestureController } from './input/gesture-controller.js?v=146';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=187';
+import { createRuneCast } from '../table/runes.js?v=3';
+import { DeckGestureController } from './input/gesture-controller.js?v=147';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
-import { CardAudioEngine } from './audio/card-audio.js?v=60';
+import { CardAudioEngine } from './audio/card-audio.js?v=61';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=520';
+import { TableDrawerController } from '../table/drawer.js?v=521';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
 import { TABLE_TOOLS } from '../table/tools.js?v=407';
 import { refreshDiceBox } from '../table/wood.js?v=83';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=186';
+import { TableMats } from './render/table-mats.js?v=187';
 import { initShareSpread } from './share-spread.js?v=176';
 import { initJournal } from '../journal/journal.js?v=50';
 import { initJournalSync } from '../journal/sync.js?v=2';
@@ -1191,6 +1191,7 @@ async function initTarotCards() {
   }
 
   const bagged = () => model.manifest?.id === 'elder-futhark';
+  let runeCast = null;
   const actions = {
     switchDeck,
     putAwayDeck,
@@ -1561,6 +1562,13 @@ async function initTarotCards() {
 
     gatherCards() {
       if (journalReady) readingJournal.settle(); // whatever is on the table lands in the journal before it goes
+      if (bagged() && runeCast) {
+        if (model.tableIds.length || model.jumperAirIds.length) {
+          runeCast.gather();
+          resetReadingView();
+          return;
+        }
+      }
       const hadLooseCards =
         model.tableIds.length > 0 ||
         model.jumperAirIds.length > 0 ||
@@ -1789,7 +1797,63 @@ async function initTarotCards() {
   });
 
   gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
-  createRuneCast({ state: () => ({ model, sim }), renderer, audio, onChange: () => updateHud() });
+  runeCast = createRuneCast({
+    state: () => ({
+      model,
+      sim,
+      active: deckOnTable && activeDeckId === 'elder-futhark',
+      parkedRunes: parked.get('elder-futhark') || null,
+    }),
+    renderer,
+    audio,
+    onChange: () => updateHud(),
+    obstacles: () => {
+      const out = [];
+      for (const b of boxesOut()) out.push({ x: b.x, y: b.y, r: Math.max(b.w || 1.3, b.h || 1.3) * 0.62 });
+      for (const d of parked.values()) {
+        if (d.model.manifest?.id === 'elder-futhark') continue;
+        const a = d.sim.getDeckAnchor();
+        if (d.model.deckIds.length) out.push({ x: a.x, y: a.y, r: 1.38 });
+        for (const id of d.model.tableIds) {
+          const b = d.sim.bodies.get(id);
+          if (b) out.push({ x: b.tableX, y: b.tableY, r: 1.08 });
+        }
+      }
+      if (renderer.candle && renderer.candlePos) {
+        out.push({ x: renderer.candlePos[0], y: renderer.candlePos[1], r: 1.15 });
+      }
+      return out;
+    },
+    moveBag(clientX, clientY) {
+      const pt = renderer.screenToTable(clientX, clientY, 0.25);
+      if (pt && sim.setDeckHome) {
+        const c = clampToCloth(activeDeckId, pt.x, pt.y);
+        sim.setDeckHome(c.x, c.y, true);
+      }
+      tableDrawer?.updatePutAwayDropZone(true, clientY, activeDeckId);
+    },
+    endMoveBag(clientX, clientY, cancelled = false) {
+      if (cancelled) {
+        tableDrawer?.finishPutAwayDrag(clientY, { cancelled: true });
+        return;
+      }
+      const pt = renderer.screenToTable(clientX, clientY, 0);
+      if (pt && sim.setDeckHome) {
+        const c = clampToCloth(activeDeckId, pt.x, pt.y);
+        sim.setDeckHome(c.x, c.y, true);
+      }
+      if (tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
+        putAwayTool(activeDeckId);
+        return;
+      }
+      saveTools();
+      updateHud();
+    },
+    activateBag() {
+      if (parked.has('elder-futhark')) activateParked('elder-futhark');
+    },
+    isOverlayOpen: () => Boolean(tableDrawer?.isOpen || document.querySelector('.sheet-backdrop.is-open, .journal-book:not([hidden]), dialog[open], .meaning-card[data-state="expanded"]')),
+  });
 
   canvas.addEventListener('pointerdown', () => {
     pointerDownOnCanvas = true;

@@ -1044,34 +1044,37 @@ export class DeckPhysicsSim {
     return { w: CARD_W, h: CARD_H };
   }
 
-  /** A rune tumbling out of the hand: it flies from `from` and comes to rest exactly at `to`. */
-  castStone(cardId, { from, to, rz }) {
+  /** A rune tumbling out of the hand: heavier stone physics that comes to rest at `to`. */
+  castStone(cardId, { from, to, rz, onLand = null }) {
     const body = this.bodies.get(cardId);
     const card = this.model.getCard(cardId);
     if (!body || !card) return;
-    const flightTime = this.reducedMotion ? 0.2 : 0.38 + Math.random() * 0.16;
-    const gravity = -18.0;
+    const flightTime = this.reducedMotion ? 0.16 : 0.28 + Math.random() * 0.14;
+    const gravity = -29.0;
     card.reversed = Math.cos(rz) < 0;
-    body.x = from.x + (Math.random() - 0.5) * CARD_W;
-    body.y = from.y + (Math.random() - 0.5) * CARD_W;
+    body.x = from.x + (Math.random() - 0.5) * CARD_W * 0.65;
+    body.y = from.y + (Math.random() - 0.5) * CARD_W * 0.65;
     body.z = from.z;
     body.vx = (to.x - body.x) / flightTime;
     body.vy = (to.y - body.y) / flightTime;
     body.vz = (0.04 - from.z - 0.5 * gravity * flightTime * flightTime) / flightTime;
+    body.bend = 0;
     body.tableX = to.x;
     body.tableY = to.y;
     const wild = this.reducedMotion ? 0 : 1;
     body.jumper = {
+      isStone: true,
+      onLand,
       age: 0,
-      maxAge: flightTime + 0.35,
+      maxAge: flightTime + 0.34,
       bounces: 0,
       gravity,
       finalRy: card.faceUp ? Math.PI : 0,
       finalRz: rz,
       spreadTarget: { x: to.x, y: to.y },
-      spinX: wild * (Math.random() - 0.5) * 14,
-      spinY: wild * (Math.random() - 0.5) * 14,
-      spinZ: wild * (Math.random() - 0.5) * 10,
+      spinX: wild * (Math.random() - 0.5) * 16,
+      spinY: wild * (Math.random() - 0.5) * 16,
+      spinZ: wild * (Math.random() - 0.5) * 11,
     };
   }
 
@@ -2073,31 +2076,32 @@ export class DeckPhysicsSim {
         b.rx += j.spinX * safeDt;
         b.ry += j.spinY * safeDt;
         b.rz += j.spinZ * safeDt;
-        // Crisp thick-cardstock whisper of air flex while airborne
-        b.bend = lerp(b.bend || 0, this.reducedMotion ? 0 : -0.04, Math.min(1, safeDt * 12));
+        // Stones are rigid (zero cardstock bend); cards whisper slightly in air
+        b.bend = j.isStone ? 0 : lerp(b.bend || 0, this.reducedMotion ? 0 : -0.04, Math.min(1, safeDt * 12));
       } else {
         if (j.spreadTarget) {
-          b.x = lerp(b.x, j.spreadTarget.x, Math.min(1, safeDt * 10));
-          b.y = lerp(b.y, j.spreadTarget.y, Math.min(1, safeDt * 10));
+          b.x = lerp(b.x, j.spreadTarget.x, Math.min(1, safeDt * (j.isStone ? 14 : 10)));
+          b.y = lerp(b.y, j.spreadTarget.y, Math.min(1, safeDt * (j.isStone ? 14 : 10)));
         }
-        b.rx = lerp(b.rx, 0, Math.min(1, safeDt * 14));
-        b.ry = lerpAngle(b.ry, j.finalRy, Math.min(1, safeDt * 12));
-        b.rz = lerpAngle(b.rz, j.finalRz, Math.min(1, safeDt * 9));
-        b.bend = lerp(b.bend || 0, 0, Math.min(1, safeDt * 16));
+        b.rx = lerp(b.rx, 0, Math.min(1, safeDt * (j.isStone ? 18 : 14)));
+        b.ry = lerpAngle(b.ry, j.finalRy, Math.min(1, safeDt * (j.isStone ? 16 : 12)));
+        b.rz = lerpAngle(b.rz, j.finalRz, Math.min(1, safeDt * (j.isStone ? 12 : 9)));
+        b.bend = j.isStone ? 0 : lerp(b.bend || 0, 0, Math.min(1, safeDt * 16));
       }
 
       const floorZ = CARD_T * 0.5 + 0.02;
       if (b.z <= floorZ) {
         b.z = floorZ;
-        if (Math.abs(b.vz) > 1.2 && j.bounces < 2 && !this.reducedMotion) {
-          b.vz = -b.vz * 0.28;
-          b.vx *= 0.58;
-          b.vy *= 0.58;
+        if (j.onLand && j.bounces < 2) j.onLand(j.bounces);
+        if (Math.abs(b.vz) > (j.isStone ? 1.0 : 1.2) && j.bounces < 2 && !this.reducedMotion) {
+          b.vz = -b.vz * (j.isStone ? 0.22 : 0.28);
+          b.vx *= j.isStone ? 0.46 : 0.58;
+          b.vy *= j.isStone ? 0.46 : 0.58;
           j.bounces += 1;
         } else {
           b.vz = 0;
-          b.vx *= Math.pow(0.03, safeDt);
-          b.vy *= Math.pow(0.03, safeDt);
+          b.vx *= Math.pow(j.isStone ? 0.008 : 0.03, safeDt);
+          b.vy *= Math.pow(j.isStone ? 0.008 : 0.03, safeDt);
           j.bounces = Math.max(j.bounces, 1);
           const speedSq = b.vx * b.vx + b.vy * b.vy;
           if (speedSq < 0.05 || j.age >= j.maxAge) {
@@ -2119,6 +2123,7 @@ export class DeckPhysicsSim {
             b.rx = 0;
             b.ry = j.finalRy;
             b.rz = j.finalRz;
+            b.bend = 0;
             b.vx = b.vy = b.vz = 0;
             b.jumper = null;
             this.model.settleJumper(id, {
