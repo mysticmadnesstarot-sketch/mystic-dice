@@ -143,8 +143,13 @@
 .twelve-slot i { font-style: normal; font-size: 11px; opacity: .55; } .twelve-slot.is-drawn i { opacity: 1; }
 
 /* the day comes up in one piece */
-.journal-body :is(.day-dash, .day > *, .is-yours .journal-scroll > *) { transition: opacity .18s ease; }
-.journal-body.is-arriving :is(.day-dash, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { opacity: 0; transition: none; pointer-events: none; }
+.journal-body.is-arriving :is(.day-dash, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { opacity: 0; pointer-events: none; }
+/* then fades up into place, the way the bird's words do, the top of the page first */
+.journal-body.is-arrived :is(.day-dash, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { animation: journal-in .45s cubic-bezier(.22, 1, .36, 1) backwards; }
+.journal-body.is-arrived .day > * { animation-delay: .08s !important; }
+.journal-body.is-arrived .is-yours .journal-scroll > * { animation-delay: .14s !important; }
+@keyframes journal-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .journal-body.is-arrived * { animation: none !important; } }
 
 /* the day view's Write button lives in the page: held at the foot of the sheet until the kept pages reach it */
 .journal-sheet:has(.is-desk[data-at="day"]) .journal-footer { display: none; }
