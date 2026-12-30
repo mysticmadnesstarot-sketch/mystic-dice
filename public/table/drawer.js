@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=422';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=423';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=66';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=316';
+import { showDeckIntro } from './deck-intro.js?v=67';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=317';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=134';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=135';
 import { readRecents } from './recents.js?v=119';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=121';
+import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=98';
+import { getDiceBoxCanvases } from './wood.js?v=99';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -218,7 +218,7 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()} ${bundleList().length}`; }
+  _shelfKey() { return `${dayKey()} ${readRecents().join()} ${readFavorites().join()} ${bundleList().length}`; }
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'tools') ?? 0); }
 
@@ -406,18 +406,15 @@ export class TableDrawerController {
         markTile(tile, item, this.items && featuredDeck(this.items));
         return tile;
       };
-      // The day's pull and the featured deck side by side, at the top of the cards.
+      // The featured deck, at the top of the cards. The day's card lives in the journal.
       let showcase = null;
       if (rows.featured) {
         showcase = document.createElement('div');
         showcase.className = 'drawer-today';
-        const daily = document.createElement('div');
-        daily.className = 'drawer-today-daily';
-        daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
         spot.append(makeLabel('Today’s featured deck'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE), pxPerMm));
-        showcase.append(daily, spot);
+        showcase.append(spot);
       }
       const addRow = (row, home) => {
         const rowEl = document.createElement('div');
@@ -825,49 +822,6 @@ export class TableDrawerController {
     slot.append(tile, fan);
     el.append(slot, name);
     return el;
-  }
-
-  // Before the pull, a card-shaped button. After it, the card itself, from whichever deck it was drawn.
-  _dayCardSlot(item, pxPerMm) {
-    const pulled = dayCard();
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'drawer-daycard';
-    const shown = pulled ? this.items.find(tool => tool.id === pulled.deck) || item : item;
-    const { width, height } = shelfSize(shown.dimensionsMm);
-    // Cut to the same size as the featured deck beside it.
-    const tall = Math.round(shelfSize(item.dimensionsMm).height * pxPerMm * SHOWCASE);
-    card.style.setProperty('--card-h', tall + 'px');
-    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 'px');
-    const face = document.createElement('span');
-    face.className = 'drawer-daycard-face';
-    const caption = document.createElement('span');
-    caption.className = 'drawer-daycard-name';
-    if (!pulled) {
-      face.classList.add('is-empty'); // our black diamond back, pulsing until it is pulled
-      face.innerHTML = '<svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg>';
-      card.setAttribute('aria-label', 'Pull your card of the day');
-    } else {
-      const img = document.createElement('img');
-      img.src = pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : PREVIEW_ASSETS[shown.thumbUrl] || shown.thumbUrl;
-      img.alt = '';
-      img.draggable = false;
-      if (pulled.reversed) img.className = 'is-reversed';
-      face.appendChild(img);
-      caption.textContent = pulled.name;
-      card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
-    }
-    // The card stands in its own lit slot, with its name (or the invitation) underneath.
-    const slot = document.createElement('span');
-    slot.className = 'drawer-daycard-slot';
-    slot.appendChild(face);
-    card.append(slot, caption);
-    if (!pulled) {
-      caption.classList.add('is-invite');
-      caption.textContent = 'Draw your card';
-    }
-    card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
-    return card;
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
