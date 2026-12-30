@@ -23,6 +23,10 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## Handoff · Claude · 2026-12-30 14:25 (live = f53bb48e · dev = e3e417a8)
+
+On dev, waiting for Matthew's "push": featured deck star and label; seeds sized to the table; Twelve Nights intro stays up and any deck can give a night; bird asks about reversals; bird panel and options to the right; bell swing and ding; wide Aldrovandi cards turn upright (six prints rotated to `-r.webp`); Bloch history rewritten. Checked in headless Chromium at phone size, not on a real phone. Payments on live still wait on Stripe account verification.
+
 ## Handoff · Claude · 2026-12-30 13:20 (live = 5b52c98a)
 
 Live now: the featured deck panel, "Draw" wording (docs/VOICE.md), the new opening line, and the bird's treat (seeds drawn by public/cards/render/crow-seeds.js). User-facing text calls it "the bird", never "him". Next: payments on live, one step at a time with Matthew (Stripe account verification first). Not approved: a button on the opening screen.
