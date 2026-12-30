@@ -29,7 +29,7 @@ import { createCrowProp } from './render/crow-prop.js?v=152';
 import { LIMITS } from '../table/sitting.js?v=68';
 import { initWick } from '../table/wick.js?v=164';
 import { initMakeRoom } from '../table/make-room.js?v=4';
-import { initMoonRitual } from '../ritual/moon.js?v=3';
+import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=421';
 

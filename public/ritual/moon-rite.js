@@ -54,13 +54,28 @@ export function initMoonRite({ renderer, candle, drawer, reducedMotion, read, bu
   const bowlProp = createBowlProp(renderer), mats = renderer.mats;
   const make = (tag, cls, parent = document.body) => { const n = document.createElement(tag); n.className = cls; parent.appendChild(n); return n; };
   const paperBtn = make('button', 'moon-thing'), bowlBtn = make('button', 'moon-thing'), hint = make('p', 'moon-hint'), fx = make('canvas', 'moon-fx');
-  paperBtn.type = bowlBtn.type = 'button'; paperBtn.hidden = bowlBtn.hidden = fx.hidden = true;
+  paperBtn.type = bowlBtn.type = 'button'; paperBtn.hidden = bowlBtn.hidden = fx.hidden = hint.hidden = true;
   hint.setAttribute('role', 'status'); fx.setAttribute('aria-hidden', 'true');
   const g = fx.getContext('2d');
 
   let moon = null, peak = 0, words = '', art = null, version = 0;
   let paper = null, bowl = null, alpha = 0, leaving = false, sheet = null, held = null, burn = null, ash = 0, nudge = 0, puffs = [], hintTimer = 0, wasLit = false;
-  const still = () => reducedMotion(), say = (text, ms = 5200) => { clearTimeout(hintTimer); hint.textContent = text; hint.classList.toggle('is-on', Boolean(text)); if (text) hintTimer = setTimeout(() => { hint.classList.remove('is-on'); hintTimer = setTimeout(() => { hint.textContent = ''; }, 400); }, ms); };
+  const still = () => reducedMotion(), say = (text, ms = 5200) => {
+    clearTimeout(hintTimer);
+    if (text) {
+      hint.textContent = text;
+      if (hint.hidden) { hint.hidden = false; void hint.offsetWidth; }
+      hint.classList.add('is-on');
+      hintTimer = setTimeout(() => {
+        hint.classList.remove('is-on');
+        hintTimer = setTimeout(() => { hint.textContent = ''; hint.hidden = true; }, 400);
+      }, ms);
+    } else {
+      hint.classList.remove('is-on');
+      hint.textContent = '';
+      hint.hidden = true;
+    }
+  };
   const flameLit = () => Boolean(candle()?.state?.lit);
   const redraw = () => { art = moon ? { key: `moon-paper:${++version}`, canvas: paperArt(WORDS[moon.name].prompt, words) } : null; label(); };
   const label = () => {

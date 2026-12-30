@@ -22,6 +22,7 @@
 .moon-fx { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 21; pointer-events: none; }
 .moon-hint { position: fixed; left: 50%; top: calc(62px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 58; margin: 0; width: max-content; max-width: min(300px, 62vw); box-sizing: border-box; padding: 9px 16px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); box-shadow: var(--ui-rim-float); -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); color: var(--ui-ink, #f8fbff); font-size: 14px; line-height: 1.35; text-align: center; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .moon-hint.is-on { opacity: 1; }
+.moon-hint[hidden], .moon-hint:empty { display: none; }
 .moon-write { position: fixed; inset: 0; z-index: 62; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 60px 18px 24px; overflow-y: auto; background: radial-gradient(ellipse at 50% 45%, rgba(8,6,14,.62), rgba(8,6,14,.8)); animation: moon-in .28s ease-out; }
 .moon-slip { flex: none; box-sizing: border-box; width: min(460px, 100%); padding: 22px 22px 14px; border-radius: 3px; background: #e9dfca linear-gradient(100deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(110,84,50,.12)); box-shadow: 0 3px 10px rgba(0,0,0,.5); transform: rotate(-.8deg); color: #30262c; text-align: center; display: flex; flex-direction: column; gap: 8px; }
 .moon-slip label { font: italic 600 1.25rem/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
