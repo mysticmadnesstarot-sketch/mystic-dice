@@ -80,16 +80,16 @@ const withDay = (day, fill, fail = () => {}) => { const got = daysRead.get(dayKe
 const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // painted by tools/art/quill.py
 /**
  * The quill at work, behind the edge of the bottom drawer. It is not tied to the keys: it comes out of the ink and
- * starts writing when they do, keeps going through the small pauses, holds still a second after they stop, and if
- * nothing more comes goes back up to its ink above the journal. Closing the bottom drawer sends it back too.
+ * starts writing when they do, keeps going through the small pauses, holds still a moment after they stop, and if
+ * nothing more comes slips back down under the sheet and fades. Closing the sheet sends it back to its ink.
  */
-const HOLD_MS = 1000, HOME_MS = 2600;
+const HOLD_MS = 700, REST_MS = 1600;
 function quillPen() {
   const calm = !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pen = el('div', { className: 'jq-quill' }), feather = el('div', { innerHTML: FEATHER });
   pen.setAttribute('aria-hidden', 'true');
   pen.append(feather);
-  let hop = null, along = null, dance = null, holding = 0, leaving = 0, out = false, span = 200;
+  let hop = null, along = null, dance = null, holding = 0, leaving = 0, out = false, span = 200, tucked = '';
   const where = (x) => getComputedStyle(x).transform;
   const stop = () => { hop?.cancel(); along?.cancel(); dance?.cancel(); hop = along = dance = null; };
   const home = () => [...document.querySelectorAll('.quill-home')].filter((q) => q.getClientRects().length && !q.closest('[inert]')).at(-1) || null;
@@ -109,6 +109,17 @@ function quillPen() {
     dance.cancel(); dance = null;
     feather.animate([{ transform: bent }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
   };
+  // Between words it slips back down under the sheet, fading as it goes
+  async function tuckAway() {
+    if (!out) return;
+    const from = where(pen);
+    stop();
+    tucked = `translate(${new DOMMatrix(from).m41}px, 130px)`;
+    const mine = hop = pen.animate([{ transform: from, opacity: 1 }, { transform: tucked, opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' });
+    try { await mine.finished; } catch { return; } // they started typing again on the way down
+    if (hop !== mine) return;
+    show(false); mine.cancel(); hop = null;
+  }
   async function goHome() {
     clearTimeout(holding); clearTimeout(leaving);
     if (!out) return;
@@ -137,16 +148,18 @@ function quillPen() {
       this.stand(sheet);
       if (calm) return;
       clearTimeout(holding); clearTimeout(leaving);
-      holding = setTimeout(hold, HOLD_MS); leaving = setTimeout(goHome, HOME_MS);
+      holding = setTimeout(hold, HOLD_MS); leaving = setTimeout(tuckAway, REST_MS);
       if (dance) return;
       const pose = (x, y, r, offset) => ({ transform: `translate(${x}px, ${y}px) rotate(${r}deg)`, offset });
       // Small loops and strokes, never quite even
       dance = feather.animate([pose(0, 0, 0, 0), pose(3, -6, -5, .13), pose(5, -1, 2, .26), pose(9, -8, -7, .41), pose(8, -1, 1, .55), pose(3, -5, -4, .7), pose(1, -2, 3, .85), pose(0, 0, 0, 1)], { duration: 980, iterations: Infinity, easing: 'ease-in-out' });
       if (along) { along.play(); return; } // only a pause: it carries on along the line
-      const q = home(), from = out ? where(pen) : q ? inInk(q) : 'translate(0px, 90px)', far = span;
+      const q = home(), from = out ? where(pen) : tucked || (q ? inInk(q) : 'translate(0px, 130px)'), far = span;
+      const faded = out ? getComputedStyle(pen).opacity : tucked || !q ? 0 : 1;
+      tucked = '';
       hop?.cancel();
       show(true);
-      const mine = hop = pen.animate([{ transform: from }, { transform: 'translate(0px, 0px)' }], { duration: 560, easing: 'cubic-bezier(.4,.1,.25,1)', fill: 'forwards' });
+      const mine = hop = pen.animate([{ transform: from, opacity: faded }, { transform: 'translate(0px, 0px)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.4,.1,.25,1)', fill: 'forwards' });
       mine.finished.then(() => {
         if (hop !== mine) return;
         // Across the page, then up and back to the margin for the next line
@@ -276,7 +289,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
     close.setAttribute('aria-label', 'Close without saving');
     const when = el('p', { className: 'meaning-keywords-line', textContent: shortDate(of.at) });
-    const area = el('textarea', { id: 'jq-note', maxLength: 20000, rows: 4, value: entry ? entry.note : unsent || was?.note || '', placeholder: cards.length ? `What do you see in ${cards.length === 1 ? 'this card' : 'these cards'}?` : 'What’s on your mind?' });
+    const area = el('textarea', { id: 'jq-note', maxLength: 20000, rows: 4, value: entry ? entry.note : d.note ? [was?.note?.includes(d.note) ? '' : was?.note, d.note].filter(Boolean).join('\n\n') : unsent || was?.note || '', placeholder: cards.length ? `What do you see in ${cards.length === 1 ? 'this card' : 'these cards'}?` : 'What’s on your mind?' });
     area.setAttribute('aria-label', 'Your entry');
     const said = el('p', { className: 'jq-said', textContent: broken });
     said.setAttribute('role', 'status');
@@ -289,7 +302,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const quill = quillPen(), back = writing = el('div', { className: 'sheet-backdrop jq-back' }, quill.pen, sheet);
     moonOn(of.at).then((m) => { if (m) when.textContent = `${shortDate(of.at)} · ${m.name} · Moon in ${m.sign}`; });
     const ready = () => { save.disabled = !area.value.trim() && !cards.length; };
-    area.addEventListener('input', () => quill.write(sheet));
+    area.addEventListener('input', (e) => { if (!e.inputType?.startsWith('delete')) quill.write(sheet); }); // a quill writes; it doesn't rub out
     area.addEventListener('input', () => { said.textContent = ''; ready(); });
     ready();
 
@@ -629,7 +642,9 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   /** Opens the writing sheet on the cards on the table, with what was said about them if anything. */
   async function write(parts, opener = null) {
     const { entries, spread } = collect();
-    await writeSheet({ opener, draft: parts ? makeEntry({ entries, spread, question: parts.question, reading: readingFrom(parts), id: newId(), imageOf }) : null });
+    const draft = parts ? makeEntry({ entries, spread, question: parts.question, reading: readingFrom(parts), id: newId(), imageOf }) : null;
+    if (parts?.note) draft.note = parts.note; // words already there to edit, such as a talk with the crow
+    await writeSheet({ opener, draft });
   }
 
   return {

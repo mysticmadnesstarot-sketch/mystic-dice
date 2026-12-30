@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=410';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=411';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=54';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=304';
+import { showDeckIntro } from './deck-intro.js?v=55';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=305';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=122';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=123';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=121';
 import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=86';
+import { getDiceBoxCanvases } from './wood.js?v=87';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -518,34 +518,31 @@ export class TableDrawerController {
     // How far the list must scroll to put a heading at the top
     const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
     let current = null;
-    let lastY = 0, dir = 0, travel = 0, barHidden = false, pinUntil = 0;
+    let lastY = 0, tucked = 0, pinUntil = 0; // tucked: how far up the bar has slid, in pixels
+    const tuck = (px) => {
+      tucked = px;
+      bar.style.transform = px > 0 ? `translate3d(0, ${-px}px, 0)` : '';
+    };
     const mark = () => {
       const y = home.scrollTop;
       const stuck = y > top();
       const dy = y - lastY;
       lastY = y;
-      const forceShow = !stuck || y <= top() + 24 || document.activeElement === search || search.value.trim().length > 0 || performance.now() < pinUntil;
-      if (forceShow) {
-        barHidden = false;
-        travel = 0;
-        dir = 0;
-      } else if (Math.abs(dy) >= 1) {
-        const d = dy > 0 ? 1 : -1;
-        if (d !== dir) { dir = d; travel = 0; }
-        travel += Math.abs(dy);
-        if (dir === 1 && travel >= 22) barHidden = true;
-        else if (dir === -1 && travel >= 10) barHidden = false;
-      }
+      // The bar rides with the list, pixel for pixel: it leaves and returns at the speed of the scroll
+      const forceShow = !stuck || document.activeElement === search || search.value.trim().length > 0 || performance.now() < pinUntil;
+      const full = bar.offsetHeight + 12;
+      tuck(forceShow ? 0 : Math.max(0, Math.min(full, y - top(), tucked + dy)));
+      const barHidden = tucked >= full - 1;
       if (stuck && !bar.classList.contains('is-stuck')) this._matchWood(bar, home);
       bar.classList.toggle('is-stuck', stuck);
       bar.classList.toggle('is-hidden', stuck && barHidden);
-      const cut = stuck && !barHidden ? Math.max(0, Math.ceil((home.getBoundingClientRect().top + bar.offsetHeight) - listEl.getBoundingClientRect().top)) : 0;
+      const cut = stuck && !barHidden ? Math.max(0, Math.ceil((home.getBoundingClientRect().top + bar.offsetHeight - tucked) - listEl.getBoundingClientRect().top)) : 0;
       listEl.classList.toggle('is-clipped', cut > 0);
       if (cut > 0) {
         listEl.style.setProperty('--cut-a', `${Math.max(0, cut - 8)}px`);
         listEl.style.setProperty('--cut-b', `${cut + Math.min(6, cut)}px`);
       }
-      const probe = y + (barHidden ? 24 : bar.offsetHeight + 40);
+      const probe = y + (barHidden ? 24 : bar.offsetHeight - tucked + 40);
       let at = headings.length ? 0 : -1;
       if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= probe) at = i; });
       if (at >= 0 && y > 0 && y + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
@@ -562,7 +559,7 @@ export class TableDrawerController {
       this.cancelPreviewGesture?.();
       this._dismissPreview();
       pinUntil = performance.now() + 1400;
-      barHidden = false;
+      tuck(0);
       bar.classList.remove('is-hidden');
       const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       home.scrollTo({ top: Math.max(0, offsetOf(headings[i]) - bar.offsetHeight), behavior: calm ? 'auto' : 'smooth' });
@@ -572,7 +569,7 @@ export class TableDrawerController {
       if (id === 'top') {
         if (search.value) { search.value = ''; show(); }
         pinUntil = performance.now() + 500;
-        barHidden = false;
+        tuck(0);
         bar.classList.remove('is-hidden');
         home.scrollTop = 0;
         lastY = 0;
@@ -621,9 +618,7 @@ export class TableDrawerController {
       }
       home.scrollTop = 0;
       lastY = 0;
-      travel = 0;
-      dir = 0;
-      barHidden = false;
+      tuck(0);
       current = undefined;
       mark();
       this.setOnTable([...this.onTable]);
@@ -636,7 +631,7 @@ export class TableDrawerController {
       button.addEventListener('click', () => jumpTo(i));
       chips.appendChild(button);
     });
-    search.addEventListener('focus', () => { barHidden = false; bar.classList.remove('is-hidden'); mark(); });
+    search.addEventListener('focus', () => { tuck(0); bar.classList.remove('is-hidden'); mark(); });
     home.addEventListener('wheel', () => { pinUntil = 0; }, { passive: true });
     home.addEventListener('pointerdown', () => { pinUntil = 0; }, { passive: true });
     home.addEventListener('scroll', mark, { passive: true });

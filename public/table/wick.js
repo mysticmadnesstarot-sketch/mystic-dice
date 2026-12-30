@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=57';
-import { askCrow, cardsFor } from './talk.js?v=50';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=51';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=58';
+import { askCrow, cardsFor } from './talk.js?v=51';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=52';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -33,6 +33,8 @@ const CSS = `
 #wick .wick-say{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;color:var(--ui-ink,#f8fbff)}
 #wick .wick-paper,#wick .wick-ask button{animation:wickIn .24s cubic-bezier(.2,.8,.2,1)}
 #wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation:wickOut .16s ease-in forwards}
+#wick.is-coming .wick-say{visibility:hidden}
+#wick.is-coming .wick-paper,#wick.is-coming .wick-ask button{animation:none}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){#wick .wick-paper,#wick .wick-ask button,#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation-duration:.01s}}
@@ -241,6 +243,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     leaving = false;
     say.hidden = false;
     if (!open) {
+      waitForHim();
       sheet.open();
       root.classList.remove('is-talking');
       void root.offsetWidth;
@@ -250,6 +253,23 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     said = performance.now();
     if (body) follow();
     hideAt = choices.length || sit ? Infinity : said + Math.max(SHOWN_MS, text.length * 110); // a question waits for its answer
+  }
+  // His words and choices hold back until he has walked in and stopped, so nothing jumps about under a finger
+  let coming = 0;
+  function waitForHim() {
+    clearInterval(coming);
+    root.classList.remove('is-coming');
+    if (!body || !body.crow.visible) return;
+    root.classList.add('is-coming');
+    let calm = 0;
+    const from = performance.now();
+    coming = setInterval(() => {
+      calm = body.crow.settled ? calm + 1 : 0;
+      if (calm < 3 && performance.now() - from < 4000 && !say.hidden) return;
+      clearInterval(coming);
+      if (!say.hidden) follow();
+      root.classList.remove('is-coming');
+    }, 80);
   }
   function giveHint(h, s) {
     hint = h;
@@ -293,6 +313,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       save();
     }
     if (what === 'answer') { sit.answer = which; next(); return; }
+    if (what === 'style') { sit.style = which; next(); return; }
     if (hint?.ask && !mem.seen.includes(hint.id)) { mem.seen.push(hint.id); save(); }
     if (what === 'later') {
       mem.later[which] = (mem.later[which] || 0) + 1;
@@ -303,10 +324,23 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
+    if (what === 'clarify' && sit) { // one more card, keeping what has been said so far
+      const { said, question } = sit;
+      sitWith('clarify');
+      if (sit) Object.assign(sit, { said, question });
+      tick();
+      return;
+    }
+    if (what === 'clarifytalk' && sit) {
+      Object.assign(sit, { kind: 'talk', asked: sit.question, question: `${sit.question} (The last one drawn is a clarifier for the others.)`.trim() });
+      sit.lines.splice(sit.i, Infinity, { wait: 'start', text: 'Let me have a look.' });
+      tick();
+      return;
+    }
     if (what === 'lantern') { quiet = false; gone = true; getUp('Ring the bell if you need me. I’m not far.'); pointing = 'crow'; return; }
     if (what === 'tour' && sit?.kind === 'welcome') { mem.later.three ||= 1; mem.laterAt = mem.finished; }
     if (['welcome', 'one', 'three', 'book', 'talk', 'tour'].includes(what)) { if (sit) mark(sit.kind); sitWith(what); return; }
-    const reading = ['one', 'three', 'book', 'talk'].includes(sit?.kind);
+    const reading = ['one', 'three', 'book', 'talk', 'clarify'].includes(sit?.kind);
     if (what === 'decks' && sit?.kind === 'welcome') { mark('welcome'); mem.later.three ||= 1; mem.laterAt = mem.finished; save(); }
     if (act[what]) {
       const was = sit;
@@ -488,7 +522,10 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     // he aims his beak at what he is talking about
     if (body) {
       const h = host.getBoundingClientRect();
-      body.crow.point = (sit || hint || (gone && pointing === 'crow')) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
+      // Mid-conversation he settles and listens: no beak at the card while they answer or wait on him
+      const l = saying?.line;
+      body.crow.talking = Boolean(sit && (l?.input || l?.wait || (sit.kind === 'talk' && sit.said.length) || document.activeElement === box));
+      body.crow.point = !body.crow.talking && (sit || hint || (gone && pointing === 'crow')) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
     }
     if (sit) return;
     if (hideAt && now > hideAt) rest();

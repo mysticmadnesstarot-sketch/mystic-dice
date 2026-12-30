@@ -65,6 +65,11 @@ const WELCOME = [
     ask: [['tour', 'Show me the drawer'], ['one', 'Guide me through a reading']] },
 ];
 
+// The two ways of reading, asked once the cards are down
+function styled(it) {
+  return { text: `How do you want to read ${it}?`, ask: [['style:guide', 'With the guidebook'], ['style:pictures', 'From the pictures']] };
+}
+
 // One card, and one only: the table deals no more while he is reading it (LIMITS).
 const ONE = [
   { first: true, tap: true, skip: handled, text: (s) => `Take a moment before we start. What do you want to take away from the ${pieceOf(s).many}?` },
@@ -75,28 +80,35 @@ const ONE = [
   settle,
   { point: 'draw', until: (s) => s.onTable > 0, text: 'When it feels right, draw one.' },
   turning(1, (s) => (s.cards[0]?.jumped ? 'That one jumped out on its own. Turn it over.' : 'There it is. Turn it over.')),
+  // How to read it comes after it is down, so either way works for one card or for three
+  styled('it'),
   // Its meaning opens the way it always does. He waits while they read.
-  { point: 'card:0', hand: 'open', until: (s) => s.looked > 0, text: (s) => (pieceOf(s).one === 'card' ? 'Pick it up and stay with it a minute. Its page from the guidebook comes with it.' : 'Pick it up and stay with it a minute. Its meaning comes with it.') },
-  { point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
-  { first: true, tap: true, text: 'Nothing here is set in stone. It’s one more way to see where you are, and what you do with it is yours.' },
-  { first: true, tap: true, text: (s) => (pieceOf(s).one === 'card' ? 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' : 'That’s the simplest way to read. You hear what the tradition says, and trust it found you at the right time.') },
-  { pictures: true, text: (s) => (pieceOf(s).one === 'card' ? 'Some people read from the pictures alone, no guidebook. Ever tried it?' : `Some people read the ${pieceOf(s).many} by instinct alone, without looking them up. Ever tried it?`), ask: [['answer:yes', 'Yes'], ['answer:no', 'Not yet']] },
-  { pictures: true, text: (s, sit) => (sit.answer === 'yes' ? 'Then you know the feeling. Want to do one together?' : 'Want to try one? It only takes a few minutes.'), ask: [['three', 'Let’s do it'], ['later:three', 'Maybe later']] },
-  { pictures: false, text: 'Want to keep going?', ask: (s) => [['one', `One more ${pieceOf(s).one}`], ['three', pieceOf(s).one === 'card' ? 'Three, from the pictures' : `Three ${pieceOf(s).many}, from what you see`], ['end', 'That’s all for now']] },
+  { style: 'guide', point: 'card:0', hand: 'open', until: (s) => s.looked > 0, text: (s) => (pieceOf(s).one === 'card' ? 'Pick it up and stay with it a minute. Its page from the guidebook comes with it.' : 'Pick it up and stay with it a minute. Its meaning comes with it.') },
+  { style: 'guide', point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
+  { style: 'guide', first: true, tap: true, text: 'Nothing here is set in stone. It’s one more way to see where you are, and what you do with it is yours.' },
+  { style: 'guide', first: true, tap: true, text: (s) => (pieceOf(s).one === 'card' ? 'That’s the simplest way to read. The guidebook speaks, and you trust it found you at the right time.' : 'That’s the simplest way to read. You hear what the tradition says, and trust it found you at the right time.') },
+  { style: 'guide', text: 'Want to keep going?', ask: (s) => [['one', `One more ${pieceOf(s).one}`], ['three', `Three ${pieceOf(s).many}`], ['end', 'That’s all for now']] },
+  { style: 'pictures', point: 'card:0', tap: true, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Don’t look it up yet. You don’t need notes to feel what’s here. What stands out in this one?') },
+  { style: 'pictures', point: 'card:0', tap: true, text: 'Hold that up against what you came in with. Where do they touch?' },
+  { style: 'pictures', text: 'That’s a reading too, and you didn’t need to know a single meaning.', ask: [['book', 'What does the book say?'], ['keep', 'Write it down'], ['end', 'Done']] },
 ];
 
 const left = (s) => 3 - s.onTable;
+const told = (i) => ({ style: 'guide', point: `card:${i}`, do: ['turn', i], tap: i < 2 ? (s) => `Next ${pieceOf(s).one}` : true, text: (s) => (s.cards[i] ? guidebook(s.cards[i], { brief: true })[0] : '') });
 // He sets the three in the order they came and turns each one as they reach it, so the story opens a card at a time.
 const THREE = [
   shuffling((s) => `Three ${pieceOf(s).many} this time. Hold what you came with, and shuffle.`),
   settle,
   { point: 'draw', until: (s) => s.onTable >= 3, text: (s) => (left(s) > 2 ? 'Now draw three.' : left(s) > 1 ? 'Two more.' : 'One more.') },
+  styled('them'),
   { do: ['lay'], tap: true, text: 'That’s three. I’ll set them in the order they came to you, and turn each one as we get to it.' },
-  { point: 'card:0', do: ['turn', 0], tap: (s) => `Next ${pieceOf(s).one}`, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Don’t look it up yet. You don’t need notes to feel what’s here. What stands out in this one?') },
-  { point: 'card:1', do: ['turn', 1], tap: (s) => `Next ${pieceOf(s).one}`, text: 'Now this one’s beside it. Does the story carry on, or turn?' },
-  { point: 'card:2', do: ['turn', 2], tap: true, text: 'And the last. Where does it end up?' },
-  { tap: true, text: (s) => `Tell yourself the whole thing, first ${pieceOf(s).one} to last. What does it have to do with what you came in with?` },
-  { text: 'That’s a reading too, and you didn’t need to know a single meaning.', ask: [['book', 'What does the book say?'], ['keep', 'Write it down'], ['end', 'Done']] },
+  { style: 'pictures', point: 'card:0', do: ['turn', 0], tap: (s) => `Next ${pieceOf(s).one}`, text: (s) => (pieceOf(s).one === 'card' ? 'Leave the guidebook shut. You don’t need it to read a picture. What’s happening in this one?' : 'Don’t look it up yet. You don’t need notes to feel what’s here. What stands out in this one?') },
+  { style: 'pictures', point: 'card:1', do: ['turn', 1], tap: (s) => `Next ${pieceOf(s).one}`, text: 'Now this one’s beside it. Does the story carry on, or turn?' },
+  { style: 'pictures', point: 'card:2', do: ['turn', 2], tap: true, text: 'And the last. Where does it end up?' },
+  { style: 'pictures', tap: true, text: (s) => `Tell yourself the whole thing, first ${pieceOf(s).one} to last. What does it have to do with what you came in with?` },
+  { style: 'pictures', text: 'That’s a reading too, and you didn’t need to know a single meaning.', ask: [['book', 'What does the book say?'], ['keep', 'Write it down'], ['end', 'Done']] },
+  told(0), told(1), told(2),
+  { style: 'guide', text: 'Put the three side by side with what you came in with. What’s the story?', ask: [['keep', 'Write it down'], ['end', 'Done']] },
 ];
 
 // Before he leaves them to it the first time: what else is here, and where he'll be.
@@ -119,7 +131,7 @@ export function options(s, more = false) {
   const p = pieceOf(s);
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
   const look = s.toured ? ['decks', 'Look through the drawer'] : ['tour', 'A quick look at the drawer and tools'];
-  if (more) return { text: 'What kind?', ask: [['one', p.one === 'card' ? 'One card, with the guidebook' : `One ${p.one}, with its meaning`], ['three', p.one === 'card' ? 'Three, from the pictures' : `Three ${p.many}, from what you see`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
+  if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}`], ['three', `Three ${p.many}`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
   if (s.onTable > 0) {
     const it = these(s);
     return { text: 'What next?', ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
@@ -132,7 +144,7 @@ export const LIMITS = { one: 1, three: 3 };
 
 const BOOK = [
   { expand: (s) => s.cards.map((c, i) => [c, i]).filter(([c]) => c.faceUp).slice(0, 10).map(([c, i], n, all) => ({ text: guidebook(c, { brief: true })[0], point: `card:${i}`, tap: n < all.length - 1 ? `Next ${pieceOf(s).one}` : true })) },
-  { text: 'Does that change your story, or back it up? Either one’s worth knowing.', ask: [['keep', 'Write it down'], ['end', 'Done']] },
+  { text: 'Does that change your story, or back it up? Either one’s worth knowing.', ask: (s) => [...clarifier(s), ['keep', 'Write it down'], ['end', 'Done']] },
 ];
 
 const allUp = (s) => s.onTable > 0 && s.faceUp === s.onTable;
@@ -144,7 +156,16 @@ const TALK = [
   { input: 'question', pass: 'Keep it to myself', hint: 'A question, or what’s going on', text: 'What are we looking at? Tell me, or keep it to yourself.' },
   { wait: 'start', text: 'Let me have a look.' },
 ];
-const TALK_END = { text: 'Good talking it through with you.', ask: [['keep', 'Keep this'], ['end', 'Done']] };
+// Once they've talked it over, one more card to shed light on it (while the cloth has room)
+const clarifier = (s) => (s.onTable < 10 ? [['clarify', `Draw a clarifying ${pieceOf(s).one}`]] : []);
+const TALK_END = { text: 'Good talking it through with you.', ask: (s) => [...clarifier(s), ['keep', 'Keep this'], ['end', 'Done']] };
+const newest = (s) => Math.max(0, s.cards.length - 1);
+const CLARIFY = [
+  { point: 'draw', until: (s, sit) => s.onTable > sit.had, text: (s) => `Ask what you're still unsure of, then draw one more ${pieceOf(s).one}.` },
+  { point: (s) => `card:${newest(s)}`, hand: 'turn', until: (s) => s.faceUp >= s.onTable, text: 'Turn it over.' },
+  { point: (s) => `card:${newest(s)}`, text: (s) => guidebook(s.cards[newest(s)], { brief: true })[0], tap: true },
+  { text: 'What does it add to what you had?', ask: (s) => [...(s.canTalk ? [['clarifytalk', 'Talk it through']] : []), ['keep', 'Keep this'], ['end', 'Done']] },
+];
 
 /** Lines for what came back from the AI: his answer (still on the card they spoke about), the cards still to come, then the whole of it. */
 export function talkLines(talk, { canReply, from = {} }) {
@@ -161,7 +182,7 @@ export function talkLines(talk, { canReply, from = {} }) {
   return [...out, TALK_END];
 }
 
-const SCRIPTS = { welcome: WELCOME, tour: TOUR, around: AROUND, one: ONE, three: THREE, book: BOOK, talk: TALK };
+const SCRIPTS = { welcome: WELCOME, tour: TOUR, around: AROUND, one: ONE, three: THREE, book: BOOK, talk: TALK, clarify: CLARIFY };
 
 /**
  * A fresh run of one script. first: their first time, so he explains more. pictures: offer the picture reading after.
@@ -182,6 +203,7 @@ export function whereAt(sit, s) {
   for (;;) {
     const l = sit.lines[sit.i];
     if (!l) return null;
+    if (l.style && l.style !== sit.style) { sit.i += 1; continue; }
     if (l.expand) { sit.lines.splice(sit.i, 1, ...l.expand(s)); continue; }
     if (l.skip?.(s, sit) || l.until?.(s, sit)) { sit.i += 1; continue; }
     return { line: l, text: value(l.text, s, sit), point: value(l.point, s, sit) || null, tap: value(l.tap, s, sit) || false };

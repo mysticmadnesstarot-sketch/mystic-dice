@@ -1,37 +1,37 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=304';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=305';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=114';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=146';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=115';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=147';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=194';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=195';
 import { createRuneCast } from '../table/runes.js?v=10';
-import { DeckGestureController } from './input/gesture-controller.js?v=154';
+import { DeckGestureController } from './input/gesture-controller.js?v=155';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=62';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=524';
+import { TableDrawerController } from '../table/drawer.js?v=525';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=410';
-import { refreshDiceBox } from '../table/wood.js?v=86';
+import { TABLE_TOOLS } from '../table/tools.js?v=411';
+import { refreshDiceBox } from '../table/wood.js?v=87';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=194';
-import { initShareSpread } from './share-spread.js?v=180';
-import { initJournal } from '../journal/journal.js?v=54';
+import { TableMats } from './render/table-mats.js?v=195';
+import { initShareSpread } from './share-spread.js?v=181';
+import { initJournal } from '../journal/journal.js?v=55';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=51';
-import { createCrowProp } from './render/crow-prop.js?v=141';
-import { LIMITS } from '../table/sitting.js?v=57';
-import { initWick } from '../table/wick.js?v=153';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=52';
+import { createCrowProp } from './render/crow-prop.js?v=142';
+import { LIMITS } from '../table/sitting.js?v=58';
+import { initWick } from '../table/wick.js?v=154';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=3';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=410';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=411';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1762,8 +1762,20 @@ async function initTarotCards() {
     const width = row && guideStep === 'done' ? 80 : 38, height = !row && guideStep === 'done' ? 80 : 38;
     const clampX = v => Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8, v)));
     const clampY = v => Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, v)));
-    const x = clampX(row ? (left + right - width) / 2 : right + 10 + width <= stage.right - 8 ? right + 10 : left - width - 10);
-    const y = clampY(row ? (bottom + gap + height <= stage.bottom - 8 ? bottom + gap : top - height - gap) : (top + bottom - height) / 2);
+    // and never under the toolbar or a label: take the first place where nothing lies on top
+    const midX = (left + right - width) / 2, midY = (top + bottom - height) / 2;
+    const beside = [[right + 10, midY], [left - width - 10, midY]];
+    const under = [midX, bottom + gap], over = [midX, top - height - gap];
+    const places = (row ? [under, over, ...beside] : [...beside, over, under]).map(([px, py]) => ({ px, py, x: clampX(px), y: clampY(py) }));
+    const clear = p => Math.abs(p.x - p.px) < 1 && Math.abs(p.y - p.py) < 1 &&
+      [0.08, 0.5, 0.92].every(fx => [0.08, 0.5, 0.92].every(fy => {
+        if (!document.elementFromPoint) return true;
+        const at = document.elementFromPoint(p.x + width * fx, p.y + height * fy);
+        return at === canvas || desktopCardControls.contains(at);
+      }));
+    // nothing clear (a very large card): keep them on the card's top edge, well away from the toolbar
+    const spot = places.find(clear) || { x: clampX(midX), y: clampY(top + 8) };
+    const x = spot.x, y = spot.y;
     desktopCardControls.classList?.toggle('is-row', row);
     const pos = `translate3d(${x-stage.left}px,${y-stage.top}px,0)`;
     if (desktopCardControls.style.transform !== pos) desktopCardControls.style.transform = pos;
@@ -2287,7 +2299,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=71').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=72').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3843,6 +3855,9 @@ async function initTarotCards() {
     try {
       const j = await ownerRequest({ action: 'claim-welcome-bonus', email: val, optin: false });
       if (j && j.ok && j.owner === true) {
+        // the passcode is asked for when readings have run out, so give them straight back
+        const fresh = await ownerRequest({ action: 'owner-reset' }).catch(() => null);
+        aiOut(false);
         qIn.value = '';
         syncQuestionClear();
         try {
@@ -3850,12 +3865,15 @@ async function initTarotCards() {
         } catch {
           // ignore
         }
-        paintBudget(j);
-        ownerFeedback('Reset button unlocked');
+        paintBudget(fresh?.ok ? fresh : j);
+        syncReadButton();
+        readingBudgetEl.textContent = fresh?.ok ? 'Passcode accepted. Readings reset.' : 'Passcode accepted.';
         return true;
       }
+      // say so, where they are looking: it used to fail without a word
+      readingBudgetEl.textContent = /too many/i.test(j?.error || '') ? 'Too many passcode tries today. Try again tomorrow.' : 'That passcode was not accepted here.';
     } catch {
-      // ignore network failures
+      readingBudgetEl.textContent = 'Could not check the passcode. Please try again.';
     }
     return false;
   }
@@ -4338,10 +4356,14 @@ async function initTarotCards() {
         // A talk goes into the journal with what each of them said
         keep(sit) {
           const turns = [];
-          for (const t of sit?.kind === 'talk' ? sit.said : []) { if (turns.at(-1)?.who === t.who) turns.at(-1).text += ` ${t.text}`; else turns.push({ ...t }); }
+          for (const t of sit?.said || []) { if (turns.at(-1)?.who === t.who) turns.at(-1).text += ` ${t.text}`; else turns.push({ ...t }); }
+          // the talk comes written into the entry, theirs to trim or add to before saving
+          const asked = sit?.asked ?? sit?.question;
+          if (asked) turns.unshift({ who: 'asked', text: asked });
+          const who = { asked: 'I asked', reader: 'Me', crow: 'The crow' };
           readingJournal.write(turns.length ? {
-            title: 'Talked through with the crow', question: sit.question,
-            sections: turns.map((t, i) => ({ id: `t${i}`, title: t.who === 'crow' ? 'The crow' : 'You', plain: '' })), texts: Object.fromEntries(turns.map((t, i) => [`t${i}`, t.text])),
+            title: 'Talked through with the crow', question: asked,
+            note: turns.map((t) => `${who[t.who]}: ${t.text}`).join('\n\n'),
           } : null);
         },
         left: (j) => paintBudget(j),

@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=131';
+import { createLanternProp } from './lantern-prop.js?v=132';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -330,14 +330,15 @@ export function createCrowProp(renderer) {
         const stride = Math.min(far, (out ? 2.1 : 3.4) * (0.3 + 1.1 * Math.abs(Math.sin(gait))) * dt);
         if (far > 0.001) ['x', 'y', 'z'].forEach((k, i) => { crow.at[k] += (gap[i] / far) * stride; });
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
+        crow.settled = !out && !crow.walking && away < 0.06; // where he means to be
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
-        const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
+        const ease = 1 - Math.exp(-dt * (crow.talking ? 3.5 : 8)); // the turn itself is quick, and gentler while he listens
         // He turns the way he is going, then back to the table when he gets there
         const going = crow.walking && far > 0.6 ? Math.atan2(gap[1], gap[0] * crow.side) - crow.heading : 0;
         const turnTo = Math.atan2(Math.sin(going), Math.cos(going));
         walkTurn += Math.atan2(Math.sin(turnTo - walkTurn), Math.cos(turnTo - walkTurn)) * (still ? 1 : 1 - Math.exp(-dt * 4));
         faced += (crow.face - faced) * (still ? 1 : 1 - Math.exp(-dt * 3));
-        const aim = crow.point && !out && !crow.face ? aimAt() : null;
+        const aim = crow.point && !out && !crow.face && !crow.talking ? aimAt() : null;
         // Pointing has a rhythm: lean in twice, hold, look about, then lean in twice again.
         // A new thing to point at starts it over.
         if (aim && (!pointed || Math.hypot(crow.point.x - pointed.x, crow.point.y - pointed.y) > 40)) pointed = { ...crow.point, at: time };
@@ -346,7 +347,10 @@ export function createCrowProp(renderer) {
         const pulse = (from) => (beat !== null && beat >= from && beat < from + 0.6 ? Math.sin(((beat - from) / 0.6) * Math.PI) ** 2 : 0);
         const jab = pulse(0.3) + pulse(1);
         const about = beat !== null && beat > 3 && beat < 5.6 ? (beat < 4.3 ? [-0.05, -0.1, -0.14] : [0.1, 0.4, 0.12]) : null;
-        const want = about || aim || (!still && lookAt(time)) || glance;
+        // Listening: head cocked to fix the reader with one eye, held, now and then tipped a little further
+        const listening = crow.talking && !out && !crow.walking;
+        const cock = !still && Math.floor(time / 6) % 2 ? [-0.04, -0.3, 0.62] : [-0.1, -0.18, 0.44];
+        const want = listening ? cock : about || aim || (!still && lookAt(time)) || glance;
         head = head.map((v, i) => v + ((out ? 0 : want[i]) - v) * ease);
         swing += ((aim ? -aim[1] * 0.2 : 0) - swing) * ease; // his shoulders follow a little
         // he only tucks his head once he's back by the light
