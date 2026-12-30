@@ -23,6 +23,10 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## Handoff · Claude · 2026-12-30 13:20 (live = 5b52c98a)
+
+Live now: the featured deck panel, "Draw" wording (docs/VOICE.md), the new opening line, and the bird's treat (seeds drawn by public/cards/render/crow-seeds.js). User-facing text calls it "the bird", never "him". Next: payments on live, one step at a time with Matthew (Stripe account verification first). Not approved: a button on the opening screen.
+
 ## Handoff · Claude · 2026-12-30 (Twelve Nights on dev)
 - Twelve Nights spread (25 Dec to 5 Jan): public/table/twelve.js, a month a night, kept on the device and in the journal. Crow nudges once a day.
 - Candle has wax runs. Passcode secret is trimmed server-side.
