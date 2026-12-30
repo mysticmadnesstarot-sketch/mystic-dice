@@ -28,9 +28,9 @@ function clamp(v, lo, hi) {
  * Catches even grazing corner-to-corner overlaps (which a center-distance circle check misses!)
  * so the higher-tableOrder card always claims being cleanly on top with zero z-fighting.
  */
-function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08, bw = CARD_W, bh = CARD_H) {
-  const hwA = CARD_W * 0.5 + pad;
-  const hhA = CARD_H * 0.5 + pad;
+function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08, bw = CARD_W, bh = CARD_H, aw = CARD_W, ah = CARD_H) {
+  const hwA = aw * 0.5 + pad;
+  const hhA = ah * 0.5 + pad;
   const hwB = bw * 0.5 + pad;
   const hhB = bh * 0.5 + pad;
   const dx = bx - ax;
@@ -303,7 +303,7 @@ export class DeckPhysicsSim {
         id,
         x: this.bounds.deckHomeX + jitterX,
         y: this.bounds.deckHomeY + jitterY,
-        z: CARD_T * 0.5 + i * CARD_T,
+        z: (this.cardT || CARD_T) * 0.5 + i * (this.cardT || CARD_T),
         vx: 0,
         vy: 0,
         vz: 0,
@@ -648,7 +648,7 @@ export class DeckPhysicsSim {
         if (!b) continue;
         b.x = cx + b.jitterX;
         b.y = cy + b.jitterY;
-        b.z = CARD_T * 0.5 + i * CARD_T;
+        b.z = (this.cardT || CARD_T) * 0.5 + i * (this.cardT || CARD_T);
       }
     }
   }
@@ -678,7 +678,7 @@ export class DeckPhysicsSim {
       if (!b) continue;
       b.x = sx;
       b.y = sy;
-      b.z = startZ + i * CARD_T;
+      b.z = startZ + i * (this.cardT || CARD_T);
       b.rx = startZ < 1 ? 0 : -0.18;
       b.ry = 0;
       b.rz = b.jitterRz;
@@ -973,7 +973,7 @@ export class DeckPhysicsSim {
     const handPose = this.getInHandPose();
     const anchor = this.getDeckAnchor();
     const lift = this.handLift;
-    const deckTopZ = Math.max(0.25, this.model.deckIds.length * CARD_T);
+    const deckTopZ = Math.max(0.25, this.model.deckIds.length * (this.cardT || CARD_T));
 
     const startX = lerp(anchor.x, handPose.x, lift);
     const startY = lerp(anchor.y, handPose.y, lift);
@@ -1103,7 +1103,7 @@ export class DeckPhysicsSim {
       const flightTime = this.reducedMotion ? 0.32 : (lift > 0.3 ? 0.72 : 0.66) + Math.random() * 0.22;
       const gravity = -15.8;
 
-      const baseStackZ = Math.max(0.35, this.model.deckIds.length * CARD_T * 0.78);
+      const baseStackZ = Math.max(0.35, this.model.deckIds.length * (this.cardT || CARD_T) * 0.78);
       const startX = lerp(anchor.x, handPose.x, lift) + (Math.random() - 0.5) * 0.4;
       const startY = lerp(anchor.y, handPose.y, lift) + (Math.random() - 0.5) * 0.3;
       const startZ = lerp(baseStackZ, handPose.z + baseStackZ * 0.45, lift);
@@ -1184,7 +1184,7 @@ export class DeckPhysicsSim {
       !this.model.isFanned &&
       Math.abs(clampedX - this.bounds.deckHomeX) < CARD_W * 1.15 &&
       Math.abs(clampedY - this.bounds.deckHomeY) < CARD_H * 1.1;
-    const deckTop = this.model.deckIds.length * CARD_T;
+    const deckTop = this.model.deckIds.length * (this.cardT || CARD_T);
     this.heldTarget.z = nearDeck ? Math.max(z, deckTop + 0.22) : z;
   }
 
@@ -1439,6 +1439,9 @@ export class DeckPhysicsSim {
   step(dt) {
     const safeDt = Math.min(0.05, Math.max(0.001, dt));
     const isRigid = Boolean(this.model.manifest?.rigid || this.model.manifest?.id === 'elder-futhark');
+    const myW = this.cardW || CARD_W;
+    const myH = this.cardH || CARD_H;
+    const myT = this.cardT || CARD_T;
     this.time += safeDt;
 
     // Smooth In-Hand & Single-Card Inspect lift transitions
@@ -1621,7 +1624,7 @@ export class DeckPhysicsSim {
       const b = this.bodies.get(id);
       if (!b) continue;
 
-      const stackOffset = CARD_T * 0.5 + i * CARD_T;
+      const stackOffset = myT * 0.5 + i * myT;
       let tx = baseDeckX + uzX * stackOffset + uxX * b.jitterX + uyX * b.jitterY;
       let ty = baseDeckY + uzY * stackOffset + uxY * b.jitterX + uyY * b.jitterY;
       let tz = baseDeckZ + uzZ * stackOffset + uxZ * b.jitterX + uyZ * b.jitterY;
@@ -1639,9 +1642,9 @@ export class DeckPhysicsSim {
           const h2 = Math.abs((Math.sin((i + 1) * 39.3468 + 11.135) * 24634.6345) % 1);
           const L = Math.floor(i / 11), k = i % 11, col = k % 4, row = Math.floor(k / 4);
           const parity = (col + row) % 2;
-          const hx = deckAnchor.x + (col - 1.5 + (L % 2) * 0.5) * CARD_W * 0.8 + (h - 0.5) * CARD_W * 0.25;
-          const hy = deckAnchor.y + (row - 1 + (L % 2) * 0.35) * CARD_H * 0.72 + (h2 - 0.5) * CARD_H * 0.2;
-          const hz = CARD_T * (0.5 + (L * 2 + parity) * 1.03);
+          const hx = deckAnchor.x + (col - 1.5 + (L % 2) * 0.5) * myW * 0.8 + (h - 0.5) * myW * 0.25;
+          const hy = deckAnchor.y + (row - 1 + (L % 2) * 0.35) * myH * 0.72 + (h2 - 0.5) * myH * 0.2;
+          const hz = myT * (0.5 + (L * 2 + parity) * 1.03);
           tx = lerp(tx, hx, restW);
           ty = lerp(ty, hy, restW);
           tz = lerp(tz, hz, restW);
@@ -1680,7 +1683,7 @@ export class DeckPhysicsSim {
           const turn90 = Math.PI * 0.5;
           const rank = b.bridgeRank; // 0 = bottom card, 1 = top card
           const halfIdx = Math.floor(i / 2); // layer index inside each half before interleave
-          const preHalfZ = baseDeckZ + cosRx * (CARD_T * 0.5 + halfIdx * CARD_T);
+          const preHalfZ = baseDeckZ + cosRx * (myT * 0.5 + halfIdx * myT);
           const flatInterleavedZ = baseDeckZ + cosRx * stackOffset;
 
           // Pull deck gently toward center of viewport during Table View bridge so higher magic arch never clips top edge
@@ -1715,7 +1718,7 @@ export class DeckPhysicsSim {
             const d = lerp(0.74, 0.52, flex);
             const A = 0.36 * flex; // high magician's arch curvature
             const centerDrop = -A * d * d;
-            const layerSpread = i * CARD_T * 0.28 * flex;
+            const layerSpread = i * myT * 0.28 * flex;
 
             tx += side * d;
             tz = flatInterleavedZ + layerSpread + flex * 1.18 + centerDrop;
@@ -1736,7 +1739,7 @@ export class DeckPhysicsSim {
             const d = 0.52 * rem;
             const A = 0.36 * rem;
             const centerDrop = -A * d * d;
-            const layerSpread = i * CARD_T * 0.28 * rem;
+            const layerSpread = i * myT * 0.28 * rem;
 
             tx += side * d;
             tz = flatInterleavedZ + layerSpread + rem * 1.18 + centerDrop;
@@ -1917,13 +1920,13 @@ export class DeckPhysicsSim {
       nextDeck.add(id);
       if (b.arrivingToDeck) {
         const away = Math.hypot(b.x - tx, b.y - ty);
-        if (isBridge || effDeckLift > 0.05 || away < CARD_W * 0.06) {
+        if (isBridge || effDeckLift > 0.05 || away < myW * 0.06) {
           b.arrivingToDeck = false;
         } else {
           if (b.arriveAt == null) b.arriveAt = this.time + (this.reducedMotion ? 0 : Math.min(0.016 * arrivals++, 0.45));
           // A face-up card needs room to turn over above the stack.
           const turning = Math.abs(Math.sin((tryAng - b.ry) / 2)) > 0.5;
-          const lane = deckLen * CARD_T + 0.14 + i * CARD_T * 0.6 + (turning ? CARD_W * 0.5 : 0);
+          const lane = deckLen * myT + 0.14 + i * myT * 0.6 + (turning ? myW * 0.5 : 0);
           tz = Math.max(tz, lane);
           tbend = 0;
           const waiting = this.time < b.arriveAt;
@@ -1960,7 +1963,7 @@ export class DeckPhysicsSim {
       const b = this.bodies.get(id);
       if (!b) continue;
 
-      const stackOffset = CARD_T * 0.5 + i * CARD_T;
+      const stackOffset = myT * 0.5 + i * myT;
       const tx = cutBaseX + b.jitterX;
       const ty = cutBaseY - cutSinRx * stackOffset + b.jitterY * cutCosRx;
       const tz = baseDeckZ + cutCosRx * stackOffset + b.jitterY * cutSinRx;
@@ -2019,7 +2022,7 @@ export class DeckPhysicsSim {
           fbend = -demoFanPullP * 0.04;
         }
       } else if (demoFanScoopP > 0.002) {
-        const stackZ = CARD_T * 0.5 + i * CARD_T;
+        const stackZ = myT * 0.5 + i * myT;
         fx = lerp(fx, deckAnchor.x, demoFanScoopP);
         fy = lerp(fy, deckAnchor.y, demoFanScoopP);
         fz = lerp(fz, stackZ, demoFanScoopP) + Math.sin(demoFanScoopP * Math.PI) * 0.10;
@@ -2092,7 +2095,7 @@ export class DeckPhysicsSim {
         b.bend = j.isStone ? 0 : lerp(b.bend || 0, 0, Math.min(1, safeDt * 16));
       }
 
-      const floorZ = CARD_T * 0.5 + (j.isStone ? 0.008 : 0.02);
+      const floorZ = myT * 0.5 + (j.isStone ? 0.008 : 0.02);
       if (b.z <= floorZ) {
         b.z = floorZ;
         if (j.onLand && j.bounces < 2) j.onLand(j.bounces);
@@ -2192,24 +2195,24 @@ export class DeckPhysicsSim {
       let overlapsLower = false;
       const rot = (card.tableRotation || 0) + readingTurn(card);
       const overlapPad = isRigid ? 0.004 : 0.08;
-      const stackGap = isRigid ? 0.006 : Math.max(CARD_T * 1.45, 0.022);
+      const stackGap = isRigid ? 0.006 : Math.max(myT * 1.45, 0.022);
       for (const lower of placedStacks) {
         if (lower.id === this.inspectedCardId) continue;
-        if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad)) {
+        if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad, myW, myH, myW, myH)) {
           supportZ = Math.max(supportZ, lower.topZ + stackGap);
           overlapsLower = true;
         }
       }
       // Cards from the other decks on the table count too
       for (const lower of strangers) {
-        if (lower.order < card.tableOrder && cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad, lower.w || CARD_W, lower.h || CARD_H)) {
+        if (lower.order < card.tableOrder && cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot, overlapPad, lower.w || CARD_W, lower.h || CARD_H, myW, myH)) {
           supportZ = Math.max(supportZ, lower.topZ + stackGap);
           overlapsLower = true;
         }
       }
-      const restingZ = supportZ + CARD_T * 0.5;
+      const restingZ = supportZ + myT * 0.5;
       b.stackSupportZ = overlapsLower ? supportZ - 0.004 : 0;
-      placedStacks.push({ id, x: b.tableX, y: b.tableY, rot, topZ: restingZ + CARD_T * 0.5 });
+      placedStacks.push({ id, x: b.tableX, y: b.tableY, rot, topZ: restingZ + myT * 0.5 });
 
       // Grounded invisible-hand table flip: one side stays hinged against the velvet cloth
       // while the opposite edge & corner peel upward with realistic cardstock flex before laying down!
@@ -2414,7 +2417,7 @@ export class DeckPhysicsSim {
         this.handLift = 0;
         b.x = this.bounds.deckHomeX + b.jitterX;
         b.y = this.bounds.deckHomeY + b.jitterY;
-        b.z = CARD_T * 0.5 + i * CARD_T;
+        b.z = (this.cardT || CARD_T) * 0.5 + i * (this.cardT || CARD_T);
         b.rx = 0;
         b.ry = 0;
         b.rz = b.jitterRz;

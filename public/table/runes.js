@@ -86,9 +86,13 @@ export function createRuneCast({
   .rune-bag.is-moving .rb-body{transform:translateY(-6px) scale(1.06)}
 }
 .rune-count{position:absolute;z-index:3;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
-.rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 4px rgba(0,0,0,.85);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 2px rgba(8,13,30,.65);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rune-note > span{padding:5px 12px;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.16),rgba(18,26,54,.68));border:1px solid rgba(238,245,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 14px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
 .rune-note button{pointer-events:auto;font:600 12.5px/1 var(--font-ui,"DM Sans",system-ui,sans-serif);letter-spacing:.02em;color:#f8fbff;background:linear-gradient(155deg,rgba(240,246,255,.22),rgba(31,45,92,.46));border:1px solid rgba(238,245,255,.54);box-shadow:inset 0 1px 0 rgba(248,251,255,.72),0 6px 16px rgba(8,13,30,.36);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border-radius:999px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
 .rune-note button:active{transform:scale(.96)}
+.rune-note.is-pulse{animation:runeNotePulse .38s cubic-bezier(.22,1,.36,1)}
+@keyframes runeNotePulse{0%{scale:1}40%{scale:1.09}100%{scale:1}}
+@media (prefers-reduced-motion: reduce){.rune-note.is-pulse{animation:none}}
 .rune-bag[hidden],.rune-note[hidden],.rune-count[hidden],.rune-note [hidden]{display:none}`;
   document.head.append(style);
 
@@ -124,8 +128,9 @@ export function createRuneCast({
   note.addEventListener('contextmenu', blockMenu);
 
   let held = null; // { id, mode: 'pending'|'gather'|'move', n, t0, x0, y0, dx, dy, trail, holdTimer, tickTimer, parkedTap, startAnchor, shook, lastMoveDir, reversals, lastShakeTickTs }
-  let zone = null; // { x, y, hw, hh }
   let spill = null; // { t, holdDur, returnDur, startOx, startOy, tipDeg, pourDir }
+  let shakeTimers = [];
+  let pulseTimer = null;
   const lastBagPos = { x: 0, y: 0, size: 110 };
   let sweeping = false;
   let pendingTimers = [];
@@ -137,6 +142,62 @@ export function createRuneCast({
   function clearPendingCast() {
     for (const id of pendingTimers) clearTimeout(id);
     pendingTimers = [];
+  }
+
+  function clearShakeTimers() {
+    for (const id of shakeTimers) clearTimeout(id);
+    shakeTimers = [];
+  }
+
+  function pulseNote() {
+    clearTimeout(pulseTimer);
+    note.classList.remove('is-pulse');
+    void note.offsetWidth;
+    note.classList.add('is-pulse');
+    pulseTimer = setTimeout(() => note.classList.remove('is-pulse'), 390);
+  }
+
+  function poke() {
+    const entry = activeRunesEntry();
+    if (!entry) return;
+    if (entry.model.deckIds.length > 0) {
+      jostle();
+      audio.playStoneClick ? audio.playStoneClick(1.0) : audio.playCardLand(false);
+    } else {
+      audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
+    }
+    pulseNote();
+  }
+
+  function catchStone() {
+    if (!reduceMotion()) {
+      jiggle.vy += 46;
+      jiggle.vsq += 1.45;
+    }
+    impulseTassels(-2.1, 2.4);
+  }
+
+  function shakeBag() {
+    const entry = activeRunesEntry();
+    if (!entry || entry.isParked || !entry.model.deckIds.length) return;
+    clearShakeTimers();
+    for (let i = 0; i < 3; i++) {
+      const tid = setTimeout(() => {
+        shakeTimers = shakeTimers.filter((id) => id !== tid);
+        if (!reduceMotion()) {
+          const side = i % 2 === 0 ? -1 : 1;
+          jiggle.vx += side * 86;
+          jiggle.vy -= 52;
+          jiggle.vrot += side * 165;
+          jiggle.vsq += 1.35;
+        }
+        impulseTassels(i % 2 === 0 ? -4.2 : 3.2, i % 2 === 0 ? 3.2 : -4.2);
+        if (audio.playStoneRattle) audio.playStoneRattle(0.85, 2 + (i === 1 ? 1 : 0));
+        else if (audio.playStoneClick) audio.playStoneClick(0.95 + i * 0.06);
+      }, i * 110);
+      shakeTimers.push(tid);
+    }
+    vibrate(14);
   }
 
   function renderTassel(prefix, cfg, st) {
@@ -209,41 +270,6 @@ export function createRuneCast({
     return null;
   }
 
-  function pickCastZone(aimX, aimY, v, obs) {
-    const sx0 = clamp(aimX, v.minX, Math.max(v.minX, v.maxX));
-    const sy0 = clamp(aimY, v.minY, Math.max(v.minY, v.maxY));
-    const cands = [{ x: sx0, y: sy0 }];
-    const stepX = Math.max(36, (v.maxX - v.minX) * 0.25);
-    const stepY = Math.max(30, (v.maxY - v.minY) * 0.25);
-    for (let ring = 1; ring <= 2; ring++) {
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        cands.push({
-          x: clamp(sx0 + Math.cos(a) * stepX * ring, v.minX, Math.max(v.minX, v.maxX)),
-          y: clamp(sy0 + Math.sin(a) * stepY * ring, v.minY, Math.max(v.minY, v.maxY)),
-        });
-      }
-    }
-    let best = null;
-    for (const c of cands) {
-      const mid = onTable(c.x, c.y);
-      const hw = Math.abs(onTable(c.x + v.half, c.y).x - mid.x);
-      const hh = Math.abs(onTable(c.x, c.y - v.half * 0.78).y - onTable(c.x, c.y + v.half * 0.78).y) / 2;
-      let pen = 0;
-      for (const o of obs) {
-        // Keep the casting zone clear of parked decks, bag, dice boxes, and candle
-        const dx = Math.max(0, Math.abs(o.x - mid.x) - hw * 0.75);
-        const dy = Math.max(0, Math.abs(o.y - mid.y) - hh * 0.75);
-        const dist = Math.hypot(dx, dy);
-        if (dist < o.r * 1.1) pen += (o.r * 1.1 - dist) ** 2;
-      }
-      // Prefer closer to where the reader threw when overlap is tied
-      const score = pen * 8 + Math.hypot(c.x - sx0, c.y - sy0) * 0.0005;
-      if (!best || score < best.score) best = { x: mid.x, y: mid.y, hw, hh, score };
-    }
-    return best;
-  }
-
   function releaseVelocity(trail, x, y, now) {
     // Filter out duplicate/stationary pointerup points common on iOS Safari
     let ref = trail[0];
@@ -267,6 +293,16 @@ export function createRuneCast({
     return { vx, vy, speed: Math.hypot(vx, vy) };
   }
 
+  function smartSpillAim(bagScreenX, bagScreenY, size, v) {
+    const aimX = bagScreenX < v.left + v.w * 0.5
+      ? clamp(bagScreenX + size * 1.25, v.left + 80, v.left + v.w - 80)
+      : clamp(bagScreenX - size * 1.25, v.left + 80, v.left + v.w - 80);
+    const aimY = bagScreenY < v.top + v.h * 0.5
+      ? clamp(bagScreenY + size * 1.1, v.top + v.h * 0.30, v.top + v.h * 0.72)
+      : clamp(bagScreenY - size * 0.9, v.top + v.h * 0.24, v.top + v.h * 0.68);
+    return { x: aimX, y: aimY };
+  }
+
   function cast(n, clientX, clientY, speed, vx = 0, releaseOx = 0, releaseOy = 0) {
     const entry = activeRunesEntry();
     if (!entry || entry.isParked) return;
@@ -276,39 +312,39 @@ export function createRuneCast({
     const v = view();
     const obs = obstacles() || [];
     const bagAnchor = sim.getDeckAnchor();
-    const allObs = [...obs, { x: bagAnchor.x, y: bagAnchor.y, r: stone.w * 1.15 }];
+    const allObs = [...obs, { x: bagAnchor.x, y: bagAnchor.y, r: stone.w * 1.85 }];
 
     const mid = renderer.projectWorldToScreen(bagAnchor.x, bagAnchor.y, 0.2);
     const size = lastBagPos.size || 110;
     const bagScreenX = mid.x + releaseOx;
     const bagScreenY = mid.y + releaseOy;
-    const pourDir = Math.abs(vx) > 0.12
-      ? Math.sign(vx)
-      : Math.abs(clientX - bagScreenX) > 24
-        ? Math.sign(clientX - bagScreenX)
-        : (jiggle.rot >= 0 ? 1 : -1);
-    const tipDeg = pourDir * 68;
+
+    let aimScreenX = clientX;
+    let aimScreenY = clientY;
+    if (Math.hypot(aimScreenX - bagScreenX, aimScreenY - bagScreenY) < 42) {
+      const smart = smartSpillAim(bagScreenX, bagScreenY, size, v);
+      aimScreenX = smart.x;
+      aimScreenY = smart.y;
+    }
+
+    const pourDir = aimScreenX >= bagScreenX ? 1 : -1;
+    const tipDeg = pourDir * 116;
     const tipRad = (tipDeg * Math.PI) / 180;
-    const mouthScreenX = bagScreenX + Math.sin(tipRad) * size * 0.44;
-    const mouthScreenY = bagScreenY - Math.cos(tipRad) * size * 0.44;
+    const mouthScreenX = bagScreenX + Math.sin(tipRad) * size * 0.46;
+    const mouthScreenY = bagScreenY - Math.cos(tipRad) * size * 0.46;
     const from = renderer.screenToTable(
       clamp(mouthScreenX, v.left + 20, v.left + v.w - 20),
       clamp(mouthScreenY, v.top + 20, v.top + v.h - 20),
-      0.82
+      0.78
     );
 
-    if (Math.hypot(clientX - bagScreenX, clientY - bagScreenY) < 42) {
-      clientX = clamp(bagScreenX + pourDir * size * 1.05, v.left + 60, v.left + v.w - 60);
-      clientY = clamp(bagScreenY + size * 0.55, v.top + v.h * 0.28, v.top + v.h * 0.72);
-    }
-
-    if (!zone || !model.tableIds.length) {
-      const chosen = pickCastZone(clientX, clientY, v, allObs);
-      zone = { x: chosen.x, y: chosen.y, hw: chosen.hw, hh: chosen.hh };
-    }
-    const inX = [zone.x - Math.max(0, zone.hw - stone.w * 1.05), zone.x + Math.max(0, zone.hw - stone.w * 1.05)];
-    const inY = [zone.y - Math.max(0, zone.hh - stone.h * 0.85), zone.y + Math.max(0, zone.hh - stone.h * 0.85)];
-    const aim = onTable(clientX, clientY);
+    const xA = onTable(v.left + 44, v.top + v.h * 0.5).x;
+    const xB = onTable(v.left + v.w - 44, v.top + v.h * 0.5).x;
+    const yA = onTable(v.left + v.w * 0.5, v.top + v.h * 0.80).y;
+    const yB = onTable(v.left + v.w * 0.5, v.top + v.h * 0.16).y;
+    const inX = [Math.min(xA, xB), Math.max(xA, xB)];
+    const inY = [Math.min(yA, yB), Math.max(yA, yB)];
+    const aim = onTable(aimScreenX, aimScreenY);
     const at = { x: clamp(aim.x, ...inX), y: clamp(aim.y, ...inY) };
     // A handful spreads with its size, and further the harder it is flicked
     const minClear = Math.hypot(stone.w, stone.h) * 1.02;
@@ -359,7 +395,7 @@ export function createRuneCast({
     if (!reduceMotion()) {
       spill = {
         t: 0,
-        holdDur: Math.min(0.46, 0.20 + countToCast * 0.036),
+        holdDur: Math.min(0.48, 0.22 + countToCast * 0.036),
         returnDur: 0.34,
         startOx: releaseOx,
         startOy: releaseOy,
@@ -376,16 +412,16 @@ export function createRuneCast({
     else audio.playCardThrow();
   }
 
-  function startGather(h) {
+  function startGather(h, initialCount = 1) {
     if (!h || h.mode !== 'pending') return;
     const entry = activeRunesEntry();
     if (!entry || entry.isParked || !entry.model.deckIds.length) return;
     h.mode = 'gather';
-    h.n = 1;
+    h.n = Math.min(initialCount, MAX_HANDFUL, entry.model.deckIds.length);
     h.lastShakeTickTs = performance.now();
     bag.classList.add('is-held');
     jostle();
-    count.textContent = '1';
+    count.textContent = String(h.n);
     count.hidden = false;
     if (audio.playStoneRattle) audio.playStoneRattle(0.8, 2 + (h.n > 3 ? 1 : 0));
     else if (audio.playStoneClick) audio.playStoneClick(0.95);
@@ -451,7 +487,6 @@ export function createRuneCast({
     gatherTimer = setTimeout(() => {
       gatherTimer = null;
       sweeping = false;
-      zone = null;
       const cur = activeRunesEntry();
       if (!cur || cur.model !== model) return;
       model.gatherAllToDeck();
@@ -465,6 +500,7 @@ export function createRuneCast({
     if (!entry || held || sweeping) return;
     e.preventDefault();
     spill = null;
+    clearShakeTimers();
     audio.unlock?.();
     try { bag.setPointerCapture(e.pointerId); } catch {}
     const now = performance.now();
@@ -514,7 +550,11 @@ export function createRuneCast({
         if (h.lastMoveDir && ux * h.lastMoveDir.x + uy * h.lastMoveDir.y < -0.35) {
           h.reversals.push(now);
           while (h.reversals.length && now - h.reversals[0] > 550) h.reversals.shift();
-          if (h.mode === 'gather') {
+          if (h.mode === 'pending' && !h.parkedTap && activeRunesEntry()?.model.deckIds.length) {
+            clearTimeout(h.holdTimer);
+            h.shook = true;
+            startGather(h);
+          } else if (h.mode === 'gather') {
             h.shook = true;
             if (!reduceMotion()) {
               jiggle.vsq += clamp(speed * 1.4, 0.5, 2.0);
@@ -535,16 +575,16 @@ export function createRuneCast({
       }
     }
 
-    if (h.mode === 'pending' && dist >= 14) {
-      if (h.parkedTap) {
+    if (h.mode === 'pending') {
+      if (h.parkedTap && dist >= 20) {
         startMove(h);
         activateBag?.();
         return;
       }
-      if (speed >= 0.72 && dist >= 18 && activeRunesEntry()?.model.deckIds.length) {
+      if (!h.parkedTap && speed >= 0.65 && dist >= 16 && activeRunesEntry()?.model.deckIds.length) {
         clearTimeout(h.holdTimer);
         startGather(h);
-      } else {
+      } else if (dist >= 20) {
         startMove(h);
       }
     }
@@ -556,7 +596,7 @@ export function createRuneCast({
       endMoveBag?.(e.clientX, e.clientY, true);
       h.mode = 'pending';
       h.shook = true;
-      startGather(h);
+      startGather(h, 2);
     }
 
     if (h.mode === 'move') moveBag?.(e.clientX, e.clientY);
@@ -592,6 +632,7 @@ export function createRuneCast({
     }
     if (h.mode === 'pending') {
       if (h.parkedTap) activateBag?.();
+      else poke();
       return;
     }
     // Safety valve: if the reader held briefly then gently slid the bag somewhere else (without shaking), move it instead of casting.
@@ -604,13 +645,19 @@ export function createRuneCast({
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
     }
-    // Flicked or held-and-tipped
-    let x = e.clientX + vx * 150;
-    let y = e.clientY + vy * 150;
-    if (dist < 28) {
-      const v = view();
-      x = v.left + v.w / 2;
-      y = v.top + v.h * 0.56;
+    // Aim along a clear toss, or spill cleanly onto open mat beside/ahead of the bag
+    const v = view();
+    const bagScreenX = lastBagPos.x || e.clientX;
+    const bagScreenY = lastBagPos.y || e.clientY;
+    let x;
+    let y;
+    if (speed >= 0.45) {
+      x = bagScreenX + vx * 165;
+      y = bagScreenY + vy * 165;
+    } else {
+      const smart = smartSpillAim(bagScreenX, bagScreenY, lastBagPos.size || 110, v);
+      x = smart.x;
+      y = smart.y;
     }
     cast(h.n, x, y, speed, vx, releaseOx, releaseOy);
   });
@@ -642,7 +689,6 @@ export function createRuneCast({
       (entry.isParked || (renderer.deckVisible && !entry.sim.isInHand && !entry.sim.isInspectingCard))
     );
     const out = entry ? entry.model.tableIds.length + entry.model.jumperAirIds.length + (entry.model.heldCardId ? 1 : 0) : 0;
-    if (!out && !pendingTimers.length) zone = null;
 
     bag.hidden = note.hidden = !live;
     if (!live) {
@@ -777,12 +823,13 @@ export function createRuneCast({
       prevJigRot = totalRot;
 
       const zeta = 3.5;
-      const gravityComp = -((spillRot * Math.PI) / 180) * 0.85;
+      const gravityComp = clamp(-((totalRot * Math.PI) / 180) * 0.92, -2.35, 2.35);
       for (const [st, cfg] of [[tasselL, KNOT_L], [tasselR, KNOT_R]]) {
+        const rest = cfg.rest + gravityComp;
         const drive = (-(ax + jigAx * 1.15) * Math.cos(st.a) + ay * Math.sin(st.a)) * 0.0024 - (jigRotDelta / dt) * 0.65;
-        const acc = -(cfg.omega * cfg.omega) * (st.a - (cfg.rest + gravityComp)) - zeta * st.v + drive;
+        const acc = -(cfg.omega * cfg.omega) * (st.a - rest) - zeta * st.v + drive;
         st.v = clamp(st.v + acc * dt, -16, 16);
-        st.a = clamp(st.a + st.v * dt, -1.15, 1.15);
+        st.a = clamp(st.a + st.v * dt, rest - 1.15, rest + 1.15);
       }
     }
     renderTassel('l', KNOT_L, tasselL);
@@ -791,7 +838,8 @@ export function createRuneCast({
     const v = view();
     const aboveY = Math.round(mid.y - size * 0.68 - 40);
     const noteY = aboveY < v.top + 66 ? Math.round(mid.y + size * 0.60 + 8) : aboveY;
-    const noteX = Math.round(clamp(mid.x, v.left + 84, v.left + v.w - 84));
+    const padX = Math.min(132, v.w * 0.36);
+    const noteX = Math.round(clamp(mid.x, v.left + padX, v.left + v.w - padX));
     note.style.transform = `translate3d(${noteX}px,${noteY}px,0) translateX(-50%)`;
 
     if (held?.mode === 'gather') hint.textContent = 'Shake & release to spill · hold for more';
@@ -805,5 +853,17 @@ export function createRuneCast({
   }
   requestAnimationFrame(frame);
 
-  return { gather: sweepBack };
+  return {
+    gather: sweepBack,
+    spill(n = 1) {
+      const entry = activeRunesEntry();
+      if (!entry || entry.isParked || !entry.model.deckIds.length) return;
+      const v = view();
+      const smart = smartSpillAim(lastBagPos.x || v.left + v.w * 0.5, lastBagPos.y || v.top + v.h * 0.35, lastBagPos.size || 110, v);
+      cast(Math.min(n, entry.model.deckIds.length), smart.x, smart.y, 0.45, 0, 0, 0);
+    },
+    shakeBag,
+    catchStone,
+    poke,
+  };
 }

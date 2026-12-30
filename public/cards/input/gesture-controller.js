@@ -1,5 +1,5 @@
 import { CARD_ZONES } from '../engine/deck-model.js?v=111';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=142';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=144';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -96,6 +96,9 @@ export class DeckGestureController {
     const anchor = this.sim.getDeckAnchor();
     const dx = Math.abs(worldPt.x - anchor.x);
     const dy = Math.abs(worldPt.y - anchor.y);
+    if (this.model.manifest?.id === 'elder-futhark') {
+      return dx < Math.max(CARD_W * 0.85, 0.78) && dy < Math.max(CARD_H * 0.72, 0.92);
+    }
     return dx < CARD_W * 0.85 && dy < CARD_H * 0.72;
   }
 
