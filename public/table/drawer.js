@@ -26,77 +26,93 @@ import { getDiceBoxCanvases } from './wood.js?v=81';
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes, tile piles and the rest are Tools.
 const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'sascha-schneider', 'halloween-cards', 'thought-forms', 'spirit-photographs', 'fearsome-creatures', 'night-parade', 'dance-of-death', 'infernal-dictionary', 'seals-and-spirits', 'rackham-ink', 'blake-dante', 'hilma-af-klint', 'svyatki-oracle', 'harry-clarke', 'simeon-solomon', 'posada-street', 'aldrovandi-monsters', 'lilac-fairy', 'bloch-fishes', 'redoute-lilies', 'wonder-clock', 'bamberg-apocalypse', 'leiden-aratea', 'dore-bible', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'oracle-des-dames', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
-// Shown where favorites go, to someone who hasn't starred a deck yet.
-const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'jtow-2e', 'marseille-dodal', 'sola-busca'];
+// Shown where favorites go, to someone who hasn't starred a deck or tool yet.
+const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'intention-candle'];
 const LENORMAND = new Set(['lenormand-daveluy', 'game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
 const FORTUNE = new Set(['pairraud', 'french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
 const MMTC = new Set(['jtow-pocket', 'jtow-2e']);
-// Every deck is in exactly one kind; these are the headings in the Cards list.
-const KINDS = [
-  ['Tarot', (i) => i.id === 'minchiate' || !ORACLE_IDS.has(i.id)],
-  ['Lenormand', (i) => LENORMAND.has(i.id)],
-  ['Fortune telling', (i) => FORTUNE.has(i.id)],
-  ['Oracle', (i) => ORACLE_IDS.has(i.id) && i.id !== 'minchiate' && !LENORMAND.has(i.id) && !FORTUNE.has(i.id)],
-];
+const isCard = item => item.kind === 'deck' && !item.pile;
+const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
+// Every tool/deck is in exactly one section; these are the headings and sticky pills in the unified drawer.
+const isTarot = i => isCard(i) && (i.id === 'minchiate' || !ORACLE_IDS.has(i.id));
+const isLenormand = i => isCard(i) && LENORMAND.has(i.id);
+const isFortune = i => isCard(i) && FORTUNE.has(i.id);
+const isOracle = i => isCard(i) && ORACLE_IDS.has(i.id) && i.id !== 'minchiate' && !LENORMAND.has(i.id) && !FORTUNE.has(i.id);
+const isDiceBox = i => i.kind === 'dice-box';
+const isCastingSet = i => Boolean(i.pile) || i.id === 'iching-coins';
+const isSky = i => SKY_INSTRUMENTS.has(i.id);
+const isCandle = i => i.kind === 'ritual' && !i.mat && !SKY_INSTRUMENTS.has(i.id) && i.id !== 'iching-coins';
+const isMat = i => Boolean(i.mat);
+const sectionKeywords = item => {
+  if (isDiceBox(item)) return 'dice casting box';
+  if (isCastingSet(item)) return 'tiles runes coins casting';
+  if (isSky(item)) return 'ritual sky astronomy brass';
+  if (isCandle(item)) return 'candle ritual flame';
+  if (isMat(item)) return 'altar mat cloth';
+  if (isTarot(item)) return 'tarot deck cards';
+  if (isLenormand(item)) return 'lenormand deck cards';
+  if (isFortune(item)) return 'fortune telling deck cards';
+  return 'oracle deck cards';
+};
 // Years for decks whose name and subtitle do not give one.
 const YEARS = { 'rws-1909': 1909, 'wirth-1889': 1889, 'papus-1909': 1909, 'minchiate-baragioli': 1860, 'cellarius-harmonia': 1660, 'atalanta-fugiens': 1617, 'grand-lenormand': 1845, etteilla: 1850, minchiate: 1850, 'rackham-tales': 1910, 'splendor-solis': 1582 };
-// Search reads past accents, curly quotes and capitals, and knows a deck's full name too.
+// Search reads past accents, curly quotes and capitals, and knows a deck's full name and section too.
 const plain = text => String(text).normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase();
 const FULL_NAMES = new Map(DECK_CATALOG.map(d => [d.id, d.fullName]));
-const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FULL_NAMES.get(item.id) || '', yearOf(item)].join(' '));
+const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FULL_NAMES.get(item.id) || '', yearOf(item), sectionKeywords(item)].join(' '));
 const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
 // On the shelf a deck reads name, then year, always in that order and always on two lines
 const YEAR_AT_END = / (1[4-9]|20)\d\ds?$/;
 const yearLine = item => item.shortLabel?.match(YEAR_AT_END)?.[0].trim() || (yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? yearOf(item) : '');
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
-export const CATEGORIES = [['cards', 'Cards'], ['tools', 'Objects'], ['bundles', 'Bundles']];
+export const CATEGORIES = [['tools', 'Tools'], ['bundles', 'Bundles']];
 // The tabs people had before, and where those things are now
-const MOVED = { today: 'cards', sky: 'tools', other: 'tools' };
-const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
-// Objects, a shelf at a time (dice boxes first)
-const TOOL_SHELVES = [
-  ['Dice', (i) => i.kind === 'dice-box'],
-  ['Mats', (i) => Boolean(i.mat)],
-  ['The sky', (i) => SKY_INSTRUMENTS.has(i.id)],
-  ['Tiles, runes and coins', (i) => i.pile || i.id === 'iching-coins'],
-  ['Candles', (i) => i.kind === 'ritual' && !i.mat && !SKY_INSTRUMENTS.has(i.id) && i.id !== 'iching-coins'],
-];
+const MOVED = { today: 'tools', sky: 'tools', other: 'tools', cards: 'tools' };
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
 export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'tools' : 'cards';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
 
-/** Pages left to right: Journal, Cards, Tools. Cards carries the featured deck and the favorites; Tools carries its shelves. */
+/** Packs items into rows without exceeding count or physical width limits. */
+function fitItems(list, most, roomMm) {
+  const rows = [];
+  let row = [], used = 0;
+  for (const item of list) {
+    if (row.length && (row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+    row.push(item);
+    used += widthMm(item);
+  }
+  if (row.length) rows.push(row);
+  return rows;
+}
+
+/** One unified Tools drawer page (with Bundles as an optional second page when active). */
 export function planShelf(items, { recentIds = [], todayId = null, desktop = false, favoriteIds = [], bundles = [] } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
-  // Rows that fit across the drawer; a section is one page that scrolls, however long it gets.
-  const fit = (list, most = desktop ? 7 : 5, roomMm = desktop ? 620 : 440) => {
-    const rows = [];
-    let row = [], used = 0;
-    for (const item of list) {
-      if (row.length && (row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
-      row.push(item);
-      used += widthMm(item);
-    }
-    if (row.length) rows.push(row);
-    return rows;
-  };
-  const cards = Object.assign(fit(byYear(items.filter(item => categoryOf(item) === 'cards'))), { category: 'cards' });
-  cards.featured = byId.get(todayId) || null;
+  const fitCards = list => fitItems(list, desktop ? 7 : 5, desktop ? 620 : 440);
+  const fitTools = list => fitItems(list, 5, desktop ? 620 : 480);
+  const sections = [
+    { name: 'Tarot', id: 'tarot', pureCards: true, items: byYear(items.filter(isTarot)), rows: fitCards(byYear(items.filter(isTarot))) },
+    { name: 'Dice & Casting', id: 'dice', pureCards: false, items: [...items.filter(isDiceBox), ...items.filter(isCastingSet)], rows: [...fitTools(items.filter(isDiceBox)), ...fitTools(items.filter(isCastingSet))] },
+    { name: 'Ritual & Sky', id: 'ritual', pureCards: false, items: [...items.filter(isSky), ...items.filter(isCandle)], rows: [...fitTools(items.filter(isSky)), ...fitTools(items.filter(isCandle))] },
+    { name: 'Lenormand', id: 'lenormand', pureCards: true, items: byYear(items.filter(isLenormand)), rows: fitCards(byYear(items.filter(isLenormand))) },
+    { name: 'Fortune telling', id: 'fortune', pureCards: true, items: byYear(items.filter(isFortune)), rows: fitCards(byYear(items.filter(isFortune))) },
+    { name: 'Oracle', id: 'oracle', pureCards: true, items: byYear(items.filter(isOracle)), rows: fitCards(byYear(items.filter(isOracle))) },
+    { name: 'Mats', id: 'mats', pureCards: false, items: items.filter(isMat), rows: fitTools(items.filter(isMat)) },
+  ].filter(section => section.rows.length);
+  const tools = Object.assign(sections.flatMap(section => section.rows), { category: 'tools', sections });
+  tools.featured = byId.get(todayId) || null;
   // Favorites, most recently used first; ones not used lately keep the order they were starred in.
   const rank = id => { const at = recentIds.indexOf(id); return at < 0 ? recentIds.length : at; };
   const starred = [...favoriteIds].sort((a, b) => rank(a) - rank(b)).map(id => byId.get(id)).filter(Boolean);
-  cards.label = starred.length ? 'Favorites' : 'Start here';
-  cards.favorites = starred.length ? starred : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== cards.featured);
-  const rest = items.filter(item => categoryOf(item) === 'tools');
-  const shelves = TOOL_SHELVES.map(([name, on]) => ({ name, rows: fit(rest.filter(on), 5, desktop ? 620 : 480) })).filter(shelf => shelf.rows.length);
-  const tools = Object.assign(shelves.flatMap(shelf => shelf.rows), { category: 'tools', shelves });
+  tools.label = starred.length ? 'Favorites' : 'Start here';
+  tools.favorites = starred.length ? starred : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== tools.featured);
   // Each bundle is its own short run of rows under its name and price.
-  const sets = bundles.map(b => ({ name: b.name, cents: b.cents, rows: fit(b.decks.map(id => byId.get(id)).filter(Boolean)) }));
+  const sets = bundles.map(b => ({ name: b.name, cents: b.cents, rows: fitCards(b.decks.map(id => byId.get(id)).filter(Boolean)) }));
   const shop = sets.length ? [Object.assign(sets.flatMap(set => set.rows), { category: 'bundles', sets })] : [];
-  return [cards, tools, ...shop];
+  return [tools, ...shop];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -203,7 +219,7 @@ export class TableDrawerController {
   // What the first page depends on: the date and the recent tools.
   _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()} ${bundleList().length}`; }
 
-  _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'cards') ?? 0); }
+  _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'tools') ?? 0); }
 
   // The drawer opens on the section you were last looking at, and on Cards the first time.
   _openIndex() {
@@ -379,8 +395,8 @@ export class TableDrawerController {
           <div class="cubby-well" style="--tool-w:${dm.width * grow};--tool-h:${dm.height * grow}">
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}${item.kind === 'ritual' ? ' is-prop' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
-          <div class="drawer-item-title">${rows.category === 'cards' ? (item.shortLabel || item.label).replace(YEAR_AT_END, '') : item.mat ? (item.shortLabel || item.label).replace(/ mat$/i, '') : item.shortLabel || item.label}</div>
-          ${rows.category === 'cards' ? `<div class="drawer-item-year">${yearLine(item)}</div>` : ''}
+          <div class="drawer-item-title">${isCard(item) ? (item.shortLabel || item.label).replace(YEAR_AT_END, '') : item.mat ? (item.shortLabel || item.label).replace(/ mat$/i, '') : item.shortLabel || item.label}</div>
+          ${isCard(item) ? `<div class="drawer-item-year">${yearLine(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
         tool.appendChild(this._toolFace(item, w, h, item !== rows.featured));
@@ -419,33 +435,35 @@ export class TableDrawerController {
         }
         home.appendChild(rowEl);
       };
-      if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow, showcase);
+      if (rows.sections) this._shelfFilters(pageEl, rows, addRow, showcase);
       else if (rows.sets) this._shelves(pageEl, rows.sets.map(set => ({ ...set, name: `${set.name.replace(/ bundle$/, '')} · ${set.rows.flat().length} decks · $${(set.cents / 100).toFixed(2)}` })), addRow);
-      else if (rows.shelves) this._shelves(pageEl, rows.shelves, addRow);
       this.trackEl.appendChild(pageEl);
     }
-    // Named tabs stand where the page dots were.
-    this.pipsEl = document.createElement('div');
-    this.pipsEl.className = 'drawer-tabs';
-    this.pipsEl.setAttribute('role', 'group');
-    this.pipsEl.setAttribute('aria-label', 'Choose a drawer section');
-    for (const [category, name] of CATEGORIES) {
-      const first = this.pages.findIndex(page => page.category === category);
-      if (first < 0) continue;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'drawer-tab';
-      button.textContent = name;
-      button.tabCategory = category;
-      button.addEventListener('click', () => this._goToPage(first));
-      this.pipEls.push(button);
-      this.pipsEl.appendChild(button);
+    // Only show bottom tabs when there are multiple top-level pages (e.g., Bundles enabled).
+    if (this.pages.length > 1) {
+      this.pipsEl = document.createElement('div');
+      this.pipsEl.className = 'drawer-tabs';
+      this.pipsEl.setAttribute('role', 'group');
+      this.pipsEl.setAttribute('aria-label', 'Choose a drawer section');
+      for (const [category, name] of CATEGORIES) {
+        const first = this.pages.findIndex(page => page.category === category);
+        if (first < 0) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'drawer-tab';
+        button.textContent = name;
+        button.tabCategory = category;
+        button.addEventListener('click', () => this._goToPage(first));
+        this.pipEls.push(button);
+        this.pipsEl.appendChild(button);
+      }
+      if (this.pipsKeys) this.pipsEl.addEventListener('keydown', this.pipsKeys);
+      const lip = this.drawerEl?.querySelector?.('.drawer-bottom-grip');
+      if (lip) lip.prepend(this.pipsEl);
+      else this.shelfEl.after(this.pipsEl);
+    } else {
+      this.pipsEl = null;
     }
-    if (this.pipsKeys) this.pipsEl.addEventListener('keydown', this.pipsKeys);
-    // The section names sit in the drawer's bottom lip.
-    const lip = this.drawerEl?.querySelector?.('.drawer-bottom-grip');
-    if (lip) lip.prepend(this.pipsEl);
-    else this.shelfEl.after(this.pipsEl);
     this._goToPage(this._openIndex());
     this.setOnTable([...this.onTable]);
   }
@@ -466,51 +484,70 @@ export class TableDrawerController {
     pageEl.append(home);
   }
 
-  // The day's showcase, then search and the section names, then every deck in one list under a heading for each kind,
-  // favorites first. The showcase scrolls away; search and the names stop at the top and stay. A name scrolls to its heading.
+  // Unified drawer: showcase, headroom sticky search + section pills (hide on scroll down, reveal on scroll up),
+  // then every deck and tool in one scrolling list under section headings.
   _shelfFilters(pageEl, rows, addRow, showcase = null) {
-    const all = rows.flat();
-    // Runes and tiles live under Tools, but someone searching for them here should find them.
-    const searchable = [...all, ...this.items.filter(item => item.pile)];
+    const searchable = rows.sections.flatMap(section => section.items);
     pageEl.classList.add('is-cards');
     const bar = document.createElement('div');
     bar.className = 'drawer-filters';
     const search = document.createElement('input');
     search.type = 'search';
     search.className = 'drawer-search';
-    search.placeholder = 'Search decks';
-    search.setAttribute('aria-label', 'Search decks');
+    search.placeholder = 'Search tools & decks';
+    search.setAttribute('aria-label', 'Search tools & decks');
     search.addEventListener('keydown', e => e.stopPropagation());
     const chips = document.createElement('div');
     chips.className = 'drawer-chips';
     chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', 'Jump to a kind of deck');
+    chips.setAttribute('aria-label', 'Jump to a section');
     const home = document.createElement('div');
     home.className = 'drawer-page-body';
     const listEl = document.createElement('div');
     listEl.className = 'drawer-list';
     pageEl.scroller = home;
-    const sections = [[rows.label, null], ...KINDS];
+    const sections = [{ name: rows.label, id: 'start', isFavorites: true, items: rows.favorites }, ...rows.sections];
     const top = () => (showcase && !showcase.hidden ? showcase.offsetHeight : 0); // where the bar comes to rest
-    const most = this.desktopMedia?.matches ? 9 : 5;
-    const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), listEl); };
+    const isDesktop = () => Boolean(this.desktopMedia?.matches);
+    const mostCards = () => (isDesktop() ? 9 : 5);
+    const roomMm = () => (isDesktop() ? 620 : 480);
+    const layCards = list => { const m = mostCards(); for (let i = 0; i < list.length; i += m) addRow(list.slice(i, i + m), listEl); };
+    const layMixed = list => { for (const row of fitItems(list, isDesktop() ? 7 : 5, roomMm())) addRow(row, listEl); };
     const headings = [];
     // How far the list must scroll to put a heading at the top
     const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
     let current = null;
+    let lastY = 0, dir = 0, travel = 0, barHidden = false, pinUntil = 0;
     const mark = () => {
-      const stuck = home.scrollTop > top();
+      const y = home.scrollTop;
+      const stuck = y > top();
+      const dy = y - lastY;
+      lastY = y;
+      const forceShow = !stuck || y <= top() + 24 || document.activeElement === search || search.value.trim().length > 0 || performance.now() < pinUntil;
+      if (forceShow) {
+        barHidden = false;
+        travel = 0;
+        dir = 0;
+      } else if (Math.abs(dy) >= 1) {
+        const d = dy > 0 ? 1 : -1;
+        if (d !== dir) { dir = d; travel = 0; }
+        travel += Math.abs(dy);
+        if (dir === 1 && travel >= 22) barHidden = true;
+        else if (dir === -1 && travel >= 10) barHidden = false;
+      }
       if (stuck && !bar.classList.contains('is-stuck')) this._matchWood(bar, home);
       bar.classList.toggle('is-stuck', stuck);
-      const cut = stuck ? Math.max(0, Math.ceil(bar.getBoundingClientRect().bottom - listEl.getBoundingClientRect().top)) : 0;
+      bar.classList.toggle('is-hidden', stuck && barHidden);
+      const cut = stuck && !barHidden ? Math.max(0, Math.ceil((home.getBoundingClientRect().top + bar.offsetHeight) - listEl.getBoundingClientRect().top)) : 0;
       listEl.classList.toggle('is-clipped', cut > 0);
       if (cut > 0) {
         listEl.style.setProperty('--cut-a', `${Math.max(0, cut - 8)}px`);
         listEl.style.setProperty('--cut-b', `${cut + Math.min(6, cut)}px`);
       }
+      const probe = y + (barHidden ? 24 : bar.offsetHeight + 40);
       let at = headings.length ? 0 : -1;
-      if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + bar.offsetHeight + 40) at = i; }); // not laid out yet: the top
-      if (at >= 0 && home.scrollTop > 0 && home.scrollTop + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
+      if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= probe) at = i; });
+      if (at >= 0 && y > 0 && y + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
       const button = chips.children[at] || null;
       if (button === current) return;
       current = button;
@@ -518,6 +555,32 @@ export class TableDrawerController {
       if (button) chips.scrollTo?.({ left: button.offsetLeft - (chips.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
     };
     this._markFilters = mark;
+    const jumpTo = (i) => {
+      if (i < 0 || !headings[i]) return;
+      if (search.value) { search.value = ''; show(); }
+      this.cancelPreviewGesture?.();
+      this._dismissPreview();
+      pinUntil = performance.now() + 1400;
+      barHidden = false;
+      bar.classList.remove('is-hidden');
+      const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      home.scrollTo({ top: Math.max(0, offsetOf(headings[i]) - bar.offsetHeight), behavior: calm ? 'auto' : 'smooth' });
+      mark();
+    };
+    this._jumpToSection = (id) => {
+      if (id === 'top') {
+        if (search.value) { search.value = ''; show(); }
+        pinUntil = performance.now() + 500;
+        barHidden = false;
+        bar.classList.remove('is-hidden');
+        home.scrollTop = 0;
+        lastY = 0;
+        mark();
+        return;
+      }
+      const idx = sections.findIndex(s => s.id === id);
+      if (idx >= 0) jumpTo(idx);
+    };
     const show = () => {
       const words = plain(search.value.trim());
       this.cancelPreviewGesture?.();
@@ -527,46 +590,54 @@ export class TableDrawerController {
       headings.length = 0;
       const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : null;
       if (showcase) showcase.hidden = Boolean(found);
-      if (found) lay(found);
-      else for (const [name, fits] of sections) {
+      if (found) layMixed(found);
+      else for (const section of sections) {
         const label = document.createElement('div');
         label.className = 'drawer-page-label';
-        label.textContent = name;
+        label.textContent = section.name;
+        label.dataset.section = section.id;
         headings.push(label);
         listEl.appendChild(label);
-        lay(fits ? all.filter(fits) : rows.favorites);
-        if (!fits && rows.label === 'Start here') {
-          const hint = document.createElement('p');
-          hint.className = 'drawer-hint';
-          hint.textContent = 'Tap a deck’s star and your favorites land here.';
-          listEl.appendChild(hint);
+        if (section.isFavorites) {
+          layMixed(section.items);
+          if (rows.label === 'Start here') {
+            const hint = document.createElement('p');
+            hint.className = 'drawer-hint';
+            hint.textContent = 'Tap a star on any deck or tool to pin it here.';
+            listEl.appendChild(hint);
+          }
+        } else if (section.pureCards) {
+          layCards(section.items);
+        } else {
+          for (const row of section.rows) addRow(row, listEl);
         }
       }
       if (found && !found.length) {
         const none = document.createElement('p');
         none.className = 'drawer-empty';
-        none.textContent = 'No deck matches that.';
+        none.textContent = 'No tool or deck matches that.';
         listEl.appendChild(none);
       }
       home.scrollTop = 0;
+      lastY = 0;
+      travel = 0;
+      dir = 0;
+      barHidden = false;
       current = undefined;
       mark();
       this.setOnTable([...this.onTable]);
     };
-    sections.forEach(([name], i) => {
+    sections.forEach((section, i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'drawer-chip';
-      button.textContent = name;
-      button.addEventListener('click', () => {
-        if (search.value) { search.value = ''; show(); }
-        this.cancelPreviewGesture?.();
-        this._dismissPreview();
-        const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        home.scrollTo({ top: offsetOf(headings[i]) - bar.offsetHeight, behavior: calm ? 'auto' : 'smooth' });
-      });
+      button.textContent = section.name;
+      button.addEventListener('click', () => jumpTo(i));
       chips.appendChild(button);
     });
+    search.addEventListener('focus', () => { barHidden = false; bar.classList.remove('is-hidden'); mark(); });
+    home.addEventListener('wheel', () => { pinUntil = 0; }, { passive: true });
+    home.addEventListener('pointerdown', () => { pinUntil = 0; }, { passive: true });
     home.addEventListener('scroll', mark, { passive: true });
     search.addEventListener('input', show);
     bar.append(search, chips);
@@ -610,8 +681,21 @@ export class TableDrawerController {
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
-  showPage(category) { const at = this.pages.findIndex(page => page.category === category); if (at >= 0) this._goToPage(at); }
-  showDecksPage() { this._goToPage(this.pages.findIndex(page => page.category === 'cards')); }
+  showPage(category) {
+    if (category === 'bundles') {
+      const at = this.pages.findIndex(page => page.category === 'bundles');
+      if (at >= 0) this._goToPage(at);
+      return;
+    }
+    this._goToPage(this._homeIndex());
+    if (category === 'tools') this._jumpToSection?.('dice');
+    else if (category === 'cards') this._jumpToSection?.('tarot');
+    else this._jumpToSection?.('top');
+  }
+  showDecksPage() {
+    this._goToPage(this._homeIndex());
+    this._jumpToSection?.('top');
+  }
 
   _goToPage(index) {
     if (!this.pages?.length) return;

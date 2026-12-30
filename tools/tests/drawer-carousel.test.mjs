@@ -3,17 +3,19 @@ import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerColu
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
-assert(pages.map(p=>p.category).join()==='cards,tools','two tabs: Cards, Tools');
-const cardsPage=pages[0], toolsPage=pages[1];
+assert(pages.map(p=>p.category).join()==='tools','one unified drawer page: Tools');
+const toolsPage=pages[0];
+const withBundles=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',bundles:[{name:'Test bundle',cents:999,decks:['rws-1909','marseille-dodal']}]});
+assert(withBundles.map(p=>p.category).join()==='tools,bundles','optional Bundles page when active');
 const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[0];
 assert(starred.label==='Favorites' && starred.favorites.map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
 const listed=pages.flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'every tool is listed once');
-assert(cardsPage.flat().every(t=>categoryOf(t)==='cards') && toolsPage.flat().every(t=>categoryOf(t)==='tools'),'tools sit in their section');
-assert(toolsPage.shelves.map(s=>s.name).join()==='Dice,Mats,The sky,Tiles, runes and coins,Candles','the tools have their shelves');
-assert(toolsPage.shelves[2].rows.length===1 && toolsPage.shelves[2].rows[0].length===3,'the three sky tools share a row');
+assert(toolsPage.sections.map(s=>s.name).join()==='Tarot,Dice & Casting,Ritual & Sky,Lenormand,Fortune telling,Oracle,Mats','unified sections in order');
+assert(toolsPage.sections.find(s=>s.id==='dice').rows.length===2,'dice boxes and casting sets share Dice & Casting');
+assert(toolsPage.sections.find(s=>s.id==='ritual').rows[0].length===3,'the three sky tools share a row');
 const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
-assert(cardsPage.featured.id==='game-of-hope-1799' && cardsPage.label==='Start here' && cardsPage.favorites.length>1,'new visitors get starters where favorites go');
+assert(toolsPage.featured.id==='game-of-hope-1799' && toolsPage.label==='Start here' && toolsPage.favorites.length>1,'new visitors get starters where favorites go');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
 assert(planShelf(expanded).flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
 for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
@@ -118,4 +120,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: three tabs, featured and favorites, tool shelves, six viewport sizes, tabs by name only, scrolling, tap and drag.');
+console.log('PASS: unified Tools drawer, optional Bundles, featured and favorites, all sections, six viewport sizes, tabs by name only, scrolling, tap and drag.');
