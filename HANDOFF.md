@@ -1,3 +1,9 @@
+# Handoff · Claude · 2026-12-30 (Twelve Nights live; payments next)
+
+`main` = `54053bd0`, on Matthew's "push to prod": Twelve Nights, card of the day under "You", wax, the bird.
+- Dev only: snug featured-deck panel with "Unlimited draws today", and "Give him a treat".
+- Next: Matthew wants payments turned on live. The code is already on live; it opens with Cloudflare Production settings (see the payments entry below). Walk him through one step at a time. Turning it on also turns on account limits.
+
 # Handoff · Claude · 2026-12-30 (dev pushed to live)
 
 `main` = `d626427b` (rune pouch work included), on Matthew's "push to prod".
