@@ -6,8 +6,8 @@ import { renderDeckShop } from './data/shop.js?v=66';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=122';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=154';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=205';
-import { createRuneCast } from '../table/runes.js?v=20';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=206';
+import { createRuneCast } from '../table/runes.js?v=21';
 import { DeckGestureController } from './input/gesture-controller.js?v=165';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
@@ -1302,7 +1302,7 @@ async function initTarotCards() {
         return;
       }
       if (mode === 'in-hand') {
-        if (model.getRemainingDeckCount() === 0) {
+        if (!bagged() && model.getRemainingDeckCount() === 0) {
           showToast('No cards left in deck.', 2200);
           return;
         }
@@ -1314,7 +1314,8 @@ async function initTarotCards() {
         if (activeSpreadId !== 'free') {
           renderer.frameSpread(getSpreadById(activeSpreadId));
         }
-        audio.playDeckPickOrSet(false);
+        if (bagged() && audio.playBagSet) audio.playBagSet();
+        else audio.playDeckPickOrSet(false);
       }
       updateHud();
     },
@@ -1413,6 +1414,12 @@ async function initTarotCards() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
+      if (bagged() && runeCast) {
+        model.shuffleDeck({ allowReversals: true });
+        runeCast.shakeBag?.();
+        updateHud();
+        return;
+      }
       const maxJumpers = isGuideActive() || bagged() ? 0 : fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
       const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
       if (!fromContinuous) {
@@ -1888,6 +1895,12 @@ async function initTarotCards() {
     },
     activateBag() {
       if (parked.has('elder-futhark')) activateParked('elder-futhark');
+    },
+    setFocus(mode) {
+      actions.setViewMode(mode);
+    },
+    mixBag() {
+      actions.bridgeShuffle();
     },
     isOverlayOpen: () => Boolean(tableDrawer?.isOpen || document.querySelector('.sheet-backdrop.is-open, .journal-book:not([hidden]), dialog[open], .meaning-card[data-state="expanded"]')),
   });
@@ -3297,7 +3310,7 @@ async function initTarotCards() {
     meaningTitleEl.textContent = deckManifest.name || 'This deck';
     meaningOrientTagEl.hidden = true;
     meaningPosTagEl.hidden = true;
-    meaningKeywordsEl.textContent = ['About this deck', about.byline].filter(Boolean).join(' · ');
+    meaningKeywordsEl.textContent = [bagged() ? 'About these runes' : 'About this deck', about.byline].filter(Boolean).join(' · ');
     const srcEl = document.getElementById('meaning-source');
     const quoteEl = document.getElementById('meaning-quote');
     srcEl.hidden = true;
@@ -3309,7 +3322,7 @@ async function initTarotCards() {
     meaningAdviceEl.textContent = '';
     meaningAdviceEl.hidden = true;
     const n = (deckManifest.cards || []).length;
-    meaningSubtitleEl.textContent = [n ? `${n} cards` : '', deckManifest.artworkLicense || ''].filter(Boolean).join(' · ');
+    meaningSubtitleEl.textContent = [n ? `${n} ${bagged() ? 'runes' : 'cards'}` : '', deckManifest.artworkLicense || ''].filter(Boolean).join(' · ');
     renderDeckShop(document.getElementById('meaning-shop'), activeDeckId, './decks/' + activeDeckId + '/');
     return true;
   }

@@ -4,7 +4,7 @@
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 // The pouch itself is rendered in WebGL (rune-bag-prop.js) with the table's exact camera & lighting;
 // `.rune-bag` is a transparent projected hit target carrying the accessibility label and count badge.
-import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=4';
+import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=5';
 
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
@@ -20,6 +20,8 @@ export function createRuneCast({
   moveBag = null,
   endMoveBag = null,
   activateBag = null,
+  setFocus = null,
+  mixBag = null,
   isOverlayOpen = () => false,
 }) {
   const style = document.createElement('style');
@@ -40,7 +42,7 @@ export function createRuneCast({
   const bag = document.createElement('button');
   bag.type = 'button';
   bag.className = 'rune-bag';
-  bag.setAttribute('aria-label', 'Rune bag. Hold still to move, or slide back and forth to shake and release to cast.');
+  bag.setAttribute('aria-label', 'Rune bag. Tap to inspect and pick up, double-tap to mix, slide back and forth to cast, or hold still to move.');
   bag.innerHTML = '<span class="rune-count" hidden></span>';
   bag.hidden = true;
   const note = document.createElement('div');
@@ -81,6 +83,8 @@ export function createRuneCast({
   const lastBagRect = { left: 0, right: 0, top: 0, bottom: 0 };
   let sweeping = false;
   let pendingTimers = [];
+  let pendingTapTimer = null;
+  let lastTapTs = 0;
   let gatherTimer = null;
   let lastFrameTs = performance.now();
   const vibrate = (ms) => { try { navigator.vibrate?.(ms); } catch {} };
@@ -89,6 +93,13 @@ export function createRuneCast({
   function clearPendingCast() {
     for (const id of pendingTimers) clearTimeout(id);
     pendingTimers = [];
+  }
+
+  function clearPendingTap() {
+    if (pendingTapTimer) {
+      clearTimeout(pendingTapTimer);
+      pendingTapTimer = null;
+    }
   }
 
   function clearShakeTimers() {
@@ -149,13 +160,13 @@ export function createRuneCast({
         shakeTimers = shakeTimers.filter((id) => id !== tid);
         if (!reduceMotion()) {
           const side = i % 2 === 0 ? -1 : 1;
-          jiggle.vbx += side * 0.48;
-          jiggle.vlift += 0.32;
-          jiggle.vrotZ += side * 1.15;
-          jiggle.vsq += 0.22;
+          jiggle.vbx += side * 0.64;
+          jiggle.vlift += 0.36;
+          jiggle.vrotZ += side * 1.45;
+          jiggle.vsq += 0.24;
         }
-        impulseTassels(i % 2 === 0 ? -4.2 : 3.2, i % 2 === 0 ? 3.2 : -4.2);
-        if (audio.playStoneRattle) audio.playStoneRattle(0.85, 2 + (i === 1 ? 1 : 0));
+        impulseTassels(i % 2 === 0 ? -5.0 : 3.8, i % 2 === 0 ? 3.8 : -5.0);
+        if (audio.playStoneRattle) audio.playStoneRattle(0.9, 2 + (i === 1 ? 1 : 0));
         else if (audio.playStoneClick) audio.playStoneClick(0.95 + i * 0.06);
       }, i * 110);
       shakeTimers.push(tid);
@@ -328,6 +339,8 @@ export function createRuneCast({
     if (!h || h.mode !== 'pending') return;
     const entry = activeRunesEntry();
     if (!entry || entry.isParked || !entry.model.deckIds.length) return;
+    clearPendingTap();
+    lastTapTs = 0;
     h.mode = 'gather';
     h.n = Math.min(initialCount, MAX_HANDFUL, entry.model.deckIds.length);
     h.lastShakeTickTs = performance.now();
@@ -356,6 +369,8 @@ export function createRuneCast({
 
   function startMove(h) {
     if (!h || h.mode === 'move') return;
+    clearPendingTap();
+    lastTapTs = 0;
     clearTimeout(h.holdTimer);
     clearInterval(h.tickTimer);
     h.holdTimer = null;
@@ -370,6 +385,7 @@ export function createRuneCast({
 
   function drop() {
     spill = null;
+    clearPendingTap();
     if (!held) return;
     clearTimeout(held.holdTimer);
     clearInterval(held.tickTimer);
@@ -442,10 +458,12 @@ export function createRuneCast({
       tickTimer: null,
       startBottom: lastBagRect.bottom,
     };
-    // Card-onboarding parity: hold still to pick up and carry the sack across the table
-    h.holdTimer = setTimeout(() => {
-      if (held === h && h.mode === 'pending') startMove(h);
-    }, 380);
+    // Card-onboarding parity: hold still to pick up and carry the resting sack across the table
+    if (!entry.sim.isInHand) {
+      h.holdTimer = setTimeout(() => {
+        if (held === h && h.mode === 'pending') startMove(h);
+      }, 380);
+    }
   });
 
   bag.addEventListener('pointermove', (e) => {
@@ -468,9 +486,10 @@ export function createRuneCast({
     const { vx, speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
 
     // Once the reader begins moving, cancel hold-to-move (matches card deck gesture-controller.js)
-    if (h.mode === 'pending' && h.holdTimer && (dist > 12 || h.travelPx > 16)) {
-      clearTimeout(h.holdTimer);
-      h.holdTimer = null;
+    if (h.mode === 'pending' && (dist > 12 || h.travelPx > 16)) {
+      if (h.holdTimer) { clearTimeout(h.holdTimer); h.holdTimer = null; }
+      clearPendingTap();
+      lastTapTs = 0;
     }
 
     // Track reversals both by vector dot product and axis sign flips
@@ -586,11 +605,38 @@ export function createRuneCast({
       return;
     }
     if (h.mode === 'pending') {
-      if (h.parkedTap) activateBag?.();
-      else poke();
+      if (h.parkedTap) {
+        clearPendingTap();
+        lastTapTs = 0;
+        activateBag?.();
+        return;
+      }
+      if (now - lastTapTs < 280) {
+        // Double-tap / double-click shakes & mixes the rune sack (bridge-shuffle parity)
+        clearPendingTap();
+        lastTapTs = 0;
+        if (mixBag) mixBag();
+        else shakeBag();
+      } else {
+        lastTapTs = now;
+        clearPendingTap();
+        pendingTapTimer = setTimeout(() => {
+          pendingTapTimer = null;
+          const cur = activeRunesEntry();
+          if (!cur || cur.isParked) return;
+          if (!cur.sim.isInHand) {
+            if (setFocus) setFocus('in-hand');
+            else poke();
+          } else {
+            poke();
+          }
+        }, 280);
+      }
       return;
     }
     const v = view();
+    const curForCast = activeRunesEntry();
+    const wasInHand = Boolean(curForCast && !curForCast.isParked && curForCast.sim.isInHand);
     const bagScreenX = lastBagPos.x || e.clientX;
     const bagScreenY = lastBagPos.y || e.clientY;
     let x;
@@ -603,6 +649,7 @@ export function createRuneCast({
       x = smart.x;
       y = smart.y;
     }
+    if (wasInHand) setFocus?.('table');
     cast(h.n, x, y, speed, vx, releaseWx, releaseWy);
   });
 
@@ -629,8 +676,9 @@ export function createRuneCast({
     const overlay = Boolean(isOverlayOpen());
     const onTable3D = Boolean(
       entry &&
-      (entry.isParked || (renderer.deckVisible && !entry.sim.isInHand && !entry.sim.isInspectingCard))
+      (entry.isParked || (renderer.deckVisible && !entry.sim.isInspectingCard))
     );
+    const isInHand = Boolean(entry && !entry.isParked && entry.sim.isInHand);
     const uiLive = onTable3D && !overlay;
     const out = entry ? entry.model.tableIds.length + entry.model.jumperAirIds.length + (entry.model.heldCardId ? 1 : 0) : 0;
 
@@ -770,12 +818,28 @@ export function createRuneCast({
       }
     }
 
+    // Blend smoothly toward the foreground focused position when picked up (matches deck in-hand view)
+    const rawHl = !entry.isParked ? clamp(sim.handLift || 0, 0, 1) : 0;
+    const hl = rawHl * rawHl * (3 - 2 * rawHl);
+    const hp = hl > 0.001 ? sim.getInHandPose?.() : null;
+    const baseZ = Math.max(0, jiggle.lift);
+    const gatherOx = held?.mode === 'gather' ? (held.dwx || 0) : spillWx;
+    const gatherOy = held?.mode === 'gather' ? (held.dwy || 0) : spillWy;
+    const focusX = hp ? (hp.x - 0.08 + gatherOx) : bagWx;
+    const focusY = hp ? (hp.y + 0.24 + gatherOy) : bagWy;
+    const focusZ = hp ? Math.max(1.35, hp.z - 0.72) : baseZ;
+    const renderX = bagWx + (focusX - bagWx) * hl;
+    const renderY = bagWy + (focusY - bagWy) * hl;
+    const renderZ = baseZ + (focusZ - baseZ) * hl;
+    const focusTiltX = 0.34 * hl;
+    const shadowFade = Math.max(0, 1 - hl * 1.15);
+
     renderer.setRuneBag?.({
       visible: true,
-      x: bagWx,
-      y: bagWy,
-      liftZ: Math.max(0, jiggle.lift),
-      tiltX: tilt.x,
+      x: renderX,
+      y: renderY,
+      liftZ: renderZ,
+      tiltX: tilt.x + focusTiltX,
       tiltY: tilt.y,
       rotZ: jiggle.rotZ,
       bellyX: jiggle.bx,
@@ -784,23 +848,24 @@ export function createRuneCast({
       pourDirX,
       pourDirY,
       pourAmt: spillPour,
+      shadowFade,
       tasselL: { a: tasselL.a, v: tasselL.v },
       tasselR: { a: tasselR.a, v: tasselR.v },
     });
 
     // Project the 3D pouch world bounding box to align the transparent hit target & HUD pills
     const hr = RUNE_BAG.r * 0.94;
-    const zBase = Math.max(0, jiggle.lift);
+    const zBase = renderZ;
     const zTop = zBase + RUNE_BAG.h;
     const corners = [
-      renderer.projectWorldToScreen(bagWx - hr, bagWy - hr, zBase),
-      renderer.projectWorldToScreen(bagWx + hr, bagWy - hr, zBase),
-      renderer.projectWorldToScreen(bagWx - hr, bagWy + hr, zBase),
-      renderer.projectWorldToScreen(bagWx + hr, bagWy + hr, zBase),
-      renderer.projectWorldToScreen(bagWx - hr * 0.72, bagWy - hr * 0.72, zTop),
-      renderer.projectWorldToScreen(bagWx + hr * 0.72, bagWy - hr * 0.72, zTop),
-      renderer.projectWorldToScreen(bagWx - hr * 0.72, bagWy + hr * 0.72, zTop),
-      renderer.projectWorldToScreen(bagWx + hr * 0.72, bagWy + hr * 0.72, zTop),
+      renderer.projectWorldToScreen(renderX - hr, renderY - hr, zBase),
+      renderer.projectWorldToScreen(renderX + hr, renderY - hr, zBase),
+      renderer.projectWorldToScreen(renderX - hr, renderY + hr, zBase),
+      renderer.projectWorldToScreen(renderX + hr, renderY + hr, zBase),
+      renderer.projectWorldToScreen(renderX - hr * 0.72, renderY - hr * 0.72, zTop),
+      renderer.projectWorldToScreen(renderX + hr * 0.72, renderY - hr * 0.72, zTop),
+      renderer.projectWorldToScreen(renderX - hr * 0.72, renderY + hr * 0.72, zTop),
+      renderer.projectWorldToScreen(renderX + hr * 0.72, renderY + hr * 0.72, zTop),
     ];
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const c of corners) {
@@ -809,7 +874,7 @@ export function createRuneCast({
       if (c.y < minY) minY = c.y;
       if (c.y > maxY) maxY = c.y;
     }
-    const mid = renderer.projectWorldToScreen(bagWx, bagWy, zBase + 0.72);
+    const mid = renderer.projectWorldToScreen(renderX, renderY, zBase + 0.72);
     const bw = Math.max(68, Math.round(maxX - minX));
     const bh = Math.max(76, Math.round(maxY - minY));
     const tx = Math.round((minX + maxX - bw) * 0.5);
@@ -828,17 +893,18 @@ export function createRuneCast({
 
     const v = view();
     const belowY = Math.round(ty + bh + 6);
-    const aboveY = Math.round(ty - 36);
-    const noteY = (belowY + 34 < v.top + v.h - 86) ? belowY : (aboveY >= v.top + 64 ? aboveY : belowY);
-    const padX = Math.min(132, v.w * 0.36);
+    const aboveY = Math.round(ty - 38);
+    const bottomClear = isInHand ? 210 : 86;
+    const noteY = (belowY + 34 < v.top + v.h - bottomClear) ? belowY : (aboveY >= v.top + 64 ? aboveY : Math.min(belowY, v.top + v.h - bottomClear - 34));
+    const padX = Math.min(150, v.w * 0.40);
     const noteX = Math.round(clamp(mid.x, v.left + padX, v.left + v.w - padX));
     note.style.transform = `translate3d(${noteX}px,${noteY}px,0) translateX(-50%)`;
 
     if (held?.mode === 'gather') hint.textContent = 'Keep shaking for more · release to spill';
     else if (held?.mode === 'move') hint.textContent = 'Slide to move · top strip puts away';
-    else hint.textContent = 'Slide back & forth to cast · hold to move';
-    hint.hidden = entry.isParked || (Boolean(out) && !held);
-    gatherBtn.hidden = entry.isParked || !out || Boolean(held);
+    else if (isInHand) hint.textContent = 'Shake back & forth to spill · double-tap to mix';
+    hint.hidden = entry.isParked || (!isInHand && !held);
+    gatherBtn.hidden = entry.isParked || isInHand || !out || Boolean(held);
 
     if (!s.active && entry.isParked && pendingTimers.length) clearPendingCast();
   }
