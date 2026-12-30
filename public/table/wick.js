@@ -29,31 +29,31 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-/* Exact Card 01 Crystal Dusk speech bubble on .wick-paper + detached Option 02 Smoked Crystal floating reply pills on .wick-ask */
-#wick .wick-say{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;color:var(--ui-ink,#fffaf5)}
+/* App-icon blue (#1f2d5c) translucent 0.26–0.32 glass speech bubble on .wick-paper + detached Option 02 Smoked Crystal floating reply pills on .wick-ask */
+#wick .wick-say{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;color:var(--ui-ink,#f8fbff)}
 #wick .wick-paper,#wick .wick-ask button{animation:wickIn .24s cubic-bezier(.2,.8,.2,1)}
 #wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation:wickOut .16s ease-in forwards}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){#wick .wick-paper,#wick .wick-ask button,#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation-duration:.01s}}
-#wick .wick-paper{position:relative;overflow:hidden;padding:13px 16px 14px;border-radius:20px 20px 20px 6px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,244,238,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,250,245,.82),inset 0 -1px 0 rgba(232,188,210,.28),inset 1px 0 0 rgba(255,242,235,.34),0 20px 44px rgba(12,6,26,.46));color:var(--ui-ink,#fffaf5);pointer-events:auto}
+#wick .wick-paper{position:relative;overflow:hidden;padding:13px 16px 14px;border-radius:20px 20px 20px 6px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(238,245,255,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(248,251,255,.82),inset 0 -1px 0 rgba(188,210,246,.28),inset 1px 0 0 rgba(238,245,255,.34),0 20px 44px rgba(8,13,30,.46));color:var(--ui-ink,#f8fbff);pointer-events:auto}
 #wick .wick-words>p{padding-right:34px}
 #wick .wick-say p{font-weight:500;letter-spacing:.005em;text-wrap:pretty}
 #wick.is-menu .wick-words>p{font:italic 500 20px/1.22 var(--font-display,"Cormorant Garamond",Georgia,serif);letter-spacing:.008em}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,242,236,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(255,244,238,.18),rgba(52,30,68,.24)));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,250,245,.66),0 6px 16px rgba(14,6,26,.30);color:var(--ui-ink,#fffaf5);font-size:16px;line-height:1;opacity:.92;pointer-events:auto}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(238,245,255,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(240,246,255,.18),rgba(31,45,92,.26)));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(248,251,255,.66),0 6px 16px rgba(8,13,30,.30);color:var(--ui-ink,#f8fbff);font-size:16px;line-height:1;opacity:.92;pointer-events:auto}
 #wick .wick-ask{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding-left:6px;pointer-events:none}
 #wick .wick-ask:empty{display:none}
-#wick .wick-ask button{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;padding:8px 16px 8px 13px;border-radius:999px;background:linear-gradient(160deg,rgba(255,250,246,.28) 0%,rgba(255,240,244,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.84),inset 0 -1px 0 rgba(255,232,240,.24),0 8px 20px rgba(14,8,30,.34);color:#fffaf5;text-shadow:0 1px 4px rgba(18,10,36,.45);font-size:14px;font-weight:500;line-height:1.25;text-align:left;pointer-events:auto;transition:transform .16s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease,border-color .18s ease,opacity .18s ease}
+#wick .wick-ask button{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;padding:8px 16px 8px 13px;border-radius:999px;background:linear-gradient(160deg,rgba(248,251,255,.28) 0%,rgba(224,236,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.84),inset 0 -1px 0 rgba(214,230,255,.24),0 8px 20px rgba(8,13,30,.34);color:#f8fbff;text-shadow:0 1px 4px rgba(8,13,30,.45);font-size:14px;font-weight:500;line-height:1.25;text-align:left;pointer-events:auto;transition:transform .16s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease,border-color .18s ease,opacity .18s ease}
 #wick .wick-ask .wick-ico{flex:none;font-size:12px;opacity:.9}
-#wick .wick-ask button.is-seen{background:linear-gradient(155deg,rgba(255,244,238,.12),rgba(44,26,60,.22));border-color:rgba(255,242,236,.30);box-shadow:inset 0 1px 0 rgba(255,250,245,.38),0 4px 12px rgba(12,6,26,.24);color:rgba(255,242,236,.60)}
-#wick .wick-ask button.is-leave{margin-top:4px;background:linear-gradient(155deg,rgba(255,244,238,.10),rgba(34,20,50,.18));border-color:rgba(255,242,236,.28);box-shadow:inset 0 1px 0 rgba(255,250,245,.30),0 4px 12px rgba(12,6,26,.20);color:rgba(255,242,236,.72);font-size:13.5px;font-weight:400}
+#wick .wick-ask button.is-seen{background:linear-gradient(155deg,rgba(240,246,255,.12),rgba(31,45,92,.24));border-color:rgba(238,245,255,.30);box-shadow:inset 0 1px 0 rgba(248,251,255,.38),0 4px 12px rgba(8,13,30,.24);color:rgba(235,244,255,.60)}
+#wick .wick-ask button.is-leave{margin-top:4px;background:linear-gradient(155deg,rgba(240,246,255,.10),rgba(22,33,70,.20));border-color:rgba(238,245,255,.28);box-shadow:inset 0 1px 0 rgba(248,251,255,.30),0 4px 12px rgba(8,13,30,.20);color:rgba(235,244,255,.72);font-size:13.5px;font-weight:400}
 #wick .wick-ask button:active{transform:scale(.97)}
 @media (hover:hover){
-  #wick .wick-ask button:hover{background:linear-gradient(160deg,rgba(255,252,250,.40) 0%,rgba(255,244,248,.20) 100%);box-shadow:inset 0 1.5px 0 #ffffff,0 0 18px rgba(255,244,238,.34),0 10px 24px rgba(14,8,30,.40);transform:translateX(4px) translateY(-1px)}
-  #wick .wick-ask button.is-seen:hover{color:#fffaf5;border-color:rgba(255,248,242,.54)}
-  #wick .wick-ask button.is-leave:hover{color:#fffaf5;border-color:rgba(255,248,242,.52)}
-  #wick button.wick-hush:hover{background:var(--ui-surface-raised,linear-gradient(155deg,rgba(255,248,242,.28),rgba(62,36,80,.32)));border-color:rgba(255,255,255,.68);opacity:1}
+  #wick .wick-ask button:hover{background:linear-gradient(160deg,rgba(252,254,255,.40) 0%,rgba(232,242,255,.20) 100%);box-shadow:inset 0 1.5px 0 #ffffff,0 0 18px rgba(226,238,255,.34),0 10px 24px rgba(8,13,30,.40);transform:translateX(4px) translateY(-1px)}
+  #wick .wick-ask button.is-seen:hover{color:#f8fbff;border-color:rgba(248,251,255,.54)}
+  #wick .wick-ask button.is-leave:hover{color:#f8fbff;border-color:rgba(248,251,255,.52)}
+  #wick button.wick-hush:hover{background:var(--ui-surface-raised,linear-gradient(155deg,rgba(245,250,255,.26),rgba(31,45,92,.32)));border-color:rgba(255,255,255,.68);opacity:1}
 }
 #wick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #wick.is-3d{inset:0;display:block}

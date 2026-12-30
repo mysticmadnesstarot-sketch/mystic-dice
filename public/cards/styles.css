@@ -13,48 +13,48 @@
   --panel: rgba(22, 34, 70, 0.56);
   --line: rgba(220, 234, 255, 0.20);
   --bg-deep: #090e1c;
-  /* Exact Card 01: Crystal Dusk Glass + Poetic Italic + Smoked Crystal Pill (verbatim from divinary-buttons-board.html) */
-  --ui-glare: linear-gradient(122deg, rgba(255, 248, 242, 0.28) 0%, rgba(255, 248, 242, 0.03) 22%, transparent 23%, transparent 56%, rgba(242, 196, 216, 0.13) 57%, transparent 66%);
-  --ui-surface: var(--ui-glare), linear-gradient(155deg, rgba(64, 34, 78, 0.28) 0%, rgba(28, 22, 52, 0.26) 52%, rgba(44, 30, 68, 0.32) 100%);
+  /* App-icon blue (#1f2d5c) translucent glass at exact 0.26–0.32 opacity + Poetic Italic + Smoked Crystal Pill */
+  --ui-glare: linear-gradient(122deg, rgba(244, 248, 255, 0.28) 0%, rgba(244, 248, 255, 0.03) 22%, transparent 23%, transparent 56%, rgba(196, 214, 248, 0.13) 57%, transparent 66%);
+  --ui-surface: var(--ui-glare), linear-gradient(155deg, rgba(31, 45, 92, 0.28) 0%, rgba(22, 33, 70, 0.26) 52%, rgba(31, 45, 92, 0.32) 100%);
   --ui-surface-reading: var(--ui-surface);
-  --ui-surface-pill: linear-gradient(155deg, rgba(255, 244, 238, 0.18), rgba(52, 30, 68, 0.24));
-  --ui-surface-raised: linear-gradient(155deg, rgba(255, 248, 242, 0.26), rgba(62, 36, 80, 0.30));
-  --ui-surface-active: linear-gradient(160deg, rgba(255, 250, 246, 0.32) 0%, rgba(255, 240, 244, 0.14) 100%);
+  --ui-surface-pill: linear-gradient(155deg, rgba(240, 246, 255, 0.18), rgba(31, 45, 92, 0.26));
+  --ui-surface-raised: linear-gradient(155deg, rgba(245, 250, 255, 0.26), rgba(31, 45, 92, 0.32));
+  --ui-surface-active: linear-gradient(160deg, rgba(248, 251, 255, 0.32) 0%, rgba(224, 236, 255, 0.14) 100%);
   --ui-blur: blur(20px) saturate(1.85) contrast(1.05);
-  --ui-border: rgba(255, 244, 238, 0.46);
+  --ui-border: rgba(238, 245, 255, 0.46);
   --ui-border-strong: rgba(255, 255, 255, 0.68);
-  --ui-rim: inset 0 1.5px 0 rgba(255, 250, 245, 0.82), inset 0 -1px 0 rgba(232, 188, 210, 0.28), inset 1px 0 0 rgba(255, 242, 235, 0.34), 0 20px 44px rgba(12, 6, 26, 0.46);
-  --ui-rim-float: inset 0 1.5px 0 rgba(255, 250, 245, 0.82), inset 0 -1px 0 rgba(232, 188, 210, 0.28), inset 1px 0 0 rgba(255, 242, 235, 0.34), 0 20px 44px rgba(12, 6, 26, 0.46);
-  --ui-ink: #fffaf5;
-  --ui-muted: rgba(255, 242, 236, 0.84);
-  --ui-cta-bg: linear-gradient(160deg, rgba(255, 250, 246, 0.32) 0%, rgba(255, 240, 244, 0.14) 100%);
-  --ui-cta-bg-hover: linear-gradient(160deg, rgba(255, 252, 250, 0.42) 0%, rgba(255, 244, 248, 0.22) 100%);
+  --ui-rim: inset 0 1.5px 0 rgba(248, 251, 255, 0.82), inset 0 -1px 0 rgba(188, 210, 246, 0.28), inset 1px 0 0 rgba(238, 245, 255, 0.34), 0 20px 44px rgba(8, 13, 30, 0.46);
+  --ui-rim-float: inset 0 1.5px 0 rgba(248, 251, 255, 0.82), inset 0 -1px 0 rgba(188, 210, 246, 0.28), inset 1px 0 0 rgba(238, 245, 255, 0.34), 0 20px 44px rgba(8, 13, 30, 0.46);
+  --ui-ink: #f8fbff;
+  --ui-muted: rgba(235, 244, 255, 0.84);
+  --ui-cta-bg: linear-gradient(160deg, rgba(248, 251, 255, 0.32) 0%, rgba(224, 236, 255, 0.14) 100%);
+  --ui-cta-bg-hover: linear-gradient(160deg, rgba(252, 254, 255, 0.42) 0%, rgba(232, 242, 255, 0.22) 100%);
   --ui-cta-border: rgba(255, 255, 255, 0.68);
-  --ui-cta-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 232, 240, 0.28), 0 8px 20px rgba(14, 8, 30, 0.34);
-  --ui-cta-rim-hover: inset 0 1.5px 0 #ffffff, 0 0 20px rgba(255, 244, 238, 0.36), 0 10px 24px rgba(14, 8, 30, 0.40);
-  --ui-accent: rgba(255, 250, 246, 0.28);
-  --ui-accent-hover: rgba(255, 252, 250, 0.38);
+  --ui-cta-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(214, 230, 255, 0.28), 0 8px 20px rgba(8, 13, 30, 0.34);
+  --ui-cta-rim-hover: inset 0 1.5px 0 #ffffff, 0 0 20px rgba(226, 238, 255, 0.36), 0 10px 24px rgba(8, 13, 30, 0.40);
+  --ui-accent: rgba(244, 248, 255, 0.28);
+  --ui-accent-hover: rgba(250, 252, 255, 0.38);
   --ui-accent-border: rgba(255, 255, 255, 0.68);
-  --ui-accent-ink: #fffaf5;
-  /* Smoked crystal glass aliases for existing controls (exact Card 01 .d-fab / .d-chip glass) */
-  --glass-bg: linear-gradient(155deg, rgba(255, 244, 238, 0.18), rgba(52, 30, 68, 0.24));
-  --glass-bg-hover: linear-gradient(155deg, rgba(255, 248, 242, 0.26), rgba(62, 36, 80, 0.30));
-  --glass-bg-active: linear-gradient(160deg, rgba(255, 250, 246, 0.32) 0%, rgba(255, 240, 244, 0.14) 100%);
+  --ui-accent-ink: #f8fbff;
+  /* Smoked crystal glass aliases for existing controls */
+  --glass-bg: linear-gradient(155deg, rgba(240, 246, 255, 0.18), rgba(31, 45, 92, 0.26));
+  --glass-bg-hover: linear-gradient(155deg, rgba(245, 250, 255, 0.26), rgba(31, 45, 92, 0.32));
+  --glass-bg-active: linear-gradient(160deg, rgba(248, 251, 255, 0.32) 0%, rgba(224, 236, 255, 0.14) 100%);
   --glass-panel: var(--ui-surface);
   --glass-rim:
-    inset 0 1px 0 rgba(255, 250, 245, 0.66),
-    0 0 0 1px rgba(255, 242, 236, 0.44),
-    0 6px 16px rgba(14, 6, 26, 0.30);
+    inset 0 1px 0 rgba(248, 251, 255, 0.66),
+    0 0 0 1px rgba(238, 245, 255, 0.44),
+    0 6px 16px rgba(8, 13, 30, 0.30);
   --glass-rim-hover:
-    inset 0 1px 0 rgba(255, 250, 245, 0.84),
-    0 0 0 1px rgba(255, 248, 242, 0.64),
-    0 8px 20px rgba(14, 6, 26, 0.36);
+    inset 0 1px 0 rgba(248, 251, 255, 0.84),
+    0 0 0 1px rgba(244, 248, 255, 0.64),
+    0 8px 20px rgba(8, 13, 30, 0.36);
   --glass-rim-glow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
-    inset 0 -1px 0 rgba(255, 232, 240, 0.28),
+    inset 0 -1px 0 rgba(214, 230, 255, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.68),
-    0 0 20px rgba(255, 244, 238, 0.36),
-    0 8px 20px rgba(14, 8, 30, 0.34);
+    0 0 20px rgba(226, 238, 255, 0.36),
+    0 8px 20px rgba(8, 13, 30, 0.34);
   --text-main: var(--ui-ink);
   --text-muted: var(--ui-muted);
   --radius-pill: 999px;
@@ -1343,9 +1343,9 @@ body {
   text-transform: uppercase;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 242, 236, 0.16);
-  border: 1px solid rgba(255, 242, 236, 0.42);
-  color: #fffaf5;
+  background: rgba(236, 244, 255, 0.16);
+  border: 1px solid rgba(238, 245, 255, 0.42);
+  color: #f8fbff;
   white-space: nowrap;
 }
 
@@ -1426,15 +1426,15 @@ body {
 .meaning-guidance {
   margin: 0;
   padding: 11px 14px;
-  border: 1px solid rgba(255, 240, 234, 0.44);
-  background: rgba(255, 240, 236, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.68);
+  border: 1px solid rgba(238, 245, 255, 0.44);
+  background: rgba(236, 244, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(248, 251, 255, 0.68);
   border-radius: 16px;
   font-family: var(--font-ui);
   font-weight: 300;
   font-size: 0.88rem;
   line-height: 1.48;
-  color: #fffaf5;
+  color: #f8fbff;
 }
 
 .meaning-guidance:empty {
@@ -1982,7 +1982,7 @@ body {
   width: 42px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #fff7f0, #f0cee0, transparent);
+  background: linear-gradient(90deg, transparent, #f8fbff, #c8dbff, transparent);
   margin: 9px auto 2px;
   flex-shrink: 0;
 }
@@ -2405,7 +2405,7 @@ body {
   color: var(--ui-accent-ink);
   border: 1px solid var(--ui-cta-border);
   box-shadow: var(--ui-cta-rim);
-  text-shadow: 0 1px 4px rgba(18, 10, 36, 0.45);
+  text-shadow: 0 1px 4px rgba(8, 13, 30, 0.45);
   -webkit-backdrop-filter: blur(22px) saturate(1.9);
   backdrop-filter: blur(22px) saturate(1.9);
   font: 600 16px var(--font-ui);
