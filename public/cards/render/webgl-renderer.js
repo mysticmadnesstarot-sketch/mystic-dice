@@ -1,5 +1,5 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { createRuneBagProp } from './rune-bag-prop.js?v=5';
+import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=154';
 import {
