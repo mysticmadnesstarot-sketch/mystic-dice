@@ -34,9 +34,8 @@
 .journal-body::-webkit-scrollbar { display: none; }
 /* One column: the day's line, then your page, then the rest of the sky */
 .journal-body :is(.journal-leaf, .journal-scroll, .day) { display: contents; }
-.journal-body .day-dash { order: 2; }
+.journal-body .day-dash { order: 1; } /* the day at a glance leads, right under the date */
 .journal-body .is-yours .journal-scroll > * { order: 3; } .journal-body .day > * { order: 4; }
-.journal-body .is-yours .journal-scroll > :is(.day-card, .day-tile) { order: 1; } /* the day's card leads, right under the date */
 .journal-body .is-yours .journal-title { display: none; }
 .is-desk[data-at="day"] .is-contents, .is-desk[data-at="contents"] :is(.is-sky, .is-yours) { display: none !important; }
 
@@ -126,16 +125,20 @@
 /* On a phone the five area tabs keep to one row, word under icon */
 @media (max-width: 520px) { .dash-areas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; } .journal-book .dash-area { flex-direction: column; gap: 2px; padding: 4px 0; border-radius: 12px; } }
 
-/* The twelve nights, under the card of the day */
+/* The day's card, under "You" */
+.journal-book .dash-card { display: grid; gap: 10px; justify-self: stretch; margin: 6px 0 8px; }
+.journal-book .dash-card > .day-card.tile { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.journal-book .dash-card > .day-invite { justify-self: stretch; }
+/* The twelve nights, under the day's summary: a place for each month's card */
+.day-dash { gap: 12px; }
 .twelve-tile { display: grid; gap: 6px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .twelve-tile small { opacity: .75; }
-.twelve-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 2px; }
-.twelve-dots i { font-style: normal; font-size: 11px; text-align: center; padding: 4px 0; border-radius: 4px; border: 1px solid currentColor; opacity: .3; }
-.twelve-dots i.is-open { opacity: .75; border-style: dashed; }
-.twelve-dots i.is-drawn { opacity: 1; font-weight: 700; }
-.journal-body .is-yours .journal-scroll > .twelve-tile { order: 1; }
-
-/* The card and what it asks share one box */
-.journal-book .day-tile { display: grid; gap: 12px; }
-.journal-book .day-tile > .day-card.tile { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.journal-book .day-tile > .day-invite { justify-self: stretch; }
+.twelve-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; margin-top: 4px; }
+.twelve-slot { display: grid; justify-items: center; gap: 3px; }
+.twelve-slot .face { position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 58px; aspect-ratio: .58; border: 1px solid rgba(238,245,255,.2); border-radius: 6px; }
+.twelve-slot.is-open .face { border: 1px dashed rgba(238,245,255,.6); }
+.twelve-slot.is-drawn .face { border-color: transparent; }
+.twelve-slot .face img { display: block; max-width: 100%; max-height: 100%; border-radius: 4px; }
+.twelve-slot .face.is-reversed img { transform: rotate(180deg); }
+.twelve-slot .card-back { box-shadow: none; } .twelve-slot .card-back::before { content: none; }
+.twelve-slot i { font-style: normal; font-size: 11px; opacity: .55; } .twelve-slot.is-drawn i { opacity: 1; }

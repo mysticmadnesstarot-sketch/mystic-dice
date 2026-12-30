@@ -6,7 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=11';
+import { adviceFor } from '../sky/advice.js?v=13';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -71,7 +71,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=12')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=14')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -486,10 +486,53 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     } catch { /* the line kept with the card stays */ }
   }
 
+  /** The day's own card, and the question about it. It sits under "You" in the day's summary. */
+  function cardBlock(day, all) {
+    const isToday = day === today(), list = entriesOn(all, day);
+    const c = cardOf(day, all), seen = Boolean(c?.name), cardTile = isToday || c ? el(isToday || seen ? 'button' : 'div', { className: 'day-card tile', ...(isToday || seen ? { type: 'button', onclick: (ev) => { if (seen) return showCard(c, ev.currentTarget); desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Pull today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
+    // Once it's turned, the day's card asks what they saw, until they've said
+    let invite = '';
+    if (seen) {
+      const is = (k) => k.deck === c.deck && k.id === c.id;
+      const solo = list.find((e) => e.cards.length === 1 && is(e.cards[0])), from = solo || list.find((e) => e.cards.some(is));
+      if (!solo?.note) {
+        invite = el('button', { type: 'button', className: 'journal-invite day-invite', textContent: 'What did you see in it?', onclick: () => {
+          if (solo) return writeSheet({ entry: solo, opener: invite });
+          const card = from?.cards.find(is) || { deck: c.deck, id: c.id, name: c.name, position: '', reversed: Boolean(c.reversed), drawn: 0, image: c.image };
+          const blank = makeEntry({ entries: [], spread: { id: 'daily', name: 'Card of the Day' }, question: '', now: isToday ? Date.now() : momentOn(day), id: newId() });
+          return writeSheet({ opener: invite, draft: { ...blank, decks: from?.decks.filter((d) => d.id === c.deck) || [{ id: c.deck, name: '' }], cards: [card] } });
+        } });
+      }
+    }
+    return cardTile ? el('div', { className: 'dash-card' }, cardTile, invite) : null;
+  }
+
+  /** Midwinter: the twelve nights, each month's card in its place. */
+  function nightsTile(day) {
+    const tw = day === today() && twelve();
+    if (!tw) return null;
+    const slot = (month, i) => {
+      const kept = tw.nights[i + 1], face = el('span', { className: 'face' });
+      if (kept && !kept.seen) face.innerHTML = CARD_BACK;
+      if (kept?.seen && hasDeck(tw.deck)) {
+        const img = el('img', { alt: '', draggable: false, decoding: 'async', onerror: () => { face.innerHTML = CARD_BACK; } });
+        if (kept.reversed) face.classList.add('is-reversed');
+        findImage(tw.deck, kept.id).then((src) => { if (src) { img.src = src; face.append(img); } }, () => { face.innerHTML = CARD_BACK; });
+      } else if (kept?.seen) face.innerHTML = CARD_BACK;
+      return el('span', { className: `twelve-slot${kept ? ' is-drawn' : i < tw.night ? ' is-open' : ''}` }, face, el('i', { textContent: month.slice(0, 3) }));
+    };
+    return el('button', { type: 'button', className: 'twelve-tile tile', onclick: () => { desk?.shut(); dispatchEvent(new Event('mm:twelve')); } },
+      el('small', { textContent: `Twelve Nights · night ${tw.night}` }),
+      el('b', { textContent: tw.next ? `Draw ${tw.months[tw.next - 1]}’s card` : 'Caught up for tonight' }),
+      el('span', { className: 'twelve-slots' }, ...tw.months.map(slot)));
+  }
+
   /** Left: the day itself, with everything behind it. Filled in before they write a word. */
-  function skyPage(day) {
+  function skyPage(day, all) {
     const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
-    const page = el('div', { className: 'day' }), dash = el('div', { className: 'day-dash' });
+    const page = el('div', { className: 'day' }), card = cardBlock(day, all), nights = nightsTile(day);
+    // The card and the nights are up at once; the sky fills in around them
+    const dash = el('div', { className: 'day-dash' }, ...[card, nights].filter(Boolean));
     const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
     withDay(day, (d) => {
       const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: 'The Moon ahead' })), soon = el('section', { className: 'day-rows' });
@@ -497,7 +540,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       page.replaceChildren(el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
         el('section', { className: 'day-lists' }, list('Keep', d.dos, 'day-do'), list('Toss', d.donts, 'day-dont')),
         rows, soon);
-      setTimeout(() => summary(day, d, dash, page).catch(() => dash.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost }))), 60);
+      setTimeout(() => summary(day, d, dash, card, nights).catch(() => dash.replaceChildren(...[card, nights, el('p', { className: 'journal-quiet', textContent: lost })].filter(Boolean))), 60);
       // The dates take a little longer to find, so they come in after the page is up
       setTimeout(async () => {
         try {
@@ -514,7 +557,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   /** The day at a glance: the sky everyone is under, then what it does to their own chart. */
-  async function summary(day, mine, dash, page) {
+  async function summary(day, mine, dash, card, nights) {
     const { t, k, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
     const all = mine.personal ? t.dayPage(A, day, { natal: null }) : mine; // everyone's, with no chart mixed in
     const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
@@ -545,13 +588,13 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       return chip;
     });
     const areas = el('div', { className: 'dash-areas' }, ...chips);
-    const you = el('div', { className: 'dash-part' }, label('You'),
+    const you = el('div', { className: 'dash-part' }, label('You'), ...(card ? [card] : []),
       ...(mine.personal
         ? [mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
           ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => aspect(x, 'you')) : [line('Nothing sharp on your chart today.', 'you')])]
         : [line('Add birth details to see what today does to your chart ›', 'you', 'is-link')]));
     (mine.personal ? you : everyone).append(areas, panel);
-    dash.replaceChildren(el('section', { className: 'tile dash' }, everyone, you));
+    dash.replaceChildren(...[el('section', { className: 'tile dash' }, everyone, you), nights].filter(Boolean));
   }
 
   /** What keeps coming up, from their own pages. */
@@ -590,29 +633,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     };
     // Signed out, the page says plainly where this is being kept (the app's voice, docs/VOICE.md)
     const ask = keeping().offered && (isToday || list.length) ? el('div', { className: 'journal-signin tile' }, el('p', { textContent: 'Sign in to keep your journal. Until then it’s only on this device, and it can be lost.' }), button('Sign in', () => signIn())) : '';
-    const c = cardOf(day, all), seen = Boolean(c?.name), cardTile = isToday || c ? el(isToday || seen ? 'button' : 'div', { className: 'day-card tile', ...(isToday || seen ? { type: 'button', onclick: (ev) => { if (seen) return showCard(c, ev.currentTarget); desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Pull today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
-    // Once it's turned, the day's card asks what they saw, until they've said
-    let invite = '';
-    if (seen) {
-      const is = (k) => k.deck === c.deck && k.id === c.id;
-      const solo = list.find((e) => e.cards.length === 1 && is(e.cards[0])), from = solo || list.find((e) => e.cards.some(is));
-      if (!solo?.note) {
-        invite = el('button', { type: 'button', className: 'journal-invite day-invite', textContent: 'What did you see in it?', onclick: () => {
-          if (solo) return writeSheet({ entry: solo, opener: invite });
-          const card = from?.cards.find(is) || { deck: c.deck, id: c.id, name: c.name, position: '', reversed: Boolean(c.reversed), drawn: 0, image: c.image };
-          const blank = makeEntry({ entries: [], spread: { id: 'daily', name: 'Card of the Day' }, question: '', now: isToday ? Date.now() : momentOn(day), id: newId() });
-          return writeSheet({ opener: invite, draft: { ...blank, decks: from?.decks.filter((d) => d.id === c.deck) || [{ id: c.deck, name: '' }], cards: [card] } });
-        } });
-      }
-    }
-    // Midwinter: the twelve nights, and which months are drawn
-    const tw = isToday && twelve();
-    const nights = tw ? el('button', { type: 'button', className: 'twelve-tile tile', onclick: () => { desk?.shut(); dispatchEvent(new Event('mm:twelve')); } },
-      el('small', { textContent: `Twelve Nights · night ${tw.night}` }),
-      el('b', { textContent: tw.next ? `Draw ${tw.months[tw.next - 1]}’s card` : 'Caught up for tonight' }),
-      el('span', { className: 'twelve-dots' }, ...tw.drawn.map((done, i) => el('i', { textContent: tw.months[i][0], className: done ? 'is-drawn' : i < tw.night ? 'is-open' : '' })))) : '';
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }),
-      invite ? el('div', { className: 'day-tile tile' }, cardTile, invite) : cardTile, nights, add, ...list.map(item).reverse(),
+      add, ...list.map(item).reverse(),
       list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
   }
   let confirming = null;
@@ -671,7 +693,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const at = keepPlace ? [body.scrollTop, left.scrollTop, right.scrollTop] : [0, 0, 0];
       confirming = null; day = to; book.dataset.at = 'day';
       list.setAttribute('aria-expanded', 'false');
-      left.replaceChildren(...skyPage(day));
+      left.replaceChildren(...skyPage(day, all));
       right.replaceChildren(...yourPage(day, all, { changed: async () => { await load(); showDay(day, '', true); } }));
       [body.scrollTop, left.scrollTop, right.scrollTop] = at;
       if (focusId) right.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView?.({ block: 'nearest' });
