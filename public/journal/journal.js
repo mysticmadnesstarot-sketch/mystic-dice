@@ -6,6 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
+import { adviceFor } from '../sky/advice.js?v=2';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -59,7 +60,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=1')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=3')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -186,7 +187,7 @@ function trap(e, box) {
  * keeping() says whose account it is being kept with, if any, and whether signing in is on offer; signIn() opens that.
  * openSky(what, day) opens the sky tool behind a line on the left page: 'moon', 'sky' or 'you'.
  */
-export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null, beforeOpen = () => {} }) {
+export function initJournal({ after, layer, question, collect, hasDeck, findImage, openers = [], notify = () => {}, openSky = () => {}, keeping = () => ({}), signIn = () => {}, dayCard = () => null, dayMeaning = async () => null, beforeOpen = () => {} }) {
   let reading = null; // the last finished reading, with the table it was written for
   let turn = 0, keepNote = null, noteFor = '', busy = false;
 
@@ -409,9 +410,9 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
 
   /** The day's own card: today's from the table, an earlier day's from what was kept. */
   function cardOf(day, all) {
-    if (day === today()) { const c = dayCard(); return c ? { name: c.seen ? c.name : '', text: c.seen ? c.text : '', image: c.seen ? c.image : '', reversed: c.reversed, waiting: !c.seen } : null; }
+    if (day === today()) { const c = dayCard(); return c ? { name: c.seen ? c.name : '', text: c.seen ? c.text : '', image: c.seen ? c.image : '', reversed: c.reversed, waiting: !c.seen, deck: c.deck, id: c.id } : null; }
     const kept = entriesOn(all, day), e = kept.find((x) => x.spread.id === 'daily' && x.cards.length) || kept.find((x) => x.cards.length);
-    return e ? { name: e.cards[0].name, text: '', image: e.cards[0].image, reversed: e.cards[0].reversed } : null;
+    return e ? { name: e.cards[0].name, text: '', image: e.cards[0].image, reversed: e.cards[0].reversed, deck: e.cards[0].deck, id: e.cards[0].id } : null;
   }
   const faceOf = (c) => {
     const face = el('span', { className: `face${c?.reversed && c.image ? ' is-reversed' : ''}` });
@@ -420,18 +421,59 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   };
   const pullCard = () => dispatchEvent(new Event('mm:daycard'));
 
+  // ---------- A card up close, with its meaning, over the journal ----------
+  let viewing = null;
+  async function showCard(c, opener) {
+    if (viewing) return;
+    const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
+    close.setAttribute('aria-label', 'Close card');
+    const keywords = el('p', { className: 'meaning-keywords-line' }), words = el('p', { textContent: c.text || '' }), advice = el('p', { className: 'jc-advice' });
+    const sheet = el('section', { className: 'meaning-card jq jc' }, el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, el('h2', { className: 'meaning-card-title', id: 'jc-title', textContent: c.name }), close), keywords), el('div', { className: 'meaning-card-body' }, words, advice));
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'jc-title');
+    const face = el('div', { className: 'jc-card' }, faceOf(c));
+    const back = viewing = el('div', { className: 'sheet-backdrop jq-back jc-back' }, face, sheet);
+    const keys = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
+      if (e.key === 'Tab') trap(e, sheet);
+    };
+    function shut() {
+      if (viewing !== back) return;
+      viewing = null;
+      document.removeEventListener('keydown', keys, true);
+      sheet.dataset.state = 'hidden';
+      back.classList.add('is-leaving');
+      setTimeout(() => back.remove(), 340);
+      opener?.focus?.({ preventScroll: true });
+    }
+    back.addEventListener('keydown', (e) => e.stopPropagation());
+    back.addEventListener('click', (e) => { if (e.target === back || e.target === face) shut(); });
+    document.addEventListener('keydown', keys, true);
+    document.body.append(back);
+    sheet.dataset.state = 'hidden';
+    void sheet.offsetWidth;
+    sheet.dataset.state = 'expanded';
+    face.style.bottom = `${sheet.offsetHeight}px`;
+    close.focus({ preventScroll: true });
+    try {
+      const m = await dayMeaning(c.deck, c.id);
+      if (!m || viewing !== back) return;
+      const rev = c.reversed, kws = rev ? m.keywordsRev : m.keywordsUp;
+      keywords.textContent = [rev ? 'Reversed' : '', ...(Array.isArray(kws) ? kws : [])].filter(Boolean).join(' · ');
+      words.textContent = (rev ? m.reversed : m.upright) || c.text || '';
+      advice.textContent = m.advice || '';
+      face.style.bottom = `${sheet.offsetHeight}px`;
+    } catch { /* the line kept with the card stays */ }
+  }
+
   /** Left: the day itself, with everything behind it. Filled in before they write a word. */
   function skyPage(day) {
     const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
-    const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' }), page = el('div', { className: 'day' }), dash = el('div', { className: 'day-dash' });
+    const page = el('div', { className: 'day' }), dash = el('div', { className: 'day-dash' });
     const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
     withDay(day, (d) => {
-      moon.innerHTML = moonPic(d.moon.angle);
-      phase.textContent = `${d.moon.name} in ${d.moon.sign}`;
       const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: 'The Moon ahead' })), soon = el('section', { className: 'day-rows' });
       // the detail further down opens with its story; the headline is up in the summary
       page.replaceChildren(el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
-        el('section', { className: 'day-areas' }, ...d.areas.map((a) => { const box = el('article', { className: `day-area is-${a.band}` }, bubble(a.name), el('header', {}, el('h3', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('div', {}, el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }))); box.dataset.area = a.name; return box; })),
         el('section', { className: 'day-lists' }, list('Keep', d.dos, 'day-do'), list('Toss', d.donts, 'day-dont')),
         rows, soon);
       setTimeout(() => summary(day, d, dash, page).catch(() => dash.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost }))), 60);
@@ -447,7 +489,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
         } catch { rows.append(el('p', { className: 'journal-quiet', textContent: lost })); }
       }, 60);
     }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
-    return [el('div', { className: 'journal-scroll' }, el('div', { className: 'day-top' }, moon, el('h2', { className: 'journal-date', tabIndex: -1, textContent: `${isToday ? 'Today, ' : ''}${dateLine(noon, { weekday: 'long', month: 'long', day: 'numeric', year: new Date(noon).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })}` }), phase), dash, page)];
+    return [el('div', { className: 'journal-scroll' }, dash, page)];
   }
 
   /** The day at a glance: the sky everyone is under, then what it does to their own chart. */
@@ -458,28 +500,36 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const line = (text, what, className = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day), textContent: text });
     const label = (text) => el('h3', { textContent: text });
     const aspects = sky.sky.filter((x) => !/Moon moves|quarter Moon/.test(x.text)).slice(0, 2); // the header already says the phase
+    const used = new Set();
+    const aspect = (x, what) => { const b = line(x.text.replace(/^The /, ''), what), say = adviceFor(x, used); b.classList.add('dash-aspect'); if (say) b.append(el('em', { textContent: say })); return b; };
     const everyone = el('div', { className: 'dash-part' }, label('Everyone'),
       el('p', { className: 'day-head', textContent: all.headline }),
       line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon'),
-      ...(aspects.length ? [line(aspects.map((x) => x.text).join(' · '), aspects.some((x) => /Moon|eclipse/.test(x.text)) ? 'moon' : 'sky')] : []),
+      ...aspects.map((x) => aspect(x, /Moon|eclipse/.test(x.text) ? 'moon' : 'sky')),
       ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky')] : []));
-    // the five areas sit with whoever they were read for
-    const areas = el('div', { className: 'dash-areas' }, ...mine.areas.map((a) => {
+    // the five areas sit with whoever they were read for; each is a tab that opens its details right under the row
+    const panel = el('div', { className: 'dash-panel', id: `dash-panel-${day}`, hidden: true });
+    let openArea = '';
+    const chips = mine.areas.map((a) => {
       const chip = el('button', { type: 'button', className: `dash-area is-${a.band}`, onclick: () => {
-        const box = page.querySelector(`[data-area="${a.name}"]`);
-        if (!box) return;
-        box.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        box.classList.remove('is-asked'); void box.offsetWidth; box.classList.add('is-asked');
+        openArea = openArea === a.name ? '' : a.name;
+        for (const c of chips) c.setAttribute('aria-expanded', String(c === chip && openArea === a.name));
+        panel.hidden = !openArea;
+        panel.className = `dash-panel is-${a.band}`;
+        panel.replaceChildren(el('header', {}, el('b', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }));
       } }, bubble(a.name), el('small', { textContent: a.word }));
       chip.setAttribute('aria-label', `${a.name}: ${a.word}`);
+      chip.setAttribute('aria-expanded', 'false');
+      chip.setAttribute('aria-controls', panel.id);
       return chip;
-    }));
+    });
+    const areas = el('div', { className: 'dash-areas' }, ...chips);
     const you = el('div', { className: 'dash-part' }, label('You'),
       ...(mine.personal
         ? [mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
-          line(sky.you?.length ? sky.you.slice(0, 2).map((x) => x.text.replace(/^The /, '')).join(' · ') : 'Nothing sharp on your chart today.', 'you')]
+          ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => aspect(x, 'you')) : [line('Nothing sharp on your chart today.', 'you')])]
         : [line('Add birth details to see what today does to your chart ›', 'you', 'is-link')]));
-    (mine.personal ? you : everyone).append(areas);
+    (mine.personal ? you : everyone).append(areas, panel);
     dash.replaceChildren(el('section', { className: 'tile dash' }, everyone, you));
   }
 
@@ -519,7 +569,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     };
     // Signed out, the page says plainly where this is being kept (the app's voice, docs/VOICE.md)
     const ask = keeping().offered && (isToday || list.length) ? el('div', { className: 'journal-signin tile' }, el('p', { textContent: 'Sign in to keep your journal. Until then it’s only on this device, and it can be lost.' }), button('Sign in', () => signIn())) : '';
-    const c = cardOf(day, all), cardTile = isToday || c ? el(isToday ? 'button' : 'div', { className: 'day-card tile', ...(isToday ? { type: 'button', onclick: () => { desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Pull today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
+    const c = cardOf(day, all), seen = Boolean(c?.name), cardTile = isToday || c ? el(isToday || seen ? 'button' : 'div', { className: 'day-card tile', ...(isToday || seen ? { type: 'button', onclick: (ev) => { if (seen) return showCard(c, ev.currentTarget); desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Pull today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }), cardTile, add, ...list.map(item).reverse(),
       list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
   }
@@ -553,7 +603,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>', () => (book.dataset.at === 'contents' ? showDay(day) : showContents()), 'is-list');
     const back = icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => go(-1));
     const on = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => go(1));
-    const label = el('p', { className: 'glance-title' });
+    const label = el('div', { className: 'glance-title' });
     const body = el('div', { className: 'journal-body' }, left, right, contents);
     const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, list, back, label, on), body);
     const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
@@ -565,7 +615,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const back_ = el('div', { className: 'sheet-backdrop journal-back' }, sheet);
     const heading = () => {
       const t = today();
-      label.textContent = book.dataset.at === 'contents' ? 'Every day' : day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(momentOn(day), { weekday: 'short', month: 'short', day: 'numeric' });
+      if (book.dataset.at === 'contents') label.replaceChildren(el('b', { textContent: 'Every day' }));
+      else {
+        const noon = momentOn(day, new Date(2000, 0, 1, 12)), old = new Date(noon).getFullYear() !== new Date().getFullYear();
+        const name = day === t ? 'Today' : day === dayFrom(t, -1) ? 'Yesterday' : dateLine(noon, { weekday: 'long' });
+        const moon = el('span', { className: 'journal-orb' }), phase = el('span', { className: 'journal-sky' });
+        label.replaceChildren(moon, el('span', {}, el('b', { className: 'journal-date', tabIndex: -1, textContent: `${name}, ${dateLine(noon, { month: 'short', day: 'numeric', year: old ? 'numeric' : undefined })}` }), phase));
+        withDay(day, (d) => { moon.innerHTML = moonPic(d.moon.angle); phase.textContent = `${d.moon.name} in ${d.moon.sign}`; });
+      }
       on.disabled = day >= t;
     };
     function showDay(to, focusId = '', keepPlace = false) {
@@ -580,7 +637,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     }
     function go(n) {
       const to = book.dataset.at === 'contents' ? day : dayFrom(day, n);
-      if (writing || to > today() || performance.now() < turned) return;
+      if (writing || viewing || to > today() || performance.now() < turned) return;
       turned = performance.now() + 200;
       showDay(to);
     }
@@ -639,7 +696,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       showDay(e ? dayOf(e.at) : day, e ? id : '', !id);
     };
     const keys = (e) => {
-      if (writing) return; // the writing sheet is on top and has its own keys
+      if (writing || viewing) return; // the sheet on top has its own keys
       if (e.key === 'Escape') {
         e.stopPropagation(); e.preventDefault();
         if (confirming) confirming(); else if (book.dataset.at === 'contents') showDay(day); else shut();

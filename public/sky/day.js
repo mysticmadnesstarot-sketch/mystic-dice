@@ -44,7 +44,7 @@ export function daySky(A, day, { natal = null, now = new Date(), most = 2 } = {}
   }
   if (sign('Sun', start) !== sign('Sun', end)) sky.push({ text: `The Sun moves into ${sign('Sun', end)}`, more: '' });
   for (const a of findAspects(bodies.filter((b) => b.name !== 'Moon'), null, 1).sort((x, y) => x.orb - y.orb)) {
-    sky.push({ text: `${named(a.a)} ${a.verb} ${named(a.b).replace('The', 'the')}`, more: sentence(a.meaning) });
+    sky.push({ text: `${named(a.a)} ${a.verb} ${named(a.b).replace('The', 'the')}`, more: sentence(a.meaning), a: a.a, b: a.b, verb: a.verb });
   }
   const move = nextMoonIngress(A, start);
   if (inDay(move?.at)) sky.push({ text: `The Moon moves into ${move.signName}`, more: `At ${clock(move.at)}.` });
@@ -54,7 +54,7 @@ export function daySky(A, day, { natal = null, now = new Date(), most = 2 } = {}
   if (natal) {
     try {
       you = transits(bodies, chartFor(A, natal), 2.5).slice(0, most)
-        .map((t) => ({ text: `${named(t.now)} ${t.verb} your ${t.then}`, more: sentence(t.meaning) }));
+        .map((t) => ({ text: `${named(t.now)} ${t.verb} your ${t.then}`, more: sentence(t.meaning), a: t.now, b: t.then, verb: t.verb }));
     } catch { you = null; }
   }
   return { day, today, at, moon, sky: sky.slice(0, most), you, back };
