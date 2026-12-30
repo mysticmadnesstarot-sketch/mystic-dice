@@ -1,7 +1,7 @@
 import { RuneCloth } from './rune-cloth.js?v=2';
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=139';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=140';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -517,7 +517,7 @@ export class WebGLDeckRenderer {
     this.canvas = canvas;
     this.model = deckModel;
     this.sim = physicsSim;
-    this.rigid = !!deckModel.manifest?.rigid;
+    this.rigid = Boolean(deckModel.manifest?.rigid || deckModel.manifest?.id === 'elder-futhark');
 
     const gl =
       canvas.getContext('webgl', { antialias: true, alpha: false }) ||
@@ -976,7 +976,7 @@ export class WebGLDeckRenderer {
    */
   setDeck(deckModel, physicsSim) {
     const gl = this.gl;
-    this.rigid = !!(deckModel.manifest && deckModel.manifest.rigid); // wood tiles never bend
+    this.rigid = Boolean(deckModel.manifest?.rigid || deckModel.manifest?.id === 'elder-futhark'); // wood & stone tiles never bend
     if (this._geomW !== CARD_W || this._geomH !== CARD_H || this._geomT !== CARD_T) this._initGeometry();
     this.deckEpoch += 1;
     this.model = deckModel;

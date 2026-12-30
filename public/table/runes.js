@@ -5,8 +5,59 @@
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
 
-// Photorealistic weathered leather/suede rune pouch cutout (402x512, lossless alpha WebP).
-const BAG = `<span class="rb-shadow" aria-hidden="true"></span><img class="rb-img" src="/table/rune-bag.webp?v=1" alt="" draggable="false">`;
+// Painterly-3D weathered leather/suede rune pouch cutout (403x512, lossless alpha WebP) with live swinging tassels.
+const KNOT_L = { x: 48.0, y: 46.8, len: 20.5, rest: -0.32, omega: 11.5 };
+const KNOT_R = { x: 51.0, y: 46.8, len: 23.5, rest: 0.28, omega: 13.2 };
+const TASSEL_SVG = `<svg class="rb-tassels" viewBox="0 0 100 127" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="rbBeadGrad" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#8d623b"/>
+      <stop offset="52%" stop-color="#4e311d"/>
+      <stop offset="100%" stop-color="#211209"/>
+    </radialGradient>
+  </defs>
+  <g class="rb-tassel-shadow" opacity="0.42">
+    <path data-t="ls-cord" fill="none" stroke="#1b0e07" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse data-t="ls-bead" rx="2.3" ry="2.7" fill="#1b0e07"/>
+    <path data-t="ls-tuft" fill="none" stroke="#1b0e07" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+  <g class="rb-tassel-shadow" opacity="0.42">
+    <path data-t="rs-cord" fill="none" stroke="#1b0e07" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse data-t="rs-bead" rx="2.3" ry="2.7" fill="#1b0e07"/>
+    <path data-t="rs-tuft" fill="none" stroke="#1b0e07" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+  <g class="rb-tassel-l">
+    <path data-t="l-cord-edge" fill="none" stroke="#47321c" stroke-width="2.65" stroke-linecap="round"/>
+    <path data-t="l-cord-base" fill="none" stroke="#9e8457" stroke-width="1.9" stroke-linecap="round"/>
+    <path data-t="l-cord-braid" fill="none" stroke="#cbb384" stroke-width="1.15" stroke-dasharray="1.3 1.4" stroke-linecap="round"/>
+    <g data-t="l-end">
+      <g data-t="l-tuft">
+        <path d="M-1.5,2.4 L-3.1,8.6 M-0.5,2.6 L-1.2,9.4 M0.5,2.6 L0.9,9.5 M1.5,2.4 L2.9,8.7" stroke="#5b4328" stroke-width="1.25" stroke-linecap="round"/>
+        <path d="M-1.2,2.5 L-2.4,8.2 M0,2.7 L-0.1,9.2 M1.2,2.5 L2.2,8.3" stroke="#b39869" stroke-width="0.95" stroke-linecap="round"/>
+        <path d="M-0.4,2.6 L-0.8,7.9 M0.6,2.6 L1.3,8.0" stroke="#d4bd91" stroke-width="0.6" stroke-linecap="round"/>
+      </g>
+      <rect x="-1.9" y="1.7" width="3.8" height="1.3" rx="0.6" fill="#47321c"/>
+      <ellipse cx="0" cy="0" rx="2.3" ry="2.7" fill="url(#rbBeadGrad)" stroke="#1e1008" stroke-width="0.45"/>
+      <ellipse cx="-0.65" cy="-0.85" rx="0.65" ry="0.9" fill="#b48356" opacity="0.45"/>
+    </g>
+  </g>
+  <g class="rb-tassel-r">
+    <path data-t="r-cord-edge" fill="none" stroke="#47321c" stroke-width="2.65" stroke-linecap="round"/>
+    <path data-t="r-cord-base" fill="none" stroke="#9e8457" stroke-width="1.9" stroke-linecap="round"/>
+    <path data-t="r-cord-braid" fill="none" stroke="#cbb384" stroke-width="1.15" stroke-dasharray="1.3 1.4" stroke-linecap="round"/>
+    <g data-t="r-end">
+      <g data-t="r-tuft">
+        <path d="M-1.5,2.4 L-3.1,8.8 M-0.5,2.6 L-1.1,9.7 M0.5,2.6 L0.9,9.6 M1.5,2.4 L3.0,8.9" stroke="#5b4328" stroke-width="1.25" stroke-linecap="round"/>
+        <path d="M-1.2,2.5 L-2.3,8.4 M0,2.7 L0.1,9.4 M1.2,2.5 L2.3,8.5" stroke="#b39869" stroke-width="0.95" stroke-linecap="round"/>
+        <path d="M-0.5,2.6 L-0.7,8.1 M0.6,2.6 L1.3,8.1" stroke="#d4bd91" stroke-width="0.6" stroke-linecap="round"/>
+      </g>
+      <rect x="-1.9" y="1.7" width="3.8" height="1.3" rx="0.6" fill="#47321c"/>
+      <ellipse cx="0" cy="0" rx="2.3" ry="2.7" fill="url(#rbBeadGrad)" stroke="#1e1008" stroke-width="0.45"/>
+      <ellipse cx="-0.65" cy="-0.85" rx="0.65" ry="0.9" fill="#b48356" opacity="0.45"/>
+    </g>
+  </g>
+</svg>`;
+const BAG = `<span class="rb-shadow" aria-hidden="true"></span><span class="rb-body" aria-hidden="true"><img class="rb-img" src="/table/rune-bag.webp?v=2" alt="" draggable="false">${TASSEL_SVG}</span>`;
 
 export function createRuneCast({
   state,
@@ -23,15 +74,17 @@ export function createRuneCast({
   style.textContent = `
 .rune-bag{position:fixed;left:0;top:0;z-index:6;padding:0;border:0;background:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;will-change:transform}
 .rune-bag .rb-shadow{position:absolute;left:10%;right:10%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.64) 0%,rgba(0,0,0,.30) 56%,transparent 82%);pointer-events:none;transition:transform .16s ease,opacity .16s ease}
-.rune-bag .rb-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 8px 11px rgba(0,0,0,.52));transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease}
-.rune-bag.is-held .rb-img{transform:rotate(-5deg) scale(1.06)}
+.rune-bag .rb-body{position:relative;z-index:1;display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 11px rgba(0,0,0,.52));transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease}
+.rune-bag .rb-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.rune-bag .rb-tassels{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.rune-bag.is-held .rb-body{transform:rotate(-5deg) scale(1.06)}
 .rune-bag.is-moving{cursor:grabbing}
-.rune-bag.is-moving .rb-img{transform:translateY(-7px) scale(1.08);filter:drop-shadow(0 18px 16px rgba(0,0,0,.48))}
+.rune-bag.is-moving .rb-body{transform:translateY(-7px) scale(1.08);filter:drop-shadow(0 18px 16px rgba(0,0,0,.48))}
 .rune-bag.is-moving .rb-shadow{opacity:.42;transform:scale(1.16)}
-.rune-bag.is-jostle .rb-img{animation:runeJostle .19s ease}
+.rune-bag.is-jostle .rb-body{animation:runeJostle .19s ease}
 @keyframes runeJostle{0%{transform:rotate(-5deg) scale(1.06)}38%{transform:rotate(-9deg) translateY(-3px) scale(1.10)}72%{transform:rotate(-2deg) scale(1.05)}100%{transform:rotate(-5deg) scale(1.06)}}
-@media (prefers-reduced-motion: reduce){.rune-bag .rb-img,.rune-bag .rb-shadow,.rune-bag.is-jostle .rb-img{transition:none;animation:none}}
-.rune-count{position:absolute;z-index:2;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.rune-bag .rb-body,.rune-bag .rb-shadow,.rune-bag.is-jostle .rb-body{transition:none;animation:none}}
+.rune-count{position:absolute;z-index:3;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
 .rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 4px rgba(0,0,0,.85);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rune-note button{pointer-events:auto;font:600 12.5px/1 var(--font-ui,"DM Sans",system-ui,sans-serif);letter-spacing:.02em;color:#f8fbff;background:linear-gradient(155deg,rgba(240,246,255,.22),rgba(31,45,92,.46));border:1px solid rgba(238,245,255,.54);box-shadow:inset 0 1px 0 rgba(248,251,255,.72),0 6px 16px rgba(8,13,30,.36);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border-radius:999px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
 .rune-note button:active{transform:scale(.96)}
@@ -51,6 +104,12 @@ export function createRuneCast({
   document.body.append(bag, note);
   const count = bag.querySelector('.rune-count');
   const [hint, gatherBtn] = note.children;
+  const tEls = {};
+  for (const el of bag.querySelectorAll('[data-t]')) tEls[el.dataset.t] = el;
+  const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const tasselL = { a: KNOT_L.rest, v: 0 };
+  const tasselR = { a: KNOT_R.rest, v: 0 };
+  let bagMotion = null; // { x, y, vx, vy }
 
   // Prevent iOS Safari long-press callout/context menus over the pouch & buttons
   const blockMenu = (e) => e.preventDefault();
@@ -73,11 +132,44 @@ export function createRuneCast({
     inTheAir = 0;
   }
 
+  function renderTassel(prefix, cfg, st) {
+    const a = st.a;
+    const sinA = Math.sin(a), cosA = Math.cos(a);
+    const ex = cfg.x + sinA * cfg.len;
+    const ey = cfg.y + cosA * cfg.len;
+    // Slight natural outward bow + inertia whip perpendicular to the cord
+    const bend = reduceMotion() ? 0 : clamp(-st.v * 1.15, -5.5, 5.5);
+    const bow = Math.sign(cfg.rest) * 1.1 + bend;
+    const cx = cfg.x + sinA * cfg.len * 0.52 + cosA * bow;
+    const cy = cfg.y + cosA * cfg.len * 0.52 - sinA * bow;
+    const d = `M${cfg.x.toFixed(2)},${cfg.y.toFixed(2)} Q${cx.toFixed(2)},${cy.toFixed(2)} ${ex.toFixed(2)},${ey.toFixed(2)}`;
+    tEls[`${prefix}-cord-edge`]?.setAttribute('d', d);
+    tEls[`${prefix}-cord-base`]?.setAttribute('d', d);
+    tEls[`${prefix}-cord-braid`]?.setAttribute('d', d);
+    const deg = (-a * 180) / Math.PI;
+    tEls[`${prefix}-end`]?.setAttribute('transform', `translate(${ex.toFixed(2)},${ey.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+    const tx = ex + sinA * 6.8;
+    const ty = ey + cosA * 6.8;
+    const sd = `M${(cfg.x + 1.1).toFixed(2)},${(cfg.y + 1.5).toFixed(2)} Q${(cx + 1.3).toFixed(2)},${(cy + 1.9).toFixed(2)} ${(ex + 1.4).toFixed(2)},${(ey + 2.0).toFixed(2)}`;
+    tEls[`${prefix}s-cord`]?.setAttribute('d', sd);
+    tEls[`${prefix}s-bead`]?.setAttribute('transform', `translate(${(ex + 1.4).toFixed(2)},${(ey + 2.0).toFixed(2)}) rotate(${deg.toFixed(2)})`);
+    tEls[`${prefix}s-tuft`]?.setAttribute('d', `M${(ex + 1.4).toFixed(2)},${(ey + 2.3).toFixed(2)} L${(tx + 1.5).toFixed(2)},${(ty + 2.0).toFixed(2)}`);
+  }
+
+  function impulseTassels(dl, dr) {
+    if (reduceMotion()) return;
+    tasselL.v = clamp(tasselL.v + dl, -14, 14);
+    tasselR.v = clamp(tasselR.v + dr, -14, 14);
+  }
+
   function jostle() {
     bag.classList.remove('is-jostle');
     void bag.offsetWidth;
     bag.classList.add('is-jostle');
+    impulseTassels(-2.9 - Math.random() * 1.4, 3.2 + Math.random() * 1.6);
   }
+  renderTassel('l', KNOT_L, tasselL);
+  renderTassel('r', KNOT_R, tasselR);
 
   // Use the canvas rect rather than raw window.inner* so iOS Safari's dynamic chrome never shifts coordinates.
   const onTable = (x, y) => renderer.screenToTable(x, y, 0.05);
@@ -164,7 +256,7 @@ export function createRuneCast({
     return { vx, vy, speed: Math.hypot(vx, vy) };
   }
 
-  function cast(n, clientX, clientY, speed) {
+  function cast(n, clientX, clientY, speed, vx = 0) {
     const entry = activeRunesEntry();
     if (!entry || entry.isParked) return;
     const { model, sim } = entry;
@@ -223,7 +315,10 @@ export function createRuneCast({
       pendingTimers.push(tid);
     }
     vibrate(20);
-    audio.playCardThrow();
+    const whip = clamp(vx !== 0 ? -vx * 6.5 : speed * 3.8, -9.5, 9.5);
+    impulseTassels(whip - 2.4, whip + 3.1);
+    if (audio.playStoneRattle) audio.playStoneRattle(1.0, Math.min(4, Math.max(2, countToCast)));
+    else audio.playCardThrow();
   }
 
   function startGather(h) {
@@ -236,7 +331,9 @@ export function createRuneCast({
     jostle();
     count.textContent = '1';
     count.hidden = false;
-    audio.playStoneClick ? audio.playStoneClick(0.95) : audio.playCardLand(false);
+    if (audio.playStoneRattle) audio.playStoneRattle(0.8, 2 + (h.n > 3 ? 1 : 0));
+    else if (audio.playStoneClick) audio.playStoneClick(0.95);
+    else audio.playCardLand(false);
     vibrate(8);
     h.tickTimer = setInterval(() => {
       const cur = activeRunesEntry();
@@ -244,7 +341,9 @@ export function createRuneCast({
       h.n += 1;
       count.textContent = String(h.n);
       jostle();
-      audio.playStoneClick ? audio.playStoneClick(0.95 + h.n * 0.04) : audio.playCardLand(false);
+      if (audio.playStoneRattle) audio.playStoneRattle(0.82, 2 + (h.n > 3 ? 1 : 0));
+      else if (audio.playStoneClick) audio.playStoneClick(0.95 + h.n * 0.04);
+      else audio.playCardLand(false);
       vibrate(8);
     }, 260);
   }
@@ -282,7 +381,9 @@ export function createRuneCast({
     const { model, sim } = entry;
     const home = sim.getDeckAnchor();
     for (const id of model.tableIds) { const b = sim.bodies.get(id); if (b) { b.tableX = home.x; b.tableY = home.y; } }
-    audio.playCardThrow();
+    impulseTassels(-3.6, 4.1);
+    if (audio.playStoneRattle) audio.playStoneRattle(0.85, 3);
+    else audio.playCardThrow();
     gatherTimer = setTimeout(() => {
       gatherTimer = null;
       sweeping = false;
@@ -345,6 +446,13 @@ export function createRuneCast({
       }
     }
     if (h.mode === 'move') moveBag?.(e.clientX, e.clientY);
+    if ((h.mode === 'move' || h.mode === 'gather') && !h.parkedTap) {
+      const cur = activeRunesEntry();
+      if (cur && cur.model.deckIds.length > 1) {
+        const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
+        if (speed > 0.10) audio.playBagShake?.(Math.min(1, speed / 1.0));
+      }
+    }
   });
 
   bag.addEventListener('pointerup', (e) => {
@@ -382,7 +490,7 @@ export function createRuneCast({
       x = v.left + v.w / 2;
       y = v.top + v.h * 0.56;
     }
-    cast(h.n, x, y, speed);
+    cast(h.n, x, y, speed, vx);
   });
 
   bag.addEventListener('pointercancel', drop);
@@ -422,7 +530,7 @@ export function createRuneCast({
     renderer.runeCloth = entry && cloth?.alpha > 0 ? cloth : null;
 
     bag.hidden = note.hidden = !live;
-    if (!live) return drop();
+    if (!live) { bagMotion = null; return drop(); }
 
     const { model, sim } = entry;
     const home = sim.getDeckAnchor();
@@ -438,6 +546,35 @@ export function createRuneCast({
     bag.style.width = `${size}px`;
     bag.style.height = `${Math.round(size * 1.27)}px`;
     bag.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+
+    const bagCx = mid.x + ox;
+    const bagCy = mid.y + oy;
+    if (!bagMotion) bagMotion = { x: bagCx, y: bagCy, vx: 0, vy: 0 };
+    const instVx = clamp((bagCx - bagMotion.x) / dt, -2600, 2600);
+    const instVy = clamp((bagCy - bagMotion.y) / dt, -2600, 2600);
+    const ax = clamp((instVx - bagMotion.vx) / dt, -18000, 18000);
+    const ay = clamp((instVy - bagMotion.vy) / dt, -18000, 18000);
+    bagMotion.x = bagCx;
+    bagMotion.y = bagCy;
+    bagMotion.vx = bagMotion.vx * 0.55 + instVx * 0.45;
+    bagMotion.vy = bagMotion.vy * 0.55 + instVy * 0.45;
+
+    if (reduceMotion()) {
+      tasselL.a = KNOT_L.rest; tasselL.v = 0;
+      tasselR.a = KNOT_R.rest; tasselR.v = 0;
+    } else {
+      const zeta = 3.5;
+      const tiltComp = held?.mode === 'gather' ? 0.085 : 0;
+      for (const [st, cfg] of [[tasselL, KNOT_L], [tasselR, KNOT_R]]) {
+        const rest = cfg.rest + tiltComp;
+        const drive = (-ax * Math.cos(st.a) + ay * Math.sin(st.a)) * 0.0024;
+        const acc = -(cfg.omega * cfg.omega) * (st.a - rest) - zeta * st.v + drive;
+        st.v = clamp(st.v + acc * dt, -16, 16);
+        st.a = clamp(st.a + st.v * dt, -1.15, 1.15);
+      }
+    }
+    renderTassel('l', KNOT_L, tasselL);
+    renderTassel('r', KNOT_R, tasselR);
 
     const v = view();
     const aboveY = Math.round(mid.y - size * 0.68 - 40);

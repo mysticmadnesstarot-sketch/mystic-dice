@@ -1436,6 +1436,7 @@ export class DeckPhysicsSim {
 
   step(dt) {
     const safeDt = Math.min(0.05, Math.max(0.001, dt));
+    const isRigid = Boolean(this.model.manifest?.rigid || this.model.manifest?.id === 'elder-futhark');
     this.time += safeDt;
 
     // Smooth In-Hand & Single-Card Inspect lift transitions
@@ -2145,7 +2146,7 @@ export class DeckPhysicsSim {
         b.y = lerp(b.y, this.heldTarget.y, heldAlpha);
         b.z = lerp(b.z, this.heldTarget.z, heldAlpha);
 
-        const tiltScale = this.reducedMotion ? 0 : 1;
+        const tiltScale = this.reducedMotion ? 0 : (isRigid ? 0.25 : 1);
         const targetRx = clamp(-this.heldVelocity.y * 0.45, -0.28, 0.28) * tiltScale;
         const baseRy = card.faceUp ? Math.PI : 0;
         const targetRy = baseRy + clamp(this.heldVelocity.x * 0.35, -0.22, 0.22) * tiltScale;
@@ -2153,10 +2154,16 @@ export class DeckPhysicsSim {
         b.rx = lerp(b.rx, targetRx, heldAlpha);
         b.ry = lerpAngle(b.ry, targetRy, heldAlpha);
         b.rz = lerpAngle(b.rz, card.tableRotation + readingTurn(card), heldAlpha);
-        // Rigid heavy-stock drag whisper
-        const dragSpeed = Math.hypot(this.heldVelocity.x, this.heldVelocity.y);
-        const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.09, 0, 0.036);
-        b.bend = lerp(b.bend || 0, dragFlex, heldAlpha);
+        if (isRigid) {
+          b.bend = 0;
+          b.bendX = 0;
+          b.twist = 0;
+        } else {
+          // Rigid heavy-stock drag whisper
+          const dragSpeed = Math.hypot(this.heldVelocity.x, this.heldVelocity.y);
+          const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.09, 0, 0.036);
+          b.bend = lerp(b.bend || 0, dragFlex, heldAlpha);
+        }
       }
     }
 
@@ -2235,7 +2242,7 @@ export class DeckPhysicsSim {
           flipShiftX = localRollX * cosR;
           flipShiftY = localRollX * sinR;
 
-          if (!this.reducedMotion) {
+          if (!this.reducedMotion && !isRigid) {
             // Crisp thick tarot cardstock gives just a subtle, rigid bend & corner tension as it peels off the felt
             const peelEnv = Math.sin(clamp(p / 0.84, 0, 1) * Math.PI);
             const startFaceSign = b.flipStartRy === 0 ? -1 : 1;
@@ -2243,6 +2250,8 @@ export class DeckPhysicsSim {
             flipTwist = startFaceSign * dir * peelEnv * 0.055;
             flipBend = startFaceSign * peelEnv * 0.02;
             flipRx = sinT * 0.07;
+          } else if (!this.reducedMotion && isRigid) {
+            flipRx = sinT * 0.05;
           }
         }
       }
@@ -2358,9 +2367,15 @@ export class DeckPhysicsSim {
         } else {
           b.rz = lerpAngle(b.rz, targetRz, alpha);
         }
-        b.bend = lerp(b.bend || 0, flipBend, rotAlpha);
-        b.bendX = lerp(b.bendX || 0, flipBendX, rotAlpha);
-        b.twist = lerp(b.twist || 0, flipTwist, rotAlpha);
+        if (isRigid) {
+          b.bend = 0;
+          b.bendX = 0;
+          b.twist = 0;
+        } else {
+          b.bend = lerp(b.bend || 0, flipBend, rotAlpha);
+          b.bendX = lerp(b.bendX || 0, flipBendX, rotAlpha);
+          b.twist = lerp(b.twist || 0, flipTwist, rotAlpha);
+        }
       }
     }
   }

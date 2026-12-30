@@ -323,34 +323,106 @@ export class CardAudioEngine {
     this._playSoftThud({ when: 1.48, freq: 115, gain: 0.065, duration: 0.075 });
   }
 
-  /** Crisp stone-on-stone clack inside the leather pouch while gathering a handful. */
-  playStoneClick(pitchScale = 1) {
-    if (!this.unlock()) return;
-    const base = (1380 + Math.random() * 480) * Math.max(0.75, Math.min(1.4, pitchScale));
+  /** Paired inharmonic high triangle/sine mineral partials + crisp contact click (basalt/slate stone tile). */
+  _playStoneTone({ when = 0, freq = 2600, gain = 0.08, decay = 0.026 }) {
+    if (!this.enabled || !this.ctx) return;
+    const t0 = this.ctx.currentTime + Math.max(0, when);
+    const f1 = Math.max(1500, Math.min(5400, freq));
+    const f2 = f1 * (1.37 + Math.random() * 0.24);
+    const d1 = Math.max(0.016, Math.min(0.042, decay));
+    const d2 = d1 * 0.72;
+
+    for (const [f, type, gScale, d] of [
+      [f1, 'triangle', 0.85, d1],
+      [f2, 'sine', 0.62, d2],
+    ]) {
+      const osc = this.ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, t0);
+      osc.frequency.exponentialRampToValueAtTime(f * 0.94, t0 + d);
+
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(gain * gScale, t0 + 0.0018);
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+
+      osc.connect(env);
+      env.connect(this.ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + d + 0.008);
+    }
+
+    // Tight ~7ms high-Q mineral contact snap
     this._playFilteredNoise({
-      duration: 0.022,
-      freqStart: base,
-      freqEnd: base * 0.62,
-      q: 5.5,
-      gain: 0.075,
+      when: Math.max(0, when),
+      duration: 0.008,
+      freqStart: Math.min(5600, 3400 + Math.random() * 2000),
+      freqEnd: 2400 + Math.random() * 700,
+      q: 6.5,
+      gain: gain * 0.9,
     });
-    this._playSoftThud({ freq: 240 + Math.random() * 65, gain: 0.04, duration: 0.032 });
   }
 
-  /** Weighted stone landing softly on linen cloth (softer on secondary micro-bounce). */
+  /** Crisp stone-on-stone clink inside the leather pouch while gathering a handful. */
+  playStoneClick(pitchScale = 1, when = 0) {
+    if (!this.unlock()) return;
+    const scale = Math.max(0.75, Math.min(1.45, pitchScale));
+    const base = (2100 + Math.random() * 1950) * scale;
+    this._playStoneTone({
+      when,
+      freq: base,
+      gain: 0.068 + Math.random() * 0.018,
+      decay: 0.018 + Math.random() * 0.015,
+    });
+    this._playSoftThud({
+      when,
+      freq: 290 + Math.random() * 80,
+      gain: 0.022,
+      duration: 0.024,
+    });
+  }
+
+  /** Tight staggered cluster of crisp stone-tile clinks (grabbing, casting, sweeping back). */
+  playStoneRattle(intensity = 0.75, count = 3) {
+    if (!this.unlock()) return;
+    const clampedInt = Math.max(0.25, Math.min(1, intensity));
+    const n = Math.max(1, Math.min(6, Math.round(count)));
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      const freq = 1950 + Math.random() * 2950;
+      this._playStoneTone({
+        when: t,
+        freq,
+        gain: (0.048 + Math.random() * 0.026) * clampedInt * (i === 0 ? 1 : 0.86),
+        decay: 0.016 + Math.random() * 0.019,
+      });
+      t += 0.022 + Math.random() * 0.036;
+    }
+  }
+
+  /** Velocity-reactive stone clinking while dragging/shaking the leather pouch (cooldown >= 80ms). */
+  playBagShake(intensity = 0.5) {
+    if (!this.enabled || !this.unlock()) return;
+    const now = performance.now();
+    if (now - (this.lastBagShakeTs || 0) < 82) return;
+    this.lastBagShakeTs = now;
+    const k = Math.max(0.2, Math.min(1, intensity));
+    const hits = k > 0.62 ? 2 : 1;
+    this.playStoneRattle(0.45 + k * 0.5, hits);
+  }
+
+  /** Crisp mineral clack paired with damped linen thud (softer on secondary micro-bounce). */
   playStoneLand(soft = false) {
     if (!this.unlock()) return;
     this._playSoftThud({
-      freq: (soft ? 132 : 162) + Math.random() * 28,
-      gain: soft ? 0.038 : 0.088,
-      duration: soft ? 0.042 : 0.068,
+      freq: (soft ? 148 : 158) + Math.random() * 22,
+      gain: soft ? 0.032 : 0.078,
+      duration: soft ? 0.036 : 0.058,
     });
-    this._playFilteredNoise({
-      duration: soft ? 0.024 : 0.036,
-      freqStart: (soft ? 1050 : 1420) + Math.random() * 260,
-      freqEnd: 520,
-      q: 2.6,
-      gain: soft ? 0.024 : 0.056,
+    this._playStoneTone({
+      freq: (soft ? 2250 : 2100) + Math.random() * (soft ? 950 : 1600),
+      gain: soft ? 0.032 : 0.068,
+      decay: soft ? 0.016 : 0.025,
     });
   }
 

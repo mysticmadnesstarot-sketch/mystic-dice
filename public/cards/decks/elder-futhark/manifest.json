@@ -6,6 +6,7 @@
  "creator": "Mystic Madness Tarot Co.",
  "description": "The 24 staves of the oldest runic alphabet, with what the old rune poems say about their names.",
  "cardCount": 24,
+ "rigid": true,
  "dimensionsMm": {
   "width": 25.4,
   "height": 34.9,
