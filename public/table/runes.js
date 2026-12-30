@@ -112,10 +112,10 @@ export function createRuneCast({
   function jostle() {
     if (!reduceMotion()) {
       const side = Math.random() < 0.5 ? -1 : 1;
-      jiggle.vbx += side * (0.48 + Math.random() * 0.22);
-      jiggle.vlift += 0.62 + Math.random() * 0.25;
-      jiggle.vrotZ += side * (1.25 + Math.random() * 0.45);
-      jiggle.vsq += 0.48;
+      jiggle.vbx += side * (0.42 + Math.random() * 0.16);
+      jiggle.vlift += 0.28 + Math.random() * 0.08;
+      jiggle.vrotZ += side * (0.95 + Math.random() * 0.30);
+      jiggle.vsq += 0.20;
     }
     impulseTassels(-3.6 - Math.random() * 1.8, 3.8 + Math.random() * 1.9);
   }
@@ -134,8 +134,7 @@ export function createRuneCast({
 
   function catchStone() {
     if (!reduceMotion()) {
-      jiggle.vlift -= 0.45;
-      jiggle.vsq += 0.52;
+      jiggle.vsq += 0.18;
     }
     impulseTassels(-2.1, 2.4);
   }
@@ -149,10 +148,10 @@ export function createRuneCast({
         shakeTimers = shakeTimers.filter((id) => id !== tid);
         if (!reduceMotion()) {
           const side = i % 2 === 0 ? -1 : 1;
-          jiggle.vbx += side * 0.56;
-          jiggle.vlift += 0.65;
-          jiggle.vrotZ += side * 1.45;
-          jiggle.vsq += 0.46;
+          jiggle.vbx += side * 0.48;
+          jiggle.vlift += 0.32;
+          jiggle.vrotZ += side * 1.15;
+          jiggle.vsq += 0.22;
         }
         impulseTassels(i % 2 === 0 ? -4.2 : 3.2, i % 2 === 0 ? 3.2 : -4.2);
         if (audio.playStoneRattle) audio.playStoneRattle(0.85, 2 + (i === 1 ? 1 : 0));
@@ -314,9 +313,9 @@ export function createRuneCast({
         pourDirX: ux,
         pourDirY: uy,
       };
-      jiggle.vrotZ += clamp(vx * 1.4, -1.8, 1.8);
-      jiggle.vlift += 0.35;
-      jiggle.vsq -= 0.48;
+      jiggle.vrotZ += clamp(vx * 1.1, -1.35, 1.35);
+      jiggle.vlift += 0.28;
+      jiggle.vsq -= 0.18;
     }
     const whip = clamp(vx !== 0 ? -vx * 6.5 : -ux * 4.2, -9.5, 9.5);
     impulseTassels(whip - 2.2, whip + 2.8);
@@ -388,8 +387,7 @@ export function createRuneCast({
     const home = sim.getDeckAnchor();
     for (const id of model.tableIds) { const b = sim.bodies.get(id); if (b) { b.tableX = home.x; b.tableY = home.y; } }
     if (!reduceMotion()) {
-      jiggle.vlift -= 0.52;
-      jiggle.vsq += 0.55;
+      jiggle.vsq += 0.22;
     }
     impulseTassels(-3.6, 4.1);
     if (audio.playStoneRattle) audio.playStoneRattle(0.85, 3);
@@ -475,7 +473,7 @@ export function createRuneCast({
           } else if (h.mode === 'gather') {
             h.shook = true;
             if (!reduceMotion()) {
-              jiggle.vsq += clamp(speed * 0.45, 0.2, 0.55);
+              jiggle.vsq += clamp(speed * 0.22, 0.12, 0.24);
               impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
             }
             const curShake = activeRunesEntry();
@@ -542,8 +540,8 @@ export function createRuneCast({
     if (h.mode === 'move') {
       endMoveBag?.(e.clientX, e.clientY, false);
       if (!reduceMotion()) {
-        jiggle.vlift -= 0.48;
-        jiggle.vsq += 0.48;
+        jiggle.vsq += 0.14;
+        impulseTassels(-0.8, 0.9);
       }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
@@ -557,8 +555,8 @@ export function createRuneCast({
     if (dist >= 28 && speed < 0.24 && !h.shook) {
       endMoveBag?.(e.clientX, e.clientY, false);
       if (!reduceMotion()) {
-        jiggle.vlift -= 0.48;
-        jiggle.vsq += 0.48;
+        jiggle.vsq += 0.14;
+        impulseTassels(-0.8, 0.9);
       }
       audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
@@ -646,8 +644,7 @@ export function createRuneCast({
       } else {
         spill = null;
         if (!reduceMotion()) {
-          jiggle.vlift -= 0.36;
-          jiggle.vsq += 0.38;
+          jiggle.vsq += 0.14;
         }
       }
     }
@@ -678,19 +675,24 @@ export function createRuneCast({
       jiggle.vlift = jiggle.vbx = jiggle.vby = jiggle.vrotZ = jiggle.vsq = 0;
       tilt.x = 0; tilt.y = 0;
     } else {
-      const kBody = 20 * 20;
-      const zBody = 6.8;
-      const kRot = 16 * 16;
-      const zRot = 5.8;
+      // Weighty critically/heavily damped settling: stone-filled sack lands dead-solid, light tassels finish swinging
+      const kLift = 16 * 16;
+      const zLift = 32; // ζ = 1.0 (critically damped, zero rebound)
+      const kSq = 18 * 18;
+      const zSq = 34; // ζ ≈ 0.94 (single subtle thud settle, zero jello ringing)
+      const kBelly = 18 * 18;
+      const zBelly = 24; // ζ ≈ 0.67
+      const kRot = 15 * 15;
+      const zRot = 20; // ζ ≈ 0.67
       const activeMode = held?.mode === 'gather' || held?.mode === 'move';
-      const driveScale = held?.mode === 'gather' ? 1.0 : (held?.mode === 'move' ? 0.65 : 0);
+      const driveScale = held?.mode === 'gather' ? 1.0 : (held?.mode === 'move' ? 0.45 : 0);
       const targetLift = held?.mode === 'move' ? 0.28 : (held?.mode === 'gather' ? 0.22 : 0);
 
       if (activeMode) {
-        jiggle.vbx += clamp(-ax * 0.048 * driveScale, -4.5, 4.5) * dt;
-        jiggle.vby += clamp(-ay * 0.048 * driveScale, -4.5, 4.5) * dt;
-        jiggle.vrotZ += clamp(ax * 0.11 * driveScale, -8.5, 8.5) * dt;
-        jiggle.vsq += clamp(-ay * 0.006 * driveScale, -1.8, 1.8) * dt;
+        jiggle.vbx += clamp(-ax * 0.042 * driveScale, -3.8, 3.8) * dt;
+        jiggle.vby += clamp(-ay * 0.042 * driveScale, -3.8, 3.8) * dt;
+        jiggle.vrotZ += clamp(ax * 0.095 * driveScale, -7.2, 7.2) * dt;
+        jiggle.vsq += clamp(-ay * 0.004 * driveScale, -1.2, 1.2) * dt;
       }
 
       // Smooth velocity tilt: right-hand rule around X (+rx leans neck toward -Y viewer) & Y (+ry leans toward +X)
@@ -700,18 +702,24 @@ export function createRuneCast({
       tilt.x += (txTilt - tilt.x) * tLerp;
       tilt.y += (tyTilt - tilt.y) * tLerp;
 
-      jiggle.vlift += (-kBody * (jiggle.lift - targetLift) - zBody * jiggle.vlift) * dt;
-      jiggle.vbx += (-kBody * jiggle.bx - zBody * jiggle.vbx) * dt;
-      jiggle.vby += (-kBody * jiggle.by - zBody * jiggle.vby) * dt;
-      jiggle.vrotZ += (-kRot * jiggle.rotZ - zRot * jiggle.vrotZ) * dt;
-      jiggle.vsq += (-kBody * jiggle.sq - zBody * jiggle.vsq) * dt;
+      jiggle.vlift += (-kLift * (jiggle.lift - targetLift) - zLift * jiggle.vlift) * dt;
+      jiggle.lift += jiggle.vlift * dt;
+      if (jiggle.lift <= 0 && targetLift <= 0) {
+        jiggle.lift = 0;
+        if (jiggle.vlift < 0) jiggle.vlift = 0;
+      }
+      jiggle.lift = clamp(jiggle.lift, 0, 0.55);
 
-      jiggle.lift = clamp(jiggle.lift + jiggle.vlift * dt, -0.05, 0.65);
-      jiggle.bx = clamp(jiggle.bx + jiggle.vbx * dt, -0.14, 0.14);
-      jiggle.by = clamp(jiggle.by + jiggle.vby * dt, -0.14, 0.14);
-      jiggle.rotZ = clamp(jiggle.rotZ + jiggle.vrotZ * dt, -0.32, 0.32);
-      jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.055, 0.055);
-      totalSq = clamp(jiggle.sq + spillSq, -0.07, 0.07);
+      jiggle.vbx += (-kBelly * jiggle.bx - zBelly * jiggle.vbx) * dt;
+      jiggle.vby += (-kBelly * jiggle.by - zBelly * jiggle.vby) * dt;
+      jiggle.vrotZ += (-kRot * jiggle.rotZ - zRot * jiggle.vrotZ) * dt;
+      jiggle.vsq += (-kSq * jiggle.sq - zSq * jiggle.vsq) * dt;
+
+      jiggle.bx = clamp(jiggle.bx + jiggle.vbx * dt, -0.09, 0.09);
+      jiggle.by = clamp(jiggle.by + jiggle.vby * dt, -0.09, 0.09);
+      jiggle.rotZ = clamp(jiggle.rotZ + jiggle.vrotZ * dt, -0.24, 0.24);
+      jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.028, 0.028);
+      totalSq = clamp(jiggle.sq + spillSq, -0.036, 0.036);
 
       // Couple pouch body motion directly into the 2-pendulum 3D tassels
       const bvx = clamp((jiggle.bx - prevBx) / dt, -10, 10);
@@ -721,7 +729,7 @@ export function createRuneCast({
       prevVx = bvx;
       prevRotZ = jiggle.rotZ;
 
-      const zeta = 3.5;
+      const zeta = 4.2;
       const gravityComp = clamp(-(spillPour * pourDirX * 0.95) - jiggle.rotZ * 0.85, -1.65, 1.65);
       for (const [st, cfg] of [[tasselL, KNOT_L], [tasselR, KNOT_R]]) {
         const rest = cfg.rest + gravityComp;
