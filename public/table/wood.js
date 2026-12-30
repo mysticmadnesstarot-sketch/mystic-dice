@@ -189,6 +189,33 @@ export function getDrawerWoodUrls() {
   return drawerWoodUrls;
 }
 
+/** The picture without its empty edges. */
+const trimCache = new WeakMap();
+function trimmed(img) {
+  if (trimCache.has(img)) return trimCache.get(img);
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const k = Math.max(1, Math.min(4, 1200 / Math.max(w, h)));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * k);
+  c.height = Math.round(h * k);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const a = g.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (a[(y * c.width + x) * 4 + 3] > 40) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  let out = c;
+  if (x1 > x0 && y1 > y0) {
+    out = document.createElement('canvas');
+    out.width = x1 - x0 + 1;
+    out.height = y1 - y0 + 1;
+    out.getContext('2d').drawImage(c, -x0, -y0);
+  }
+  trimCache.set(img, out);
+  return out;
+}
+
 function drawTintedArt(ctx, img, dx, dy, dw, dh, tintHex, alpha = 0.88) {
   if (!img || !img.width || !img.height) return;
   const off = document.createElement('canvas');
@@ -420,12 +447,15 @@ export function getDiceBoxCanvases(boxId) {
     fg.restore();
   };
 
-  const engrave = (img, pad) => {
+  // The engraving fills the glass, leaving only a narrow clear border
+  const drawEngraving = (ctx, img, alpha) => {
     if (!img) return;
-    const sc = Math.min((W - pad * 2) / img.width, (H - pad * 2) / img.height);
-    const dw = img.width * sc, dh = img.height * sc;
-    drawTintedArt(G, img, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#ffffff', 0.5);
+    const art = trimmed(img), room = 0.015;
+    const sc = Math.min((fw * (1 - room * 2)) / art.width, (fh * (1 - room * 2)) / art.height);
+    const dw = art.width * sc, dh = art.height * sc;
+    drawTintedArt(ctx, art, rx + (fw - dw) * 0.5, ry + (fh - dh) * 0.5, dw, dh, '#ffffff', alpha);
   };
+  const engrave = (img) => drawEngraving(G, img, 0.5);
 
   const glassCanvas = document.createElement('canvas');
   glassCanvas.width = W;
@@ -445,12 +475,7 @@ export function getDiceBoxCanvases(boxId) {
     gg.clearRect(0, 0, W, H);
     gg.fillStyle = 'rgba(12,8,5,0.16)';
     gg.fillRect(rx, ry, fw, fh);
-    if (lidArt) {
-      const edge = (pad * fw) / W;
-      const sc = Math.min((fw - edge * 2) / lidArt.width, (fh - edge * 2) / lidArt.height);
-      const dw = lidArt.width * sc, dh = lidArt.height * sc;
-      drawTintedArt(gg, lidArt, rx + (fw - dw) * 0.5, ry + (fh - dh) * 0.5, dw, dh, '#ffffff', 0.55);
-    }
+    drawEngraving(gg, lidArt, 0.55);
     const gr = gg.createLinearGradient(rx, ry, rx + fw * 0.75, ry + fh);
     gr.addColorStop(0, 'rgba(255,255,255,0.14)');
     gr.addColorStop(0.32, 'rgba(255,255,255,0.02)');
@@ -604,7 +629,7 @@ function boxDice(boxId) {
 function layoutDrawerDice(boxId, W, H) {
   return boxDice(boxId).map(([nx, nz, rot, col], row) => ({
     x: ((nx * 6.4 + 3.65) / 7.3) * W,
-    y: ((nz * 4.7 + 2.8) / 5.6) * H,
+    y: ((nz * 4.7 * 0.84 + 2.64) / 5.6) * H, // kept clear of the front wall
     size: (W * 0.68) / 7.3,
     rot, row, col,
   }));
@@ -617,42 +642,67 @@ export function refreshDiceBox(boxId) {
 
 function drawDrawerDice(ctx, dice, sheet) {
   const C = 80;
-  for (const d of dice) {
-    const s = d.size, h = s / 2, rr = s * 0.16;
+  // far ones first, so a nearer die stands in front of the one behind it
+  for (const d of [...dice].sort((a, b) => a.y - b.y)) {
+    const s = d.size * 0.96, h = s / 2, rr = s * 0.2;
+    const deep = s * 0.42; // how much of the near sides shows, seen from the reader's seat
+    const cos = Math.cos(d.rot), sin = Math.sin(d.rot);
+    const corners = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([x, y]) => [x * cos - y * sin, x * sin + y * cos]);
+    const cube = (drop) => { ctx.save(); ctx.translate(0, drop); ctx.rotate(d.rot); roundRectPath(ctx, -h, -h, s, s, rr); ctx.restore(); };
     ctx.save();
-    ctx.translate(d.x, d.y);
-    // contact shadow
+    ctx.translate(d.x, d.y - deep * 0.6);
+    // shadow on the floor, thrown down and to the right
     ctx.save();
-    ctx.translate(s * 0.08, s * 0.12);
-    ctx.rotate(d.rot);
-    ctx.fillStyle = 'rgba(15,8,3,0.5)';
-    ctx.filter = 'blur(3px)';
-    roundRectPath(ctx, -h, -h, s, s, rr);
+    ctx.filter = 'blur(5px)';
+    ctx.fillStyle = 'rgba(12,6,2,0.62)';
+    ctx.translate(s * 0.2, s * 0.14);
+    cube(deep);
     ctx.fill();
     ctx.restore();
-    ctx.rotate(d.rot);
-    // a sliver of the side, in the face's own wood darkened, so it reads as a cube
+    // the body: the rounded face pulled down to the floor, filled with its own colour
+    const solid = new Path2D();
+    for (let drop = deep; drop >= 0; drop -= 1) {
+      const m = new DOMMatrix().translateSelf(0, drop).rotateSelf((d.rot * 180) / Math.PI);
+      const one = new Path2D();
+      one.roundRect ? one.roundRect(-h, -h, s, s, rr) : one.rect(-h, -h, s, s);
+      solid.addPath(one, m);
+    }
     ctx.save();
-    roundRectPath(ctx, -h, -h + s * 0.07, s, s, rr);
-    ctx.clip();
-    ctx.drawImage(sheet, d.col * C, d.row * C, C, C, -h, -h + s * 0.07, s, s);
-    ctx.fillStyle = 'rgba(30,16,6,0.45)';
-    ctx.fillRect(-h, -h, s, s * 1.2);
+    ctx.clip(solid);
+    ctx.drawImage(sheet, d.col * C + 6, d.row * C + 6, 8, 8, -s, -s, s * 2, s * 2 + deep);
+    ctx.fillStyle = 'rgba(48,26,8,0.34)';
+    ctx.fillRect(-s, -s, s * 2, s * 2 + deep);
+    // each side that faces the reader, engraved; lit from the left
+    for (let i = 0; i < 4; i++) {
+      const p = corners[i], q = corners[(i + 1) % 4];
+      const nx = (p[0] + q[0]) / s, ny = (p[1] + q[1]) / s;
+      if (ny <= 0.08) continue;
+      const [l, r] = p[0] < q[0] ? [p, q] : [q, p];
+      const face = (d.col + 1 + (i % 2)) % 4;
+      ctx.save();
+      ctx.transform((r[0] - l[0]) / C, (r[1] - l[1]) / C, 0, deep / C, l[0], l[1]);
+      ctx.drawImage(sheet, face * C, d.row * C, C, C, 0, 0, C, C);
+      ctx.fillStyle = `rgba(36,18,5,${Math.max(0.16, Math.min(0.6, 0.36 + nx * 0.22))})`;
+      ctx.fillRect(-1, -1, C + 2, C + 2);
+      ctx.restore();
+    }
     ctx.restore();
-    // top face: the real engraved face
+    // top face: the real engraved face, with a lit rounded edge
     ctx.save();
-    roundRectPath(ctx, -h, -h, s, s, rr);
+    cube(0);
     ctx.clip();
+    ctx.rotate(d.rot);
     ctx.drawImage(sheet, d.col * C, d.row * C, C, C, -h, -h, s, s);
     const gl = ctx.createLinearGradient(-h, -h, h, h);
-    gl.addColorStop(0, 'rgba(255,248,230,0.12)');
-    gl.addColorStop(1, 'rgba(30,16,6,0.12)');
+    gl.addColorStop(0, 'rgba(255,248,230,0.22)');
+    gl.addColorStop(0.55, 'rgba(255,248,230,0)');
+    gl.addColorStop(1, 'rgba(30,16,6,0.2)');
     ctx.fillStyle = gl;
     ctx.fillRect(-h, -h, s, s);
     ctx.restore();
-    roundRectPath(ctx, -h, -h, s, s, rr);
-    ctx.strokeStyle = 'rgba(40,22,8,0.35)';
-    ctx.lineWidth = 1;
+    cube(0);
+    ctx.strokeStyle = 'rgba(255,240,212,0.55)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.restore();
   }
