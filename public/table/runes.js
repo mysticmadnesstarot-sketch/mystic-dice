@@ -341,6 +341,7 @@ export function createRuneCast({
       h.settled = true;
       h.n = 0;
       count.hidden = true;
+      bag.classList.add('is-moving');
       if (!reduceMotion()) {
         jiggle.vsq += 0.12;
       }
@@ -484,8 +485,8 @@ export function createRuneCast({
     h.dx = e.clientX - h.x0;
     h.dy = e.clientY - h.y0;
     const wNow = onTable(e.clientX, e.clientY, 0.72);
-    h.dwx = clamp(wNow.x - h.wx0, -2.2, 2.2);
-    h.dwy = clamp(wNow.y - h.wy0, -2.2, 2.2);
+    h.dwx = clamp(wNow.x - h.wx0, -6.5, 6.5);
+    h.dwy = clamp(wNow.y - h.wy0, -6.5, 6.5);
     const now = performance.now();
     const stepDx = prevPt ? e.clientX - prevPt.x : 0;
     const stepDy = prevPt ? e.clientY - prevPt.y : 0;
@@ -547,11 +548,12 @@ export function createRuneCast({
       if (reversedThisStep || (stepLen >= 4 && speed >= 0.14)) {
         h.lastMotionTs = now;
         armGatherSettle(h);
-        if (h.settled && (reversedThisStep || speed >= 0.28) && curShake && !curShake.isParked && curShake.model.deckIds.length) {
+        if (h.settled && (reversedThisStep && speed >= 0.20) && curShake && !curShake.isParked && curShake.model.deckIds.length) {
           h.settled = false;
           h.n = 1;
           h.shakeTravel = 0;
           h.lastShakeTickTs = now;
+          bag.classList.remove('is-moving');
           count.textContent = '1';
           count.hidden = false;
           jostle();
@@ -609,9 +611,13 @@ export function createRuneCast({
 
     if (h.mode === 'move') moveBag?.(e.clientX, e.clientY);
     if ((h.mode === 'move' || h.mode === 'gather') && !h.parkedTap) {
-      if (cur && cur.model.deckIds.length > 1 && (shookAccent || speed > 0.10)) {
-        const shakeInt = shookAccent ? Math.min(1, Math.max(0.7, speed / 0.85)) : Math.min(1, speed / 1.0);
-        audio.playBagShake?.(shakeInt);
+      if (cur && cur.model.deckIds.length > 1) {
+        if (h.mode === 'gather' && h.settled && !shookAccent) {
+          if (speed > 0.24) audio.playBagShake?.(Math.min(1, speed / 1.0) * 0.45);
+        } else if (shookAccent || speed > 0.10) {
+          const shakeInt = shookAccent ? Math.min(1, Math.max(0.7, speed / 0.85)) : Math.min(1, speed / 1.0);
+          audio.playBagShake?.(shakeInt);
+        }
       }
     }
   });
@@ -672,10 +678,25 @@ export function createRuneCast({
     const v = view();
     const curForCast = activeRunesEntry();
     const wasInHand = Boolean(curForCast && !curForCast.isParked && curForCast.sim.isInHand);
-    // If shaking stopped before release, clear the cast and simply set the sack down
+    // If shaking stopped before release, clear the cast and set the sack down where it is held
     if (h.settled || h.n <= 0 || (now - (h.lastMotionTs || h.t0) > 520 && speed < 0.22)) {
-      if (wasInHand) setFocus?.('table');
-      else audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
+      if (wasInHand) {
+        if (Math.hypot(e.clientX - h.x0, e.clientY - h.y0) >= 28 || Math.hypot(releaseWx, releaseWy) >= 0.35) {
+          endMoveBag?.(e.clientX, e.clientY, false);
+        }
+        setFocus?.('table');
+      } else {
+        const curHome = curForCast?.sim?.getDeckAnchor?.();
+        if (curHome && (Math.abs(releaseWx) > 0.01 || Math.abs(releaseWy) > 0.01 || e.clientY < 110)) {
+          endMoveBag?.(
+            e.clientX,
+            e.clientY,
+            false,
+            e.clientY < 110 ? null : { x: curHome.x + releaseWx, y: curHome.y + releaseWy },
+          );
+        }
+        audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
+      }
       if (!reduceMotion()) {
         jiggle.vsq += 0.14;
         impulseTassels(-0.6, 0.7);

@@ -7,7 +7,7 @@ import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=124';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=156';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=208';
-import { createRuneCast } from '../table/runes.js?v=24';
+import { createRuneCast } from '../table/runes.js?v=25';
 import { DeckGestureController } from './input/gesture-controller.js?v=168';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
@@ -1876,12 +1876,12 @@ async function initTarotCards() {
       }
       tableDrawer?.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
-    endMoveBag(clientX, clientY, cancelled = false) {
+    endMoveBag(clientX, clientY, cancelled = false, worldPos = null) {
       if (cancelled) {
         tableDrawer?.finishPutAwayDrag(clientY, { cancelled: true });
         return;
       }
-      const pt = renderer.screenToTable(clientX, clientY, 0);
+      const pt = worldPos || renderer.screenToTable(clientX, clientY, 0);
       if (pt && sim.setDeckHome) {
         const c = clampToCloth(activeDeckId, pt.x, pt.y);
         sim.setDeckHome(c.x, c.y, true);
