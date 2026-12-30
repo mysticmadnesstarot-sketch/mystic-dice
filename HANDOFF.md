@@ -2,6 +2,10 @@
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Removed purple cast → Icon-Blue Smoked Crystal
+- Replaced plum/violet/pink glass tints across `styles.css?v=143`, `table.css?v=348`, `journal.css?v=11`, `observatory.css?v=60`, `observatory.js?v=79`, `wick.js?v=140`, `app.js?v=9692a`, and `index.html` (`theme-color: #0f162b`) with neutral-cool smoked crystal tinted with `#1f2d5c` icon blue (`R < G < B`, zero plum/pink). Kept diagonal glare, Poetic Italic (`Cormorant Garamond` Italic + `DM Sans`), Smoked Crystal Pill buttons, cool starlight drawer pin-lights, and seafoam `KEEP` / coral-rose `TOSS` tiles.
+- Verified: `5/5` targeted Node tests pass, `0` version splits, `0` plum tints, desktop (`1280×800`) + mobile (`390×844`) screenshots inspected with `0` JS/CSS errors.
+
 ## 2026-12-29 (Antigravity): Crystal Dusk Glass + Poetic Italic + Smoked Crystal Pills
 - **Selected direction (from interactive brand boards v1–v3 + button board)**: **01 Crystal Dusk** translucent dusk-plum optical glass (`--ui-glare`, `blur(22px) saturate(1.85)`) + **Poetic Italic** (`Cormorant Garamond` Italic display + `DM Sans` UI/body & tracked kickers, replacing `Cinzel` & `Figtree`) + **01 Smoked Crystal Pill** buttons/active chips/toggles (pure translucent glass-on-glass with pearl specular top rim, zero chrome stripe, zero flat blue/gold CTAs).
 - **Applied across (`styles.css?v=142`, `table.css?v=347`, `journal.css?v=10`, `observatory.css?v=59`, `observatory.js?v=78`, `wick.js?v=139`, `app.js?v=9691a`, `index.html`)**: top pull-down drawer (pearl pin-lights, Poetic Italic featured deck name, glowing pearl tab dot, deeper frosted sticky rail to reduce text bleed), Journal (`KEEP` seafoam crystal, `TOSS` sunset-rose crystal, sticky `Write` Smoked Crystal Pill), Card Meaning / Deck Info / Read sheets, Settings popover, FAB dock, Orrery UI chrome (brass split-flap calendar stays physical), and Crow prompt bubble.

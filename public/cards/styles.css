@@ -2,72 +2,72 @@
   color-scheme: dark;
   --font-display: "Cormorant Garamond", Cochin, Baskerville, Georgia, serif;
   --font-ui: "DM Sans", "Avenir Next", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --accent: #f3d6e4;
-  --accentDeep: rgba(255, 250, 246, 0.28);
-  --onAccent: #fffaf5;
-  --accentInk: #fffaf5;
-  --bg: #171226;
-  --ink: #fffaf5;
-  --soft: rgba(255, 242, 236, 0.78);
-  --brass: #f3d6e4;
-  --panel: rgba(36, 24, 58, 0.56);
-  --line: rgba(255, 242, 236, 0.20);
-  --bg-deep: #0b0d1b;
-  /* Crystal Dusk + Smoked Crystal Pill — single unified chrome system across Divinary UI */
-  --ui-glare: linear-gradient(122deg, rgba(255, 248, 242, 0.20) 0%, rgba(255, 248, 242, 0.02) 22%, transparent 23%, transparent 56%, rgba(242, 196, 216, 0.10) 57%, transparent 66%);
-  --ui-surface: linear-gradient(155deg, rgba(64, 34, 78, 0.46) 0%, rgba(28, 22, 52, 0.52) 52%, rgba(44, 30, 68, 0.48) 100%);
-  --ui-surface-reading: linear-gradient(155deg, rgba(58, 30, 72, 0.62) 0%, rgba(24, 18, 46, 0.66) 52%, rgba(38, 24, 60, 0.64) 100%);
-  --ui-surface-pill: linear-gradient(155deg, rgba(255, 244, 238, 0.20), rgba(52, 30, 68, 0.34));
-  --ui-surface-raised: linear-gradient(155deg, rgba(255, 244, 238, 0.24), rgba(62, 36, 80, 0.40));
-  --ui-surface-active: linear-gradient(160deg, rgba(255, 250, 246, 0.34) 0%, rgba(255, 240, 244, 0.16) 100%);
+  --accent: #c8dcff;
+  --accentDeep: rgba(246, 250, 255, 0.28);
+  --onAccent: #f8fbff;
+  --accentInk: #f8fbff;
+  --bg: #0f162b;
+  --ink: #f8fbff;
+  --soft: rgba(230, 239, 255, 0.78);
+  --brass: #c8dcff;
+  --panel: rgba(22, 34, 70, 0.56);
+  --line: rgba(220, 234, 255, 0.20);
+  --bg-deep: #090e1c;
+  /* Smoked Crystal (#1f2d5c icon-blue) + Smoked Crystal Pill — single unified chrome system across Divinary UI */
+  --ui-glare: linear-gradient(122deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 22%, transparent 23%, transparent 56%, rgba(196, 218, 255, 0.10) 57%, transparent 66%);
+  --ui-surface: linear-gradient(155deg, rgba(26, 40, 82, 0.44) 0%, rgba(12, 18, 38, 0.50) 52%, rgba(20, 31, 64, 0.46) 100%);
+  --ui-surface-reading: linear-gradient(155deg, rgba(22, 34, 70, 0.60) 0%, rgba(11, 16, 34, 0.66) 52%, rgba(17, 27, 56, 0.62) 100%);
+  --ui-surface-pill: linear-gradient(155deg, rgba(238, 246, 255, 0.18), rgba(20, 31, 64, 0.36));
+  --ui-surface-raised: linear-gradient(155deg, rgba(242, 248, 255, 0.24), rgba(28, 42, 84, 0.42));
+  --ui-surface-active: linear-gradient(160deg, rgba(245, 250, 255, 0.34) 0%, rgba(215, 230, 255, 0.14) 100%);
   --ui-blur: blur(22px) saturate(1.85);
-  --ui-border: rgba(255, 244, 238, 0.38);
+  --ui-border: rgba(226, 238, 255, 0.36);
   --ui-border-strong: rgba(255, 255, 255, 0.68);
-  --ui-rim: inset 0 1.5px 0 rgba(255, 250, 245, 0.78), inset 0 -1px 0 rgba(232, 188, 210, 0.24), inset 1px 0 0 rgba(255, 242, 235, 0.28), 0 -14px 40px rgba(12, 6, 26, 0.50);
-  --ui-rim-float: inset 0 1.5px 0 rgba(255, 250, 245, 0.74), inset 0 -1px 0 rgba(232, 188, 210, 0.22), 0 16px 38px rgba(12, 6, 26, 0.48);
-  --ui-ink: #fffaf5;
-  --ui-muted: rgba(255, 242, 236, 0.78);
-  --ui-cta-bg: linear-gradient(160deg, rgba(255, 250, 246, 0.32) 0%, rgba(255, 240, 244, 0.14) 100%);
-  --ui-cta-bg-hover: linear-gradient(160deg, rgba(255, 252, 250, 0.42) 0%, rgba(255, 244, 248, 0.22) 100%);
+  --ui-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.78), inset 0 -1px 0 rgba(180, 208, 255, 0.22), inset 1px 0 0 rgba(226, 238, 255, 0.26), 0 -14px 40px rgba(4, 8, 24, 0.52);
+  --ui-rim-float: inset 0 1.5px 0 rgba(255, 255, 255, 0.76), inset 0 -1px 0 rgba(180, 208, 255, 0.20), 0 16px 38px rgba(4, 8, 24, 0.50);
+  --ui-ink: #f8fbff;
+  --ui-muted: rgba(230, 239, 255, 0.78);
+  --ui-cta-bg: linear-gradient(160deg, rgba(246, 250, 255, 0.32) 0%, rgba(215, 230, 255, 0.13) 100%);
+  --ui-cta-bg-hover: linear-gradient(160deg, rgba(252, 254, 255, 0.42) 0%, rgba(225, 238, 255, 0.22) 100%);
   --ui-cta-border: rgba(255, 255, 255, 0.68);
-  --ui-cta-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 232, 240, 0.28), 0 8px 22px rgba(14, 8, 30, 0.36);
-  --ui-cta-rim-hover: inset 0 1.5px 0 #ffffff, 0 0 22px rgba(255, 244, 238, 0.34), 0 10px 26px rgba(14, 8, 30, 0.42);
-  --ui-accent: rgba(255, 250, 246, 0.28);
-  --ui-accent-hover: rgba(255, 252, 250, 0.38);
+  --ui-cta-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(200, 222, 255, 0.28), 0 8px 22px rgba(6, 12, 32, 0.38);
+  --ui-cta-rim-hover: inset 0 1.5px 0 #ffffff, 0 0 22px rgba(215, 232, 255, 0.36), 0 10px 26px rgba(6, 12, 32, 0.44);
+  --ui-accent: rgba(246, 250, 255, 0.28);
+  --ui-accent-hover: rgba(252, 254, 255, 0.38);
   --ui-accent-border: rgba(255, 255, 255, 0.68);
-  --ui-accent-ink: #fffaf5;
-  /* Crystal Dusk glass aliases for existing controls */
+  --ui-accent-ink: #f8fbff;
+  /* Smoked crystal glass aliases for existing controls */
   --glass-bg: linear-gradient(
     155deg,
-    rgba(255, 244, 238, 0.20) 0%,
-    rgba(52, 30, 68, 0.32) 56%,
-    rgba(36, 22, 58, 0.36) 100%
+    rgba(238, 246, 255, 0.18) 0%,
+    rgba(20, 31, 64, 0.34) 56%,
+    rgba(13, 21, 46, 0.38) 100%
   );
   --glass-bg-hover: linear-gradient(
     155deg,
-    rgba(255, 248, 244, 0.28) 0%,
-    rgba(64, 38, 84, 0.38) 56%,
-    rgba(46, 28, 72, 0.42) 100%
+    rgba(244, 250, 255, 0.26) 0%,
+    rgba(28, 42, 84, 0.40) 56%,
+    rgba(18, 29, 60, 0.44) 100%
   );
   --glass-bg-active: linear-gradient(
     160deg,
-    rgba(255, 250, 246, 0.36) 0%,
-    rgba(255, 240, 244, 0.16) 100%
+    rgba(246, 250, 255, 0.34) 0%,
+    rgba(215, 230, 255, 0.16) 100%
   );
   --glass-panel: var(--ui-surface);
   --glass-rim:
-    inset 0 1.5px 0 rgba(255, 250, 245, 0.68),
-    0 0 0 1px rgba(255, 242, 236, 0.34),
-    0 8px 22px rgba(14, 6, 26, 0.38);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
+    0 0 0 1px rgba(226, 238, 255, 0.32),
+    0 8px 22px rgba(4, 8, 24, 0.40);
   --glass-rim-hover:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.84),
-    0 0 0 1px rgba(255, 248, 244, 0.56),
-    0 10px 26px rgba(14, 6, 26, 0.44);
+    0 0 0 1px rgba(242, 248, 255, 0.56),
+    0 10px 26px rgba(4, 8, 24, 0.46);
   --glass-rim-glow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
     0 0 0 1px rgba(255, 255, 255, 0.68),
-    0 0 22px rgba(255, 240, 236, 0.30),
-    0 10px 28px rgba(14, 6, 26, 0.46);
+    0 0 22px rgba(205, 224, 255, 0.30),
+    0 10px 28px rgba(4, 8, 24, 0.48);
   --text-main: var(--ui-ink);
   --text-muted: var(--ui-muted);
   --radius-pill: 999px;
@@ -128,8 +128,7 @@ body {
   object-fit: contain;
   object-position: left center;
   display: block;
-  font: italic 500 17px var(--font-display);
-  color: #fffaf5;
+  color: #f8fbff;
 }
 
 .sb-right {
@@ -1357,9 +1356,9 @@ body {
   text-transform: uppercase;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 242, 236, 0.16);
-  border: 1px solid rgba(255, 242, 236, 0.42);
-  color: #fffaf5;
+  background: rgba(220, 236, 255, 0.14);
+  border: 1px solid rgba(226, 238, 255, 0.40);
+  color: #f8fbff;
   white-space: nowrap;
 }
 
@@ -1438,14 +1437,14 @@ body {
 .meaning-guidance {
   margin: 0;
   padding: 11px 14px;
-  border: 1px solid rgba(255, 240, 234, 0.40);
-  background: rgba(255, 240, 236, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.56);
+  border: 1px solid rgba(220, 236, 255, 0.36);
+  background: rgba(225, 238, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.56);
   border-radius: 14px;
   font-family: var(--font-ui);
   font-size: 0.88rem;
   line-height: 1.48;
-  color: rgba(255, 246, 242, 0.94);
+  color: rgba(242, 247, 255, 0.94);
 }
 
 .meaning-guidance:empty {
@@ -2231,8 +2230,8 @@ body {
   margin: 0 0 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 240, 236, 0.10);
-  border: 1px solid rgba(255, 242, 236, 0.36);
+  background: rgba(225, 238, 255, 0.09);
+  border: 1px solid rgba(226, 238, 255, 0.34);
   color: var(--ink);
   font-size: 14px;
 }
@@ -2363,7 +2362,7 @@ body {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-color: rgba(34, 22, 56, 0.84);
+  background-color: rgba(18, 28, 58, 0.86);
   background-image: none;
   font: 600 15px/42px var(--font-ui);
   color: var(--ui-ink);
@@ -2416,7 +2415,7 @@ body {
   color: var(--ui-accent-ink);
   border: 1px solid var(--ui-cta-border);
   box-shadow: var(--ui-cta-rim);
-  text-shadow: 0 1px 4px rgba(18, 10, 36, 0.45);
+  text-shadow: 0 1px 4px rgba(6, 12, 32, 0.48);
   -webkit-backdrop-filter: blur(22px) saturate(1.85);
   backdrop-filter: blur(22px) saturate(1.85);
   font: 600 16px var(--font-ui);

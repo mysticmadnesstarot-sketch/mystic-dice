@@ -405,7 +405,7 @@
 .empty-table-prompt strong {
   font: italic 500 19px/1.2 var(--font-display);
   letter-spacing: 0.01em;
-  color: #fffaf5;
+  color: #f8fbff;
 }
 
 .empty-table-prompt span {
@@ -1660,52 +1660,52 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .arrival p.is-lead { margin: 4px 0 0; color: #fff; font: 500 23px/1.36 Georgia, "Times New Roman", serif; }
 @media (prefers-reduced-motion: reduce) { .arrival { transition: none; } }
 
-/* The settings panel uses Crystal Dusk glass; button names stay readable over any mat */
+/* The settings panel uses icon-blue smoked crystal glass; button names stay readable over any mat */
 .settings-popover { background: var(--ui-glare), var(--ui-surface); border: 1px solid var(--ui-border); box-shadow: var(--ui-rim-float); -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); }
-.fab-label { color: #fffaf5; font-family: var(--font-ui); text-shadow: 0 0 5px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 1px 2px #000; }
-/* Crystal Dusk glass under the bottom buttons, so their icons hold up over any mat */
-.fab-btn { background: var(--ui-surface-pill); border: 1px solid rgba(255, 242, 236, 0.44); box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.66), 0 8px 20px rgba(14, 6, 26, 0.36); color: #fffaf5; }
-.fab-read.is-ready { background: var(--ui-cta-bg); border-color: var(--ui-cta-border); box-shadow: var(--ui-cta-rim); color: #fffaf5; }
+.fab-label { color: #f8fbff; font-family: var(--font-ui); text-shadow: 0 0 5px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 1px 2px #000; }
+/* Icon-blue smoked crystal glass under the bottom buttons, so their icons hold up over any mat */
+.fab-btn { background: var(--ui-surface-pill); border: 1px solid rgba(226, 238, 255, 0.42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66), 0 8px 20px rgba(4, 8, 24, 0.40); color: #f8fbff; }
+.fab-read.is-ready { background: var(--ui-cta-bg); border-color: var(--ui-cta-border); box-shadow: var(--ui-cta-rim); color: #f8fbff; }
 /* A mat's place is the shape of the folded cloth */
-.drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(16,10,30,.58), rgba(36,22,58,.30)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
+.drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(10,16,34,.58), rgba(20,31,64,.30)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
 /* The same star as the deck's own sheet, in the same corner of its preview: there for everyone, open or locked */
 .deck-intro-head .deck-intro-fav { position: absolute; top: 14px; right: 50px; }
 .deck-intro-head h2 { margin-right: 84px; }
 /* The featured deck says it's open beside its name, where there's room for it */
 .drawer-featured-slot .drawer-lock { display: none; }
 .drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; font-style: normal; font-family: var(--font-ui); font-size: 11.5px; }
-/* Crystal Dusk + Poetic Italic + Smoked Crystal Pill: one unified UI system across drawer, sheets, controls & CTAs */
-.tool-drawer { background: var(--ui-glare), linear-gradient(155deg, rgba(58, 30, 72, 0.48) 0%, rgba(24, 18, 48, 0.50) 52%, rgba(40, 26, 62, 0.52) 100%); border-bottom: 1px solid rgba(255, 244, 238, 0.46); box-shadow: inset 0 1.5px 0 rgba(255, 250, 245, 0.65), 0 22px 48px rgba(12, 6, 26, 0.52); -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); }
+/* Smoked Crystal (#1f2d5c icon-blue) + Poetic Italic + Smoked Crystal Pill: zero purple cast */
+.tool-drawer { background: var(--ui-glare), linear-gradient(155deg, rgba(24, 38, 78, 0.48) 0%, rgba(12, 18, 38, 0.52) 52%, rgba(18, 28, 60, 0.52) 100%); border-bottom: 1px solid rgba(226, 238, 255, 0.44); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), 0 22px 48px rgba(4, 8, 24, 0.54); -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); }
 .drawer-wood-clip { display: none; }
-.tool-drawer::before { background: linear-gradient(122deg, rgba(255, 248, 242, 0.20) 0%, rgba(255, 248, 242, 0.02) 22%, transparent 23%, transparent 56%, rgba(242, 196, 216, 0.10) 57%, transparent 66%); box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.55); }
-.tool-drawer::after { background: radial-gradient(125% 95% at 50% 24%, transparent 48%, rgba(12, 6, 26, 0.36) 100%); }
-.drawer-bottom-grip { background: linear-gradient(180deg, rgba(255, 242, 236, 0.24), rgba(146, 120, 158, 0.18), rgba(40, 22, 56, 0.54)); border-top: 1px solid rgba(255, 246, 240, 0.58); box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.52), 0 10px 24px rgba(12, 6, 26, 0.44); filter: none; }
+.tool-drawer::before { background: linear-gradient(122deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 22%, transparent 23%, transparent 56%, rgba(196, 218, 255, 0.10) 57%, transparent 66%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+.tool-drawer::after { background: radial-gradient(125% 95% at 50% 24%, transparent 48%, rgba(4, 8, 24, 0.40) 100%); }
+.drawer-bottom-grip { background: linear-gradient(180deg, rgba(210, 228, 255, 0.22), rgba(112, 138, 182, 0.18), rgba(15, 23, 48, 0.58)); border-top: 1px solid rgba(226, 238, 255, 0.56); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 10px 24px rgba(4, 8, 24, 0.46); filter: none; }
 .drawer-bottom-grip::before { display: none; }
-.drawer-bottom-grip .drawer-tab { font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 246, 240, 0.84); }
-.drawer-bottom-grip .drawer-tab[aria-current="true"] { color: #fffaf5; }
-.drawer-bottom-grip .drawer-tab[aria-current="true"]::after { background: #fffaf5; box-shadow: 0 0 10px 2px rgba(255, 250, 245, 0.90); }
-.drawer-carousel-page .cubby-well { background: rgba(16, 10, 30, 0.32); box-shadow: inset 0 2px 6px rgba(8, 4, 18, 0.44), inset 0 -1px 0 rgba(255, 240, 234, 0.16); }
+.drawer-bottom-grip .drawer-tab { font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(230, 239, 255, 0.84); }
+.drawer-bottom-grip .drawer-tab[aria-current="true"] { color: #f8fbff; }
+.drawer-bottom-grip .drawer-tab[aria-current="true"]::after { background: #f8fbff; box-shadow: 0 0 10px 2px rgba(215, 232, 255, 0.92); }
+.drawer-carousel-page .cubby-well { background: rgba(9, 14, 30, 0.36); box-shadow: inset 0 2px 6px rgba(4, 8, 22, 0.46), inset 0 -1px 0 rgba(215, 232, 255, 0.16); }
 .drawer-carousel-page .drawer-featured-slot .cubby-well { background: none; box-shadow: none; }
-.drawer-daycard-slot, .drawer-featured-slot { background: rgba(255, 238, 232, 0.08); border: 1px solid rgba(255, 240, 234, 0.38); box-shadow: inset 0 1px 0 rgba(255, 248, 242, 0.58), inset 0 -1px 10px rgba(14, 6, 26, 0.30); }
-.drawer-daycard-slot::after, .drawer-featured-slot::after { background: #fff4ec; box-shadow: 0 0 12px 3px rgba(255, 212, 202, 0.85), 0 10px 20px 6px rgba(201, 106, 154, 0.24); }
-.drawer-featured-name { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14.5px; letter-spacing: 0.01em; color: #fffaf5; }
-.drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { background: rgba(16, 10, 30, 0.42); box-shadow: inset 0 3px 8px rgba(8, 4, 18, 0.50), 0 1px 0 rgba(255, 240, 234, 0.16); }
+.drawer-daycard-slot, .drawer-featured-slot { background: rgba(215, 232, 255, 0.08); border: 1px solid rgba(226, 238, 255, 0.36); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), inset 0 -1px 10px rgba(4, 8, 24, 0.32); }
+.drawer-daycard-slot::after, .drawer-featured-slot::after { background: #f4f8ff; box-shadow: 0 0 12px 3px rgba(176, 208, 255, 0.80), 0 10px 20px 6px rgba(130, 166, 245, 0.22); }
+.drawer-featured-name { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14.5px; letter-spacing: 0.01em; color: #f8fbff; }
+.drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { background: rgba(9, 14, 30, 0.44); box-shadow: inset 0 3px 8px rgba(4, 8, 22, 0.52), 0 1px 0 rgba(215, 232, 255, 0.16); }
 .drawer-filters::before { display: none; }
-.drawer-filters::after { background: linear-gradient(180deg, rgba(44, 24, 62, 0.90), rgba(30, 20, 52, 0.84)); -webkit-backdrop-filter: blur(22px) saturate(1.75); backdrop-filter: blur(22px) saturate(1.75); box-shadow: inset 0 -1px 0 rgba(255, 240, 234, 0.14); }
+.drawer-filters::after { background: linear-gradient(180deg, rgba(16, 25, 52, 0.90), rgba(12, 18, 38, 0.84)); -webkit-backdrop-filter: blur(22px) saturate(1.75); backdrop-filter: blur(22px) saturate(1.75); box-shadow: inset 0 -1px 0 rgba(215, 232, 255, 0.14); }
 body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--ui-glare), var(--ui-surface-reading); border: 1px solid var(--ui-border); border-bottom: 0; border-radius: 26px 26px 0 0; -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); box-shadow: var(--ui-rim); color: var(--ui-ink); font-family: var(--font-ui); }
 body .glass-sheet { background: var(--ui-glare), var(--ui-surface); }
-body .journal-sheet { --ink: var(--ui-ink); --soft: var(--ui-muted); --line: rgba(255, 242, 236, 0.24); --tile: rgba(255, 240, 236, 0.10); }
-body .drawer-search, body .drawer-chip { background: var(--ui-surface-pill); border: 1px solid rgba(255, 242, 236, 0.44); box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.66), 0 6px 16px rgba(14, 6, 26, 0.30); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); color: var(--ui-ink); font-family: var(--font-ui); }
+body .journal-sheet { --ink: var(--ui-ink); --soft: var(--ui-muted); --line: rgba(220, 234, 255, 0.22); --tile: rgba(225, 238, 255, 0.09); }
+body .drawer-search, body .drawer-chip { background: var(--ui-surface-pill); border: 1px solid rgba(226, 238, 255, 0.42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66), 0 6px 16px rgba(4, 8, 24, 0.34); -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7); color: var(--ui-ink); font-family: var(--font-ui); }
 body .drawer-chip { flex-shrink: 0; }
-body .drawer-search:focus { background: var(--ui-surface-raised); border-color: var(--ui-border-strong); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80), 0 0 18px rgba(255, 240, 236, 0.22); }
-body .drawer-search::placeholder { color: rgba(255, 242, 236, 0.66); }
-@media (hover: hover) { body .drawer-chip:hover { background: var(--ui-surface-raised); border-color: rgba(255, 248, 244, 0.58); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.78), 0 8px 18px rgba(14, 6, 26, 0.34); } }
-body .drawer-chip[aria-current="true"] { background: var(--ui-cta-bg); border-color: var(--ui-cta-border); box-shadow: var(--ui-cta-rim); color: #fffaf5; text-shadow: 0 1px 4px rgba(18, 10, 36, 0.45); }
+body .drawer-search:focus { background: var(--ui-surface-raised); border-color: var(--ui-border-strong); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80), 0 0 18px rgba(205, 224, 255, 0.24); }
+body .drawer-search::placeholder { color: rgba(226, 236, 255, 0.66); }
+@media (hover: hover) { body .drawer-chip:hover { background: var(--ui-surface-raised); border-color: rgba(242, 248, 255, 0.58); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.78), 0 8px 18px rgba(4, 8, 24, 0.38); } }
+body .drawer-chip[aria-current="true"] { background: var(--ui-cta-bg); border-color: var(--ui-cta-border); box-shadow: var(--ui-cta-rim); color: #f8fbff; text-shadow: 0 1px 4px rgba(6, 12, 32, 0.48); }
 /* Unified primary CTAs: Smoked Crystal Pill (pure glass-on-glass, no chrome stripe) */
-body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .util-btn, .share-spread-main, .chart-add.share-spread-main, .journal-book .chart-add { border-radius: 999px; background: var(--ui-cta-bg); color: var(--ui-accent-ink); border: 1px solid var(--ui-cta-border); box-shadow: var(--ui-cta-rim); text-shadow: 0 1px 4px rgba(18, 10, 36, 0.45); -webkit-backdrop-filter: blur(22px) saturate(1.85); backdrop-filter: blur(22px) saturate(1.85); font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.02em; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease; }
+body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .util-btn, .share-spread-main, .chart-add.share-spread-main, .journal-book .chart-add { border-radius: 999px; background: var(--ui-cta-bg); color: var(--ui-accent-ink); border: 1px solid var(--ui-cta-border); box-shadow: var(--ui-cta-rim); text-shadow: 0 1px 4px rgba(6, 12, 32, 0.48); -webkit-backdrop-filter: blur(22px) saturate(1.85); backdrop-filter: blur(22px) saturate(1.85); font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.02em; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease; }
 @media (hover: hover) { body .jq-save:hover, .deck-intro-foot button.is-main:hover, [data-account-row]:not(.is-in) .util-btn:hover, .share-spread-main:hover, .journal-book .chart-add:hover { background: var(--ui-cta-bg-hover); box-shadow: var(--ui-cta-rim-hover); transform: translateY(-1px); } }
 /* Unified circular crystal-glass close buttons */
-.deck-intro button.is-close, .jq-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 242, 236, 0.44); background: var(--ui-surface-pill); box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.66), 0 6px 16px rgba(14, 6, 26, 0.30); color: var(--ui-ink); opacity: 0.94; font-size: 18px; line-height: 1; }
+.deck-intro button.is-close, .jq-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid rgba(226, 238, 255, 0.42); background: var(--ui-surface-pill); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66), 0 6px 16px rgba(4, 8, 24, 0.34); color: var(--ui-ink); opacity: 0.94; font-size: 18px; line-height: 1; }
 .deck-intro button.is-close { top: 15px; right: 12px; }
 @media (hover: hover) { .deck-intro button.is-close:hover, .jq-close:hover { background: var(--ui-surface-raised); border-color: var(--ui-border-strong); opacity: 1; } }
 /* Poetic Italic display sheet titles + tracked DM Sans Settings kickers */

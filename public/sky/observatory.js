@@ -378,7 +378,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=59', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=60', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
