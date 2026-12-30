@@ -112,7 +112,7 @@ export function createRuneCast({
   const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const tasselL = { a: KNOT_L.rest, v: 0 };
   const tasselR = { a: KNOT_R.rest, v: 0 };
-  const jiggle = { x: 0, vx: 0, y: 0, vy: 0, rot: 0, vrot: 0, sq: 0, vsq: 0, phase: 0, energy: 0 };
+  const jiggle = { x: 0, vx: 0, y: 0, vy: 0, rot: 0, vrot: 0, skew: 0, vskew: 0, sq: 0, vsq: 0 };
   let prevJigX = 0;
   let prevJigRot = 0;
   let prevJigVx = 0;
@@ -123,7 +123,7 @@ export function createRuneCast({
   bag.addEventListener('contextmenu', blockMenu);
   note.addEventListener('contextmenu', blockMenu);
 
-  let held = null; // { id, mode: 'pending'|'gather'|'move', n, t0, x0, y0, dx, dy, trail, holdTimer, tickTimer, parkedTap }
+  let held = null; // { id, mode: 'pending'|'gather'|'move', n, t0, x0, y0, dx, dy, trail, holdTimer, tickTimer, parkedTap, startAnchor, shook, lastMoveDir, reversals }
   let zone = null; // { x, y, hw, hh }
   let sweeping = false;
   let pendingTimers = [];
@@ -424,6 +424,10 @@ export function createRuneCast({
       id: e.pointerId,
       mode: 'pending',
       parkedTap: entry.isParked,
+      startAnchor: { ...entry.sim.getDeckAnchor() },
+      shook: false,
+      lastMoveDir: null,
+      reversals: [],
       n: 1,
       t0: now,
       x0: e.clientX,
@@ -442,12 +446,35 @@ export function createRuneCast({
   bag.addEventListener('pointermove', (e) => {
     if (held?.id !== e.pointerId) return;
     const h = held;
+    const prevPt = h.trail[h.trail.length - 1];
     h.dx = e.clientX - h.x0;
     h.dy = e.clientY - h.y0;
     const now = performance.now();
     h.trail.push({ x: e.clientX, y: e.clientY, t: now });
     while (h.trail.length > 2 && now - h.trail[0].t > 120) h.trail.shift();
     const dist = Math.hypot(h.dx, h.dy);
+    const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
+
+    // Detect sharp back-and-forth shaking direction reversals (> ~110°)
+    if (prevPt) {
+      const stepX = e.clientX - prevPt.x;
+      const stepY = e.clientY - prevPt.y;
+      const stepLen = Math.hypot(stepX, stepY);
+      if (stepLen >= 6) {
+        const ux = stepX / stepLen;
+        const uy = stepY / stepLen;
+        if (h.lastMoveDir && ux * h.lastMoveDir.x + uy * h.lastMoveDir.y < -0.35) {
+          h.reversals.push(now);
+          while (h.reversals.length && now - h.reversals[0] > 550) h.reversals.shift();
+          if (h.mode === 'gather' && !reduceMotion()) {
+            h.shook = true;
+            jiggle.vsq += clamp(speed * 1.4, 0.5, 2.0);
+            impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
+          }
+        }
+        h.lastMoveDir = { x: ux, y: uy };
+      }
+    }
 
     if (h.mode === 'pending' && dist >= 14) {
       if (h.parkedTap) {
@@ -455,7 +482,6 @@ export function createRuneCast({
         activateBag?.();
         return;
       }
-      const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
       if (speed >= 0.72 && dist >= 18 && activeRunesEntry()?.model.deckIds.length) {
         clearTimeout(h.holdTimer);
         startGather(h);
@@ -463,12 +489,21 @@ export function createRuneCast({
         startMove(h);
       }
     }
+
+    // Grabbing and shaking back and forth promotes move -> gather while leaving calm drags untouched
+    const cur = activeRunesEntry();
+    if (h.mode === 'move' && !h.parkedTap && h.reversals.length >= 2 && speed >= 0.28 && e.clientY > 110 && cur?.model.deckIds.length) {
+      cur.sim.setDeckHome(h.startAnchor.x, h.startAnchor.y, true);
+      endMoveBag?.(e.clientX, e.clientY, true);
+      h.mode = 'pending';
+      h.shook = true;
+      startGather(h);
+    }
+
     if (h.mode === 'move') moveBag?.(e.clientX, e.clientY);
     if ((h.mode === 'move' || h.mode === 'gather') && !h.parkedTap) {
-      const cur = activeRunesEntry();
-      if (cur && cur.model.deckIds.length > 1) {
-        const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
-        if (speed > 0.10) audio.playBagShake?.(Math.min(1, speed / 1.0));
+      if (cur && cur.model.deckIds.length > 1 && speed > 0.10) {
+        audio.playBagShake?.(Math.min(1, speed / 1.0));
       }
     }
   });
@@ -498,8 +533,8 @@ export function createRuneCast({
       if (h.parkedTap) activateBag?.();
       return;
     }
-    // Safety valve: if the reader held briefly then gently slid the bag somewhere else, move it instead of casting.
-    if (dist >= 28 && speed < 0.24) {
+    // Safety valve: if the reader held briefly then gently slid the bag somewhere else (without shaking), move it instead of casting.
+    if (dist >= 28 && speed < 0.24 && !h.shook) {
       endMoveBag?.(e.clientX, e.clientY, false);
       if (!reduceMotion()) {
         jiggle.vy += 55;
@@ -551,8 +586,8 @@ export function createRuneCast({
     bag.hidden = note.hidden = !live;
     if (!live) {
       bagMotion = null;
-      jiggle.energy = 0;
       prevJigX = prevJigRot = prevJigVx = 0;
+      jiggle.vx = jiggle.vy = jiggle.vrot = jiggle.vskew = jiggle.vsq = 0;
       return drop();
     }
 
@@ -588,73 +623,66 @@ export function createRuneCast({
     if (reduceMotion()) {
       tasselL.a = KNOT_L.rest; tasselL.v = 0;
       tasselR.a = KNOT_R.rest; tasselR.v = 0;
-      jiggle.energy = 0;
+      jiggle.vx = jiggle.vy = jiggle.vrot = jiggle.vskew = jiggle.vsq = 0;
       if (rbBody) rbBody.style.transform = '';
       if (rbShadow) { rbShadow.style.transform = ''; rbShadow.style.opacity = ''; }
     } else {
-      // Full-bodied damped spring layer for impacts (each stone pick, cast recoil, sweep catch, set-down)
-      const jOmega = 22.0;
-      const jK = jOmega * jOmega;
-      const jZeta = 7.5;
-      const targetY = held?.mode === 'move' ? -7 : 0;
-      const targetRot = held?.mode === 'move' ? clamp(bagMotion.vx * 0.012, -10, 10) : 0;
-      const targetSq = held?.mode === 'move' ? -0.02 : 0;
-      jiggle.vx += (-jK * jiggle.x - jZeta * jiggle.vx) * dt;
-      jiggle.vy += (-jK * (jiggle.y - targetY) - jZeta * jiggle.vy) * dt;
-      jiggle.vrot += (-jK * (jiggle.rot - targetRot) - jZeta * jiggle.vrot) * dt;
-      jiggle.vsq += (-jK * (jiggle.sq - targetSq) - jZeta * jiggle.vsq) * dt;
-      jiggle.x = clamp(jiggle.x + jiggle.vx * dt, -18, 18);
-      jiggle.y = clamp(jiggle.y + jiggle.vy * dt, -20, 18);
-      jiggle.rot = clamp(jiggle.rot + jiggle.vrot * dt, -22, 22);
+      // Real inertial physics driven strictly by hand acceleration (no canned wobble when held still)
+      const rotK = 16.0 * 16.0;
+      const rotZeta = 5.0;
+      const bodyK = 21.0 * 21.0;
+      const bodyZeta = 6.8;
+      const activeMode = held?.mode === 'gather' || held?.mode === 'move';
+      const driveScale = held?.mode === 'gather' ? 1.0 : (held?.mode === 'move' ? 0.65 : 0);
+      const targetY = held?.mode === 'move' ? -7 : (held?.mode === 'gather' ? -5 : 0);
+      const baseScale = held?.mode === 'move' ? 1.07 : (held?.mode === 'gather' ? 1.06 : 1);
+
+      if (activeMode) {
+        jiggle.vrot += clamp(ax * 0.044 * driveScale, -580, 580) * dt;
+        jiggle.vskew += clamp(-ax * 0.017 * driveScale, -260, 260) * dt;
+        jiggle.vsq += clamp(ay * 0.00062 * driveScale, -8.5, 8.5) * dt;
+        jiggle.vx += clamp(-ax * 0.0055 * driveScale, -200, 200) * dt;
+        jiggle.vy += clamp(-ay * 0.0055 * driveScale, -200, 200) * dt;
+      }
+
+      jiggle.vx += (-bodyK * jiggle.x - bodyZeta * jiggle.vx) * dt;
+      jiggle.vy += (-bodyK * (jiggle.y - targetY) - bodyZeta * jiggle.vy) * dt;
+      jiggle.vrot += (-rotK * jiggle.rot - rotZeta * jiggle.vrot) * dt;
+      jiggle.vskew += (-rotK * jiggle.skew - rotZeta * jiggle.vskew) * dt;
+      jiggle.vsq += (-bodyK * jiggle.sq - bodyZeta * jiggle.vsq) * dt;
+
+      jiggle.x = clamp(jiggle.x + jiggle.vx * dt, -22, 22);
+      jiggle.y = clamp(jiggle.y + jiggle.vy * dt, -24, 22);
+      jiggle.rot = clamp(jiggle.rot + jiggle.vrot * dt, -30, 30);
+      jiggle.skew = clamp(jiggle.skew + jiggle.vskew * dt, -15, 15);
       jiggle.sq = clamp(jiggle.sq + jiggle.vsq * dt, -0.18, 0.22);
 
-      // Continuous multi-harmonic mixing shake (figure-8 tumble + leather belly slosh) while gathering stones
-      const targetEnergy = held?.mode === 'gather'
-        ? 0.68 + 0.32 * clamp(held.n / MAX_HANDFUL, 0, 1)
-        : 0;
-      jiggle.energy += (targetEnergy - jiggle.energy) * Math.min(1, dt * (targetEnergy > jiggle.energy ? 10 : 7));
-      const e = jiggle.energy;
-      if (e > 0.002) jiggle.phase += dt * (1.0 + 0.25 * e);
-      const p = jiggle.phase;
-      const mixX = (Math.sin(p * 17.5) * 4.8 + Math.cos(p * 27.0) * 1.9) * e;
-      const mixY = (Math.sin(p * 35.0) * 3.2 - 3.5) * e;
-      const mixRot = (-4.5 + Math.sin(p * 17.5 - 0.55) * 10.5 + Math.sin(p * 29.0) * 3.2) * e;
-      const mixSq = (Math.sin(p * 24.0 + 0.4) * 0.062 + Math.cos(p * 35.0) * 0.025) * e;
-      const mixSkew = Math.cos(p * 17.5) * 3.2 * e;
-
-      const totalX = jiggle.x + mixX;
-      const totalY = jiggle.y + mixY;
-      const totalRot = jiggle.rot + mixRot;
-      const totalSq = clamp(jiggle.sq + mixSq, -0.16, 0.20);
-      const baseScale = held?.mode === 'move' ? 1.07 : (1 + 0.06 * e);
-      const sx = baseScale * (1 + totalSq);
-      const sy = baseScale * (1 - totalSq * 0.85);
+      const sx = baseScale * (1 + jiggle.sq);
+      const sy = baseScale * (1 - jiggle.sq * 0.85);
       if (rbBody) {
-        rbBody.style.transform = `translate3d(${totalX.toFixed(2)}px,${totalY.toFixed(2)}px,0) rotate(${totalRot.toFixed(2)}deg) skewX(${mixSkew.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+        rbBody.style.transform = `translate3d(${jiggle.x.toFixed(2)}px,${jiggle.y.toFixed(2)}px,0) rotate(${jiggle.rot.toFixed(2)}deg) skewX(${jiggle.skew.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
       }
       if (rbShadow && held?.mode !== 'move') {
-        const liftFactor = clamp(-totalY / 14, -0.35, 1);
-        rbShadow.style.transform = `translate3d(${(totalX * 0.45).toFixed(2)}px,0,0) scale(${(1 + liftFactor * 0.14 + Math.max(0, totalSq) * 0.35).toFixed(3)})`;
+        const liftFactor = clamp(-jiggle.y / 14, -0.35, 1);
+        rbShadow.style.transform = `translate3d(${(jiggle.x * 0.45).toFixed(2)}px,0,0) scale(${(1 + liftFactor * 0.14 + Math.max(0, jiggle.sq) * 0.35).toFixed(3)})`;
         rbShadow.style.opacity = String(clamp(1 - liftFactor * 0.38, 0.42, 1).toFixed(3));
       } else if (rbShadow) {
         rbShadow.style.transform = '';
         rbShadow.style.opacity = '';
       }
 
-      // Feed jiggle horizontal/rotational acceleration directly into the 2-pendulum tassels
-      const jigVx = clamp((totalX - prevJigX) / dt, -1400, 1400);
+      // Feed both hand acceleration and pouch body swing directly into the 2-pendulum tassels
+      const jigVx = clamp((jiggle.x - prevJigX) / dt, -1400, 1400);
       jigAx = clamp((jigVx - prevJigVx) / dt, -18000, 18000);
-      jigRotDelta = clamp((totalRot - prevJigRot) * (Math.PI / 180), -0.35, 0.35);
-      prevJigX = totalX;
+      jigRotDelta = clamp((jiggle.rot - prevJigRot) * (Math.PI / 180), -0.35, 0.35);
+      prevJigX = jiggle.x;
       prevJigVx = jigVx;
-      prevJigRot = totalRot;
+      prevJigRot = jiggle.rot;
 
       const zeta = 3.5;
-      const tiltComp = held?.mode === 'gather' ? 0.085 : 0;
       for (const [st, cfg] of [[tasselL, KNOT_L], [tasselR, KNOT_R]]) {
-        const rest = cfg.rest + tiltComp;
         const drive = (-(ax + jigAx * 1.15) * Math.cos(st.a) + ay * Math.sin(st.a)) * 0.0024 - (jigRotDelta / dt) * 0.65;
-        const acc = -(cfg.omega * cfg.omega) * (st.a - rest) - zeta * st.v + drive;
+        const acc = -(cfg.omega * cfg.omega) * (st.a - cfg.rest) - zeta * st.v + drive;
         st.v = clamp(st.v + acc * dt, -16, 16);
         st.a = clamp(st.a + st.v * dt, -1.15, 1.15);
       }
@@ -668,9 +696,9 @@ export function createRuneCast({
     const noteX = Math.round(clamp(mid.x, v.left + 84, v.left + v.w - 84));
     note.style.transform = `translate3d(${noteX}px,${noteY}px,0) translateX(-50%)`;
 
-    if (held?.mode === 'gather') hint.textContent = 'Flick to cast · hold for more';
+    if (held?.mode === 'gather') hint.textContent = 'Shake & flick to cast · hold for more';
     else if (held?.mode === 'move') hint.textContent = 'Drag to move · top strip puts away';
-    else hint.textContent = 'Hold to cast · drag to move';
+    else hint.textContent = 'Hold or shake to cast · drag to move';
     hint.hidden = entry.isParked || (Boolean(out) && !held);
     gatherBtn.hidden = entry.isParked || !out || Boolean(held);
 
