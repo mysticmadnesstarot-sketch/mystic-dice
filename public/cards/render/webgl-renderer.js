@@ -1,13 +1,14 @@
+import { RuneCloth } from './rune-cloth.js?v=1';
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=136';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=137';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=108';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=81';
+import { CARD_ZONES } from '../engine/deck-model.js?v=109';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=82';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -1797,7 +1798,9 @@ export class WebGLDeckRenderer {
     let bestHit = null;
     let bestT = Infinity;
 
+    const bagged = this.model.manifest?.id === 'elder-futhark';
     for (const body of this.sim.bodies.values()) {
+      if (bagged && this.model.getCard(body.id)?.zone === CARD_ZONES.IN_DECK) continue;
       const m = buildCardModelMatrixFromBody(body, this.tempModelMat);
 
       // Transform ray into card local space using R^T
@@ -2047,6 +2050,11 @@ export class WebGLDeckRenderer {
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
+    if (this.runeCloth) { // over the altar mat, under everything that stands or lies on it
+      gl.disable(gl.DEPTH_TEST);
+      (this.runeClothProp ||= new RuneCloth(gl)).draw(this.runeCloth, this.viewProj);
+      gl.enable(gl.DEPTH_TEST);
+    }
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 
@@ -2112,7 +2120,9 @@ export class WebGLDeckRenderer {
     }
 
     // Grounded stack shadows for main deck & cut pile
-    if (this.deckVisible && this.model.deckIds.length > 0) {
+    // Runes not yet cast are inside their bag: nothing of them is on the table
+    const bagged = this.model.manifest?.id === 'elder-futhark';
+    if (!bagged && this.deckVisible && this.model.deckIds.length > 0) {
       const topDeckBody = this.sim.bodies.get(this.model.deckIds[this.model.deckIds.length - 1]);
       const botDeckBody = this.sim.bodies.get(this.model.deckIds[0]);
       if (botDeckBody && topDeckBody) {
@@ -2232,7 +2242,7 @@ export class WebGLDeckRenderer {
     for (const body of this.sim.bodies.values()) {
       cardIndex += 1;
       const card = this.model.getCard(body.id);
-      if (!card) continue;
+      if (!card || (bagged && card.zone === CARD_ZONES.IN_DECK)) continue;
       gl.polygonOffset(-1, -4 * (zRank.get(body.id) || 0));
       if (bridgeOrder) {
         if (bridgeOrder.has(body.id)) gl.polygonOffset(0, 0);

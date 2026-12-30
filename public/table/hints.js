@@ -60,7 +60,7 @@ export const WHAT = {
   'iching-coins': 'Three coins for the I Ching, the old Chinese Book of Changes. Toss them six times and they build a figure to read.',
   arcane: DICE, tarot: DICE, zodiac: DICE,
   iching: 'The I Ching as cards: sixty-four figures from the old Chinese Book of Changes. Draw one and sit with it.',
-  'elder-futhark': 'Runes, cut into wood and stone by the old Germanic peoples. Each one’s a letter and a word, like hail, gift or day. Draw a few.',
+  'elder-futhark': 'Runes, cut into wood and stone by the old Germanic peoples. Each one’s a letter and a word, like hail, gift or day. Cast a few.',
   ogham: 'Ogham, the first writing in Ireland, cut along the edges of stones. Tradition gives each letter a tree. Draw a few.',
   geomancy: 'Geomancy: sixteen figures made of dots, once drawn in sand to answer a question. Draw one, or a few.',
 };

@@ -10,6 +10,10 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## Claude · 2026-12-30 (runes cast from a bag) — dev only
+Elder Futhark no longer behaves like a deck. `public/table/runes.js` puts a bag on the table: hold to gather (up to 9), flick to cast, stones land face up or down on a white cloth (`cards/render/rune-cloth.js`); Gather or drag a stone back to the bag. Draw, fan and shake jumpers are off for runes. Physics: `castStone`. Celestial tiles and animal arcana are unchanged.
+Next (agreed with Matthew, not built): read the field (face-up stones speak; middle = heart, edges = surroundings), crow suggests handful size and where to start; ways: One rune, Three Norns, the old cast. Sandbox stays silent. Runes stay red (Hávamál).
+
 ## 2026-12-29 (Antigravity): Unified all remaining bottom drawers (`ag/unify-all-bottom-drawers`)
 - Replaced legacy opaque/charcoal bottom drawers and `Cinzel` titles with the `#1f2d5c` translucent `0.26–0.32` glass + Poetic Italic + Smoked Crystal Pill system across:
   - `public/ritual/candle.css` (`?v=8`, `candle.js?v=66`) — paper matchbook strip & flame/smoke stay tactile.

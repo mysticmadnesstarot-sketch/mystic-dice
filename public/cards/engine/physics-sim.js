@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=108';
+import { CARD_ZONES } from './deck-model.js?v=109';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -1036,6 +1036,42 @@ export class DeckPhysicsSim {
       spinX: this.reducedMotion ? 0 : -1.8,
       spinY: this.reducedMotion ? 0 : card.faceUp ? 5.8 : 0.4,
       spinZ: this.reducedMotion ? 0 : -dirX * 3.2,
+    };
+  }
+
+  /** How big one piece is on the table. */
+  cardSize() {
+    return { w: CARD_W, h: CARD_H };
+  }
+
+  /** A rune tumbling out of the hand: it flies from `from` and comes to rest exactly at `to`. */
+  castStone(cardId, { from, to, rz }) {
+    const body = this.bodies.get(cardId);
+    const card = this.model.getCard(cardId);
+    if (!body || !card) return;
+    const flightTime = this.reducedMotion ? 0.2 : 0.38 + Math.random() * 0.16;
+    const gravity = -18.0;
+    card.reversed = Math.cos(rz) < 0;
+    body.x = from.x + (Math.random() - 0.5) * CARD_W;
+    body.y = from.y + (Math.random() - 0.5) * CARD_W;
+    body.z = from.z;
+    body.vx = (to.x - body.x) / flightTime;
+    body.vy = (to.y - body.y) / flightTime;
+    body.vz = (0.04 - from.z - 0.5 * gravity * flightTime * flightTime) / flightTime;
+    body.tableX = to.x;
+    body.tableY = to.y;
+    const wild = this.reducedMotion ? 0 : 1;
+    body.jumper = {
+      age: 0,
+      maxAge: flightTime + 0.35,
+      bounces: 0,
+      gravity,
+      finalRy: card.faceUp ? Math.PI : 0,
+      finalRz: rz,
+      spreadTarget: { x: to.x, y: to.y },
+      spinX: wild * (Math.random() - 0.5) * 14,
+      spinY: wild * (Math.random() - 0.5) * 14,
+      spinZ: wild * (Math.random() - 0.5) * 10,
     };
   }
 
