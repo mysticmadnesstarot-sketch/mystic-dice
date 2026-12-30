@@ -6,6 +6,8 @@
 .meaning-card.journal-sheet { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; height: min(82dvh, 720px); max-height: none; }
 .meaning-card.journal-sheet[data-state="expanded"] { transform: translate3d(-50%, 0, 0); }
 .journal-sheet .meaning-card-title { margin: 0; }
+.journal-sheet .meaning-card-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 8px; } .journal-sheet .meaning-card-head .meaning-card-title { text-align: center; }
+.journal-back.is-tucked .meaning-card.journal-sheet { transform: translate3d(-50%, 110%, 0); pointer-events: none; }
 .journal-footer { display: flex; flex: none; padding: 8px 16px max(14px, env(safe-area-inset-bottom)); border-top: 0; background: transparent; }
 .journal-sheet {
   --ink: #f8fbff; --soft: rgba(235,244,255,.84); --line: rgba(236,244,255,.24); --tile: rgba(236,244,255,.10);
@@ -19,7 +21,7 @@
 .journal-book ul { list-style: none; }
 .journal-book :focus-visible:not(h2) { outline: 2px solid #fff; outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.desk-bar { display: grid; grid-template-columns: 40px 40px minmax(0, 1fr) 40px; align-items: center; flex: none; padding: 4px 10px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.desk-bar { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; flex: none; padding: 4px 10px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .glance-title { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0; min-height: 44px; text-align: left; }
 .glance-title .journal-orb { flex: none; width: 34px; height: 34px; margin: 0; } .glance-title > span:last-child { display: grid; min-width: 0; }
 .glance-title :is(b, .journal-sky) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .journal-book .glance-title .journal-sky { font-size: 12.5px; }
@@ -49,6 +51,7 @@
 .dash-panel { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(236,244,255,.12); } .dash-panel[hidden] { display: none; }
 .dash-panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; }
 .dash-panel p { font-size: 14px; font-weight: 300; line-height: 1.4; } .dash-panel .day-because { margin-top: 3px; font-size: 12.5px; color: var(--soft); }
+.journal-book .dash-line { display: flex; align-items: flex-start; gap: 8px; } .dash-mark { flex: none; display: grid; place-items: center; width: 18px; height: 18px; } .dash-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .journal-book .dash-aspect em { display: block; color: var(--soft); font-size: 12.5px; }
 .sheet-backdrop.jc-back { z-index: 90; background: rgba(5,8,18,.55); }
 .jc-card { position: fixed; top: 16px; left: 0; right: 0; bottom: 45vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding-bottom: 14px; }

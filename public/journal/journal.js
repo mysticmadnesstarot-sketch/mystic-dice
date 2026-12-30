@@ -6,7 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=2';
+import { adviceFor } from '../sky/advice.js?v=3';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -56,11 +56,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) openN
 const PEN = '<svg viewBox="0 0 24 24"><path d="M20.5 3.5C13 4 8 8.500 6 15.5l-2.500 5M6 15.5c4.5.500 9-1.500 11-5.5l-3 .200 4.5-2.200c1-1.500 1.700-3 2-4.5M8.500 12.500L14 8"/></svg>';
 const BOOK = '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.500 4.800v13.400c3.500-.3 6.5.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.5 14 5 12 6.5zM12 6.5v13.400"/></svg>';
 /** The Moon as it stood, in 3D: 24 phases in one strip (tools/art/journal3d/things.py). 0 new, 180 full. */
+// One small mark per kind of angle, in that aspect's own colour, plus the Moon and retrograde lines
+const MARKS = {
+  meets: ['#f4d078', '<circle cx="9.5" cy="12" r="5"/><circle cx="14.5" cy="12" r="5"/>'],
+  'is sextile': ['#8ec9c2', '<path d="M12 4v16M5 8l14 8M19 8L5 16"/>'],
+  squares: ['#e08b6f', '<rect x="5.5" y="5.5" width="13" height="13" rx="1"/>'],
+  trines: ['#86b2e6', '<path d="M12 4.5l7.500 13.500h-15z"/>'],
+  opposes: ['#d97fa3', '<circle cx="7" cy="17" r="3"/><circle cx="17" cy="7" r="3"/><path d="M9.2 14.8l5.600-5.600"/>'],
+  moon: ['#dbe7ff', '<path d="M19 14.5A8 8 0 019.500 5a7.500 7.500 0 109.500 9.500z"/>'],
+  back: ['#c9b6f2', '<path d="M8 5L4.500 8.500 8 12M4.500 8.500h9a5.500 5.500 0 010 11H9"/>'],
+};
+const mark = (kind) => { const [ink, d] = MARKS[kind] || MARKS.meets; const n = document.createElement('span'); n.className = 'dash-mark'; n.style.color = ink; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return n; };
 const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="background-position:${((Math.round(angle / 15) % 24) / 23) * 100}% 0"></span>`;
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=3')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=4')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -442,6 +453,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       document.removeEventListener('keydown', keys, true);
       sheet.dataset.state = 'hidden';
       back.classList.add('is-leaving');
+      opener?.closest?.('.journal-back')?.classList.remove('is-tucked');
       setTimeout(() => back.remove(), 340);
       opener?.focus?.({ preventScroll: true });
     }
@@ -449,6 +461,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     back.addEventListener('click', (e) => { if (e.target === back || e.target === face) shut(); });
     document.addEventListener('keydown', keys, true);
     document.body.append(back);
+    const under = opener?.closest?.('.journal-back'); // it steps down out of the way, and comes back as it was
+    under?.classList.add('is-tucked');
     sheet.dataset.state = 'hidden';
     void sheet.offsetWidth;
     sheet.dataset.state = 'expanded';
@@ -497,16 +511,16 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const { t, k, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
     const all = mine.personal ? t.dayPage(A, day, { natal: null }) : mine; // everyone's, with no chart mixed in
     const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
-    const line = (text, what, className = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day), textContent: text });
+    const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
     const aspects = sky.sky.filter((x) => !/Moon moves|quarter Moon/.test(x.text)).slice(0, 2); // the header already says the phase
     const used = new Set();
-    const aspect = (x, what) => { const b = line(x.text.replace(/^The /, ''), what), say = adviceFor(x, used); b.classList.add('dash-aspect'); if (say) b.append(el('em', { textContent: say })); return b; };
+    const aspect = (x, what) => { const b = line(x.text.replace(/^The /, ''), what, 'dash-aspect', x.verb || (/turns/.test(x.text) ? 'back' : 'moon')), say = adviceFor(x, used); if (say) b.lastChild.append(el('em', { textContent: say })); return b; };
     const everyone = el('div', { className: 'dash-part' }, label('Everyone'),
       el('p', { className: 'day-head', textContent: all.headline }),
-      line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon'),
+      line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
       ...aspects.map((x) => aspect(x, /Moon|eclipse/.test(x.text) ? 'moon' : 'sky')),
-      ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky')] : []));
+      ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky', '', 'back')] : []));
     // the five areas sit with whoever they were read for; each is a tab that opens its details right under the row
     const panel = el('div', { className: 'dash-panel', id: `dash-panel-${day}`, hidden: true });
     let openArea = '';
@@ -600,16 +614,16 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const contents = el('section', { className: 'journal-leaf is-contents' }, el('div', { className: 'journal-scroll' }, title, search, months, repeat, found, el('div', { className: 'journal-copy' }, about, download)));
     contents.setAttribute('aria-label', 'Contents');
 
-    const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg>', () => (book.dataset.at === 'contents' ? showDay(day) : showContents()), 'is-list');
+    const list = icon('Every day you’ve kept', '<svg viewBox="0 0 24 24"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>', () => (book.dataset.at === 'contents' ? showDay(day) : showContents()), 'is-list');
     const back = icon('The day before', '<svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>', () => go(-1));
     const on = icon('The day after', '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', () => go(1));
     const label = el('div', { className: 'glance-title' });
     const body = el('div', { className: 'journal-body' }, left, right, contents);
-    const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, list, back, label, on), body);
+    const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, back, label, on), body);
     const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
     close.setAttribute('aria-label', 'Close journal');
     const write = el('button', { type: 'button', className: 'jq-save', textContent: 'Write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }) });
-    const top = el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, el('h2', { className: 'meaning-card-title', id: 'journal-title', textContent: 'Journal' }), close));
+    const top = el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, list, el('h2', { className: 'meaning-card-title', id: 'journal-title', textContent: 'Journal' }), close));
     const sheet = el('section', { className: 'meaning-card journal-sheet' }, top, book, el('div', { className: 'journal-footer' }, write));
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'journal-title');
     const back_ = el('div', { className: 'sheet-backdrop journal-back' }, sheet);
