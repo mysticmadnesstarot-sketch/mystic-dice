@@ -39,7 +39,7 @@ const turning = (n, words) => ({ point: facedown, hand: 'turn', until: (s) => s.
 const WELCOME = [
   { low: true, tap: true, text: 'Hi. Welcome to your table. Make it sacred in your own way.' },
   { tap: true, text: 'I know the cards and the tools, and where they come from. The intuition’s already yours.' },
-  { text: 'Your drawer up top holds decks, dice, and sky tools from around the world. Want a quick look inside, or would you rather start with a guided reading?',
+  { text: 'Your drawer up top holds decks, dice, and divination and ritual tools from around the world. Want a quick look inside, or would you rather start with a guided reading?',
     ask: [['tour', 'Show me the drawer'], ['one', 'Guide me through a reading']] },
 ];
 
