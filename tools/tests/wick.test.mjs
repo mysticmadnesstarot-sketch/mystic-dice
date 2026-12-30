@@ -135,3 +135,14 @@ console.log('PASS: the crow waits for them, goes at their pace, helps when they 
   assert(whereAt(sit, { onTable: 1, faceUp: 1, shuffles: 0, cards: [card] }).point === 'draw', 'asks for one more');
   assert(whereAt(sit, { onTable: 2, faceUp: 1, shuffles: 0, cards: [card, { ...card, faceUp: false }] }).text === 'Turn it over.', 'then turns it');
 }
+
+{ // a used-up day: his words, the app's numbers, and membership only where it can be bought
+  const { refusal } = await import('../../public/table/wick.js');
+  const ids = (l) => l.ask.map((a) => a[0]).join();
+  const free = refusal({ reason: 'limit', limit: 3 }, { ready: true });
+  if (ids(free) !== 'member,book,end' || !free.note.includes('Members get 10')) throw new Error('free limit ' + JSON.stringify(free));
+  if (ids(refusal({ reason: 'limit', limit: 3 }, null)) !== 'book,end') throw new Error('no payments, no offer');
+  if (ids(refusal({ reason: 'limit', limit: 10 }, { ready: true, member: true })) !== 'book,end') throw new Error('member offered membership');
+  if (ids(refusal({ reason: 'limit', limit: 1, signin: true }, null)) !== 'join,book,end') throw new Error('signed out');
+  if (refusal({ reason: 'unavailable' }, null).note) throw new Error('outage is not a limit');
+}

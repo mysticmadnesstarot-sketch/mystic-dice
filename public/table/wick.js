@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=60';
-import { askCrow, cardsFor } from './talk.js?v=53';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=54';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=61';
+import { askCrow, cardsFor } from './talk.js?v=54';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=55';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -31,13 +31,15 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
 /* App-icon blue (#1f2d5c) translucent 0.26–0.32 glass speech bubble on .wick-paper + detached Option 02 Smoked Crystal floating reply pills on .wick-ask */
 #wick .wick-say{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;color:var(--ui-ink,#f8fbff)}
-#wick .wick-paper,#wick .wick-ask button{animation:wickIn .24s cubic-bezier(.2,.8,.2,1)}
-#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation:wickOut .16s ease-in forwards}
+#wick .wick-paper,#wick .wick-note,#wick .wick-ask button{animation:wickIn .24s cubic-bezier(.2,.8,.2,1)}
+#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-note,#wick .wick-say.is-out .wick-ask button{animation:wickOut .16s ease-in forwards}
 #wick.is-coming .wick-say{visibility:hidden}
-#wick.is-coming .wick-paper,#wick.is-coming .wick-ask button{animation:none}
+#wick.is-coming .wick-paper,#wick.is-coming .wick-note,#wick.is-coming .wick-ask button{animation:none}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){#wick .wick-paper,#wick .wick-ask button,#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation-duration:.01s}}
+#wick .wick-note{margin:6px 0 0;padding:9px 14px;border-radius:14px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(238,245,255,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85));color:#f8fbff;font-size:12.5px;line-height:1.45}
+#wick .wick-note[hidden]{display:none}
 #wick .wick-paper{position:relative;overflow:hidden;padding:13px 16px 14px;border-radius:20px 20px 20px 6px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(238,245,255,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(248,251,255,.82),inset 0 -1px 0 rgba(188,210,246,.28),inset 1px 0 0 rgba(238,245,255,.34),0 20px 44px rgba(8,13,30,.46));color:var(--ui-ink,#f8fbff);pointer-events:auto}
 #wick .wick-words>p{padding-right:34px}
 #wick .wick-say p{font-weight:500;letter-spacing:.005em;text-wrap:pretty}
@@ -102,6 +104,20 @@ const CSS = `
  * act: what his other choices do in the app: { walk, decks, dice, journal, sheet, keep, limit, left }. run: what a line does on the table as he says it.
  * hand(name): the app shows a move over the table, without words, when someone has stalled on one of his lines. null puts it away.
  */
+/** When the day's talking is used up: he says so in his own words, and the app gives the numbers underneath (docs/VOICE.md). */
+export function refusal(j, pay) {
+  const rest = [['book', 'Show the meanings'], ['end', 'Done']];
+  if (j.reason !== 'limit') return { text: 'I can’t talk this one through right now. You can still read their meanings.', ask: rest };
+  if (j.signin) return { text: 'That’s all the talking I have in me for now.', note: 'That was your free reading. A free account gets 3 a day.', ask: [['join', 'Create a free account'], ...rest] };
+  const offer = Boolean(pay?.ready && !pay.member);
+  const used = j.limit > 1 ? `Today’s ${j.limit} readings are used.` : 'Today’s reading is used.';
+  return {
+    text: 'That’s all the talking I have in me today.',
+    note: [used, offer && 'Members get 10 a day.', 'More tomorrow.'].filter(Boolean).join(' '),
+    ask: offer ? [['member', 'See membership'], ...rest] : rest,
+  };
+}
+
 export function initWick({ host, state, crow, spot, under, lean, begin, ended, hand, act = {}, run = {}, canTalk = false }) {
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
@@ -112,7 +128,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   root.hidden = true;
   root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the crow"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
     + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell him</button><button type="button" class="wick-pass"></button></div></form>'
-    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div><div class="wick-ask"></div></div>';
+    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
   host.appendChild(root);
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
@@ -207,7 +223,10 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
    */
   const isLeave = (id) => id === 'lantern' || id === 'end' || id.startsWith('later:');
   const isSeen = (id) => (id === 'more' && Boolean(mem.sat.one && mem.sat.three)) || Boolean(mem.sat[id] || (id === 'decks' && mem.did.decks) || mem.asked?.[id]);
-  function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false, marks = true } = {}) {
+  function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false, marks = true, note = '' } = {}) {
+    const small = root.querySelector('.wick-note'); // the app speaking, under him
+    small.textContent = note;
+    small.hidden = !note;
     ask.replaceChildren(...choices.map(([id, label]) => {
       const leave = isLeave(id), seen = !leave && menu && marks && isSeen(id);
       const b = document.createElement('button');
@@ -324,6 +343,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
+    if (what === 'join' || what === 'member') { // off to Settings, where accounts and membership live
+      getUp();
+      window.dispatchEvent(new Event(what === 'join' ? 'mm:signin' : 'mm:membership'));
+      return;
+    }
     if (what === 'clarify' && sit) { // one more card, keeping what has been said so far
       const { said, question } = sit;
       sitWith('clarify');
@@ -381,7 +405,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (l.do && !(sit.ran ??= new Set()).has(l)) { sit.ran.add(l); run[l.do[0]]?.(l.do[1]); }
     place(l.low);
     const input = l.input ? { hint: l.hint, pass: l.pass } : null;
-    speak(text, { choices: value(l.ask, s, sit), tap: !input && tap, input, thinking: Boolean(l.wait) });
+    speak(text, { choices: value(l.ask, s, sit), tap: !input && tap, input, thinking: Boolean(l.wait), note: l.note });
     saying = { line: l, text, tap, at: performance.now() };
     pointing = point;
     lightAt = l.spot ? 'spot' : null;
@@ -400,7 +424,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       mine.lines.splice(mine.i, Infinity, ...talkLines(j.talk, { canReply: j.turns > 0, from: { point: l.point, card: l.card, whole: l.whole } }));
     } else if (starting) {
       act.limit?.(j);
-      mine.lines.splice(mine.i, Infinity, { text: 'I can’t talk this one through right now. You can still read their meanings.', ask: [['book', 'Show the meanings'], ['end', 'Done']] });
+      mine.lines.splice(mine.i, Infinity, refusal(j, window.mmPay));
     } else mine.lines.splice(mine.i, 1, { text: 'I lost my thread there. Let’s carry on.', tap: true });
     tick();
   }
