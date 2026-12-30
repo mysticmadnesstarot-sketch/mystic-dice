@@ -29,8 +29,8 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-/* One pane of icon-blue smoked crystal glass, matching every Divinary sheet and control */
-#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,255,255,.50));-webkit-backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,255,255,.84),0 18px 42px rgba(4,8,24,.52));color:var(--ui-ink,#f8fbff);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
+/* Exact Card 01 Crystal Dusk glass, matching every Divinary sheet and control */
+#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,244,238,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,250,245,.82),inset 0 -1px 0 rgba(232,188,210,.28),inset 1px 0 0 rgba(255,242,235,.34),0 20px 44px rgba(12,6,26,.46));color:var(--ui-ink,#fffaf5);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
 #wick .wick-say.is-out{animation:wickOut .16s ease-in both}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
@@ -39,11 +39,11 @@ const CSS = `
 #wick .wick-words>p{padding-right:34px}
 #wick .wick-say p{font-weight:600;letter-spacing:.005em;text-wrap:pretty}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(226,238,255,.36));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(238,246,255,.18),rgba(20,31,64,.36)));box-shadow:inset 0 1px 0 rgba(255,255,255,.66);color:var(--ui-ink,#f8fbff);font-size:18px;line-height:1;opacity:.9}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,242,236,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(255,244,238,.18),rgba(52,30,68,.24)));box-shadow:inset 0 1px 0 rgba(255,250,245,.66),0 6px 16px rgba(14,6,26,.30);color:var(--ui-ink,#fffaf5);font-size:18px;line-height:1;opacity:.9}
 #wick .wick-ask{gap:8px;margin-top:12px}
-#wick .wick-ask button{padding:0 16px;border-radius:999px;background:var(--ui-cta-bg,linear-gradient(160deg,rgba(246,250,255,.32),rgba(215,230,255,.13)));border:1px solid var(--ui-cta-border,rgba(255,255,255,.68));box-shadow:var(--ui-cta-rim,inset 0 1.5px 0 rgba(255,255,255,.90),0 8px 22px rgba(6,12,32,.38));color:#f8fbff;text-shadow:0 1px 4px rgba(6,12,32,.48);font-size:14px;transition:background .15s ease,box-shadow .15s ease}
+#wick .wick-ask button{padding:0 16px;border-radius:999px;background:var(--ui-cta-bg,linear-gradient(160deg,rgba(255,250,246,.32),rgba(255,240,244,.14)));border:1px solid var(--ui-cta-border,rgba(255,255,255,.68));box-shadow:var(--ui-cta-rim,inset 0 1.5px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,232,240,.28),0 8px 20px rgba(14,8,30,.34));color:#fffaf5;text-shadow:0 1px 4px rgba(18,10,36,.45);font-size:14px;transition:background .15s ease,box-shadow .15s ease}
 #wick .wick-ask button:active{transform:scale(.97)}
-@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:var(--ui-cta-bg-hover,linear-gradient(160deg,rgba(252,254,255,.42),rgba(225,238,255,.22)));opacity:1}}
+@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:var(--ui-cta-bg-hover,linear-gradient(160deg,rgba(255,252,250,.42),rgba(255,244,248,.22)));opacity:1}}
 #wick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}

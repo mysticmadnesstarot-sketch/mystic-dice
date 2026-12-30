@@ -1,16 +1,16 @@
 /* The journal: a sheet from the bottom of the table, in the same dark glass as the other bottom sheets (Matthew,
    2026-12-29). The sheet itself is .meaning-card (cards/styles.css). The moon and the charms are our own 3D renders
    (tools/art/journal3d). The writing sheet and its quill are in table/table.css. */
-.sheet-backdrop.journal-back { z-index: 80; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(6,10,24,.24); transition: background .3s ease; }
+.sheet-backdrop.journal-back { z-index: 80; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; transition: background .3s ease; }
 .journal-back.is-leaving { background: transparent; pointer-events: none; }
 .meaning-card.journal-sheet { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; height: min(82dvh, 720px); max-height: none; }
 .meaning-card.journal-sheet[data-state="expanded"] { transform: translate3d(-50%, 0, 0); }
 .journal-sheet .meaning-card-title { margin: 0; }
-.journal-footer { display: flex; flex: none; padding: 8px 16px max(14px, env(safe-area-inset-bottom)); border-top: 0; background: linear-gradient(180deg, transparent, rgba(16,20,50,.28)); }
+.journal-footer { display: flex; flex: none; padding: 8px 16px max(14px, env(safe-area-inset-bottom)); border-top: 0; background: transparent; }
 .journal-sheet {
-  --ink: #f8fbff; --soft: rgba(235,244,255,.80); --line: rgba(255,255,255,.22); --tile: rgba(255,255,255,.08);
-  --good: rgba(143,211,198,.14); --good-ink: #ffffff; --calm: rgba(246,207,106,.14); --calm-ink: #fff4d2; --rough: rgba(242,158,158,.12); --rough-ink: #ffffff; --moon: rgba(255,255,255,.08); --moon-ink: #ffffff;
-  --edge: 1px solid rgba(255,255,255,.46); font-family: var(--font-ui, "DM Sans", system-ui, sans-serif);
+  --ink: #fffaf5; --soft: rgba(255,242,236,.84); --line: rgba(255,240,234,.24); --tile: rgba(255,240,236,.10);
+  --good: rgba(143,211,198,.18); --good-ink: #d6fff4; --calm: rgba(246,207,106,.16); --calm-ink: #fff4d2; --rough: rgba(242,158,158,.18); --rough-ink: #ffdfe0; --moon: rgba(255,240,236,.10); --moon-ink: #fffaf5;
+  --edge: 1px solid rgba(255,240,234,.44); font-family: var(--font-ui, "DM Sans", system-ui, sans-serif);
 }
 .journal-book { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; color: var(--ink); user-select: auto; -webkit-user-select: auto; }
 .journal-book button { font-family: inherit; color: inherit; cursor: pointer; }
@@ -46,25 +46,25 @@
 .area-icon img { display: block; width: 92%; height: 92%; }
 .is-high { --tint: var(--good); --tint-ink: var(--good-ink); } .is-mid { --tint: var(--calm); --tint-ink: var(--calm-ink); } .is-low { --tint: var(--rough); --tint-ink: var(--rough-ink); }
 .day-areas { display: grid; gap: 9px; }
-.tile, .day-area { box-sizing: border-box; padding: 14px; border: 1px solid rgba(255,255,255,.46); border-radius: 18px; background: rgba(255,255,255,.08); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.72); }
+.tile, .day-area { box-sizing: border-box; padding: 14px; border: 1px solid rgba(255,240,234,.44); border-radius: 16px; background: rgba(255,240,236,.10); box-shadow: inset 0 1px 0 rgba(255,250,245,.68); }
 .day-area { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 12px; }
 .day-area > .area-icon { grid-row: 1 / 3; width: 38px; height: 38px; background: var(--tint); }
 .day-area header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin-bottom: 2px; }
-.journal-book h3 { font: 600 12px/1.2 var(--font-ui, "DM Sans", system-ui, sans-serif); letter-spacing: 0.14em; text-transform: uppercase; color: #ffffff; }
+.journal-book h3 { font: 600 12px/1.2 var(--font-ui, "DM Sans", system-ui, sans-serif); letter-spacing: 0.14em; text-transform: uppercase; color: #fffaf5; }
 .day-word { padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--tint-ink); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
 .day-area p { font-size: 15px; font-weight: 300; line-height: 1.4; } .day-area .day-because { margin-top: 3px; font-size: 13px; font-weight: 300; color: var(--soft); }
 .day-area.is-asked { animation: day-asked 1.7s ease-out; } @keyframes day-asked { 0%, 45% { background: var(--tint); } }
-.day-yours { display: grid; justify-items: center; gap: 12px; background: rgba(255,255,255,.08); text-align: center; } .day-yours p { font-size: 15px; font-weight: 300; line-height: 1.42; color: rgba(248,252,255,.92); }
-.journal-book .chart-add { width: auto; min-height: 44px; padding: 0 24px; border: 1px solid var(--ui-cta-border, rgba(255,255,255,.76)); border-radius: 999px; background: var(--ui-cta-bg, linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,244,250,.14))); box-shadow: var(--ui-cta-rim, inset 0 1.5px 0 rgba(255,255,255,.94), 0 8px 22px rgba(8,12,34,.34)); color: #ffffff; text-shadow: 0 1px 4px rgba(8,12,34,.45); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.day-yours { display: grid; justify-items: center; gap: 12px; background: rgba(255,240,236,.10); text-align: center; } .day-yours p { font-size: 15px; font-weight: 300; line-height: 1.42; color: #fffaf5; }
+.journal-book .chart-add { width: auto; min-height: 44px; padding: 0 24px; border: 1px solid var(--ui-cta-border, rgba(255,255,255,.68)); border-radius: 999px; background: var(--ui-cta-bg, linear-gradient(160deg, rgba(255,250,246,.32) 0%, rgba(255,240,244,.14) 100%)); box-shadow: var(--ui-cta-rim, inset 0 1.5px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(255,232,240,.28), 0 8px 20px rgba(14,8,30,.34)); color: #fffaf5; text-shadow: 0 1px 4px rgba(18,10,36,.45); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
 .day-rows h3 { margin-bottom: 6px; text-align: center; } .day-rows:empty { display: none; }
 .journal-book .day-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: center; box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; font-size: 14px; line-height: 1.3; text-align: left; } .day-rows h3 + .day-row { border-top: 0; }
 .day-row > span:first-child { color: var(--soft); font-weight: 300; } .day-row b { display: block; font-size: 14.5px; font-weight: 500; } .day-row small { display: block; font-size: 13px; font-weight: 300; color: var(--soft); }
 .day-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.day-lists > div { padding: 14px; border-radius: 18px; color: rgba(248,252,255,.92); }
-.day-do { background: rgba(143,211,198,.14); border: 1px solid rgba(255,255,255,.52); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.78), inset 0 0 18px rgba(143,211,198,.14); }
-.day-do h3 { color: #ffffff; }
-.day-dont { background: rgba(242,158,158,.12); border: 1px solid rgba(255,255,255,.48); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.74), inset 0 0 18px rgba(242,148,164,.14); }
-.day-dont h3 { color: #ffffff; }
+.day-lists > div { padding: 14px; border-radius: 16px; color: #fffaf5; }
+.day-do { background: rgba(143,211,198,.18); border: 1px solid rgba(226,255,248,.50); box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 0 18px rgba(143,211,198,.18); }
+.day-do h3 { color: #d6fff4; }
+.day-dont { background: rgba(242,158,158,.18); border: 1px solid rgba(255,222,222,.48); box-shadow: inset 0 1px 0 rgba(255,246,244,.70), inset 0 0 18px rgba(242,148,164,.18); }
+.day-dont h3 { color: #ffdfe0; }
 .day-lists li { margin-top: 7px; font-size: 14px; font-weight: 300; line-height: 1.32; }
 /* Your page */
 .journal-title { font: italic 500 28px/1.15 var(--font-display, "Cormorant Garamond", Georgia, serif); letter-spacing: 0.005em; text-align: center; outline: none; }
@@ -76,7 +76,7 @@
 .day-card .face { display: block; aspect-ratio: .58; } .day-card .face img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; } .day-card .face.is-reversed img { transform: rotate(180deg); }
 .card-back { box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; background: #15161f; }
 .card-back img { width: 56%; }
-.journal-book button.day-card { border-color: rgba(226,238,255,.46); background: rgba(225,238,255,.11); box-shadow: inset 0 1px 0 rgba(255,255,255,.64); }
+.journal-book button.day-card { border-color: rgba(255,240,234,.44); background: rgba(255,240,236,.10); box-shadow: inset 0 1px 0 rgba(255,250,245,.68); }
 .day-card small { display: block; font-size: 13px; font-weight: 300; color: var(--soft); } .day-card b { display: block; margin: 2px 0 5px; font: italic 600 21px/1.18 var(--font-display, "Cormorant Garamond", Georgia, serif); } .day-card p { font-size: 14px; font-weight: 300; line-height: 1.38; }
 .journal-item { display: grid; gap: 12px; scroll-margin-top: 8px; }
 .journal-head { display: flex; align-items: center; gap: 2px; margin: -8px -8px -8px 0; } .journal-head .journal-meta { flex: 1; min-width: 0; order: -1; } .journal-head .is-bin { order: 2; }

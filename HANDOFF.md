@@ -2,6 +2,14 @@
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Exact verbatim Card `01` glass (`ag/exact-card-01-glass`)
+- **What changed**: replaced the baked aurora / raised opacity from `258b1bca` with the exact verbatim CSS from Card `01` (`01 · Smoked Crystal Pill` on `01 · Crystal Dusk` + `Poetic · Italic` + `DM Sans 300`) in `divinary-buttons-board.html`:
+  - Removed `--ui-aurora-teal` and `--ui-aurora-rose`; restored `--ui-surface` / `--ui-surface-reading` to translucent `0.26–0.32` opacity (`linear-gradient(155deg, rgba(64,34,78,0.28) 0%, rgba(28,22,52,0.26) 52%, rgba(44,30,68,0.32) 100%)` with diagonal `--ui-glare` and `blur(20px) saturate(1.85) contrast(1.05)`).
+  - Made `.drawer-scrim`, `.sheet-backdrop.journal-back`, and `.journal-footer` `transparent`, and cleared `.tool-drawer::before` / `::after` so the live mat shows through cleanly without dimming.
+  - Ported exact `.d-handle`, `.d-keep` (`#d6fff4`), `.d-toss` (`#ffdfe0`), `.d-sky-card/.d-guide`, `.d-well`, `.d-pin` (`#fff4ec`), `.d-lip`, `.d-search/.d-chip/.d-fab/.d-close`, `.d-tag`, and `.b1 .d-cta` values across `styles.css?v=145`, `table.css?v=350`, `journal.css?v=13`, `observatory.css?v=62`, `observatory.js?v=81`, `wick.js?v=142`, `app.js?v=9694a`, and `index.html`.
+- **Verified**: `5/5` targeted Node tests pass, `0` ESM/CSS version splits, mobile (`390×844`) Journal (top + scrolled) and desktop (`1280×800`) open Drawer + Settings visually inspected via browser screenshots with `0` JS/CSS errors. Live table/mat refracts clearly behind the glass.
+- **Note**: if Matthew prefers zero purple sheen after viewing it, only `rgba(64,34,78,0.28)` / `rgba(28,22,52,0.26)` / `rgba(44,30,68,0.32)` need to swap to pure neutral clear glass at the same opacity.
+
 ## 2026-12-29 (Antigravity): Exact 1:1 Crystal Aurora match (`media_1798608448436_9630b256.jpg`)
 - **Why live differed before**: the mockup's luminous teal-sky top-left (`#317e8e`) → royal `#1f3a6b` icon-indigo center → sunset-rose bottom-right (`#d46ca0`) glow came from the simulated mat behind ultra-clear glass, body text used airy `DM Sans` Light (`300`), and `Write` floated over the sheet instead of an opaque footer bar.
 - **Fixed (`styles.css?v=144`, `table.css?v=349`, `journal.css?v=12`, `observatory.css?v=61`, `observatory.js?v=80`, `wick.js?v=141`, `app.js?v=9693a`, `index.html`)**: baked `--ui-aurora-teal` + `--ui-aurora-rose` + `--ui-glare` into `--ui-surface` and `--ui-surface-reading`, loaded `DM Sans` weight `300`, brightened white crystal inner rims (`rgba(255,255,255,0.46–0.76)`), upgraded `.sheet-handle` to a luminous highlight, softened `.journal-back` scrim, and removed the opaque slab behind `Write`.
