@@ -474,7 +474,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       return chip;
     }));
     const you = mine.personal
-      ? el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), el('p', { className: 'day-head', textContent: mine.headline }),
+      ? el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
         ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => fact('Your chart', x.text.replace(/^The /, ''), 'you')) : [el('p', { className: 'dash-note', textContent: 'Nothing sharp on your chart today.' })]), areas)
       : el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), el('p', { className: 'dash-note', textContent: 'Add when and where you were born to see what today does to your chart.' }), button('Add birth details', () => openSky('you', day)));
     if (!mine.personal) everyone.append(areas);

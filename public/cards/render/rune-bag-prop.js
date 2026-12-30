@@ -110,8 +110,9 @@ const SHADOW_VERT = `
   uniform vec2 uScale;
   varying vec2 vLocal;
   void main() {
-    vLocal = aPos;
-    vec3 p = uCenter + vec3(aPos.x * uScale.x, aPos.y * uScale.y, 0.0);
+    // renderer.shadowVbo spans [-0.65, +0.65]; normalize to [-1, +1] so uScale matches true world radii
+    vLocal = aPos / 0.65;
+    vec3 p = uCenter + vec3(vLocal.x * uScale.x, vLocal.y * uScale.y, 0.0);
     gl_Position = uViewProj * vec4(p, 1.0);
   }`;
 
@@ -122,10 +123,12 @@ const SHADOW_FRAG = `
   varying vec2 vLocal;
   void main() {
     float d = length(vLocal);
-    float a = 1.0 - smoothstep(0.28 - uSoft * 0.22, 1.0, d);
-    // Darker tight core right beneath the weighted base
-    float core = 1.0 - smoothstep(0.0, 0.62, d);
-    gl_FragColor = vec4(0.0, 0.0, 0.0, (a * 0.72 + core * 0.42) * uOpacity);
+    float inner = max(0.05, 0.34 - uSoft * 0.22);
+    float a = 1.0 - smoothstep(inner, 1.0, d);
+    float core = 1.0 - smoothstep(0.0, 0.60, d);
+    float alpha = (a * 0.68 + core * 0.36) * uOpacity;
+    if (alpha < 0.004) discard;
+    gl_FragColor = vec4(0.02, 0.015, 0.04, alpha);
   }`;
 
 // ---------- Procedural pouch geometry math (shared by mesh, collar, knot & cords) ----------
@@ -847,23 +850,35 @@ export function createRuneBagProp(renderer) {
       const liftZ = (bag.liftZ || 0) + pourAmt * POUR_LIFT;
       const ld = renderer.lightDir;
       const invZ = 1 / Math.max(0.25, ld[2]);
-      const shadowOff = 0.28 + liftZ * 0.52;
+      const shadowOff = 0.48 + liftZ * 0.65;
       const sx = (bag.x || 0) - ld[0] * invZ * shadowOff;
       const sy = (bag.y || 0) - ld[1] * invZ * shadowOff;
       const spread = 1.0 + Math.min(0.45, liftZ * 0.26);
 
-      // 1. Grounded contact + directional shadow on the cloth
+      // 1. Directional cast drop shadow + grounded contact AO directly under the base
       gl.depthMask(false);
       gl.useProgram(sProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, renderer.shadowVbo);
       gl.enableVertexAttribArray(sLoc.aPos);
       gl.vertexAttribPointer(sLoc.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.uniformMatrix4fv(sLoc.uViewProj, false, renderer.viewProj);
+
+      // Cast drop shadow along light direction
       gl.uniform3f(sLoc.uCenter, sx, sy, 0.004);
-      gl.uniform2f(sLoc.uScale, RUNE_BAG.r * 1.24 * spread, RUNE_BAG.r * 1.16 * spread);
-      gl.uniform1f(sLoc.uOpacity, Math.max(0.28, 0.62 - liftZ * 0.28));
-      gl.uniform1f(sLoc.uSoft, Math.min(0.95, 0.25 + liftZ * 0.55));
+      gl.uniform2f(sLoc.uScale, RUNE_BAG.r * 1.52 * spread, RUNE_BAG.r * 1.40 * spread);
+      gl.uniform1f(sLoc.uOpacity, Math.max(0.26, 0.58 - liftZ * 0.24));
+      gl.uniform1f(sLoc.uSoft, Math.min(0.95, 0.28 + liftZ * 0.50));
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      // Tight contact shadow anchoring the weighted leather base to the cloth
+      const contactOp = Math.max(0, (1 - liftZ * 2.0) * 0.54);
+      if (contactOp >= 0.01) {
+        gl.uniform3f(sLoc.uCenter, (bag.x || 0) + 0.06, (bag.y || 0) - 0.04, 0.0045);
+        gl.uniform2f(sLoc.uScale, RUNE_BAG.r * 1.12, RUNE_BAG.r * 1.08);
+        gl.uniform1f(sLoc.uOpacity, contactOp);
+        gl.uniform1f(sLoc.uSoft, 0.15);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
       gl.depthMask(true);
 
       // 2. Sculpted 3D leather pouch, collar, knot, and live swinging tassels
