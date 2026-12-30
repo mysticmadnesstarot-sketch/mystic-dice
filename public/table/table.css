@@ -164,12 +164,12 @@
   font: 600 11px/1 Figtree, system-ui, sans-serif;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: rgba(241, 230, 211, 0.56);
+  color: rgba(230, 239, 255, 0.78);
 }
 
 .drawer-hint {
   font: 400 12px/1.2 Figtree, system-ui, sans-serif;
-  color: rgba(241, 230, 211, 0.54);
+  color: rgba(230, 239, 255, 0.78);
 }
 
 /* Horizontal scrollable row engineered for ~12 decks + dice boxes */
@@ -263,7 +263,7 @@
 
 .drawer-item-sub {
   font: 400 10.5px/1.2 Figtree, system-ui, sans-serif;
-  color: rgba(241, 230, 211, 0.56);
+  color: rgba(230, 239, 255, 0.78);
   pointer-events: none;
 }
 
@@ -600,8 +600,7 @@
 }
 #box-view.is-direct .box-view-close { display: none; }
 /* Opened from the table: the box flies up from the mat itself, so the frame must not fade or scale */
-#box-view:not(.is-direct) { transform: none; transition: opacity 0.25s ease; }
-#box-view:not(.is-direct).is-open { transition: none; }
+#box-view:not(.is-direct) { transform: none; transition: opacity 0.38s cubic-bezier(0.45, 0, 0.25, 1); }
 #box-view:not(.is-direct)::before { content: ''; position: absolute; inset: 0; background: rgba(10, 8, 14, 0.45); opacity: 0; transition: opacity 0.4s ease; }
 #box-view:not(.is-direct).is-open::before { opacity: 1; }
 #box-view iframe { position: relative; }
@@ -613,7 +612,9 @@
 .drawer-handle-row #drawer-handle-label { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* An open box is see-through: the velvet table shows behind it, the card controls don't */
 #box-view iframe { color-scheme: dark; }
-body.box-open main.stage > *:not(canvas) { visibility: hidden !important; }
+body.box-open main.stage > *:not(canvas) { visibility: hidden !important; opacity: 0 !important; transition: opacity 0.3s ease, visibility 0s 0.3s !important; }
+body.box-returning main.stage > *:not(canvas) { animation: boxReturn 0.5s ease backwards; }
+@keyframes boxReturn { from { opacity: 0; } }
 #box-view.is-direct { transition: opacity 0.26s ease, transform 0.28s ease; }
 #box-view.is-leaving { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 /* One tool at a time: an empty table never shows; the drawer stays open instead */

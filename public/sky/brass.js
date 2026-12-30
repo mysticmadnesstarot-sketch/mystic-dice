@@ -1,6 +1,6 @@
 // Shared aged-brass surface textures, planetary spheres, cratered Moon aperture, and soft detent click.
 // Used by the Orrery, Lunar Volvelle, and Brass Astrolabe so every instrument looks forged in one workshop.
-import { clamp, smooth } from './look-up.js?v=48';
+import { clamp, smooth } from './look-up.js?v=49';
 
 let grain = null;
 export function grainTile() {

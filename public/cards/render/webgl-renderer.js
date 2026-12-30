@@ -1,13 +1,13 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=142';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=143';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=111';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=84';
+import { CARD_ZONES } from '../engine/deck-model.js?v=112';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=85';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -1604,7 +1604,7 @@ export class WebGLDeckRenderer {
     let up = [0, 1, 0];
     const bf = this.boxFocus;
     if (bf && bf.t > 0) { // leaning in over a box until we look straight down into it
-      const k = bf.t * bf.t * (3 - 2 * bf.t);
+      const k = bf.t * bf.t * bf.t * (bf.t * (bf.t * 6 - 15) + 10); // soft start, soft landing
       const mix = (a, b) => a.map((v, i) => v + (b[i] - v) * k);
       this.eyePos = mix(this.eyePos, bf.eye);
       this.lookTarget = mix(this.lookTarget, bf.target);
@@ -1677,7 +1677,7 @@ export class WebGLDeckRenderer {
   }
 
   _glide(to) {
-    const focus = this.boxFocus, from = focus.t, ms = this.sim.reducedMotion ? 1 : 620;
+    const focus = this.boxFocus, from = focus.t, ms = this.sim.reducedMotion ? 1 : 820;
     const turn = (this._glideTurn = (this._glideTurn || 0) + 1);
     const t0 = performance.now();
     return new Promise((done) => {

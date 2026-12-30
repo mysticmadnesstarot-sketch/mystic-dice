@@ -1,37 +1,37 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=302';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=303';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=111';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=142';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=112';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=143';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=190';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=191';
 import { createRuneCast } from '../table/runes.js?v=7';
-import { DeckGestureController } from './input/gesture-controller.js?v=150';
+import { DeckGestureController } from './input/gesture-controller.js?v=151';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=62';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=522';
+import { TableDrawerController } from '../table/drawer.js?v=523';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=408';
-import { refreshDiceBox } from '../table/wood.js?v=84';
+import { TABLE_TOOLS } from '../table/tools.js?v=409';
+import { refreshDiceBox } from '../table/wood.js?v=85';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=190';
-import { initShareSpread } from './share-spread.js?v=177';
-import { initJournal } from '../journal/journal.js?v=51';
+import { TableMats } from './render/table-mats.js?v=191';
+import { initShareSpread } from './share-spread.js?v=178';
+import { initJournal } from '../journal/journal.js?v=52';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=49';
-import { createCrowProp } from './render/crow-prop.js?v=139';
-import { LIMITS } from '../table/sitting.js?v=55';
-import { initWick } from '../table/wick.js?v=151';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=50';
+import { createCrowProp } from './render/crow-prop.js?v=140';
+import { LIMITS } from '../table/sitting.js?v=56';
+import { initWick } from '../table/wick.js?v=152';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=3';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=408';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=409';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2262,7 +2262,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=69').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=70').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2628,6 +2628,7 @@ async function initTarotCards() {
     }
     openDice = openBox;
     let opening = null, closing = false;
+    const BOX_FADE = 380; // matches the #box-view crossfade in table.css
     // where the casting page draws its box, in this page's coordinates
     const boxSeat = () => {
       const fig = boxFrame.contentDocument?.querySelector('.fig');
@@ -2662,9 +2663,12 @@ async function initTarotCards() {
         renderer.focusBox(t.id, boxSeat()).then((there) => {
           if (!there || opening !== token) return;
           opening = null;
+          // the casting page dissolves in over the box on the mat; the mat's copy goes once it is covered
           boxFrame.contentWindow?.mmOpenBox?.(null);
           boxView.classList.add('is-open');
-          renderer.hiddenProp = t.id;
+          setTimeout(() => {
+            if (!closing && boxViewId === t.id && boxView.classList.contains('is-open')) renderer.hiddenProp = t.id;
+          }, BOX_FADE);
         });
       };
       requestAnimationFrame(wait);
@@ -2673,13 +2677,20 @@ async function initTarotCards() {
       if (!boxView || closing) return;
       opening = null;
       const id = boxViewId, frame = boxFrame.contentWindow;
+      let handed = false;
       const done = () => {
-        if (!closing) return;
-        closing = false;
+        if (handed) return;
+        handed = true;
+        // the mat's box is back underneath while the casting page dissolves away, then the camera eases back
         renderer.hiddenProp = null;
         boxView.classList.remove('is-open');
-        document.body.classList.remove('box-open');
-        renderer.unfocusBox();
+        setTimeout(() => {
+          closing = false;
+          document.body.classList.remove('box-open');
+          document.body.classList.add('box-returning');
+          setTimeout(() => document.body.classList.remove('box-returning'), 600);
+          renderer.unfocusBox();
+        }, BOX_FADE);
       };
       closing = true;
       audio.playWoodSet(true);
@@ -2737,8 +2748,15 @@ async function initTarotCards() {
         return;
       }
       e.stopPropagation();
+      canvasEl.style.cursor = 'pointer';
       press = { t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
     }, true);
+    // with a mouse, the hand shows over anything on the table that can be opened or picked up
+    window.addEventListener('pointermove', (e) => {
+      if (press || e.pointerType !== 'mouse' || e.buttons) return;
+      const over = e.target === canvasEl && !document.body.classList.contains('deck-up') && hitProp(e.clientX, e.clientY);
+      canvasEl.style.cursor = over ? 'pointer' : '';
+    });
     window.addEventListener('pointermove', (e) => {
       if (!press || e.pointerId !== press.pid) return;
       e.stopPropagation();
@@ -2762,6 +2780,7 @@ async function initTarotCards() {
       e.stopPropagation();
       clearTimeout(press.timer);
       const st = press;
+      canvasEl.style.cursor = '';
       press = null;
       if (st.moving) {
         st.t.lift = 0;
