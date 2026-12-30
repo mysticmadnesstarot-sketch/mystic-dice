@@ -3,7 +3,7 @@
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=46';
+import { daySky, dayStart } from './day.js?v=47';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];

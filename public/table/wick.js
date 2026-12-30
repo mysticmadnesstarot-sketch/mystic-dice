@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=112';
-import { askCrow, cardsFor } from './talk.js?v=105';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=106';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=113';
+import { askCrow, cardsFor } from './talk.js?v=106';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=107';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
