@@ -10,6 +10,15 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Unified all remaining bottom drawers (`ag/unify-all-bottom-drawers`)
+- Replaced legacy opaque/charcoal bottom drawers and `Cinzel` titles with the `#1f2d5c` translucent `0.26–0.32` glass + Poetic Italic + Smoked Crystal Pill system across:
+  - `public/ritual/candle.css` (`?v=8`, `candle.js?v=66`) — paper matchbook strip & flame/smoke stay tactile.
+  - `public/ritual/coins.css` (`?v=2`, `coins.js?v=10`) and `public/ritual/moon.css` (`?v=2`, `moon.js?v=3`) — paper slip stays tactile.
+  - `public/table/home-screen.js` (`?v=95`) — `#hsPill`, `#hsSheet`, `.hs-box`, `.hs-go`.
+  - `public/dice.html` — embedded `.side`, landscape `#story`, inputs, `#readBtn`, `.pcard`, and Poetic Italic headings (inline literals since it runs in an iframe).
+  - `public/cards/styles.css` (`?v=148`, `#story` card) & `public/table/table.css` (`?v=354`, transparent `.jq-back`). Bumped `app.js?v=9701a` & `index.html`.
+- Verified: `5/5` targeted Node tests pass, `0` ESM/CSS version splits across 17 files, desktop (`1280×800`) screenshots of `.candle-sheet` and `dice.html?set=tarot&embed=1` confirmed frosted `#1f2d5c` glass, Poetic Italic headers, luminous handle bars, and `0` JS errors.
+
 ## 2026-12-29 (Antigravity): App-icon blue (`#1f2d5c`) translucent `0.26–0.32` glass (`ag/icon-blue-26-glass`)
 - Swapped the purple/plum glass base tints, specular rims, drawer pin-lights, handle gradient, and pill/CTA shadows across `styles.css?v=147`, `table.css?v=353`, `journal.css?v=15`, `observatory.css?v=64`, `observatory.js?v=83`, `wick.js?v=145`, `app.js?v=9699a`, and `index.html` to app-icon midnight blue (`#1f2d5c` = `rgb(31, 45, 92)`) at the exact same `0.26–0.32` translucency, `blur(20px) saturate(1.85) contrast(1.05)`, and transparent scrims. Kept `KEEP` seafoam (`#d6fff4`) and `TOSS` soft rose (`#ffdfe0`) intact.
 - Verified: `5/5` targeted Node tests pass, `0` ESM/CSS version splits across 9 files, `0` remaining purple/plum glass tint tokens, and mobile (`390×844` Journal + Wick floating pills) + desktop (`1280×800` open Drawer) screenshots verified with crisp `#1f2d5c` frosted refraction and `0` JS errors.

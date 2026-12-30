@@ -2427,9 +2427,9 @@ body {
 }
 
 #story {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  background: rgba(236, 244, 255, 0.08);
+  border: 1px solid rgba(238, 245, 255, 0.24);
+  border-radius: 16px;
   padding: 16px 18px;
   margin: 4px 0 0;
 }

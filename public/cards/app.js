@@ -28,8 +28,8 @@ import { createCrowProp } from './render/crow-prop.js?v=136';
 import { LIMITS } from '../table/sitting.js?v=50';
 import { initWick } from '../table/wick.js?v=146';
 import { initMakeRoom } from '../table/make-room.js?v=4';
-import { initMoonRitual } from '../ritual/moon.js?v=2';
-import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
+import { initMoonRitual } from '../ritual/moon.js?v=3';
+import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=405';
 
 function escapeHtml(str) {
@@ -2191,14 +2191,14 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=65').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=66').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=9').then((m) => {
+  var tableCoins = import('../ritual/coins.js?v=10').then((m) => {
     coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();

@@ -92,7 +92,7 @@ export function initMoonRitual({ renderer, read, reducedMotion, candleApi, drawe
   const candle = () => candleApi()?.state;
   const asked = previewHost(location.hostname) ? new URLSearchParams(location.search).get('moon') : null;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./moon.css?v=1', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./moon.css?v=2', import.meta.url);
   document.head.appendChild(css);
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'moon-token'; btn.hidden = true;

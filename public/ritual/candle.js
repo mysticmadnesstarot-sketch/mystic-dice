@@ -57,7 +57,7 @@ export function initTableCandle({ renderer, drawer }) {
   if (!candle) write();
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=7', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=8', import.meta.url);
   document.head.appendChild(css);
 
   const show = () => { renderer.setCandle(candle); write(); changed?.(); };

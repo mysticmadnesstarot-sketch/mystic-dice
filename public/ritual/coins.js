@@ -11,7 +11,7 @@ const changing = (sum) => sum === 6 || sum === 9;
 
 export function initTableCoins({ renderer, drawer, audio }) {
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./coins.css?v=1', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./coins.css?v=2', import.meta.url);
   document.head.appendChild(css);
   const canvas = document.getElementById('deck-canvas'), stage = document.getElementById('stage');
   const layer = document.createElement('canvas');

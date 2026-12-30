@@ -1498,7 +1498,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .quill-rest { --wide: min(100vw - 20px, 560px); --long: calc(var(--wide) * .84); position: relative; z-index: 2; flex: none; width: var(--wide); height: calc(var(--wide) * .155); pointer-events: none; }
 .quill-pot { position: absolute; left: 3%; bottom: 3%; width: 17%; aspect-ratio: 1; filter: drop-shadow(3px 5px 5px rgba(0,0,0,.6)); }
 .quill-home { position: absolute; z-index: 1; left: 11.5%; bottom: calc(var(--wide) * .09); width: calc(var(--long) * .449); height: calc(var(--long) * .894); transform-origin: 1% 99.8%; transform: rotate(66.5deg); filter: drop-shadow(5px -2px 4px rgba(0,0,0,.5)); }
-.sheet-backdrop.jq-back { z-index: 84; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,4,9,.3); transition: background .3s ease; }
+.sheet-backdrop.jq-back { z-index: 84; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; transition: background .3s ease; }
 .jq-back.is-leaving { background: transparent; pointer-events: none; } /* the quill is still on its way back */
 .meaning-card.jq { position: absolute; box-sizing: border-box; max-height: 82dvh; background: #17120f; color: #f1e6d3; }
 /* With the phone's keyboard up there is only half a screen: the drawer keeps to the words and Save, and the journal and quill stay in sight above it */
