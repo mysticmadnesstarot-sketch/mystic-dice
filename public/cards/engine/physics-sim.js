@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=132';
+import { CARD_ZONES } from './deck-model.js?v=133';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -1249,6 +1249,8 @@ export class DeckPhysicsSim {
    * they smoothly glide into the new spread's slots in reading order.
    */
   setActiveSpread(spread) {
+    // A laid-out spread lets no more jumpers out than it has places for.
+    this.model.openSlots = () => this.openSlots();
     this.activeSpread = spread && Array.isArray(spread.slots) && spread.slots.length > 0 ? spread : null;
     this.spreadAssignments.clear();
     this.cardSpreadLabels.clear();
@@ -1274,6 +1276,14 @@ export class DeckPhysicsSim {
       const baseRot = card.reversed ? Math.PI : 0;
       card.tableRotation = ((baseRot + (slot.rot || 0)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
     }
+  }
+
+  openSlots() {
+    if (!this.activeSpread) return Infinity;
+    this.syncSpreadAssignments();
+    let free = 0;
+    for (let i = 0; i < (this.activeSpread.open ?? this.activeSpread.slots.length); i++) if (!this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) free++;
+    return free;
   }
 
   /**

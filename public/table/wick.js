@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=76';
-import { askCrow, cardsFor } from './talk.js?v=69';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=70';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=77';
+import { askCrow, cardsFor } from './talk.js?v=70';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=71';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -346,6 +346,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
+    if (what === 'more-telling') { tellNext(); return; }
+    if (what === 'told') { rest(); return; }
     if (what === 'twelve') { getUp(); window.dispatchEvent(new Event('mm:twelve')); return; }
     if (what === 'nottonight') { getUp('Another night, then.'); return; }
     if (what === 'chart') { // flips in place, so what they're typing stays
@@ -573,7 +575,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       body.crow.talking = Boolean(sit && (l?.input || l?.wait || (sit.kind === 'talk' && sit.said.length) || document.activeElement === box));
       body.crow.point = !body.crow.talking && (sit || hint || (gone && pointing === 'crow')) && pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
     }
-    if (sit) return;
+    if (sit || (hint?.id === 'telling' && !say.hidden)) return; // nothing talks over him
     if (hideAt && now > hideAt) rest();
     if (hideAt || down > 0) return;
     if (owed && now - touched > 700 && now - backAt > 900) {
@@ -615,7 +617,22 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     giveHint(h, s);
   }
 
+  // A few things to say in turn, each waiting for them: the last one closes with its own button.
+  let telling = [];
+  function tellNext() {
+    const text = telling.shift();
+    giveHint({ id: 'telling', text, ask: telling.length ? [['more-telling', 'Go on']] : [['told', 'I’m ready']] }, state() || {});
+  }
   const api = {
+    tell(lines) {
+      if (sit) return;
+      quiet = gone = false;
+      owed = stuck = null;
+      suggested = true;
+      telling = [...lines];
+      if (!say.hidden && !leaving) saying = { line: null };
+      tellNext();
+    },
     /** Starts a sitting, or with no kind asks which one they would like. full: explain everything, as if it were their first. */
     sit(kind, opts) { if (kind) sitWith(kind, opts); else if (!sit) offer(!state()?.onTable); },
     get sitting() { return sit?.kind || null; },

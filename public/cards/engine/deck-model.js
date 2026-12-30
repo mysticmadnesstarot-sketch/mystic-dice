@@ -281,7 +281,7 @@ export class DeckModel {
       const multiRoll = this.rng();
       if (clamped > 0.72 && multiRoll < 0.24) count = 2;
       if (clamped > 0.88 && multiRoll < 0.07) count = 3;
-      count = Math.max(0, Math.min(count, maxJumpers, this.deckIds.length, this.room()));
+      count = Math.max(0, Math.min(count, maxJumpers, this.deckIds.length, this.room(), this.openSlots?.() ?? Infinity));
 
       for (let k = 0; k < count; k++) {
         // Jumpers typically slip from the upper half or middle of the deck
@@ -310,7 +310,7 @@ export class DeckModel {
     // Randomize card identities before selecting without another orientation roll.
     // The continuous shuffle already handles orientation changes.
     this.shuffleDeck({ allowReversals: false });
-    const safeCount = this._closed(true) ? 0 : Math.max(0, Math.min(2, count, this.deckIds.length, this.room()));
+    const safeCount = this._closed(true) ? 0 : Math.max(0, Math.min(2, count, this.deckIds.length, this.room(), this.openSlots?.() ?? Infinity));
     const jumpers = [];
     for (let k = 0; k < safeCount; k++) {
       const minIdx = Math.floor(this.deckIds.length * 0.28);

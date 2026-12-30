@@ -31,3 +31,18 @@ export function twelveNudge() {
   try { if (window.localStorage.getItem(ASKED) === today(new Date())) return null; } catch (_) { return null; }
   return { text: `It’s the ${ORDINALS[s.night - 1]} of the twelve nights. ${s.next < s.night ? `There’s time to catch up. Shall we start with ${MONTHS[s.next - 1]}?` : `Shall we see what ${MONTHS[s.next - 1]} has to say?`}`, seen: () => { try { window.localStorage.setItem(ASKED, today(new Date())); } catch (_) {} } };
 }
+
+/** The bird's words the first time the mat comes out: what these nights are, why they matter, what to do. */
+export function twelveIntro() {
+  const s = twelveStatus(), month = MONTHS[s.next - 1];
+  return [
+    'These are the twelve nights, from Christmas to Epiphany. In Germany and Austria they’re called the Rauhnächte, often read as the smoke nights.',
+    'People saw them as a time outside the ordinary year. They carried smoke through their homes and stables, and watched for signs.',
+    'Each night speaks for one month of the year to come. So we draw one card a night, listen, and write down what we see.',
+    `${s.behind ? `You’ve joined on the ${ORDINALS[s.night - 1]} night, and there’s time to catch up. ` : ''}Shuffle until it feels right, then draw ${month}’s card.`,
+  ];
+}
+/** Whether they've heard it this winter. Asking marks it as heard. */
+export function metTwelve(year) {
+  try { const heard = window.localStorage.getItem('mm_twelve_met') === String(year); window.localStorage.setItem('mm_twelve_met', String(year)); return heard; } catch (_) { return true; }
+}

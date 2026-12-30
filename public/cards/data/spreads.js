@@ -98,7 +98,7 @@ export const SPREADS = [
       { label: 'November', x: -2.55, y: -5.2, rot: 0 },
       { label: 'December', x: -2.55, y: -2.45, rot: 0 },
     ], { cloth: ['#151b33', '#eadfbd'], title: 'Twelve Nights' }),
-    camera: { zoomDesktop: 0.5, zoomPortrait: 0.58, panX: 0, panY: -3.3 },
+    camera: { zoomDesktop: 0.41, zoomPortrait: 0.58, panX: 0, panY: -3.3 },
   },
 ];
 
