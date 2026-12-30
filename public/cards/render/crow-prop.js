@@ -1,14 +1,11 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=163';
+import { createLanternProp } from './lantern-prop.js?v=165';
+import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=2';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-// One row a morsel: which way his head turns, how far forward he reaches, how deep he dips. FIRST_BITE and BITE in seconds.
-const MORSELS = [[0.1, 0.12, 1], [-0.35, 0.34, 1.05], [0.45, 0.06, 0.9], [-0.1, 0.55, 1.1], [0.35, 0.4, 1.15], [-0.5, 0.1, 0.95]];
-const FIRST_BITE = 0.9, BITE = 0.7;
-
 export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
@@ -273,7 +270,7 @@ export function createCrowProp(renderer) {
 
     // A raven's rhythm: holds very still, then turns its head all at once and holds again
     const GLANCES = [[0, 0, 0], [0.1, 0.3, 0.3], [0.05, -0.3, -0.22], [0.3, 0.12, 0], [-0.1, 0.18, 0.4], [0, 0, 0]];
-    const lantern = createLanternProp(renderer);
+    const lantern = createLanternProp(renderer), seeds = createSeeds(renderer);
     let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
     let walkTurn = 0; // how far he has turned from the table to face where he is walking
     let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, feast = null, last = 0;
@@ -318,9 +315,8 @@ export function createCrowProp(renderer) {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
       at: null, home: null, side: 1, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, face: 0, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
-      // Something to eat: one dip of the beak for each morsel. placed() hears where on the glass each one has to lie
-      // for the beak to meet it, and bitten(i) is called as it does.
-      eat(count, placed, bitten) { feast = { at: null, done: 0, placed, bitten, spots: Array.from({ length: count }, (_, i) => MORSELS[i % MORSELS.length]) }; },
+      // Something to eat: seeds are scattered where his beak can meet them, and done() is called when they're gone
+      eat(done) { feast = { at: null, spots: null, done }; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
         const r = SIZE * SHAPE.scale * crow.size * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
@@ -374,7 +370,8 @@ export function createCrowProp(renderer) {
         dozing = out && !crow.walking ? dozing + dt : 0;
         nap += ((dozing > 1.5 || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
         // Eating, he holds still but for the pecks, so the beak lands where the morsels were put
-        if (feast) { head = [0, 0, 0]; swing = 0; }
+        const eating = feast && feast.at !== null ? peckAt(time - feast.at) : null;
+        if (feast) { head = eating?.head || [0, 0, 0]; swing = 0; }
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
         const since = time - hopAt;
         const lean = !still && !feast && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
@@ -401,22 +398,20 @@ export function createCrowProp(renderer) {
           const head_ = world[byName.Head];
           return modelAt(p, crow.heading + away * 0.45 + (swing + faced) * (1 - away) + walkTurn + waddle, crow.roll * (1 - away) + waddle * 0.6, [head_[12], head_[13], head_[14]]);
         };
-        let bite = null, d = 0;
-        if (feast && !(feast.at === null && crow.walking)) { // he finishes walking up first
-          if (feast.at === null) {
-            feast.at = time;
-            feast.placed(feast.spots.map((spot) => {
-              const m = stance(spot, 1), [x, y, z] = tip.at, row = (r) => { const o = (tip.joint * 3 + r) * 4; return bones[o] * x + bones[o + 1] * y + bones[o + 2] * z + bones[o + 3]; };
-              const [a_, b_, c_] = [row(0), row(1), row(2)];
-              return renderer.projectWorldToScreen(m[0] * a_ + m[4] * b_ + m[8] * c_ + m[12], m[1] * a_ + m[5] * b_ + m[9] * c_ + m[13], m[2] * a_ + m[6] * b_ + m[10] * c_ + m[14]);
-            }));
-          }
-          const gone = time - feast.at - FIRST_BITE, i = Math.floor(gone / BITE);
-          if (i >= 0 && i < feast.spots.length) { bite = feast.spots[i]; d = Math.sin(Math.min(1, (gone - i * BITE) / (BITE * 0.8)) * Math.PI); }
-          while (feast.done < feast.spots.length && gone >= (feast.done + 0.4) * BITE) feast.bitten(feast.done++);
+        if (feast && feast.at === null && !crow.walking) { // he finishes walking up, then they're put down
+          feast.at = time;
+          feast.spots = SPOTS.map((spot) => {
+            const m = stance(spot, 1), [x, y, z] = tip.at, row = (r) => { const o = (tip.joint * 3 + r) * 4; return bones[o] * x + bones[o + 1] * y + bones[o + 2] * z + bones[o + 3]; };
+            const [a_, b_, c_] = [row(0), row(1), row(2)];
+            return renderer.projectWorldToScreen(m[0] * a_ + m[4] * b_ + m[8] * c_ + m[12], m[1] * a_ + m[5] * b_ + m[9] * c_ + m[13], m[2] * a_ + m[6] * b_ + m[10] * c_ + m[14]);
+          });
         }
-        const model = stance(bite, d);
-        if (feast && feast.at !== null && time - feast.at > FIRST_BITE + feast.spots.length * BITE) feast = null;
+        const now = feast && feast.at !== null ? peckAt(time - feast.at) : null;
+        const model = stance(now?.reach, now?.d || 0);
+        if (now) {
+          seeds.draw(feast.spots, time - feast.at); // before him, so he is over them
+          if (time - feast.at > FEAST_SECONDS) { const { done } = feast; feast = null; done?.(); }
+        }
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);

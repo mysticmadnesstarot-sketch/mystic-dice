@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=89';
-import { askCrow, cardsFor } from './talk.js?v=82';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=83';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=91';
+import { askCrow, cardsFor } from './talk.js?v=84';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=85';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -24,10 +24,6 @@ const CSS = `
 #wick .wick-ask button{min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600}
 #wick .wick-hush{min-width:32px;height:32px;margin-top:-6px;background:none;font-size:20px;opacity:.7}
 #wick.is-talking .wick-bird{animation:wickHop .5s ease}
-.wick-seed{position:absolute;z-index:14;width:18px;height:18px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6));animation:wickSeed .45s cubic-bezier(.4,0,.7,1) both}
-.wick-seed svg{display:block;width:100%;height:100%;transform:rotate(var(--turn));transition:transform .16s ease-in,opacity .16s ease-in}
-.wick-seed.is-eaten svg{transform:rotate(var(--turn)) scale(0);opacity:0}
-@keyframes wickSeed{0%{opacity:0;transform:translateY(-46px)}30%{opacity:1}80%{transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes wickHop{40%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){#wick.is-talking .wick-bird{animation:none}}
 @media (min-width:700px){#wick{left:20px;bottom:24px}}
@@ -133,7 +129,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   root.id = 'wick';
   root.hidden = true;
   root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the bird"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
-    + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell him</button><button type="button" class="wick-pass"></button></div></form>'
+    + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell the bird</button><button type="button" class="wick-pass"></button></div></form>'
     + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the bird away">×</button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
   host.appendChild(root);
   const $ = (q) => root.querySelector(q);
@@ -393,41 +389,17 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (reading && !mem.sat.around) { mark(sit.kind); sitWith('around'); return; } // the first time, he shows them what else there is
     getUp(reading ? 'Good sitting with you.' : sit?.kind === 'around' ? 'I’ll be right here at the edge of the table. Tap me any time, for an idea or a hand.' : '');
   }
-  // A treat for him: a scatter of seeds, which he picks up one at a time, and then says thank you.
+  // A treat for him: a scatter of seeds (cards/render/crow-seeds.js), which he pecks up, and then says thank you.
   const THANKS = ['For me? Thank you.', 'Mm. That’s a good one.', 'Birds remember who feeds them, you know.', 'All gone. Thank you.'];
-  const seed = (body_, lines = '') => `<svg viewBox="0 0 24 24">${body_}${lines}</svg>`;
-  const SEEDS = [
-    seed('<path d="M12 2C17 7 18.5 13 16.5 18 15 21.500 9 21.500 7.500 18 5.500 13 7 7 12 2Z" fill="#2b2622"/>', '<path d="M12 4v17M9.500 8c-1 4-1 8 .5 11M14.500 8c1 4 1 8-.5 11" stroke="#e9e2d2" stroke-width="1.300" fill="none"/>'), // sunflower
-    seed('<path d="M12 3C18 6 20 14 16 19 14 21.500 10 21.500 8 19 4 14 6 6 12 3Z" fill="#9db36a" stroke="#5f7040" stroke-width="1.200"/>'), // pumpkin
-    seed('<path d="M5 8C8 4 16 4 19 8 20 13 17 20 12 21 7 20 4 13 5 8Z" fill="#f0bd3a" stroke="#b9821d" stroke-width="1.200"/>', '<path d="M9 9c2-1.500 4-1.500 6 0" stroke="#fde6a2" stroke-width="2" fill="none"/>'), // corn
-    seed('<circle cx="12" cy="13" r="8" fill="#a3243f"/>', '<circle cx="9.500" cy="10.500" r="2" fill="#e8798c"/>'), // berry
-    seed('<path d="M12 2.500C17 6 19.500 10.500 18.500 15.500 17.500 20 15 21.500 12 21.500S6.500 20 5.500 15.500C4.500 10.500 7 6 12 2.500Z" fill="#a8683a"/>', '<path d="M12 5.500v13" stroke="#6b3c1f" stroke-width="1.100"/>'), // almond
-    seed('<ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-25 12 12)" fill="#e6d3a3" stroke="#a98f58" stroke-width="1.200"/>'), // oat
-  ];
   let treats = 0, eating = 0;
-  const done = () => { clearTimeout(eating); eating = 0; host.querySelectorAll('.wick-seed').forEach((n) => n.remove()); };
   function treat() {
     if (eating) return;
     const words = THANKS[treats++ % THANKS.length];
     if (!body?.crow.eat || !body.crow.visible || matchMedia('(prefers-reduced-motion: reduce)').matches) { getUp(words); return; }
-    eating = setTimeout(() => { done(); getUp(words); }, 12000); // should a frame never come, he still says it
+    const thank = () => { clearTimeout(eating); eating = 0; getUp(words); };
     getUp();
-    const nuts = [];
-    body.crow.eat(SEEDS.length, (spots) => {
-      const at = host.getBoundingClientRect();
-      spots.forEach((spot, i) => {
-        const nut = document.createElement('span');
-        nut.className = 'wick-seed';
-        nut.setAttribute('aria-hidden', 'true');
-        nut.innerHTML = SEEDS[i];
-        nut.style.cssText = `left:${spot.x - at.left - 9}px;top:${spot.y - at.top - 9}px;--turn:${(i * 67) % 180 - 90}deg;animation-delay:${i * 80}ms`;
-        host.appendChild(nut);
-        nuts.push(nut);
-      });
-    }, (i) => {
-      nuts[i]?.classList.add('is-eaten');
-      if (i === SEEDS.length - 1) { clearTimeout(eating); eating = setTimeout(() => { done(); getUp(words); }, 800); }
-    });
+    eating = setTimeout(thank, 12000); // should a frame never come, he still says it
+    body.crow.eat(thank);
   }
   function next() {
     if (saying?.line?.tap && saying.tap === true && sit.kind === 'talk' || saying?.line?.input === 'said') sit.said.push({ who: 'crow', text: saying.text });

@@ -138,7 +138,7 @@ export function options(s, more = false) {
     if (s.canTalk) return { text: 'What next?', again: true, ask: [['talk', `Read ${it}`], ['keep', `Write about ${it}`], ...(s.faceUp ? [['share', `Share ${it}`]] : []), ['more', 'Start a new reading'], look] };
     return { text: 'What next?', again: true, ask: [['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
   }
-  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['treat', 'Give him a treat'], ['lantern', 'I’m good for now']] };
+  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['treat', 'Give the bird a treat'], ['lantern', 'I’m good for now']] };
 }
 
 /** How many cards each of his readings uses. */
