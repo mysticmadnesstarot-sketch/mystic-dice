@@ -125,3 +125,12 @@
 @media (prefers-reduced-motion: reduce) { .meaning-card.journal-sheet { animation: none !important; transition: none !important; } .card-back::before { animation: none; opacity: .75; } }
 /* On a phone the five area tabs keep to one row, word under icon */
 @media (max-width: 520px) { .dash-areas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; } .journal-book .dash-area { flex-direction: column; gap: 2px; padding: 4px 0; border-radius: 12px; } }
+
+/* The twelve nights, under the card of the day */
+.twelve-tile { display: grid; gap: 6px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.twelve-tile small { opacity: .75; }
+.twelve-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 2px; }
+.twelve-dots i { font-style: normal; font-size: 11px; text-align: center; padding: 4px 0; border-radius: 4px; border: 1px solid currentColor; opacity: .3; }
+.twelve-dots i.is-open { opacity: .75; border-style: dashed; }
+.twelve-dots i.is-drawn { opacity: 1; font-weight: 700; }
+.journal-body .is-yours .journal-scroll > .twelve-tile { order: 1; }

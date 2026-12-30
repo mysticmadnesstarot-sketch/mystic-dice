@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=71';
-import { askCrow, cardsFor } from './talk.js?v=64';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=65';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=73';
+import { askCrow, cardsFor } from './talk.js?v=66';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=67';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -120,7 +120,7 @@ export function refusal(j, pay) {
   };
 }
 
-export function initWick({ host, state, crow, spot, under, lean, begin, ended, hand, act = {}, run = {}, canTalk = false }) {
+export function initWick({ host, state, crow, spot, under, lean, begin, ended, hand, act = {}, run = {}, canTalk = false, seasonal = () => null }) {
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
   style.textContent = CSS;
@@ -195,6 +195,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (hint?.id === e.detail) rest();
   });
 
+  addEventListener('mm:twelve', () => { if (hint?.id === 'twelve') rest(); }); // they've gone to it
   addEventListener('mm:tried', (e) => api.tried(e.detail));
   addEventListener('mm:placed', (e) => { if (!sit && WHAT[e.detail] && !mem.met[e.detail]) owed ||= e.detail; });
 
@@ -345,6 +346,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
+    if (what === 'twelve') { getUp(); window.dispatchEvent(new Event('mm:twelve')); return; }
+    if (what === 'nottonight') { getUp('Another night, then.'); return; }
     if (what === 'chart') { // flips in place, so what they're typing stays
       setWantsChart(!wantsChart());
       ask.querySelector('button span:last-child').textContent = chartLabel(wantsChart());
@@ -589,6 +592,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (stuck || quiet) return;
+    // In season, once a day, on a clear table: the night that is waiting
+    const due = still > 4000 && !s.onTable && say.hidden && seasonal();
+    if (due) { due.seen(); suggested = true; giveHint({ id: 'twelve', text: due.text, ask: [['twelve', 'Draw it'], ['nottonight', 'Not tonight']] }, s); return; }
     if (s.reversed > 0 && still > 2500 && !mem.seen.includes('reversed')) {
       mem.seen.push('reversed');
       save();

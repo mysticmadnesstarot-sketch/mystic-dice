@@ -278,12 +278,14 @@ const bonusKey = k => 'welcome-bonus:' + k;
 const validEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 // Signed out gets one reading to try, a free account gets the daily ones. On dev copies always; on live
-// from the moment payments are open (the same switch as tools/pay.src.mjs), so there is nothing else to flip.
+// from the moment payments are open (the same switch as tools/pay.src.mjs), or sooner if ACCOUNT_LIMITS is
+// "yes": the owner's switch for asking people to sign in before there is anything to buy.
 const paymentsOpen = (req) => {
   const key = (typeof ENV === 'undefined' ? '' : ENV.STRIPE_SECRET_KEY) || '';
   const liveHost = /(^|\.)divinary\.app$|^cast\.mysticmadnesstarot\.com$|^mystic-dice\.pages\.dev$/.test(new URL(req.url).hostname);
   return Boolean(key) && ((/^(sk|rk)_test_/.test(key) && !liveHost) || ENV.STRIPE_LIVE_OK === 'yes');
 };
+const limitsOn = (req) => (typeof ENV !== 'undefined' && ENV.ACCOUNT_LIMITS === 'yes') || paymentsOpen(req);
 async function signedIn(req) {
   const db = typeof ENV === 'undefined' ? null : ENV.COUNTERS;
   const token = (req.headers.get('cookie') || '').split(';').map(x => x.trim()).find(x => x.startsWith('mm_session='))?.slice(11) || '';
@@ -332,7 +334,7 @@ async function claimWelcomeBonus(body, store, k, a) {
 // never embedded in browser code. A signed, HttpOnly cookie remembers authorization.
 const OWNER_COOKIE = 'mmtc_owner_reset';
 const OWNER_TTL = 365 * 86400;
-const ownerKey = () => String(Netlify.env.get('OWNER_RESET_KEY') || '');
+const ownerKey = () => String(Netlify.env.get('OWNER_RESET_KEY') || '').trim(); // a pasted secret can carry a stray newline
 const ownerReady = () => ownerKey().length >= 8 && Boolean(Netlify.env.get('ANTHROPIC_API_KEY'));
 const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function secureEqual(a,b) {
@@ -373,7 +375,7 @@ return async (req, context) => {
     owner = await isOwner(req);
     store = getStore({ name: 'reading-limits', consistency: 'strong' });
     k = prefix + await visitorKey(owner ? 'owner:tester' : context.ip);
-    if ((prefix || paymentsOpen(req)) && !owner) {
+    if ((prefix || limitsOn(req)) && !owner) {
       const who = await signedIn(req);
       // The one free try is not dated, so it doesn't come back the next morning.
       k = who ? k.slice(0, k.indexOf('/') + 1) + 'acct-' + who.id.slice(0, 24) : prefix + 'trial/' + k.split('/')[1];

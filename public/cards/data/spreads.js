@@ -78,6 +78,28 @@ export const SPREADS = [
     ],
     camera: { zoomDesktop: 0.54, zoomPortrait: 0.45, panX: -0.35, panY: -2.95 },
   },
+  // Midwinter only (public/table/twelve.js): a month to each night, clockwise round the mat.
+  {
+    id: 'twelve-nights',
+    name: 'Twelve Nights',
+    shortName: 'Nights',
+    description: 'A card for each month of the coming year',
+    slots: Object.assign([
+      { label: 'January', x: -2.55, y: 0.3, rot: 0 },
+      { label: 'February', x: -0.85, y: 0.3, rot: 0 },
+      { label: 'March', x: 0.85, y: 0.3, rot: 0 },
+      { label: 'April', x: 2.55, y: 0.3, rot: 0 },
+      { label: 'May', x: 2.55, y: -2.45, rot: 0 },
+      { label: 'June', x: 2.55, y: -5.2, rot: 0 },
+      { label: 'July', x: 2.55, y: -7.95, rot: 0 },
+      { label: 'August', x: 0.85, y: -7.95, rot: 0 },
+      { label: 'September', x: -0.85, y: -7.95, rot: 0 },
+      { label: 'October', x: -2.55, y: -7.95, rot: 0 },
+      { label: 'November', x: -2.55, y: -5.2, rot: 0 },
+      { label: 'December', x: -2.55, y: -2.45, rot: 0 },
+    ], { cloth: ['#151b33', '#eadfbd'], title: 'Twelve Nights' }),
+    camera: { zoomDesktop: 0.5, zoomPortrait: 0.58, panX: 0, panY: -3.3 },
+  },
 ];
 
 export function getSpreadById(id) {

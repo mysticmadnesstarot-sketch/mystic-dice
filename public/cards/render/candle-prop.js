@@ -135,6 +135,49 @@ export function lathe(profile, v0, v1, lumpy) {
   return out;
 }
 
+// Where a turned profile's skin is at a given height.
+function skin(profile, h) {
+  for (let i = 1; i < profile.length; i++) {
+    const [r0, h0] = profile[i - 1], [r1, h1] = profile[i];
+    if (h >= h0 && h <= h1) return h1 === h0 ? Math.max(r0, r1) : r0 + (r1 - r0) * (h - h0) / (h1 - h0);
+  }
+  return h < profile[0][1] ? profile[0][0] : profile[profile.length - 1][0];
+}
+// One run of wax clinging to a profile: thin along its length, ending in a heavy rounded bead.
+// Each is [turn (0 faces the reader), height it starts at, how far it runs, thickness].
+export function drip(profile, [turn, from, len, thick]) {
+  const RING = 8, STEPS = Math.max(8, Math.ceil(len / 4));
+  const rows = Array.from({ length: STEPS + 1 }, (_, i) => {
+    const k = i / STEPS, h = from - len * k;
+    const bead = Math.exp(-(((k - 0.9) / 0.085) ** 2)), ends = Math.min(1, k / 0.06, (1 - k) / 0.05);
+    const r = thick * Math.sqrt(Math.max(0, ends)) * (0.72 + 0.3 * Math.sin(k * 17 + turn * 3) * (1 - k) + 0.55 * bead);
+    const t = turn + 0.07 * Math.sin(h * 0.09 + turn * 5);
+    return { h, r, t, out: skin(profile, h) + r * 0.3 };
+  });
+  const corner = (i, j) => {
+    const p = rows[i], a = (j / RING) * Math.PI * 2, s = Math.sin(p.t), c = Math.cos(p.t);
+    const front = Math.cos(a), side = Math.sin(a), d = p.out + p.r * front * 0.85, w = p.r * side;
+    const lean = rows[Math.min(STEPS, i + 1)].r - rows[Math.max(0, i - 1)].r, nz = lean / (len / STEPS * 2 || 1);
+    return [(d * s + w * c) * U, (-d * c + w * s) * U, p.h * U, front * s + side * c, -front * c + side * s, nz, 0.5, 0.5];
+  };
+  const out = [];
+  for (let i = 1; i <= STEPS; i++) for (let j = 0; j < RING; j++) {
+    const a = corner(i - 1, j), b = corner(i - 1, j + 1), c = corner(i, j + 1), d = corner(i, j);
+    out.push(...a, ...b, ...c, ...a, ...c, ...d);
+  }
+  return out;
+}
+// Down the taper, there from the first lighting.
+const RUNS = [[-0.55, 293, 118, 3.1], [-0.2, 291, 54, 2.5], [0.34, 292, 171, 3.4], [0.8, 290, 78, 2.7], [1.5, 293, 132, 3],
+  [2.4, 291, 96, 2.8], [-1.35, 292, 66, 2.6], [-2.3, 290, 145, 3.2], [3.3, 292, 108, 2.9]];
+// These join them as it burns down.
+const LATE_RUNS = [[0.05, 292, 190, 3.6], [-0.9, 291, 150, 3], [1.1, 292, 184, 3.3], [-0.38, 289, 92, 2.6], [0.58, 289, 44, 2.4]];
+// Over the lip of the cup and down the holder.
+const SPILLS = [[-0.7, 99, 34, 3.6], [-0.25, 98, 20, 3], [0.3, 100, 90, 2.9], [0.75, 98, 27, 3.2], [1.6, 99, 46, 3.4],
+  [-1.6, 98, 24, 3], [2.7, 99, 62, 3.6], [-2.6, 98, 38, 3.2]];
+// Where it has reached the cloth: a flat, uneven puddle at the foot of the longest spill.
+const PUDDLE = [[0,4.5],[9,4],[15,2.6],[18,0.6]];
+
 function paint(w, h, draw) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -205,10 +248,15 @@ export function createCandleProp(renderer) {
   const wax = mesh(lathe(WAX, 82, 297, true));
   const pool = mesh(lathe(POOL, -250, 160, true));
   const wick = mesh(lathe(WICK, 289, 303, false));
+  const holderSkin = HOLDER.slice(0, HOLDER.findIndex(([, h]) => h === 95) + 1);
+  const runs = mesh(RUNS.flatMap((d) => drip(WAX, d))), lateRuns = mesh(LATE_RUNS.flatMap((d) => drip(WAX, d)));
+  const spills = mesh(SPILLS.flatMap((d) => drip([...holderSkin, [23, 101]], d)));
+  const puddle = mesh(lathe(PUDDLE, 0, 5, true));
   const textures = {};
   const waxTexture = (name) => (textures[name] ||= renderer._createTextureFromCanvas(waxCanvas(WAXES[name])));
   const melt = renderer._createSolid1x1Texture(214, 200, 194, 255);
   const dark = renderer._createSolid1x1Texture(38, 26, 18, 255);
+  const run = renderer._createSolid1x1Texture(218, 203, 184, 255);
   const drawMesh = (m) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
     for (const [name, size, off] of [['aPos', 3, 0], ['aNormal', 3, 12], ['aUv', 2, 24]]) {
@@ -250,8 +298,13 @@ export function createCandleProp(renderer) {
       gl.uniform1f(at.uMetal, 1); drawMesh(holder);
       gl.uniform1f(at.uMetal, 0);
       if (melted > 0.02) { gl.bindTexture(gl.TEXTURE_2D, melt); gl.uniform1f(at.uWide, 0.72 + 0.34 * Math.sqrt(melted)); drawMesh(pool); gl.uniform1f(at.uWide, 1); }
+      gl.bindTexture(gl.TEXTURE_2D, run);
+      drawMesh(spills);
+      gl.uniform3f(at.uAt, c.x + 41 * U * Math.sin(0.3), c.y - 41 * U * Math.cos(0.3), c.lift || 0); drawMesh(puddle);
+      gl.uniform3f(at.uAt, c.x, c.y, c.lift || 0);
+      gl.uniform1f(at.uDrop, drop); drawMesh(runs); if (melted > 0.25) drawMesh(lateRuns);
       gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose'));
-      gl.uniform1f(at.uDrop, drop); drawMesh(wax);
+      drawMesh(wax);
       gl.uniform3f(at.uAt, c.x, c.y, (c.lift || 0) - drop); gl.uniform1f(at.uDrop, 0); // the wick comes down whole
       gl.bindTexture(gl.TEXTURE_2D, dark); drawMesh(wick);
       gl.useProgram(renderer.cardProg);

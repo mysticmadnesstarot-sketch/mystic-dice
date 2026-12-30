@@ -1,37 +1,38 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=318';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=320';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=60';
+import { getSpreadById } from './data/spreads.js?v=62';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge } from '../table/twelve.js?v=2';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=128';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=160';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=130';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=162';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=212';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=214';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=172';
+import { DeckGestureController } from './input/gesture-controller.js?v=174';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=539';
+import { TableDrawerController } from '../table/drawer.js?v=541';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=424';
-import { refreshDiceBox } from '../table/wood.js?v=100';
+import { TABLE_TOOLS } from '../table/tools.js?v=426';
+import { refreshDiceBox } from '../table/wood.js?v=102';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=208';
-import { initShareSpread } from './share-spread.js?v=194';
-import { initJournal } from '../journal/journal.js?v=68';
+import { TableMats } from './render/table-mats.js?v=210';
+import { initShareSpread } from './share-spread.js?v=196';
+import { initJournal } from '../journal/journal.js?v=70';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=65';
-import { createCrowProp } from './render/crow-prop.js?v=155';
-import { LIMITS } from '../table/sitting.js?v=71';
-import { initWick } from '../table/wick.js?v=167';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=67';
+import { createCrowProp } from './render/crow-prop.js?v=157';
+import { LIMITS } from '../table/sitting.js?v=73';
+import { initWick } from '../table/wick.js?v=169';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=424';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=426';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -60,6 +61,8 @@ async function initTarotCards() {
   const btnFabActions = document.getElementById('btn-fab-actions');
   const traySpreads = document.getElementById('tray-spreads');
   const spreadButtons = Array.from(traySpreads.querySelectorAll('[data-spread]'));
+  const nightsBtn = traySpreads.querySelector('[data-spread="twelve-nights"]');
+  if (nightsBtn) nightsBtn.hidden = !nightNow();
   const trayActions = document.getElementById('tray-actions');
   const trayGather = document.getElementById('tray-gather');
 
@@ -270,7 +273,7 @@ async function initTarotCards() {
   function notifyCardDrawnForGuide(card) {
     if (window.mmTrack) window.mmTrack('draw', activeDeckId);
     recordRecent(activeDeckId, TABLE_TOOLS);
-    if (dailyId && activeDeckId === dailyId) { if (window.mmTrack) window.mmTrack('daily', dailyId); finishDaily(true); }
+    if (dailyId && activeDeckId === dailyId && activeSpreadId !== 'twelve-nights') { if (window.mmTrack) window.mmTrack('daily', dailyId); finishDaily(true); }
     if (guideStep === 'draw' && card) {
       guideCardId = card.id;
       guideTo('turn');
@@ -811,6 +814,68 @@ async function initTarotCards() {
     }
   }
 
+  // Each night's card is kept where it lands, and goes in the journal the first time it is turned.
+  function keepNights() {
+    const now = activeSpreadId === 'twelve-nights' && deckOnTable && nightNow();
+    if (!now) return;
+    const saved = loadNights(now.year);
+    if (saved.deck && saved.deck !== activeDeckId) return;
+    for (const [i, id] of sim.getSpreadRenderState()?.occupied || []) {
+      const card = model.getCard(id), n = i + 1;
+      if (!card || card.zone !== 'on-table' || n > now.night) continue;
+      let night = saved.nights[n];
+      if (!night) {
+        if (Object.values(saved.nights).some((x) => x.id === id)) continue; // moved, not drawn
+        saved.deck = activeDeckId;
+        night = saved.nights[n] = { id, reversed: card.reversed, seen: false };
+        saveNights(saved);
+      }
+      if (night.id === id && card.faceUp && !night.seen && journalReady) {
+        night.seen = true;
+        saveNights(saved);
+        readingJournal.record({ spread: { id: 'twelve-nights', name: 'Twelve Nights' }, entries: collectTableEntriesForReading().entries.filter((e) => e.card.id === id).map((e) => ({ ...e, slotLabel: MONTHS[i] })) });
+      }
+    }
+  }
+  /** Sets out the mat with the nights drawn so far, ready for the next one. */
+  async function openTwelve() {
+    const now = nightNow();
+    if (!now) return;
+    if (firstSit) { firstSit = false; finishGuide(); }
+    if (guideStep !== 'done') return;
+    twelveNudge()?.seen(); // they've found it; no need for the crow to bring it up
+    tableDrawer?.close();
+    setOpenTray(null);
+    dayWanted = false; // the day's card can wait; it isn't counted as pulled
+    if (dailyId) { dailyId = null; dailyEl?.remove(); }
+    const saved = loadNights(now.year), deck = saved.deck;
+    if (sim.isInHand) actions.setViewMode('table');
+    actions.gatherAll();
+    if (deck && ALLOWED_DECK_IDS.has(deck) && !(deckOnTable && activeDeckId === deck)) {
+      quietTable = true;
+      try { if (isOut(deck)) await makeDeckLive(deck); else await placeTool(deck); } finally { quietTable = false; }
+    } else if (!deckOnTable) await placeTool(activeDeckId);
+    if (MIXED && deckOnTable) { const c = deckColumn(activeDeckId); sim.setDeckHome(c.x, c.y, false); }
+    const spread = getSpreadById('twelve-nights');
+    spread.open = now.night;
+    actions.selectSpread('twelve-nights');
+    for (const [n, night] of Object.entries(saved.nights)) {
+      const at = model.deckIds.indexOf(night.id);
+      if (at < 0) continue;
+      model.deckIds.push(...model.deckIds.splice(at, 1));
+      model.getCard(night.id).reversed = night.reversed;
+      const card = model.drawTopCard({ faceUp: night.seen, force: true });
+      if (!card) continue;
+      sim.wantedSlot = n - 1;
+      sim.placeDrawnCard(card.id, sittingSpot());
+      card.faceUp = night.seen;
+    }
+    updateHud();
+    const s = twelveStatus();
+    showToast(s.next ? `Night ${s.night} of 12. Draw ${MONTHS[s.next - 1]}’s card.` : 'You’re caught up. Come back tomorrow night.', 3600);
+  }
+  window.addEventListener('mm:twelve', () => { openTwelve(); });
+
   // Remember the card that lands in the day's slot, and name it in the spread menu.
   function keepDayCard() {
     let saved = dayCard();
@@ -855,6 +920,7 @@ async function initTarotCards() {
   function updateHud() {
     if (guideStep !== 'done') guideWatch();
     keepDayCard();
+    keepNights();
     if (journalReady && guideStep === 'done' && !firstSit) readingJournal.watch();
     const s = model.getSummary();
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
@@ -1057,6 +1123,8 @@ async function initTarotCards() {
       parked.delete(deckId);
       deckManifest = nextManifest;
       activeDeckId = deckId;
+      const kept = activeSpreadId === 'twelve-nights' && loadNights(nightNow()?.year).deck;
+      if (kept && kept !== deckId) activeSpreadId = 'free';
       deckOnTable = true;
       if (deckSelect) deckSelect.value = deckId;
       saveTableState(deckId);
@@ -1594,6 +1662,8 @@ async function initTarotCards() {
 
     gatherCards() {
       if (journalReady) readingJournal.settle(); // whatever is on the table lands in the journal before it goes
+      // The nights are already kept; gathering puts their mat away.
+      if (activeSpreadId === 'twelve-nights') setTimeout(() => { if (activeSpreadId === 'twelve-nights' && !model.tableIds.length) actions.selectSpread('free'); }, 0);
       if (bagged() && runeCast) {
         if (model.tableIds.length || model.jumperAirIds.length) {
           runeCast.gather();
@@ -2317,7 +2387,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=85').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=87').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3141,6 +3211,7 @@ async function initTarotCards() {
 
   for (const btn of spreadButtons) {
     btn.addEventListener('click', runTrayAction(async () => {
+      if (btn.dataset.spread === 'twelve-nights') { await openTwelve(); return; }
       // The day's card always comes from the day's featured deck, so bring that out first.
       // Once pulled, go back to the deck it came from.
       const id = btn.dataset.spread === 'daily' && guideStep === 'done' && (dayCard()?.deck || featuredDeck(TABLE_TOOLS));
@@ -4165,6 +4236,7 @@ async function initTarotCards() {
       setSettingsOpen(false);
       if (tableDrawer?.isOpen) tableDrawer.close();
     },
+    twelve: () => { const s = twelveStatus(); return s && { ...s, months: MONTHS }; },
     keeping: () => ({ who: journalSync.state.who, offered: Boolean(account?.offered) }),
     dayCard: () => { const c = dayCard(); return c && { ...c, image: c.image ? `/cards/decks/${c.deck}/${c.image}` : '' }; },
     // The words for a card opened from the journal, whichever deck it came from
@@ -4293,8 +4365,19 @@ async function initTarotCards() {
     if (Math.abs(gap) < 0.02) { candleApi.slideTo(c.x, aside); candleApi.save(); aside = null; return; }
     candleApi.slideTo(c.x, c.y + gap * (reducedMotion ? 1 : 1 - Math.exp(-6 * Math.min(dt, 0.1))));
   }
+  // On the twelve nights mat the candle takes the empty middle, and goes back where it was afterwards.
+  let candleWas = null;
+  function mindCandle() {
+    const c = candleApi?.state, inRing = activeSpreadId === 'twelve-nights';
+    if (!c) return;
+    if (inRing) {
+      if (!candleWas) candleWas = { x: c.x, y: c.y };
+      if (Math.hypot(c.x, c.y + 4.9) > 0.02 && !c.lift) candleApi.slideTo(c.x * 0.85, c.y + (-4.9 - c.y) * 0.15);
+    } else if (candleWas) { candleApi.slideTo(candleWas.x, candleWas.y); candleWas = null; }
+  }
   function lean(dt) {
-    stepAside(dt);
+    if (activeSpreadId !== 'twelve-nights') stepAside(dt);
+    mindCandle();
     if (!leaning.to && !leaning.back) return;
     const cam = renderer.camera, k = 1 - Math.exp(-(reducedMotion ? 30 : 3) * Math.min(dt, 0.3));
     const b = leaning.to && cardNamed(leaning.to);
@@ -4337,6 +4420,7 @@ async function initTarotCards() {
         leaning.to = name;
       },
       canTalk: Boolean(window.mmDev), // the AI conversation: dev copies only for now
+      seasonal: twelveNudge,
       // Sets the cloth for a sitting. Until they've done one, every card comes out the right way up.
       begin(kind, first) {
         firstSit = false;

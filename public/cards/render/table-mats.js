@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=160';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=162';
 
 import { DISSOLVE_MS, TAIL } from './mat-dissolve.js?v=1';
 
@@ -39,7 +39,8 @@ function weave(g, w, h) {
   g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, w, h);
 }
 
-export function paintSpreadMat(slots, box, [ground, ink], w = CARD_W, h = CARD_H) {
+export function paintSpreadMat(slots, box, pair, w = CARD_W, h = CARD_H) {
+  const [ground, ink] = slots.cloth || pair; // some spreads bring their own cloth
   const px = Math.min(150, 1900 / Math.max(box.w, box.h));
   const cv = document.createElement('canvas');
   cv.width = Math.round(box.w * px); cv.height = Math.round(box.h * px);
@@ -55,6 +56,10 @@ export function paintSpreadMat(slots, box, [ground, ink], w = CARD_W, h = CARD_H
     g.beginPath();
     for (let i = 0; i < 8; i++) { const r = (i % 2 ? 2.4 : 8) * u, a = i * Math.PI / 4; g.lineTo(x * u + r * Math.sin(a), y * u - r * Math.cos(a)); }
     g.closePath(); g.fill();
+  }
+  if (slots.title) {
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = 0.95;
+    g.font = `600 ${0.36 * px}px Figtree, system-ui, sans-serif`; g.fillText(slots.title, W / 2, H / 2 - 1.75 * px); // above the candle
   }
   for (const s of slots) {
     g.save();

@@ -17,6 +17,12 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## Handoff · Claude · 2026-12-30 (Twelve Nights on dev)
+- Twelve Nights spread (25 Dec to 5 Jan): public/table/twelve.js, a month a night, kept on the device and in the journal. Crow nudges once a day.
+- Candle has wax runs. Passcode secret is trimmed server-side.
+- ACCOUNT_LIMITS="yes" in Cloudflare turns on account limits without Stripe. Off until Matthew sets it; check sign-in works on live first.
+- Not on main. Wax divination is a later idea.
+
 ## Claude · 2026-12-30 (runes cast from a bag) — dev only
 Elder Futhark no longer behaves like a deck. `public/table/runes.js` puts a bag on the table: hold to gather (up to 9), flick to cast, stones land face up or down on a white cloth (`cards/render/rune-cloth.js`); Gather or drag a stone back to the bag. Draw, fan and shake jumpers are off for runes. Physics: `castStone`. Celestial tiles and animal arcana are unchanged.
 Next (agreed with Matthew, not built): read the field (face-up stones speak; middle = heart, edges = surroundings), crow suggests handful size and where to start; ways: One rune, Three Norns, the old cast. Sandbox stays silent. Runes stay red (Hávamál).

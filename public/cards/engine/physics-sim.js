@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=127';
+import { CARD_ZONES } from './deck-model.js?v=129';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
@@ -1203,7 +1203,7 @@ export class DeckPhysicsSim {
     if (this.activeSpread) {
       let bestIdx = -1;
       let bestDist = 0.88;
-      for (let i = 0; i < this.activeSpread.slots.length; i++) {
+      for (let i = 0; i < (this.activeSpread.open ?? this.activeSpread.slots.length); i++) {
         const occ = this.spreadAssignments.get(i);
         if (occ && occ !== cardId) continue;
         const slot = this.activeSpread.slots[i];
@@ -1302,8 +1302,10 @@ export class DeckPhysicsSim {
   claimNextSpreadSlot(cardId) {
     this.syncSpreadAssignments();
     if (!this.activeSpread) return null;
-    for (let i = 0; i < this.activeSpread.slots.length; i++) {
-      if (!this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) {
+    const wanted = this.wantedSlot;
+    this.wantedSlot = null; // a saved card going back to its own place
+    for (let i = 0; i < (this.activeSpread.open ?? this.activeSpread.slots.length); i++) {
+      if ((wanted == null || wanted === i) && !this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) {
         const slot = this.activeSpread.slots[i];
         this.spreadAssignments.set(i, cardId);
         this.cardSpreadLabels.set(cardId, slot.label);
@@ -1327,7 +1329,7 @@ export class DeckPhysicsSim {
     this.syncSpreadAssignments();
     if (!this.activeSpread) return null;
     let nextSlotIndex = -1;
-    for (let i = 0; i < this.activeSpread.slots.length; i++) {
+    for (let i = 0; i < (this.activeSpread.open ?? this.activeSpread.slots.length); i++) {
       if (!this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) {
         nextSlotIndex = i;
         break;
