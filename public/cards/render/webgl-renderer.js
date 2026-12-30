@@ -1,14 +1,14 @@
 import { RuneCloth } from './rune-cloth.js?v=1';
 import { createCandleProp } from './candle-prop.js?v=7';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=137';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=138';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=109';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=82';
+import { CARD_ZONES } from '../engine/deck-model.js?v=110';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=83';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -1601,6 +1601,15 @@ export class WebGLDeckRenderer {
       targetZ + Math.cos(pitch) * dist,
     ];
     this.lookTarget = [targetX, targetY, targetZ];
+    let up = [0, 1, 0];
+    const bf = this.boxFocus;
+    if (bf && bf.t > 0) { // leaning in over a box until we look straight down into it
+      const k = bf.t * bf.t * (3 - 2 * bf.t);
+      const mix = (a, b) => a.map((v, i) => v + (b[i] - v) * k);
+      this.eyePos = mix(this.eyePos, bf.eye);
+      this.lookTarget = mix(this.lookTarget, bf.target);
+      up = mix(up, bf.up);
+    }
 
     // Place held deck / held card directly along the camera sightline so it always
     // fills the exact comfortable foreground proportion while the table stays calm below!
@@ -1642,9 +1651,45 @@ export class WebGLDeckRenderer {
     }
 
     const proj = mat4Perspective(this.fovRad, this.aspect, 1.0, 60);
-    const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
+    const view = mat4LookAt(this.eyePos, this.lookTarget, up);
     this.viewProj = mat4Multiply(proj, view);
     this.invViewProj = mat4Invert(this.viewProj);
+  }
+
+  /** Bring the camera over a standing box so its top fills `rect` (client px) on screen. */
+  focusBox(id, rect) {
+    const p = (this.props || []).find((q) => q.id === id);
+    if (!p || !rect?.width) return Promise.resolve(false);
+    const c = this.canvas.getBoundingClientRect();
+    const focal = c.height / 2 / Math.tan(this.fovRad / 2);
+    const top = p.d + (p.lift || 0);
+    const away = (p.w * focal) / rect.width; // camera height above the box top
+    const dx = ((rect.left + rect.width / 2 - (c.left + c.width / 2)) * away) / focal;
+    const dy = ((c.top + c.height / 2 - (rect.top + rect.height / 2)) * away) / focal;
+    const cos = Math.cos(p.rot || 0), sin = Math.sin(p.rot || 0);
+    const x = p.x - (dx * cos - dy * sin), y = p.y - (dx * sin + dy * cos);
+    this.boxFocus = { t: this.boxFocus?.t || 0, eye: [x, y, top + away], target: [x, y, 0], up: [-sin, cos, 0] };
+    return this._glide(1);
+  }
+
+  unfocusBox() {
+    return this.boxFocus ? this._glide(0).then((done) => { if (done) this.boxFocus = null; return done; }) : Promise.resolve(true);
+  }
+
+  _glide(to) {
+    const focus = this.boxFocus, from = focus.t, ms = this.sim.reducedMotion ? 1 : 620;
+    const turn = (this._glideTurn = (this._glideTurn || 0) + 1);
+    const t0 = performance.now();
+    return new Promise((done) => {
+      const step = () => {
+        if (turn !== this._glideTurn) return done(false);
+        const n = Math.min(1, (performance.now() - t0) / ms);
+        focus.t = from + (to - from) * n;
+        if (n < 1) requestAnimationFrame(step);
+        else done(true);
+      };
+      requestAnimationFrame(step);
+    });
   }
 
   setTargetZoom(nextZoom) {

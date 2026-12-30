@@ -5,7 +5,7 @@ import { createBowlProp, BOWL } from '../cards/render/bowl-prop.js?v=2';
 import { flameZ } from '../cards/render/candle-prop.js?v=7';
 import { spent } from './burn.js?v=2';
 import { WORDS, isClear } from './moon-days.js?v=1';
-import { clamp, smooth, mix } from '../sky/look-up.js?v=46';
+import { clamp, smooth, mix } from '../sky/look-up.js?v=47';
 
 const HAND = '"Bradley Hand", "Segoe Print", "Dancing Script", "Snell Roundhand", cursive';
 const PW = 1.7, PH = 1.1, TURN = 0.1; // the slip of paper, in table units

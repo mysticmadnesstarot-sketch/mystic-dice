@@ -1168,10 +1168,16 @@ if(EMBED&&parent!==window){const theirs=parent.document.querySelector('.box-view
   const watch=new parent.MutationObserver(sync);watch.observe(theirs,{attributes:true});addEventListener('pagehide',()=>watch.disconnect());
   b.addEventListener('click',()=>theirs.click());}}
 
+// ---------- A tap on the bare table around the box puts it down ----------
+if(EMBED&&parent!==window){const bare=t=>t===document.documentElement||t===document.body||t.matches?.('.app,.grid,.stage,main');let from=null;
+ addEventListener('pointerdown',e=>{from=e.isPrimary&&bare(e.target)?[e.clientX,e.clientY]:null;},true);
+ addEventListener('pointerup',e=>{const f=from;from=null;if(!f||!bare(e.target)||Math.hypot(e.clientX-f[0],e.clientY-f[1])>10)return;
+  const view=parent.document.getElementById('box-view');if(view&&!view.classList.contains('is-direct'))view.querySelector('.box-view-close').click();},true);}
+
 // ---------- From the table: the box on the mat comes up as it is, then its clear lid slides off to the right ----------
 if(EMBED){
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=v=>calm?1:v;
- import('/table/wood.js?v=82').then(({getDiceBoxCanvases})=>{
+ import('/table/wood.js?v=83').then(({getDiceBoxCanvases})=>{
   const art=getDiceBoxCanvases(SETID),lid=document.createElement('canvas');lid.id='boxLid';lid.hidden=true;document.body.appendChild(lid);
   const paint=()=>{const g=art.glassCanvas,p=art.pane,w=Math.round(g.width*p.w),h=Math.round(g.height*p.h);lid.width=w;lid.height=h;lid.getContext('2d').drawImage(g,Math.round(g.width*p.x),Math.round(g.height*p.y),w,h,0,0,w,h);};paint();art.onUpdate(paint);
   let running=[];const stop=()=>{running.forEach(a=>a.cancel());running=[];};
@@ -1183,14 +1189,14 @@ if(EMBED){
   window.mmOpenBox=async at=>{const me=++turn;stop();scrollTo(0,0);root.classList.add('boxShut');cue(false);
    const r=place(),from=seat(r,at);lid.hidden=false;
    const up=[{transform:from},{transform:'none'}],o={duration:ms(520),easing:FLY};
-   await Promise.all([play(fig,up,o),play(lid,up,o)]);if(me!==turn)return;
+   if(at){await Promise.all([play(fig,up,o),play(lid,up,o)]);if(me!==turn)return;}
    await play(lid,[{transform:'none'},{transform:off(r)}],{duration:ms(620),delay:ms(90),easing:'cubic-bezier(.55,0,.3,1)'});if(me!==turn)return;
    lid.hidden=true;root.classList.remove('boxShut');if(!castDone&&!rolling&&!lastStory)cue(true);};
   window.mmCloseBox=async at=>{const me=++turn;stop();scrollTo(0,0);root.classList.add('boxShut');cue(false);showHow(false);
    const r=place();lid.hidden=false;
    await play(lid,[{transform:off(r)},{transform:'none'}],{duration:ms(420),easing:FLY});if(me!==turn)return;
    const down=[{transform:'none'},{transform:seat(r,at)}],o={duration:ms(440),easing:'cubic-bezier(.5,0,.25,1)'};
-   await Promise.all([play(fig,down,o),play(lid,down,o)]);};
+   if(at)await Promise.all([play(fig,down,o),play(lid,down,o)]);};
   root.classList.add('lidReady');
  }).catch(()=>{root.classList.add('lidReady');cue(true);});
 }
