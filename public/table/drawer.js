@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=411';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=412';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=55';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=305';
+import { showDeckIntro } from './deck-intro.js?v=56';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=306';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=123';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=124';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=121';
 import { readFavorites } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=87';
+import { getDiceBoxCanvases } from './wood.js?v=88';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
