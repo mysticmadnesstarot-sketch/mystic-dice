@@ -30,14 +30,24 @@
 .journal-body::-webkit-scrollbar { display: none; }
 /* One column: the day's line, then your page, then the rest of the sky */
 .journal-body :is(.journal-leaf, .journal-scroll, .day) { display: contents; }
-.journal-body .day-top { order: 1; } .journal-body .day > :is(.day-head, .day-story, .day-behind) { order: 2; }
+.journal-body .day-top { order: 1; } .journal-body .day-dash { order: 2; }
 .journal-body .is-yours .journal-scroll > * { order: 3; } .journal-body .day > * { order: 4; }
 .journal-body .is-yours .journal-title { display: none; }
 .is-desk[data-at="day"] .is-contents, .is-desk[data-at="contents"] :is(.is-sky, .is-yours) { display: none !important; }
 
-.day-top { display: grid; justify-items: center; text-align: center; }
+.day-top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: end; gap: 0 14px; text-align: right; }
+.day-top .journal-orb { grid-row: 1 / 3; }
+.day-dash { display: grid; gap: 10px; } .day-dash:empty { min-height: 260px; }
+.dash-part { display: grid; justify-items: end; text-align: right; } .journal-book .dash-part h3 { color: var(--soft); }
+.dash-part .day-head { margin: 4px 0 8px; font-size: 23px; text-align: right; }
+.journal-book .dash-fact { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; min-height: 36px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: #f8fbff; font-size: 14px; line-height: 1.3; text-align: right; cursor: pointer; }
+.dash-fact span { flex: none; font-weight: 300; color: var(--soft); } .dash-fact b { font-weight: 500; }
+.dash-note { padding: 2px 0 8px; font-size: 14px; font-weight: 300; line-height: 1.4; }
+.dash-areas { display: flex; justify-content: flex-end; gap: 6px; width: 100%; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.journal-book .dash-area { display: grid; justify-items: center; gap: 3px; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: #f8fbff; cursor: pointer; }
+.dash-area .area-icon { width: 34px; height: 34px; background: var(--tint); } .dash-area small { font-size: 11px; line-height: 1.2; text-align: center; }
 .moon-pic { display: block; width: 100%; height: 100%; aspect-ratio: 1; background: url("/journal/moon.webp") 0 0 / 2400% 100% no-repeat; filter: drop-shadow(0 0 18px rgba(205,224,255,.34)); }
-.day-top .journal-orb { width: 84px; height: 84px; margin: 0 0 8px; }
+.day-top .journal-orb { width: 64px; height: 64px; margin: 0; }
 .journal-date { font-size: 14px; font-weight: 600; line-height: 1.3; outline: none; }
 .journal-book .journal-sky { font-size: 14px; font-weight: 300; line-height: 1.35; color: var(--soft); }
 .day-head { font: italic 500 28px/1.15 var(--font-display, "Cormorant Garamond", Georgia, serif); letter-spacing: 0.005em; text-align: center; text-wrap: balance; color: #ffffff; }

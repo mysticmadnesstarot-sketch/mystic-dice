@@ -59,7 +59,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2')]).then(async ([m, t]) => ({ m, t, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=1')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -423,33 +423,62 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   /** Left: the day itself, with everything behind it. Filled in before they write a word. */
   function skyPage(day) {
     const noon = momentOn(day, new Date(2000, 0, 1, 12)), isToday = day === today();
-    const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' }), page = el('div', { className: 'day' });
+    const moon = el('div', { className: 'journal-orb' }), phase = el('p', { className: 'journal-sky' }), page = el('div', { className: 'day' }), dash = el('div', { className: 'day-dash' });
     const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
     withDay(day, (d) => {
       moon.innerHTML = moonPic(d.moon.angle);
       phase.textContent = `${d.moon.name} in ${d.moon.sign}`;
-      const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: isToday ? 'In the sky' : 'In the sky that day' })), soon = el('section', { className: 'day-rows' });
-      page.replaceChildren(el('p', { className: 'day-head', textContent: d.headline }), el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
+      const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: 'The Moon ahead' })), soon = el('section', { className: 'day-rows' });
+      // the detail further down opens with its story; the headline is up in the summary
+      page.replaceChildren(el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
         el('section', { className: 'day-areas' }, ...d.areas.map((a) => { const box = el('article', { className: `day-area is-${a.band}` }, bubble(a.name), el('header', {}, el('h3', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('div', {}, el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }))); box.dataset.area = a.name; return box; })),
         el('section', { className: 'day-lists' }, list('Keep', d.dos, 'day-do'), list('Toss', d.donts, 'day-dont')),
-        d.personal ? '' : el('section', { className: 'day-yours tile' }, el('p', { textContent: 'This is everyone’s sky. Add when and where you were born and it’s about you.' }), button('Add birth details', () => openSky('you', day))),
         rows, soon);
+      setTimeout(() => summary(day, d, dash, page).catch(() => dash.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost }))), 60);
       // The dates take a little longer to find, so they come in after the page is up
       setTimeout(async () => {
         try {
-          const { t, A } = await skyTables(), k = t.skyDates(A, day), short = { weekday: 'short', month: 'short', day: 'numeric' }, until = k.moon.until;
-          rows.append(...(d.standout ? [row(isToday ? 'Today' : 'That day', d.standout.text, d.standout.more, /Moon|eclipse/.test(d.standout.text) ? 'moon' : 'sky')] : []),
-            row('Moon', `In ${k.moon.sign}`, until ? `Until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}, then ${k.moon.next}` : '', 'moon'),
-            row('Moonlight', `${k.lit}% lit`, k.waxing ? 'Growing' : 'Shrinking', 'moon'),
-            ...[['New Moon', k.newMoon], ['Full Moon', k.fullMoon]].filter(([, x]) => x).sort((a, b) => a[1] - b[1]).map(([n, x]) => row(n, dateLine(x, short), '', 'moon')),
-            row('Retrograde', k.back.length ? k.back.map((b) => b.name).join(', ') : 'Nothing', k.back.length ? k.back.filter((b) => b.until).map((b) => `${b.name} until ${dateLine(b.until, { month: 'short', day: 'numeric' })}`).join(', ') : 'Enjoy it.', 'sky'));
+          const { t, A } = await skyTables(), k = t.skyDates(A, day), short = { weekday: 'short', month: 'short', day: 'numeric' };
+          rows.append(row('Moonlight', `${k.lit}% lit`, k.waxing ? 'Growing' : 'Shrinking', 'moon'),
+            ...[['New Moon', k.newMoon], ['Full Moon', k.fullMoon]].filter(([, x]) => x).sort((a, b) => a[1] - b[1]).map(([n, x]) => row(n, dateLine(x, short), '', 'moon')));
           if (!isToday) return;
           const next = t.comingUp(A, day);
           if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text))); }
         } catch { rows.append(el('p', { className: 'journal-quiet', textContent: lost })); }
       }, 60);
     }, () => page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })));
-    return [el('div', { className: 'journal-scroll' }, el('div', { className: 'day-top' }, moon, el('h2', { className: 'journal-date', tabIndex: -1, textContent: `${isToday ? 'Today, ' : ''}${dateLine(noon, { weekday: 'long', month: 'long', day: 'numeric', year: new Date(noon).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })}` }), phase), page)];
+    return [el('div', { className: 'journal-scroll' }, el('div', { className: 'day-top' }, moon, el('h2', { className: 'journal-date', tabIndex: -1, textContent: `${isToday ? 'Today, ' : ''}${dateLine(noon, { weekday: 'long', month: 'long', day: 'numeric', year: new Date(noon).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })}` }), phase), dash, page)];
+  }
+
+  /** The day at a glance: the sky everyone is under, then what it does to their own chart. */
+  async function summary(day, mine, dash, page) {
+    const { t, k, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
+    const all = mine.personal ? t.dayPage(A, day, { natal: null }) : mine; // everyone's, with no chart mixed in
+    const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
+    const short = { month: 'short', day: 'numeric' };
+    const fact = (name, text, what) => el('button', { type: 'button', className: 'dash-fact', onclick: () => openSky(what, day) }, el('span', { textContent: name }), el('b', { textContent: text }));
+    const everyone = el('section', { className: 'dash-part tile' }, el('h3', { textContent: isToday ? 'Today, for everyone' : 'That day, for everyone' }),
+      el('p', { className: 'day-head', textContent: all.headline }),
+      fact('Moon', `${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon'),
+      ...sky.sky.filter((x) => !/Moon moves/.test(x.text) && !/quarter Moon/.test(x.text)).slice(0, 2).map((x) => fact('Sky', x.text, /Moon|eclipse/.test(x.text) ? 'moon' : 'sky')),
+      fact('Retrograde', dates.back.length ? dates.back.map((b) => `${b.name}${b.until ? ` to ${dateLine(b.until, short)}` : ''}`).join(', ') : 'Nothing', 'sky'));
+    // the five areas sit with whoever they were read for
+    const areas = el('div', { className: 'dash-areas' }, ...mine.areas.map((a) => {
+      const chip = el('button', { type: 'button', className: `dash-area is-${a.band}`, onclick: () => {
+        const box = page.querySelector(`[data-area="${a.name}"]`);
+        if (!box) return;
+        box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        box.classList.remove('is-asked'); void box.offsetWidth; box.classList.add('is-asked');
+      } }, bubble(a.name), el('small', { textContent: a.word }));
+      chip.setAttribute('aria-label', `${a.name}: ${a.word}`);
+      return chip;
+    }));
+    const you = mine.personal
+      ? el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), el('p', { className: 'day-head', textContent: mine.headline }),
+        ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => fact('Your chart', x.text.replace(/^The /, ''), 'you')) : [el('p', { className: 'dash-note', textContent: 'Nothing sharp on your chart today.' })]), areas)
+      : el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), el('p', { className: 'dash-note', textContent: 'Add when and where you were born to see what today does to your chart.' }), button('Add birth details', () => openSky('you', day)));
+    if (!mine.personal) everyone.append(areas);
+    dash.replaceChildren(everyone, you);
   }
 
   /** What keeps coming up, from their own pages. */
