@@ -590,24 +590,30 @@ function leatherCanvas() {
     g.stroke();
   }
 
-  // Tooled / debossed Othala (ᛟ) rune centered dead front at u = 0.5 (x = 256), framing cleanly below the parted tassels
+  // Tooled / debossed Othala (ᛟ) rune centered dead front at u = 0.5 (x = 256).
+  // Scale X down by 0.42 to compensate for UV aspect (belly circumference >> vertical span)
+  // so both the rune proportions and carved stroke weight read true in 3D space.
   const cx = w * 0.5;
   const cy = h * 0.54;
-  const rw = 29; // horizontal half-width
-  const rh = 49; // vertical half-height (tall to counter circumference vs height ratio)
+  const rw = 36;
+  const rh = 62;
   const strokeOthala = (ox, oy, color, width) => {
+    g.save();
+    g.translate(cx + ox, cy + oy);
+    g.scale(0.42, 1.0);
     g.strokeStyle = color;
     g.lineWidth = width;
     g.lineJoin = 'round';
     g.lineCap = 'round';
     g.beginPath();
     // Diamond + crossed lower legs
-    g.moveTo(cx + ox - rw * 0.88, cy + oy + rh * 0.92);
-    g.lineTo(cx + ox + rw * 0.92, cy + oy - rh * 0.08);
-    g.lineTo(cx + ox, cy + oy - rh * 0.94);
-    g.lineTo(cx + ox - rw * 0.92, cy + oy - rh * 0.08);
-    g.lineTo(cx + ox + rw * 0.88, cy + oy + rh * 0.92);
+    g.moveTo(-rw * 0.88, rh * 0.92);
+    g.lineTo(rw * 0.92, -rh * 0.08);
+    g.lineTo(0, -rh * 0.94);
+    g.lineTo(-rw * 0.92, -rh * 0.08);
+    g.lineTo(rw * 0.88, rh * 0.92);
     g.stroke();
+    g.restore();
   };
   // Soft embossed rim + crisp pressed groove + warm lower bevel catch-light
   strokeOthala(0, 2.0, 'rgba(226,162,106,0.52)', 16);
@@ -762,6 +768,24 @@ function transformPoint(m, p) {
 export function getMouthWorld(bagState) {
   const m = buildModelMatrix(bagState || {});
   return transformPoint(m, [0, 0, MOUTH_Z]);
+}
+
+/** Transformed world bounding corners and center for exact screen-space hit-box projection. */
+export function getBagWorldCorners(bagState) {
+  const m = buildModelMatrix(bagState || {});
+  const hr = RUNE_BAG.r * 0.94;
+  const tr = RUNE_BAG.r * 0.72;
+  const corners = [
+    [-hr, -hr, 0],
+    [hr, -hr, 0],
+    [-hr, hr, 0],
+    [hr, hr, 0],
+    [-tr, -tr, RUNE_BAG.h],
+    [tr, -tr, RUNE_BAG.h],
+    [-tr, tr, RUNE_BAG.h],
+    [tr, tr, RUNE_BAG.h],
+  ].map((p) => transformPoint(m, p));
+  return { corners, center: transformPoint(m, [0, 0, PIVOT_Z]) };
 }
 
 export function createRuneBagProp(renderer) {

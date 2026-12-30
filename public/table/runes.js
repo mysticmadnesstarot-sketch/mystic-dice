@@ -4,7 +4,7 @@
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 // The pouch itself is rendered in WebGL (rune-bag-prop.js) with the table's exact camera & lighting;
 // `.rune-bag` is a transparent projected hit target carrying the accessibility label and count badge.
-import { RUNE_BAG, getMouthWorld } from '../cards/render/rune-bag-prop.js?v=5';
+import { RUNE_BAG, getMouthWorld, getBagWorldCorners } from '../cards/render/rune-bag-prop.js?v=6';
 
 const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
@@ -31,8 +31,6 @@ export function createRuneCast({
 .rune-count{position:absolute;z-index:3;right:4%;top:4%;min-width:28px;height:28px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.26),rgba(31,45,92,.62));border:1px solid rgba(238,245,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);color:#f8fbff;font:600 14px/26px var(--font-ui,"DM Sans",system-ui,sans-serif);text-align:center;text-shadow:0 1px 2px rgba(8,13,30,.55);pointer-events:none}
 .rune-note{position:fixed;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-ui,"DM Sans",system-ui,sans-serif);color:#f8fbff;text-shadow:0 1px 2px rgba(8,13,30,.65);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rune-note > span{padding:5px 12px;border-radius:999px;background:linear-gradient(155deg,rgba(240,246,255,.16),rgba(18,26,54,.68));border:1px solid rgba(238,245,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 14px rgba(8,13,30,.42);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
-.rune-note button{pointer-events:auto;font:600 12.5px/1 var(--font-ui,"DM Sans",system-ui,sans-serif);letter-spacing:.02em;color:#f8fbff;background:linear-gradient(155deg,rgba(240,246,255,.22),rgba(31,45,92,.46));border:1px solid rgba(238,245,255,.54);box-shadow:inset 0 1px 0 rgba(248,251,255,.72),0 6px 16px rgba(8,13,30,.36);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border-radius:999px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
-.rune-note button:active{transform:scale(.96)}
 .rune-note.is-pulse{animation:runeNotePulse .38s cubic-bezier(.22,1,.36,1)}
 @keyframes runeNotePulse{0%{scale:1}40%{scale:1.09}100%{scale:1}}
 @media (prefers-reduced-motion: reduce){.rune-note.is-pulse{animation:none}}
@@ -47,11 +45,11 @@ export function createRuneCast({
   bag.hidden = true;
   const note = document.createElement('div');
   note.className = 'rune-note';
-  note.innerHTML = '<span></span><button type="button">Gather</button>';
+  note.innerHTML = '<span></span>';
   note.hidden = true;
   document.body.append(bag, note);
   const count = bag.querySelector('.rune-count');
-  const [hint, gatherBtn] = note.children;
+  const hint = note.firstElementChild;
   const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const tasselL = { a: KNOT_L.rest, v: 0 };
@@ -712,8 +710,6 @@ export function createRuneCast({
     cast(Math.min(3, entry.model.deckIds.length), v.left + v.w / 2, v.top + v.h * 0.45, 0.55);
   });
 
-  gatherBtn.addEventListener('click', sweepBack);
-
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTs) / 1000));
@@ -727,9 +723,9 @@ export function createRuneCast({
     );
     const isInHand = Boolean(entry && !entry.isParked && entry.sim.isInHand);
     const uiLive = onTable3D && !overlay;
-    const out = entry ? entry.model.tableIds.length + entry.model.jumperAirIds.length + (entry.model.heldCardId ? 1 : 0) : 0;
 
-    bag.hidden = note.hidden = !uiLive;
+    bag.hidden = !uiLive;
+    if (!uiLive) note.hidden = true;
     if (!onTable3D) {
       spill = null;
       bagMotion = null;
@@ -873,15 +869,16 @@ export function createRuneCast({
     const gatherOx = held?.mode === 'gather' ? (held.dwx || 0) : spillWx;
     const gatherOy = held?.mode === 'gather' ? (held.dwy || 0) : spillWy;
     const focusX = hp ? (hp.x - 0.08 + gatherOx) : bagWx;
-    const focusY = hp ? (hp.y + 0.24 + gatherOy) : bagWy;
-    const focusZ = hp ? Math.max(1.35, hp.z - 0.72) : baseZ;
+    const focusY = hp ? (hp.y + 0.16 + gatherOy) : bagWy;
+    const focusZ = hp ? Math.max(1.4, hp.z - 0.65) : baseZ;
     const renderX = bagWx + (focusX - bagWx) * hl;
     const renderY = bagWy + (focusY - bagWy) * hl;
     const renderZ = baseZ + (focusZ - baseZ) * hl;
-    const focusTiltX = 0.34 * hl;
+    // Tip top back (-54 deg around X) so the front Othala face & tassels face the camera
+    const focusTiltX = -0.94 * hl;
     const shadowFade = Math.max(0, 1 - hl * 1.15);
 
-    renderer.setRuneBag?.({
+    const bagState = {
       visible: true,
       x: renderX,
       y: renderY,
@@ -898,22 +895,12 @@ export function createRuneCast({
       shadowFade,
       tasselL: { a: tasselL.a, v: tasselL.v },
       tasselR: { a: tasselR.a, v: tasselR.v },
-    });
+    };
+    renderer.setRuneBag?.(bagState);
 
-    // Project the 3D pouch world bounding box to align the transparent hit target & HUD pills
-    const hr = RUNE_BAG.r * 0.94;
-    const zBase = renderZ;
-    const zTop = zBase + RUNE_BAG.h;
-    const corners = [
-      renderer.projectWorldToScreen(renderX - hr, renderY - hr, zBase),
-      renderer.projectWorldToScreen(renderX + hr, renderY - hr, zBase),
-      renderer.projectWorldToScreen(renderX - hr, renderY + hr, zBase),
-      renderer.projectWorldToScreen(renderX + hr, renderY + hr, zBase),
-      renderer.projectWorldToScreen(renderX - hr * 0.72, renderY - hr * 0.72, zTop),
-      renderer.projectWorldToScreen(renderX + hr * 0.72, renderY - hr * 0.72, zTop),
-      renderer.projectWorldToScreen(renderX - hr * 0.72, renderY + hr * 0.72, zTop),
-      renderer.projectWorldToScreen(renderX + hr * 0.72, renderY + hr * 0.72, zTop),
-    ];
+    // Project the transformed 3D pouch bounding box to align the hit target & hint pill
+    const wb = getBagWorldCorners(bagState);
+    const corners = wb.corners.map((p) => renderer.projectWorldToScreen(p.x, p.y, p.z));
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const c of corners) {
       if (c.x < minX) minX = c.x;
@@ -921,7 +908,7 @@ export function createRuneCast({
       if (c.y < minY) minY = c.y;
       if (c.y > maxY) maxY = c.y;
     }
-    const mid = renderer.projectWorldToScreen(renderX, renderY, zBase + 0.72);
+    const mid = renderer.projectWorldToScreen(wb.center.x, wb.center.y, wb.center.z);
     const bw = Math.max(68, Math.round(maxX - minX));
     const bh = Math.max(76, Math.round(maxY - minY));
     const tx = Math.round((minX + maxX - bw) * 0.5);
@@ -954,8 +941,7 @@ export function createRuneCast({
     }
     else if (held?.mode === 'move') hint.textContent = 'Slide to move · top strip puts away';
     else if (isInHand) hint.textContent = 'Shake back & forth to spill · double-tap to mix';
-    hint.hidden = entry.isParked || (!isInHand && !held);
-    gatherBtn.hidden = entry.isParked || isInHand || !out || Boolean(held);
+    note.hidden = !uiLive || entry.isParked || (!isInHand && !held);
 
     if (!s.active && entry.isParked && pendingTimers.length) clearPendingCast();
   }
