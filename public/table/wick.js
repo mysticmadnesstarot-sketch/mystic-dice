@@ -1,9 +1,9 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=59';
-import { askCrow, cardsFor } from './talk.js?v=52';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=53';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=60';
+import { askCrow, cardsFor } from './talk.js?v=53';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=54';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -207,9 +207,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
    */
   const isLeave = (id) => id === 'lantern' || id === 'end' || id.startsWith('later:');
   const isSeen = (id) => (id === 'more' && Boolean(mem.sat.one && mem.sat.three)) || Boolean(mem.sat[id] || (id === 'decks' && mem.did.decks) || mem.asked?.[id]);
-  function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false } = {}) {
+  function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false, marks = true } = {}) {
     ask.replaceChildren(...choices.map(([id, label]) => {
-      const leave = isLeave(id), seen = !leave && menu && isSeen(id);
+      const leave = isLeave(id), seen = !leave && menu && marks && isSeen(id);
       const b = document.createElement('button');
       b.type = 'button';
       if (leave) b.classList.add('is-leave');
@@ -436,9 +436,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (!s) return;
     quiet = gone = false;
     hint = owed = null;
-    const { text, ask: choices } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
+    const { text, ask: choices, again } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
     if (!say.hidden && !leaving) saying = { line: null };
-    speak(text, { choices, menu: true });
+    speak(text, { choices, menu: true, marks: !again });
     saying = { line: null, menu: true };
   }
   bird.addEventListener('click', () => { if (sit) goOn(); else if (saying?.menu && !say.hidden) getUp(); else offer(); });

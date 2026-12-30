@@ -134,7 +134,7 @@ export function options(s, more = false) {
   if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}`], ['three', `Three ${p.many}`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
   if (s.onTable > 0) {
     const it = these(s);
-    return { text: 'What next?', ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
+    return { text: 'What next?', again: true, ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
   }
   return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['lantern', 'I’m good for now']] };
 }
