@@ -12,7 +12,7 @@ const HAND_MS = 5000; // stalled this long on a line, and the app shows the move
 const CSS = `
 #wick{position:absolute;left:8px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px);z-index:14;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 #wick[hidden],#wick .wick-say[hidden]{display:none}
-#wick button{pointer-events:auto;border:0;cursor:pointer;color:#fff;font-family:Figtree,system-ui,sans-serif}
+#wick button{pointer-events:auto;border:0;cursor:pointer;color:#fffaf5;font-family:var(--font-ui,"DM Sans",system-ui,sans-serif)}
 #wick .wick-bird{width:66px;height:60px;padding:0;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
 /* Placed over the real crow as his tap target */
 #wick:not(.is-3d) .wick-bird{display:none}
@@ -29,8 +29,8 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-/* One pane of Smoked Midnight Glass, matching every Divinary sheet and control */
-#wick .wick-say{display:block;padding:0;border-radius:20px;background:var(--ui-surface,rgba(17,21,34,.86));border:1px solid var(--ui-border,rgba(186,208,255,.13));-webkit-backdrop-filter:var(--ui-blur,blur(16px) saturate(1.16));backdrop-filter:var(--ui-blur,blur(16px) saturate(1.16));box-shadow:var(--ui-rim-float,inset 0 1px 0 rgba(210,226,255,.16),0 10px 28px rgba(4,7,16,.54));color:var(--ui-ink,#eef2fa);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
+/* One pane of Crystal Dusk glass, matching every Divinary sheet and control */
+#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-glare,none),var(--ui-surface,linear-gradient(155deg,rgba(64,34,78,.46),rgba(28,22,52,.52)));border:1px solid var(--ui-border,rgba(255,244,238,.38));-webkit-backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(22px) saturate(1.85));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,250,245,.74),0 16px 38px rgba(12,6,26,.48));color:var(--ui-ink,#fffaf5);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
 #wick .wick-say.is-out{animation:wickOut .16s ease-in both}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
@@ -39,11 +39,11 @@ const CSS = `
 #wick .wick-words>p{padding-right:34px}
 #wick .wick-say p{font-weight:600;letter-spacing:.005em;text-wrap:pretty}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(186,208,255,.13));background:var(--ui-surface-pill,rgba(21,26,42,.78));color:var(--ui-ink,#eef2fa);font-size:18px;line-height:1;opacity:.85}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,244,238,.38));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(255,244,238,.20),rgba(52,30,68,.34)));box-shadow:inset 0 1px 0 rgba(255,250,245,.66);color:var(--ui-ink,#fffaf5);font-size:18px;line-height:1;opacity:.9}
 #wick .wick-ask{gap:8px;margin-top:12px}
-#wick .wick-ask button{padding:0 16px;border-radius:999px;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);font-size:14px;transition:background .15s ease}
-#wick .wick-ask button:active{background:rgba(255,255,255,.24)}
-@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:rgba(255,255,255,.2);opacity:1}}
+#wick .wick-ask button{padding:0 16px;border-radius:999px;background:var(--ui-cta-bg,linear-gradient(160deg,rgba(255,250,246,.32),rgba(255,240,244,.14)));border:1px solid var(--ui-cta-border,rgba(255,255,255,.68));box-shadow:var(--ui-cta-rim,inset 0 1.5px 0 rgba(255,255,255,.88),0 8px 22px rgba(14,8,30,.36));color:#fffaf5;text-shadow:0 1px 4px rgba(18,10,36,.45);font-size:14px;transition:background .15s ease,box-shadow .15s ease}
+#wick .wick-ask button:active{transform:scale(.97)}
+@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:var(--ui-cta-bg-hover,linear-gradient(160deg,rgba(255,252,250,.42),rgba(255,244,248,.22)));opacity:1}}
 #wick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}

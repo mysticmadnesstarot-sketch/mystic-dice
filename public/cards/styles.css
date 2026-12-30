@@ -1,66 +1,73 @@
 :root {
   color-scheme: dark;
-  --accent: #82a6f5;
-  --accentDeep: #2b4182;
-  --onAccent: #f4f7ff;
-  --accentInk: #f4f7ff;
-  --bg: #121624;
-  --ink: #eef2fa;
-  --soft: #9aa7c4;
-  --brass: #7f9de0;
-  --panel: #191f33;
-  --line: rgba(186, 208, 255, 0.14);
-  --bg-deep: #0b0e18;
-  /* Smoked Midnight Glass — single unified chrome system across Divinary UI */
-  --ui-surface: rgba(17, 21, 34, 0.86);
-  --ui-surface-reading: rgba(15, 19, 31, 0.91);
-  --ui-surface-pill: rgba(21, 26, 42, 0.78);
-  --ui-surface-raised: rgba(31, 39, 62, 0.88);
-  --ui-surface-active: rgba(43, 65, 130, 0.56);
-  --ui-blur: blur(16px) saturate(1.16);
-  --ui-border: rgba(186, 208, 255, 0.13);
-  --ui-border-strong: rgba(130, 166, 245, 0.45);
-  --ui-rim: inset 0 1px 0 rgba(210, 226, 255, 0.15), 0 -8px 32px rgba(4, 7, 16, 0.56);
-  --ui-rim-float: inset 0 1px 0 rgba(210, 226, 255, 0.16), 0 10px 28px rgba(4, 7, 16, 0.54);
-  --ui-ink: #eef2fa;
-  --ui-muted: rgba(226, 234, 248, 0.68);
-  --ui-accent: #2b4182;
-  --ui-accent-hover: #3650a0;
-  --ui-accent-border: rgba(130, 166, 245, 0.42);
-  --ui-accent-ink: #f4f7ff;
-  /* Midnight smoked-glass aliases for existing controls */
+  --font-display: "Cormorant Garamond", Cochin, Baskerville, Georgia, serif;
+  --font-ui: "DM Sans", "Avenir Next", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --accent: #f3d6e4;
+  --accentDeep: rgba(255, 250, 246, 0.28);
+  --onAccent: #fffaf5;
+  --accentInk: #fffaf5;
+  --bg: #171226;
+  --ink: #fffaf5;
+  --soft: rgba(255, 242, 236, 0.78);
+  --brass: #f3d6e4;
+  --panel: rgba(36, 24, 58, 0.56);
+  --line: rgba(255, 242, 236, 0.20);
+  --bg-deep: #0b0d1b;
+  /* Crystal Dusk + Smoked Crystal Pill — single unified chrome system across Divinary UI */
+  --ui-glare: linear-gradient(122deg, rgba(255, 248, 242, 0.20) 0%, rgba(255, 248, 242, 0.02) 22%, transparent 23%, transparent 56%, rgba(242, 196, 216, 0.10) 57%, transparent 66%);
+  --ui-surface: linear-gradient(155deg, rgba(64, 34, 78, 0.46) 0%, rgba(28, 22, 52, 0.52) 52%, rgba(44, 30, 68, 0.48) 100%);
+  --ui-surface-reading: linear-gradient(155deg, rgba(58, 30, 72, 0.62) 0%, rgba(24, 18, 46, 0.66) 52%, rgba(38, 24, 60, 0.64) 100%);
+  --ui-surface-pill: linear-gradient(155deg, rgba(255, 244, 238, 0.20), rgba(52, 30, 68, 0.34));
+  --ui-surface-raised: linear-gradient(155deg, rgba(255, 244, 238, 0.24), rgba(62, 36, 80, 0.40));
+  --ui-surface-active: linear-gradient(160deg, rgba(255, 250, 246, 0.34) 0%, rgba(255, 240, 244, 0.16) 100%);
+  --ui-blur: blur(22px) saturate(1.85);
+  --ui-border: rgba(255, 244, 238, 0.38);
+  --ui-border-strong: rgba(255, 255, 255, 0.68);
+  --ui-rim: inset 0 1.5px 0 rgba(255, 250, 245, 0.78), inset 0 -1px 0 rgba(232, 188, 210, 0.24), inset 1px 0 0 rgba(255, 242, 235, 0.28), 0 -14px 40px rgba(12, 6, 26, 0.50);
+  --ui-rim-float: inset 0 1.5px 0 rgba(255, 250, 245, 0.74), inset 0 -1px 0 rgba(232, 188, 210, 0.22), 0 16px 38px rgba(12, 6, 26, 0.48);
+  --ui-ink: #fffaf5;
+  --ui-muted: rgba(255, 242, 236, 0.78);
+  --ui-cta-bg: linear-gradient(160deg, rgba(255, 250, 246, 0.32) 0%, rgba(255, 240, 244, 0.14) 100%);
+  --ui-cta-bg-hover: linear-gradient(160deg, rgba(255, 252, 250, 0.42) 0%, rgba(255, 244, 248, 0.22) 100%);
+  --ui-cta-border: rgba(255, 255, 255, 0.68);
+  --ui-cta-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 232, 240, 0.28), 0 8px 22px rgba(14, 8, 30, 0.36);
+  --ui-cta-rim-hover: inset 0 1.5px 0 #ffffff, 0 0 22px rgba(255, 244, 238, 0.34), 0 10px 26px rgba(14, 8, 30, 0.42);
+  --ui-accent: rgba(255, 250, 246, 0.28);
+  --ui-accent-hover: rgba(255, 252, 250, 0.38);
+  --ui-accent-border: rgba(255, 255, 255, 0.68);
+  --ui-accent-ink: #fffaf5;
+  /* Crystal Dusk glass aliases for existing controls */
   --glass-bg: linear-gradient(
-    145deg,
-    rgba(31, 39, 62, 0.76) 0%,
-    rgba(17, 21, 34, 0.82) 58%,
-    rgba(24, 30, 49, 0.78) 100%
+    155deg,
+    rgba(255, 244, 238, 0.20) 0%,
+    rgba(52, 30, 68, 0.32) 56%,
+    rgba(36, 22, 58, 0.36) 100%
   );
   --glass-bg-hover: linear-gradient(
-    145deg,
-    rgba(41, 53, 86, 0.86) 0%,
-    rgba(23, 30, 50, 0.88) 58%,
-    rgba(32, 41, 68, 0.86) 100%
+    155deg,
+    rgba(255, 248, 244, 0.28) 0%,
+    rgba(64, 38, 84, 0.38) 56%,
+    rgba(46, 28, 72, 0.42) 100%
   );
   --glass-bg-active: linear-gradient(
-    145deg,
-    rgba(50, 76, 148, 0.90) 0%,
-    rgba(31, 47, 94, 0.92) 58%,
-    rgba(38, 57, 114, 0.90) 100%
+    160deg,
+    rgba(255, 250, 246, 0.36) 0%,
+    rgba(255, 240, 244, 0.16) 100%
   );
   --glass-panel: var(--ui-surface);
   --glass-rim:
-    inset 0 1px 0 rgba(210, 226, 255, 0.15),
-    0 0 0 1px rgba(186, 208, 255, 0.11),
-    0 8px 24px rgba(4, 7, 16, 0.48);
+    inset 0 1.5px 0 rgba(255, 250, 245, 0.68),
+    0 0 0 1px rgba(255, 242, 236, 0.34),
+    0 8px 22px rgba(14, 6, 26, 0.38);
   --glass-rim-hover:
-    inset 0 1px 0 rgba(220, 234, 255, 0.22),
-    0 0 0 1px rgba(130, 166, 245, 0.36),
-    0 10px 26px rgba(4, 7, 16, 0.52);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.84),
+    0 0 0 1px rgba(255, 248, 244, 0.56),
+    0 10px 26px rgba(14, 6, 26, 0.44);
   --glass-rim-glow:
-    inset 0 1px 0 rgba(225, 236, 255, 0.28),
-    0 0 0 1px rgba(130, 166, 245, 0.48),
-    0 0 18px rgba(130, 166, 245, 0.22),
-    0 10px 28px rgba(4, 7, 16, 0.54);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+    0 0 0 1px rgba(255, 255, 255, 0.68),
+    0 0 22px rgba(255, 240, 236, 0.30),
+    0 10px 28px rgba(14, 6, 26, 0.46);
   --text-main: var(--ui-ink);
   --text-muted: var(--ui-muted);
   --radius-pill: 999px;
@@ -82,7 +89,7 @@ body {
   overscroll-behavior: none;
   background: var(--bg-deep);
   color: var(--text-main);
-  font-family: Figtree, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;
@@ -121,8 +128,8 @@ body {
   object-fit: contain;
   object-position: left center;
   display: block;
-  font: 600 15px Cinzel, Georgia, serif;
-  color: #f4ecdd;
+  font: italic 500 17px var(--font-display);
+  color: #fffaf5;
 }
 
 .sb-right {
@@ -557,9 +564,9 @@ body {
 }
 
 .settings-popover .help-header h2 {
-  font: 600 1.02rem/1.2 Cinzel, Georgia, serif;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font: italic 500 1.48rem/1.15 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--ui-ink);
 }
 
@@ -1329,10 +1336,12 @@ body {
 
 .meaning-card-title {
   margin: 0;
-  font-family: Cinzel, Georgia, serif;
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.48rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.16;
   color: var(--ink);
   min-width: 0;
   white-space: normal;
@@ -1341,14 +1350,16 @@ body {
 
 .meaning-tag {
   flex: none;
-  font-family: Figtree, system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 2px 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(130, 166, 245, 0.16);
-  color: var(--accent);
+  background: rgba(255, 242, 236, 0.16);
+  border: 1px solid rgba(255, 242, 236, 0.42);
+  color: #fffaf5;
   white-space: nowrap;
 }
 
@@ -1426,14 +1437,15 @@ body {
 
 .meaning-guidance {
   margin: 0;
-  padding: 10px 13px;
-  border-left: 2px solid var(--accent);
-  background: rgba(130, 166, 245, 0.08);
-  border-radius: 0 10px 10px 0;
-  font-family: Figtree, system-ui, sans-serif;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 240, 234, 0.40);
+  background: rgba(255, 240, 236, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.56);
+  border-radius: 14px;
+  font-family: var(--font-ui);
   font-size: 0.88rem;
   line-height: 1.48;
-  color: rgba(232, 238, 250, 0.92);
+  color: rgba(255, 246, 242, 0.94);
 }
 
 .meaning-guidance:empty {
@@ -2183,8 +2195,11 @@ body {
 }
 
 .dice-reading-sheet .sheet-title {
-  font-family: Cinzel, Georgia, serif;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.52rem;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -2216,8 +2231,8 @@ body {
   margin: 0 0 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(130, 166, 245, 0.10);
-  border: 1px solid rgba(130, 166, 245, 0.30);
+  background: rgba(255, 240, 236, 0.10);
+  border: 1px solid rgba(255, 242, 236, 0.36);
   color: var(--ink);
   font-size: 14px;
 }
@@ -2348,13 +2363,13 @@ body {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-color: var(--ui-surface-raised);
+  background-color: rgba(34, 22, 56, 0.84);
   background-image: none;
-  font: 600 15px/42px Figtree, sans-serif;
+  font: 600 15px/42px var(--font-ui);
   color: var(--ui-ink);
   border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  padding: 0 40px 0 14px;
+  border-radius: 999px;
+  padding: 0 40px 0 16px;
   cursor: pointer;
 }
 
@@ -2375,7 +2390,8 @@ body {
 
 #readingTitle {
   margin: 2px 0 4px;
-  font: 600 21px/1.35 Cinzel, Georgia, serif;
+  font: italic 500 26px/1.2 var(--font-display);
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -2387,26 +2403,33 @@ body {
   margin: 4px 0 6px;
   width: 100%;
   text-align: left;
-  font: 14px/1.45 Figtree, sans-serif;
+  font: 14px/1.45 var(--font-ui);
   color: var(--soft);
 }
 
 #readBtn {
   width: 100%;
   min-height: 50px;
-  padding: 0 20px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #324c94, #22346b);
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ui-cta-bg);
   color: var(--ui-accent-ink);
-  border: 1px solid var(--ui-accent-border);
-  font: 600 17px Figtree, sans-serif;
+  border: 1px solid var(--ui-cta-border);
+  box-shadow: var(--ui-cta-rim);
+  text-shadow: 0 1px 4px rgba(18, 10, 36, 0.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.85);
+  backdrop-filter: blur(22px) saturate(1.85);
+  font: 600 16px var(--font-ui);
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: opacity 0.16s ease, filter 0.16s ease, background 0.16s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, background 0.18s ease, box-shadow 0.2s ease;
 }
 
 #readBtn:hover:not(:disabled) {
-  background: linear-gradient(180deg, #3c59ad, #293e7d);
+  background: var(--ui-cta-bg-hover);
+  box-shadow: var(--ui-cta-rim-hover);
   filter: none;
+  transform: translateY(-1px);
 }
 
 #readBtn:disabled {
@@ -2543,8 +2566,8 @@ body {
 
 #ldTxt {
   margin: 0;
-  font: 600 15px Cinzel, Georgia, serif;
-  letter-spacing: 0.02em;
+  font: italic 500 19px var(--font-display);
+  letter-spacing: 0.01em;
   color: var(--brass);
   animation: ldPulse 2.4s ease-in-out infinite;
   min-height: 1.4em;
@@ -2629,7 +2652,7 @@ body {
 }
 
 .sec h3 {
-  font: 600 17px Cinzel, Georgia, serif;
+  font: italic 600 21px/1.2 var(--font-display);
   color: var(--ink);
   margin: 0 0 2px;
 }
