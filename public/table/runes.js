@@ -40,7 +40,7 @@ export function createRuneCast({
   const bag = document.createElement('button');
   bag.type = 'button';
   bag.className = 'rune-bag';
-  bag.setAttribute('aria-label', 'Rune bag. Drag to move, or hold still to gather runes and flick to cast.');
+  bag.setAttribute('aria-label', 'Rune bag. Hold still to move, or slide back and forth to shake and release to cast.');
   bag.innerHTML = '<span class="rune-count" hidden></span>';
   bag.hidden = true;
   const note = document.createElement('div');
@@ -73,11 +73,12 @@ export function createRuneCast({
   bag.addEventListener('contextmenu', blockMenu);
   note.addEventListener('contextmenu', blockMenu);
 
-  let held = null; // { id, mode, n, t0, x0, y0, dx, dy, wx0, wy0, trail, holdTimer, tickTimer, parkedTap, startAnchor, shook, lastMoveDir, reversals, lastShakeTickTs }
+  let held = null; // { id, mode, n, t0, x0, y0, dx, dy, wx0, wy0, dwx, dwy, travelPx, lastDirX, lastDirY, dirFlips, trail, holdTimer, tickTimer, parkedTap, startAnchor, shook, lastMoveDir, reversals, lastShakeTickTs }
   let spill = null; // { t, holdDur, returnDur, startWx, startWy, pourDirX, pourDirY }
   let shakeTimers = [];
   let pulseTimer = null;
   const lastBagPos = { x: 0, y: 0, size: 120 };
+  const lastBagRect = { left: 0, right: 0, top: 0, bottom: 0 };
   let sweeping = false;
   let pendingTimers = [];
   let gatherTimer = null;
@@ -341,7 +342,7 @@ export function createRuneCast({
       const cur = activeRunesEntry();
       if (!cur || cur.isParked || h.n >= Math.min(MAX_HANDFUL, cur.model.deckIds.length)) return;
       const tNow = performance.now();
-      if (tNow - (h.lastShakeTickTs || 0) < 240) return;
+      if (tNow - (h.lastShakeTickTs || 0) < 260) return;
       h.n += 1;
       h.lastShakeTickTs = tNow;
       count.textContent = String(h.n);
@@ -350,7 +351,7 @@ export function createRuneCast({
       else if (audio.playStoneClick) audio.playStoneClick(0.95 + h.n * 0.04);
       else audio.playCardLand(false);
       vibrate(8);
-    }, 260);
+    }, 300);
   }
 
   function startMove(h) {
@@ -363,7 +364,8 @@ export function createRuneCast({
     bag.classList.add('is-moving');
     count.hidden = true;
     audio.playDeckPickOrSet?.(true);
-    vibrate(6);
+    vibrate(14);
+    if (h.parkedTap) activateBag?.();
   }
 
   function drop() {
@@ -431,13 +433,19 @@ export function createRuneCast({
       wy0: w0.y,
       dwx: 0,
       dwy: 0,
+      travelPx: 0,
+      lastDirX: 0,
+      lastDirY: 0,
+      dirFlips: 0,
       trail: [{ x: e.clientX, y: e.clientY, t: now }],
       holdTimer: null,
       tickTimer: null,
+      startBottom: lastBagRect.bottom,
     };
-    if (!entry.isParked && entry.model.deckIds.length) {
-      h.holdTimer = setTimeout(() => startGather(h), 220);
-    }
+    // Card-onboarding parity: hold still to pick up and carry the sack across the table
+    h.holdTimer = setTimeout(() => {
+      if (held === h && h.mode === 'pending') startMove(h);
+    }, 380);
   });
 
   bag.addEventListener('pointermove', (e) => {
@@ -450,63 +458,95 @@ export function createRuneCast({
     h.dwx = clamp(wNow.x - h.wx0, -2.2, 2.2);
     h.dwy = clamp(wNow.y - h.wy0, -2.2, 2.2);
     const now = performance.now();
+    const stepDx = prevPt ? e.clientX - prevPt.x : 0;
+    const stepDy = prevPt ? e.clientY - prevPt.y : 0;
+    const stepLen = Math.hypot(stepDx, stepDy);
+    h.travelPx += stepLen;
     h.trail.push({ x: e.clientX, y: e.clientY, t: now });
     while (h.trail.length > 2 && now - h.trail[0].t > 120) h.trail.shift();
     const dist = Math.hypot(h.dx, h.dy);
-    const { speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
+    const { vx, speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
 
+    // Once the reader begins moving, cancel hold-to-move (matches card deck gesture-controller.js)
+    if (h.mode === 'pending' && h.holdTimer && (dist > 12 || h.travelPx > 16)) {
+      clearTimeout(h.holdTimer);
+      h.holdTimer = null;
+    }
+
+    // Track reversals both by vector dot product and axis sign flips
     let shookAccent = false;
-    if (prevPt) {
-      const stepX = e.clientX - prevPt.x;
-      const stepY = e.clientY - prevPt.y;
-      const stepLen = Math.hypot(stepX, stepY);
-      if (stepLen >= 6) {
-        const ux = stepX / stepLen;
-        const uy = stepY / stepLen;
-        if (h.lastMoveDir && ux * h.lastMoveDir.x + uy * h.lastMoveDir.y < -0.35) {
-          h.reversals.push(now);
-          while (h.reversals.length && now - h.reversals[0] > 550) h.reversals.shift();
-          if (h.mode === 'pending' && !h.parkedTap && activeRunesEntry()?.model.deckIds.length) {
-            clearTimeout(h.holdTimer);
-            h.shook = true;
-            startGather(h);
-          } else if (h.mode === 'gather') {
-            h.shook = true;
-            if (!reduceMotion()) {
-              jiggle.vsq += clamp(speed * 0.22, 0.12, 0.24);
-              impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
-            }
-            const curShake = activeRunesEntry();
-            if (curShake && !curShake.isParked && speed >= 0.24 && now - (h.lastShakeTickTs || 0) >= 180 && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
-              h.n += 1;
-              h.lastShakeTickTs = now;
-              count.textContent = String(h.n);
-              shookAccent = true;
-              vibrate(8);
-            }
+    let reversedThisStep = false;
+    if (Math.abs(stepDx) > 6) {
+      const dirX = Math.sign(stepDx);
+      if (h.lastDirX !== 0 && dirX !== h.lastDirX) {
+        h.dirFlips += 1;
+        reversedThisStep = true;
+      }
+      h.lastDirX = dirX;
+    }
+    if (Math.abs(stepDy) > 5) {
+      const dirY = Math.sign(stepDy);
+      if (h.lastDirY !== 0 && dirY !== h.lastDirY) {
+        h.dirFlips += 1;
+        reversedThisStep = true;
+      }
+      h.lastDirY = dirY;
+    }
+    if (prevPt && stepLen >= 6) {
+      const ux = stepDx / stepLen;
+      const uy = stepDy / stepLen;
+      if (h.lastMoveDir && ux * h.lastMoveDir.x + uy * h.lastMoveDir.y < -0.35) {
+        reversedThisStep = true;
+      }
+      h.lastMoveDir = { x: ux, y: uy };
+      if (reversedThisStep) {
+        h.reversals.push(now);
+        while (h.reversals.length && now - h.reversals[0] > 550) h.reversals.shift();
+        if (h.mode === 'gather') {
+          h.shook = true;
+          if (!reduceMotion()) {
+            jiggle.vsq += clamp(speed * 0.22, 0.12, 0.24);
+            impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
+          }
+          const curShake = activeRunesEntry();
+          if (curShake && !curShake.isParked && speed >= 0.20 && now - (h.lastShakeTickTs || 0) >= 170 && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
+            h.n += 1;
+            h.lastShakeTickTs = now;
+            count.textContent = String(h.n);
+            shookAccent = true;
+            vibrate(8);
           }
         }
-        h.lastMoveDir = { x: ux, y: uy };
       }
     }
 
+    const cur = activeRunesEntry();
     if (h.mode === 'pending') {
-      if (h.parkedTap && dist >= 20) {
+      const hasStones = !h.parkedTap && Boolean(cur?.model.deckIds.length);
+      const isRubbing = hasStones && (((h.reversals.length >= 1 || h.dirFlips >= 1) && h.travelPx > 16) || (speed >= 0.65 && dist >= 16 && !(h.dy > 0 && Math.abs(h.dy) > Math.abs(h.dx) * 1.15)));
+      if (isRubbing) {
+        h.shook = true;
+        startGather(h, 1);
+      } else if (h.reversals.length === 0 && h.dirFlips === 0 && h.dy < -46 && Math.abs(h.dy) > Math.abs(h.dx) * 1.35) {
+        // Straight upward drag toward the top drawer puts the sack away (deck-to-drawer parity)
         startMove(h);
-        activateBag?.();
+        moveBag?.(e.clientX, e.clientY);
+        return;
+      } else if (hasStones && h.reversals.length === 0 && h.dirFlips === 0 && h.dy > 52 && Math.abs(h.dy) > Math.abs(h.dx) * 1.15 && h.startBottom > 0 && e.clientY > h.startBottom + 8) {
+        // Straight pull down off the sack spills 1 stone onto the mat (card downward draw parity)
+        clearTimeout(h.holdTimer);
+        clearInterval(h.tickTimer);
+        held = null;
+        bag.classList.remove('is-moving');
+        count.hidden = true;
+        try { bag.releasePointerCapture?.(e.pointerId); } catch {}
+        cast(1, e.clientX, e.clientY, Math.max(0.45, speed), vx, 0, 0);
         return;
       }
-      if (!h.parkedTap && speed >= 0.65 && dist >= 16 && activeRunesEntry()?.model.deckIds.length) {
-        clearTimeout(h.holdTimer);
-        startGather(h);
-      } else if (dist >= 20) {
-        startMove(h);
-      }
     }
 
-    // Grabbing and shaking back and forth promotes move -> gather while leaving calm drags untouched
-    const cur = activeRunesEntry();
-    if (h.mode === 'move' && !h.parkedTap && h.reversals.length >= 2 && speed >= 0.28 && e.clientY > 110 && cur?.model.deckIds.length) {
+    // Safety valve: if they held slightly too long and entered move, shaking back & forth switches to gather
+    if (h.mode === 'move' && !h.parkedTap && h.reversals.length >= 2 && speed >= 0.24 && e.clientY > 110 && cur?.model.deckIds.length) {
       cur.sim.setDeckHome(h.startAnchor.x, h.startAnchor.y, true);
       endMoveBag?.(e.clientX, e.clientY, true);
       h.mode = 'pending';
@@ -528,7 +568,6 @@ export function createRuneCast({
     const h = held;
     const now = performance.now();
     const { vx, vy, speed } = releaseVelocity(h.trail, e.clientX, e.clientY, now);
-    const dist = Math.hypot(e.clientX - h.x0, e.clientY - h.y0);
     const releaseWx = h.dwx || 0;
     const releaseWy = h.dwy || 0;
     clearTimeout(h.holdTimer);
@@ -549,16 +588,6 @@ export function createRuneCast({
     if (h.mode === 'pending') {
       if (h.parkedTap) activateBag?.();
       else poke();
-      return;
-    }
-    // Safety valve: calm slide after a brief hold moves the bag instead of casting
-    if (dist >= 28 && speed < 0.24 && !h.shook) {
-      endMoveBag?.(e.clientX, e.clientY, false);
-      if (!reduceMotion()) {
-        jiggle.vsq += 0.14;
-        impulseTassels(-0.8, 0.9);
-      }
-      audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
       return;
     }
     const v = view();
@@ -651,8 +680,8 @@ export function createRuneCast({
 
     const { sim } = entry;
     const home = sim.getDeckAnchor();
-    const ox = held ? (held.mode === 'move' ? 0 : (held.dwx || 0)) : spillWx;
-    const oy = held ? (held.mode === 'move' ? 0 : (held.dwy || 0)) : spillWy;
+    const ox = held ? (held.mode === 'gather' ? (held.dwx || 0) : 0) : spillWx;
+    const oy = held ? (held.mode === 'gather' ? (held.dwy || 0) : 0) : spillWy;
     const bagWx = home.x + ox;
     const bagWy = home.y + oy;
 
@@ -787,6 +816,10 @@ export function createRuneCast({
     lastBagPos.x = mid.x;
     lastBagPos.y = mid.y;
     lastBagPos.size = bw;
+    lastBagRect.left = tx;
+    lastBagRect.right = tx + bw;
+    lastBagRect.top = ty;
+    lastBagRect.bottom = ty + bh;
 
     bag.style.width = `${bw}px`;
     bag.style.height = `${bh}px`;
@@ -800,9 +833,9 @@ export function createRuneCast({
     const noteX = Math.round(clamp(mid.x, v.left + padX, v.left + v.w - padX));
     note.style.transform = `translate3d(${noteX}px,${noteY}px,0) translateX(-50%)`;
 
-    if (held?.mode === 'gather') hint.textContent = 'Shake & release to spill · hold for more';
-    else if (held?.mode === 'move') hint.textContent = 'Drag to move · top strip puts away';
-    else hint.textContent = 'Shake or hold to spill · drag to move';
+    if (held?.mode === 'gather') hint.textContent = 'Keep shaking for more · release to spill';
+    else if (held?.mode === 'move') hint.textContent = 'Slide to move · top strip puts away';
+    else hint.textContent = 'Slide back & forth to cast · hold to move';
     hint.hidden = entry.isParked || (Boolean(out) && !held);
     gatherBtn.hidden = entry.isParked || !out || Boolean(held);
 
