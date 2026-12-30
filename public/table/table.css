@@ -1693,6 +1693,9 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 .drawer-daycard-slot, .drawer-featured-slot { background: rgba(236, 244, 255, 0.08); border: 1px solid rgba(238, 245, 255, 0.40); box-shadow: inset 0 1px 0 rgba(248, 251, 255, 0.58), inset 0 -1px 8px rgba(8, 13, 30, 0.26); }
 .drawer-daycard-slot::after, .drawer-featured-slot::after { background: #f2f7ff; box-shadow: 0 0 12px 3px rgba(196, 222, 255, 0.85), 0 10px 20px 6px rgba(96, 138, 224, 0.24); }
 .drawer-featured-name { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14.5px; letter-spacing: 0.01em; color: #f8fbff; }
+/* Nothing else sits up there now, so the featured deck lies open on the drawer, with no box or lamp around it. */
+.drawer-featured-slot { background: none; border: 0; box-shadow: none; padding-top: 6px; height: calc(var(--card-h) + 20px); }
+.drawer-featured-slot::after { content: none; }
 .drawer-carousel-page .drawer-item.cubby.is-out:not([data-deck-id="orrery"], [data-deck-id="astrolabe"], [data-deck-id="volvelle"]) .cubby-well:has(.is-prop) { background: rgba(236, 244, 255, 0.08); box-shadow: inset 0 1px 0 rgba(248, 251, 255, 0.46), inset 0 -1px 8px rgba(8, 13, 30, 0.28); }
 /* drawer.js moves the bar with the scroll, so no transition of its own */
 .drawer-page-body > .drawer-filters.is-hidden { visibility: hidden; pointer-events: none; }
