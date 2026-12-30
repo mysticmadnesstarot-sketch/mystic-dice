@@ -1031,5 +1031,161 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/urania-mirror/cards/orion.webp",
       "/cards/decks/urania-mirror/cards/pegasus.webp"
     ]
+  },
+  "seals-and-spirits": {
+    "label": "Seals & Spirits · 1801",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/seals-and-spirits/cards/ss-01.webp",
+      "/cards/decks/seals-and-spirits/cards/ss-06.webp",
+      "/cards/decks/seals-and-spirits/cards/ss-15.webp",
+      "/cards/decks/seals-and-spirits/cards/ss-20.webp",
+      "/cards/decks/seals-and-spirits/cards/ss-25.webp"
+    ]
+  },
+  "wonder-clock": {
+    "label": "The Wonder Clock · 1887",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/wonder-clock/cards/wc-01.webp",
+      "/cards/decks/wonder-clock/cards/wc-21.webp",
+      "/cards/decks/wonder-clock/cards/wc-38.webp",
+      "/cards/decks/wonder-clock/cards/wc-57.webp",
+      "/cards/decks/wonder-clock/cards/wc-78.webp"
+    ]
+  },
+  "redoute-lilies": {
+    "label": "Redouté’s Lilies · 1802–1816",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/redoute-lilies/cards/rl-01.webp",
+      "/cards/decks/redoute-lilies/cards/rl-09.webp",
+      "/cards/decks/redoute-lilies/cards/rl-17.webp",
+      "/cards/decks/redoute-lilies/cards/rl-25.webp",
+      "/cards/decks/redoute-lilies/cards/rl-33.webp"
+    ]
+  },
+  "bloch-fishes": {
+    "label": "Bloch’s Fishes · 1780s",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/bloch-fishes/cards/bf-01.webp",
+      "/cards/decks/bloch-fishes/cards/bf-06.webp",
+      "/cards/decks/bloch-fishes/cards/bf-11.webp",
+      "/cards/decks/bloch-fishes/cards/bf-16.webp",
+      "/cards/decks/bloch-fishes/cards/bf-21.webp"
+    ]
+  },
+  "lilac-fairy": {
+    "label": "The Lilac Fairy Tales · 1910",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/lilac-fairy/cards/lf-01.webp",
+      "/cards/decks/lilac-fairy/cards/lf-10.webp",
+      "/cards/decks/lilac-fairy/cards/lf-19.webp",
+      "/cards/decks/lilac-fairy/cards/lf-28.webp",
+      "/cards/decks/lilac-fairy/cards/lf-39.webp"
+    ]
+  },
+  "aldrovandi-monsters": {
+    "label": "Aldrovandi’s Monsters · 1642",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/aldrovandi-monsters/cards/am-01.webp",
+      "/cards/decks/aldrovandi-monsters/cards/am-13.webp",
+      "/cards/decks/aldrovandi-monsters/cards/am-27.webp",
+      "/cards/decks/aldrovandi-monsters/cards/am-35.webp",
+      "/cards/decks/aldrovandi-monsters/cards/am-46.webp"
+    ]
+  },
+  "posada-street": {
+    "label": "Posada’s Street Oracle · 1880–1913",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/posada-street/cards/ps-02.webp",
+      "/cards/decks/posada-street/cards/ps-09.webp",
+      "/cards/decks/posada-street/cards/ps-15.webp",
+      "/cards/decks/posada-street/cards/ps-26.webp",
+      "/cards/decks/posada-street/cards/ps-33.webp"
+    ]
+  },
+  "simeon-solomon": {
+    "label": "Simeon Solomon Oracle · 1850s–1890s",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/simeon-solomon/cards/ss-02.webp",
+      "/cards/decks/simeon-solomon/cards/ss-11.webp",
+      "/cards/decks/simeon-solomon/cards/ss-18.webp",
+      "/cards/decks/simeon-solomon/cards/ss-28.webp",
+      "/cards/decks/simeon-solomon/cards/ss-36.webp"
+    ]
+  },
+  "harry-clarke": {
+    "label": "Harry Clarke Oracle · 1916–1925",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/harry-clarke/cards/hc-01.webp",
+      "/cards/decks/harry-clarke/cards/hc-09.webp",
+      "/cards/decks/harry-clarke/cards/hc-17.webp",
+      "/cards/decks/harry-clarke/cards/hc-25.webp",
+      "/cards/decks/harry-clarke/cards/hc-33.webp"
+    ]
+  },
+  "svyatki-oracle": {
+    "label": "Holy Nights Divination · 1800s–1920s",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/svyatki-oracle/cards/sv-02.webp",
+      "/cards/decks/svyatki-oracle/cards/sv-11.webp",
+      "/cards/decks/svyatki-oracle/cards/sv-16.webp",
+      "/cards/decks/svyatki-oracle/cards/sv-20.webp",
+      "/cards/decks/svyatki-oracle/cards/sv-25.webp"
+    ]
+  },
+  "hilma-af-klint": {
+    "label": "Hilma af Klint Oracle · 1890s–1920s",
+    "aspect": 0.75,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/hilma-af-klint/cards/hk-01.webp",
+      "/cards/decks/hilma-af-klint/cards/hk-06.webp",
+      "/cards/decks/hilma-af-klint/cards/hk-10.webp",
+      "/cards/decks/hilma-af-klint/cards/hk-16.webp",
+      "/cards/decks/hilma-af-klint/cards/hk-20.webp"
+    ]
+  },
+  "blake-dante": {
+    "label": "Blake’s Dante · 1824–1827",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/blake-dante/cards/bd-03.webp",
+      "/cards/decks/blake-dante/cards/bd-05.webp",
+      "/cards/decks/blake-dante/cards/bd-10.webp",
+      "/cards/decks/blake-dante/cards/bd-17.webp",
+      "/cards/decks/blake-dante/cards/bd-25.webp"
+    ]
+  },
+  "rackham-ink": {
+    "label": "Rackham in Ink · 1912",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/rackham-ink/cards/ri-01.webp",
+      "/cards/decks/rackham-ink/cards/ri-12.webp",
+      "/cards/decks/rackham-ink/cards/ri-25.webp",
+      "/cards/decks/rackham-ink/cards/ri-37.webp",
+      "/cards/decks/rackham-ink/cards/ri-44.webp"
+    ]
   }
 };

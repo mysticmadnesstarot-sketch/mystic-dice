@@ -2,6 +2,7 @@
 # Change the destination here any time. utm_source shows the scan in Squarespace analytics.
 /tag      https://mysticmadnesstarot.com/?utm_source=qr-tag  302
 /tag/*    https://mysticmadnesstarot.com/?utm_source=qr-tag-:splat  302
+/cards-prototype/*  /  301
 # Library cards renamed after a fact check
 /library/tarot/audubon-birds/blue-green-warbler/  /library/tarot/audubon-birds/black-and-yellow-warbler/  301
 /library/tarot/bauer-folklore/the-boy-and-the-wood-spirits/  /library/tarot/bauer-folklore/the-crow-beneath-the-water/  301

@@ -1,7 +1,7 @@
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=46';
+import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=48';
 import { askCrow, cardsFor } from './talk.js?v=44';
 import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=44';
 
@@ -29,8 +29,8 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-/* One pane of the same glass as the buttons (Matthew, 12-29: "a more modern glass, like our buttons, minimal ui") */
-#wick .wick-say{display:block;padding:0;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(255,255,255,.08)),rgba(17,15,23,.74);-webkit-backdrop-filter:blur(22px) saturate(125%);backdrop-filter:blur(22px) saturate(125%);box-shadow:var(--glass-rim);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
+/* One pane of Smoked Warm Glass, matching every Divinary sheet and control */
+#wick .wick-say{display:block;padding:0;border-radius:20px;background:var(--ui-surface,rgba(22,19,16,.90));border:1px solid var(--ui-border,rgba(255,236,204,.11));-webkit-backdrop-filter:var(--ui-blur,blur(14px) saturate(1.12));backdrop-filter:var(--ui-blur,blur(14px) saturate(1.12));box-shadow:var(--ui-rim-float,inset 0 1px 0 rgba(255,240,212,.14),0 10px 28px rgba(0,0,0,.5));color:var(--ui-ink,#f1e8d8);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
 #wick .wick-say.is-out{animation:wickOut .16s ease-in both}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
@@ -39,7 +39,7 @@ const CSS = `
 #wick .wick-words>p{padding-right:34px}
 #wick .wick-say p{font-weight:600;letter-spacing:.005em;text-wrap:pretty}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:7px;right:7px;width:40px;height:40px;margin:0;border-radius:50%;font-size:22px;line-height:1;opacity:.65}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,236,204,.11));background:var(--ui-surface-pill,rgba(26,22,19,.78));color:var(--ui-ink,#f1e8d8);font-size:18px;line-height:1;opacity:.85}
 #wick .wick-ask{gap:8px;margin-top:12px}
 #wick .wick-ask button{padding:0 16px;border-radius:999px;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);font-size:14px;transition:background .15s ease}
 #wick .wick-ask button:active{background:rgba(255,255,255,.24)}

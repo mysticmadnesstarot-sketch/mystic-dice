@@ -1,6 +1,10 @@
 // Every deck manifest parses, its card ids and names are unique, and every image it names exists.
+// Also verifies every visible catalog deck is wired into TABLE_TOOLS and DRAWER_PREVIEWS with unique IDs.
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { DECK_CATALOG } from '../../public/cards/data/deck-registry.js';
+import { TABLE_TOOLS } from '../../public/table/tools.js';
+import { DRAWER_PREVIEWS } from '../../public/table/drawer-preview-data.js';
 
 const root = new URL('../../public/cards/decks/', import.meta.url);
 let decks = 0;
@@ -18,4 +22,12 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   decks++;
 }
 assert.ok(decks > 0);
-console.log(`deck data ok (${decks} decks)`);
+
+const toolIds = TABLE_TOOLS.map(t => t.id);
+assert.deepEqual(toolIds.filter((v, i) => toolIds.indexOf(v) !== i), [], 'TABLE_TOOLS has duplicate ids');
+const toolIdSet = new Set(toolIds);
+for (const entry of DECK_CATALOG.filter(d => !d.hiddenInDrawer)) {
+  assert.ok(toolIdSet.has(entry.id), `DECK_CATALOG deck missing from TABLE_TOOLS: ${entry.id}`);
+  assert.ok(entry.id in DRAWER_PREVIEWS, `DECK_CATALOG deck missing from DRAWER_PREVIEWS: ${entry.id}`);
+}
+console.log(`deck data ok (${decks} decks, ${toolIds.length} tools)`);

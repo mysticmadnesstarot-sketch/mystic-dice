@@ -11,43 +11,57 @@
   --panel: #221a12;
   --line: #3a2d20;
   --bg-deep: #0c0a14;
-  /* Pure achromatic liquid-glass material for table chrome */
+  /* Smoked Warm Glass — single unified chrome system across Divinary UI */
+  --ui-surface: rgba(22, 19, 16, 0.90);
+  --ui-surface-reading: rgba(21, 18, 15, 0.93);
+  --ui-surface-pill: rgba(26, 22, 19, 0.78);
+  --ui-surface-raised: rgba(44, 38, 33, 0.92);
+  --ui-surface-active: rgba(58, 49, 41, 0.94);
+  --ui-blur: blur(14px) saturate(1.12);
+  --ui-border: rgba(255, 236, 204, 0.11);
+  --ui-border-strong: rgba(236, 200, 101, 0.34);
+  --ui-rim: inset 0 1px 0 rgba(255, 240, 212, 0.14), 0 -8px 32px rgba(0, 0, 0, 0.52);
+  --ui-rim-float: inset 0 1px 0 rgba(255, 240, 212, 0.14), 0 10px 28px rgba(0, 0, 0, 0.50);
+  --ui-ink: #f1e8d8;
+  --ui-muted: rgba(241, 232, 216, 0.68);
+  --ui-accent: #ecc865;
+  --ui-accent-hover: #f3d37a;
+  --ui-accent-ink: #1b130a;
+  /* Warm smoked-glass aliases for existing controls */
   --glass-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(255, 255, 255, 0.04) 55%,
-    rgba(255, 255, 255, 0.075) 100%
+    rgba(42, 36, 30, 0.76) 0%,
+    rgba(24, 20, 17, 0.80) 58%,
+    rgba(34, 29, 24, 0.78) 100%
   );
   --glass-bg-hover: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.07) 55%,
-    rgba(255, 255, 255, 0.11) 100%
+    rgba(56, 47, 39, 0.86) 0%,
+    rgba(34, 28, 23, 0.88) 58%,
+    rgba(46, 39, 32, 0.86) 100%
   );
   --glass-bg-active: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.11) 55%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(68, 56, 44, 0.92) 0%,
+    rgba(42, 35, 28, 0.92) 58%,
+    rgba(56, 47, 37, 0.90) 100%
   );
-  --glass-panel: rgba(20, 22, 30, 0.52);
+  --glass-panel: var(--ui-surface);
   --glass-rim:
-    inset 1px 1px 1px rgba(255, 255, 255, 0.24),
-    inset -1px -1px 1.25px rgba(255, 255, 255, 0.09),
-    0 8px 24px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 rgba(255, 240, 212, 0.15),
+    0 0 0 1px rgba(255, 236, 204, 0.10),
+    0 8px 24px rgba(0, 0, 0, 0.44);
   --glass-rim-hover:
-    inset 1px 1px 1.5px rgba(255, 255, 255, 0.34),
-    inset -1px -1px 1.5px rgba(255, 255, 255, 0.14),
-    0 0 18px rgba(255, 255, 255, 0.16),
-    0 10px 26px rgba(0, 0, 0, 0.46);
+    inset 0 1px 0 rgba(255, 242, 218, 0.22),
+    0 0 0 1px rgba(236, 200, 101, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.48);
   --glass-rim-glow:
-    inset 1px 1px 2px rgba(255, 255, 255, 0.48),
-    inset -1px -1px 2px rgba(255, 255, 255, 0.18),
-    inset 0 0 14px rgba(255, 255, 255, 0.14),
-    0 0 24px rgba(255, 255, 255, 0.28),
-    0 10px 28px rgba(0, 0, 0, 0.48);
-  --text-main: rgba(255, 255, 255, 0.92);
-  --text-muted: rgba(255, 255, 255, 0.64);
+    inset 0 1px 0 rgba(255, 244, 222, 0.28),
+    0 0 0 1px rgba(236, 200, 101, 0.42),
+    0 0 18px rgba(236, 200, 101, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.50);
+  --text-main: var(--ui-ink);
+  --text-muted: var(--ui-muted);
   --radius-pill: 999px;
 }
 
@@ -454,6 +468,9 @@ body {
 
 .util-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--glass-bg);
   color: var(--text-main);
   border: none;
@@ -528,14 +545,21 @@ body {
   top: calc(max(10px, env(safe-area-inset-top)) + 48px);
   right: 12px;
   width: min(278px, calc(100vw - 24px));
-  background: var(--glass-panel);
-  border: none;
-  box-shadow: var(--glass-rim), 0 18px 44px rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(22px) saturate(115%);
-  -webkit-backdrop-filter: blur(22px) saturate(115%);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-rim-float), 0 18px 44px rgba(0, 0, 0, 0.58);
+  backdrop-filter: var(--ui-blur);
+  -webkit-backdrop-filter: var(--ui-blur);
   border-radius: 20px;
   padding: 14px 16px;
   z-index: 21;
+}
+
+.settings-popover .help-header h2 {
+  font: 600 1.02rem/1.2 Cinzel, Georgia, serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ui-ink);
 }
 
 .settings-popover[hidden] {
@@ -2323,11 +2347,11 @@ body {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-color: var(--bg);
+  background-color: var(--ui-surface-raised);
   background-image: none;
-  font: 600 15px Figtree, sans-serif;
-  color: var(--ink);
-  border: 1px solid var(--line);
+  font: 600 15px/42px Figtree, sans-serif;
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
   border-radius: 12px;
   padding: 0 40px 0 14px;
   cursor: pointer;

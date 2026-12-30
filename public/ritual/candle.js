@@ -2,7 +2,7 @@
 // MMTC's own practice, not a historical custom. The intention stays on this device.
 import { CANDLE, flameZ } from '../cards/render/candle-prop.js?v=7';
 import { heightOf, endFor, spent, wake, leftWords } from './burn.js?v=2';
-import { renderDeckShop } from '../cards/data/shop.js?v=65';
+import { renderDeckShop } from '../cards/data/shop.js?v=66';
 // The two intentions we pour. The steps are the ones on the card that comes with each candle.
 const steps = (prepare, focus, say, activity, often, use) => [
   ['Prepare', prepare], ['Set intention', focus], ['Light and affirm', `“${say}”`], ['Ritual activity', activity],

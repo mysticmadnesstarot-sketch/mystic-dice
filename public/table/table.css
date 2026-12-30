@@ -944,7 +944,7 @@ body.table-arriving #open-drawer-cta { opacity: 0 !important; pointer-events: no
   flex: 0 0 100%;
   min-width: 0;
   box-sizing: border-box;
-  padding: 3px var(--drawer-gutter, 14px);
+  padding: 3px var(--drawer-gutter, 14px) 26px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1409,7 +1409,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-search { box-sizing: border-box; width: calc(100% - 2 * var(--drawer-gutter, 14px)); max-width: var(--drawer-column, 420px); height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--glass-bg), rgba(20,22,30,.34); box-shadow: var(--glass-rim); color: #fff; font: inherit; font-size: 16px; }
 .drawer-search:focus { outline: none; background: var(--glass-bg-hover), rgba(20,22,30,.34); box-shadow: var(--glass-rim-hover); }
 .drawer-search::placeholder { color: rgba(255,255,255,.6); font-size: 13px; }
-.drawer-chips { box-sizing: border-box; display: flex; gap: 7px; max-width: 100%; margin: -4px 0 -12px; padding: 4px var(--drawer-gutter, 14px) 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
+.drawer-chips { box-sizing: border-box; display: flex; gap: 7px; max-width: 100%; margin: -4px 0 -12px; padding: 4px max(24px, var(--drawer-gutter, 14px)) 12px var(--drawer-gutter, 14px); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
 .drawer-chips::-webkit-scrollbar { display: none; }
 /* Wide screens: the day's pull, search, names and rows all share one column, edge to edge */
 @media (hover: hover) and (pointer: fine) { .drawer-chips { width: 100%; max-width: var(--drawer-column, 100%); padding: 4px 0 12px; } .drawer-page-body > .drawer-today { padding-inline: 0; } }
@@ -1604,7 +1604,10 @@ body:has(.tool-drawer.is-open) :is(#btn-crow, #btn-settings) { display: none; }
 .lens.is-complete ~ .journal-keep .journal-new { display: inline-flex; align-items: center; justify-content: center; }
 
 /* Settings: account first, then grouped rows */
-.settings-popover { width: min(320px, calc(100vw - 24px)); max-height: calc(100% - max(10px, env(safe-area-inset-top)) - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.settings-popover { width: min(320px, calc(100vw - 24px)); max-height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 146px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 480px) {
+  .settings-popover { left: 12px; right: 12px; width: auto; max-height: calc(100dvh - max(10px, env(safe-area-inset-top)) - 208px); }
+}
 .settings-popover h3 { margin: 6px 0 -3px 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .settings-card { display: flex; flex-direction: column; padding: 2px 12px; border-radius: 14px; background: rgba(255,255,255,.06); }
 .settings-card:not(:has(> :not([hidden]))) { display: none; }
@@ -1658,10 +1661,10 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 @media (prefers-reduced-motion: reduce) { .arrival { transition: none; } }
 
 /* The settings panel is the same dark as the drawers, so the cards behind it don't muddy it; button names stay readable over any mat */
-.settings-popover { background: rgba(23,18,15,.93); }
+.settings-popover { background: var(--ui-surface); }
 .fab-label { color: #f6eedd; text-shadow: 0 0 5px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 1px 2px #000; }
-/* Dark glass under the four buttons, so their icons hold up over a bright part of the mat even where blur is off */
-.fab-btn { background-color: rgba(16,14,22,.5); }
+/* Warm smoked glass under the bottom buttons, so their icons hold up over a bright part of the mat even where blur is off */
+.fab-btn { background-color: var(--ui-surface-pill); }
 /* A mat's place is the shape of the folded cloth */
 .drawer-carousel-page .drawer-item.cubby.is-out[data-deck-id^="mat-"] .cubby-well:has(.is-prop) { border-radius: 0; background: linear-gradient(rgba(8,3,1,.62), rgba(14,6,2,.36)); box-shadow: none; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
 /* The same star as the deck's own sheet, in the same corner of its preview: there for everyone, open or locked */
@@ -1670,14 +1673,22 @@ body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin
 /* The featured deck says it's open beside its name, where there's room for it */
 .drawer-featured-slot .drawer-lock { display: none; }
 .drawer-featured:has(.drawer-lock.is-featured) .drawer-featured-name::after { content: ' · Open today'; font-weight: 400; }
-/* Bottom drawers, and the typing and picking controls up top: flat charcoal with soft edges, the way ChatGPT and
-   Claude look in dark mode (Matthew, 2026-12-29). No glass, no tint, no glow. */
-:root { --char: #212121; --char-raised: #2f2f2f; --char-picked: #454545; --char-edge: rgba(255,255,255,.1); }
-body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--char); border: 1px solid var(--char-edge); border-bottom: 0; border-radius: 24px 24px 0 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -8px 30px rgba(0,0,0,.45); color: #ececec; }
-body .journal-sheet { --ink: #ececec; --soft: #b4b4b4; --line: var(--char-edge); --tile: var(--char-raised); }
-body .drawer-search, body .drawer-chip { background: var(--char-raised); border: 1px solid var(--char-edge); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #ececec; }
-body .drawer-search:focus { background: var(--char-raised); border-color: rgba(255,255,255,.28); box-shadow: none; }
-body .drawer-search::placeholder { color: #a0a0a0; }
-@media (hover: hover) { body .drawer-chip:hover { background: #3a3a3a; box-shadow: none; } }
-body .drawer-chip[aria-current="true"] { background: var(--char-picked); border-color: rgba(255,255,255,.24); box-shadow: none; color: #fff; }
-body .jq-save { background: #ececec; color: #171717; }
+/* Smoked Warm Glass: one unified UI surface across bottom sheets, drawers, controls, and primary CTAs */
+body .meaning-card, body .meaning-card.jq, body .glass-sheet, body .deck-intro-panel { background: var(--ui-surface-reading); border: 1px solid var(--ui-border); border-bottom: 0; border-radius: 24px 24px 0 0; -webkit-backdrop-filter: var(--ui-blur); backdrop-filter: var(--ui-blur); box-shadow: var(--ui-rim); color: var(--ui-ink); }
+body .glass-sheet { background: var(--ui-surface); }
+body .journal-sheet { --ink: var(--ui-ink); --soft: var(--ui-muted); --line: var(--ui-border); --tile: rgba(255, 240, 214, 0.055); }
+body .drawer-search, body .drawer-chip { background: rgba(28, 21, 16, 0.86); border: 1px solid rgba(255, 232, 194, 0.14); box-shadow: inset 0 1px 0 rgba(255, 238, 206, 0.10), 0 3px 10px rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ui-ink); }
+body .drawer-chip { flex-shrink: 0; }
+body .drawer-search:focus { background: rgba(36, 28, 21, 0.94); border-color: var(--ui-border-strong); box-shadow: inset 0 1px 0 rgba(255, 238, 206, 0.14), 0 0 0 2px rgba(236, 200, 101, 0.16); }
+body .drawer-search::placeholder { color: rgba(241, 232, 216, 0.56); }
+@media (hover: hover) { body .drawer-chip:hover { background: rgba(44, 34, 26, 0.92); border-color: rgba(255, 232, 194, 0.24); box-shadow: none; } }
+body .drawer-chip[aria-current="true"] { background: rgba(236, 200, 101, 0.20); border-color: rgba(236, 200, 101, 0.55); box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.22); color: #fff6df; }
+/* Unified primary CTAs: antique gold */
+body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .util-btn, .share-spread-main, .chart-add.share-spread-main, .journal-book .chart-add { background: var(--ui-accent); color: var(--ui-accent-ink); border: 0; font-weight: 600; }
+@media (hover: hover) { body .jq-save:hover, .deck-intro-foot button.is-main:hover, [data-account-row]:not(.is-in) .util-btn:hover, .share-spread-main:hover, .journal-book .chart-add:hover { background: var(--ui-accent-hover); } }
+/* Unified circular smoked-glass close buttons */
+.deck-intro button.is-close, .jq-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--ui-border); background: var(--ui-surface-pill); box-shadow: inset 0 1px 0 rgba(255, 240, 212, 0.14); color: var(--ui-ink); opacity: 0.9; font-size: 18px; line-height: 1; }
+.deck-intro button.is-close { top: 15px; right: 12px; }
+@media (hover: hover) { .deck-intro button.is-close:hover, .jq-close:hover { background: var(--ui-surface-raised); border-color: var(--ui-border-strong); opacity: 1; } }
+/* Keep sheet titles consistent in small-caps Cinzel */
+.deck-intro-head h2, .journal-sheet .meaning-card-title, .reading-sheet .sheet-title { font-family: Cinzel, Georgia, serif; letter-spacing: 0.04em; text-transform: uppercase; }

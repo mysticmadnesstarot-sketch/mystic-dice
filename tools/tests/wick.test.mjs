@@ -15,7 +15,7 @@ let l = whereAt(sit, at(0, 0));
 assert(l.line.low && l.tap && /Welcome to your table/.test(l.text), 'he welcomes them, low, and waits for a tap');
 for (let i = 0; i < 2; i++) { everything.push(whereAt(sit, at(0, 0))); assert(whereAt(sit, at(0, 0)).tap, 'the hello waits for them'); sit.i += 1; }
 l = whereAt(sit, at(0, 0));
-assert(l.line.ask.map(([id]) => id).join() === 'one,tour', 'and then one choice, by what they want');
+assert(l.line.ask.map(([id]) => id).join() === 'tour,one', 'and then one choice, by what they want');
 
 // One card
 sit = sitDown('one', { first: true, pictures: true, shuffles: 4 });

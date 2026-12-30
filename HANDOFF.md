@@ -1,6 +1,12 @@
-# Handoff · Antigravity · 2026-12-26
+# Handoff · Antigravity · 2026-12-29
 
-Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone QA before any live push.
+Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
+
+## 2026-12-29 (Antigravity): Smoked Warm Glass unification, bug fixes & onboarding polish
+- **Smoked Warm Glass UI system (`styles.css`, `table.css`, `observatory.css`, `journal.css`, `wick.js`)**: replaced flat `#212121` charcoal overrides, cool frosted glass, and competing white/cream CTAs with one canonical `:root` token set (`--ui-surface`, `--ui-surface-reading`, `--ui-surface-pill`, `--ui-surface-raised`, `--ui-blur`, `--ui-border`, `--ui-rim`, `--ui-accent: #ecc865`). Physical props (walnut drawer wood, brass split-flap calendar, cards/mats/dice/candle/crow/lantern) stay tactile; drawer search and chips use warm smoked espresso matching the wood grain. Unified circular smoked-glass `×` close buttons and small-caps `Cinzel` headers across sheets.
+- **Layout fixes**: mobile `Settings` popover fits inside `390×844` without clipping over FABs; `Read` `<select>` `"General"` vertically centered; `Journal` sheet scrolls cleanly above its sticky footer; drawer pages add bottom clearance so labels/`New` badges aren't sliced by the wooden lip and filter chips fade cleanly; Orrery mobile `390×844` scales dial inward so outer zodiac labels fit inside viewport and `.sky-me` scrolls cleanly in one row.
+- **Tests, previews & hygiene**: guarded `dispatchEvent` in `gesture-controller.js` (`deck-engine` 20/20); updated `tests/welcome-bonus.mjs` for preview's 1-try signed-out cap; restored all 13 missing `DRAWER_PREVIEWS` (+`cwebp` fallback in `tools/decks/build_drawer_previews.py` + coverage assertions in `tools/tests/deck-data.test.mjs`); fixed 7 sideways `/library/tarot/` covers in `tools/library/build.py`; removed unused `public/celestial-landscape.jpg` & `public/cards-prototype/` (+301 redirect); deduplicated `ORACLE_IDS`; fixed `'tarot'` copy bug in `daily.js`; added `.ds-shot` `aria-label`s in `shop.js` and `fonts.gstatic.com` preconnect in `index.html`.
+- **Onboarding & crow (`app.js`, `sitting.js`)**: touch-safe walkthrough wording on `<700px`; single-tap scrim dismissal on walkthrough `setcard` step; `WELCOME` highlights the drawer's library of decks, dice, and sky tools; `TOUR` fixes stale `"little book"` copy to reference the bottom `Journal` button.
 
 ## 2026-12-29 (Claude): dice box cleanup on test
 - Opening flies the box up from its spot on the mat (nothing else disappears), then the clear lid slides off to the right; closing reverses it. The closed and open box share one record of the dice (localStorage mm_box_<set>).

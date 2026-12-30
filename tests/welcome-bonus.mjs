@@ -21,7 +21,8 @@ offset=86400000;assert.equal((await req()).limit,3);for(let i=0;i<3;i++)await re
 assert.equal((await req('POST',claim('reader@example.com'))).alreadyClaimed,true);
 r=await req('POST',claim('new@example.com',true));assert.equal(r.left,3);assert.equal(JSON.parse(kv.get('emails:new@example.com')).optin,true);
 assert.equal((await req('GET',undefined,ip,{})).status,503);
-assert.equal((await req('GET',undefined,ip,env,'test-preview.mystic-dice.pages.dev')).left,3);
+const pv=await req('GET',undefined,ip,env,'test-preview.mystic-dice.pages.dev');
+assert.equal(pv.left,1);assert.equal(pv.signin,true);
 console.log('PASS: daily limit, eligibility, valid email, repeat claims, six-reading maximum, next-day reset, email reuse, opt-in, photo metadata, no-store errors, preview isolation.');
 const ownerEnv={...env,OWNER_RESET_KEY:'test-code-123'};
 const callOwner=async(body,cookie='',origin='https://cast.mysticmadnesstarot.com')=>{const res=await onRequest({env:ownerEnv,request:new Request('https://cast.mysticmadnesstarot.com/api/reading',{method:'POST',headers:{'CF-Connecting-IP':ip,'content-type':'application/json','Cookie':cookie,Origin:origin},body:JSON.stringify(body)})});return {status:res.status,cookie:res.headers.get('set-cookie'),...await res.json()}};

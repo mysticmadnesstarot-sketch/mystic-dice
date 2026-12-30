@@ -39,8 +39,8 @@ const turning = (n, words) => ({ point: facedown, hand: 'turn', until: (s) => s.
 const WELCOME = [
   { low: true, tap: true, text: 'Hi. Welcome to your table. Make it sacred in your own way.' },
   { tap: true, text: 'I know the cards and the tools, and where they come from. The intuition’s already yours.' },
-  { text: 'Want me to guide you through a reading, or show you what’s in the drawer? If divination’s new to you, start with a reading.',
-    ask: [['one', 'Guide me through a reading'], ['tour', 'Show me the drawer']] },
+  { text: 'Your drawer up top holds decks, dice, and sky tools from around the world. Want a quick look inside, or would you rather start with a guided reading?',
+    ask: [['tour', 'Show me the drawer'], ['one', 'Guide me through a reading']] },
 ];
 
 // One card, and one only: the table deals no more while he is reading it (LIMITS).
@@ -89,7 +89,7 @@ const AROUND = [
 const TOUR = [
   { do: ['drawer', 'tools'], text: 'This is your drawer. In here are other ways to ask. People have cast dice, coins and tiles for guidance for thousands of years, and they’ve always looked up at the sky.' },
   { do: ['drawer', 'cards'], text: 'Then the cards. Tarot started as a game in Italy, almost six hundred years ago. Every deck in here has its own story and its own way of speaking.' },
-  { tap: 'Start exploring', text: 'Your journal is the little book at the bottom of the table. It knows today’s sky, and your readings land beside it. Take out anything that calls to you.' },
+  { tap: 'Start exploring', text: 'Your journal lives on the Journal button below. It tracks today’s sky, and your readings land there.' },
 ].map((l) => ({ point: 'shelf', low: true, tap: true, ...l }));
 
 /** What he offers when someone taps him. more: they asked for a reading, so which kind. */

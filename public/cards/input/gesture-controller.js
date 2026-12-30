@@ -13,7 +13,7 @@ import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=135';
  * - Two-finger double-tap anywhere (or 'B' key): 3D Bridge Shuffle.
  */
 // The crow keeps track of which gestures the reader has been using
-const used = (id) => dispatchEvent(new CustomEvent('mm:gesture', { detail: id }));
+const used = (id) => typeof dispatchEvent === 'function' && dispatchEvent(new CustomEvent('mm:gesture', { detail: id }));
 
 export class DeckGestureController {
   constructor({ canvas, model, sim, renderer, actions }) {
@@ -1614,7 +1614,7 @@ export class DeckGestureController {
       }
 
       // Sideways across a face-down card, but too slow to turn it
-      if (distTotal > 32 && elapsed < 800 && Math.abs(dxTotal) > Math.abs(dyTotal) * 1.5 && !this.model.getCard(g.cardId)?.faceUp) dispatchEvent(new CustomEvent('mm:tried', { detail: 'flip' }));
+      if (distTotal > 32 && elapsed < 800 && Math.abs(dxTotal) > Math.abs(dyTotal) * 1.5 && !this.model.getCard(g.cardId)?.faceUp && typeof dispatchEvent === 'function') dispatchEvent(new CustomEvent('mm:tried', { detail: 'flip' }));
       if (g.dragging && this.model.heldCardId === g.cardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
         if (this._isOverDeckArea(dropPt) || this._isOverCutPileArea(dropPt)) {

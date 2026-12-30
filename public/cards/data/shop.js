@@ -81,7 +81,7 @@ export function renderDeckShop(el, deckId, baseUrl = '') {
       `<div class="ds-head"><h3>${cfg.head || 'Hold the real deck'}</h3></div>` +
       `<div class="ds-row ds-gallery">` +
       card(p) +
-      shots.map((src) => `<a class="ds-shot" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('') +
+      shots.map((src, i) => `<a class="ds-shot" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('') +
       `<div class="ds-more-label">More from our shop</div>` +
       cfg.more.map((k) => PRODUCTS[k]).filter(Boolean).map(card).join('') +
       `</div>`;

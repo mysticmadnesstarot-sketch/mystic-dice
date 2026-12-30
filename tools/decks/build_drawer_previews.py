@@ -1,73 +1,126 @@
 """Build content-addressed, display-sized derivatives of curated drawer faces.
 
 Run from any directory after changing the drawer preview list or source artwork.
-Requires Pillow. Original artwork and full-size deck manifests are untouched.
+Uses Pillow when available; falls back to cwebp/dwebp/webpinfo (preserving unchanged
+existing thumbnails so binaries do not churn across environments).
+Original artwork and full-size deck manifests are untouched.
 """
 import hashlib
 import io
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
-from PIL import Image
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 ROOT = Path(__file__).resolve().parents[2] / "public"
 TABLE = ROOT / "table"
 DEST = TABLE / "previews"
+ASSETS_JS = TABLE / "drawer-preview-assets.js"
+
 data = json.loads((TABLE / "drawer-preview-data.js").read_text().split("= ", 1)[1].strip().rstrip(";"))
+existing = {}
+if ASSETS_JS.exists():
+    txt = ASSETS_JS.read_text()
+    if "= " in txt:
+        try:
+            existing = json.loads(txt.split("= ", 1)[1].strip().rstrip(";"))
+        except json.JSONDecodeError:
+            existing = {}
+
+CWEBP = shutil.which("cwebp") or "/opt/homebrew/bin/cwebp"
+DWEBP = shutil.which("dwebp") or "/opt/homebrew/bin/dwebp"
+WEBPINFO = shutil.which("webpinfo") or "/opt/homebrew/bin/webpinfo"
+
+
+def make_thumb_pillow(original: bytes, limit: int, quality: int, keep_if_same_size: bool) -> bytes:
+    with Image.open(io.BytesIO(original)) as image:
+        thumb = image.copy()
+        thumb.thumbnail((limit, limit), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        thumb.save(out, "WEBP", quality=quality, method=6)
+        blob = out.getvalue()
+        if (not keep_if_same_size or image.size == thumb.size) and len(original) < len(blob):
+            return original
+        return blob
+
+
+def make_thumb_cwebp(path: Path, original: bytes, limit: int, quality: int, keep_if_same_size: bool) -> bytes:
+    info = subprocess.check_output([WEBPINFO, "-summary", str(path)], text=True)
+    mw = re.search(r"Width:\s*(\d+)", info)
+    mh = re.search(r"Height:\s*(\d+)", info)
+    if not mw or not mh:
+        raise RuntimeError(f"Could not read WebP dimensions for {path}")
+    w, h = int(mw.group(1)), int(mh.group(1))
+    scale = min(1.0, limit / max(w, h))
+    tw = max(1, round(w * scale))
+    th = max(1, round(h * scale))
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = Path(tmp) / "out.webp"
+        cmd = [CWEBP, "-quiet", "-q", str(quality), "-m", "6", "-resize", str(tw), str(th), str(path), "-o", str(out_path)]
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode != 0:
+            png_path = Path(tmp) / "in.png"
+            subprocess.check_call([DWEBP, "-quiet", str(path), "-o", str(png_path)])
+            subprocess.check_call([CWEBP, "-quiet", "-q", str(quality), "-m", "6", "-resize", str(tw), str(th), str(png_path), "-o", str(out_path)])
+        blob = out_path.read_bytes()
+    if (not keep_if_same_size or (tw == w and th == h)) and len(original) < len(blob):
+        return original
+    return blob
+
+
+def build_asset(src: str, limit: int, quality: int, keep_if_same_size: bool) -> tuple[str, int, int]:
+    path = ROOT / src.lstrip("/")
+    original = path.read_bytes()
+    if Image is None:
+        prev = existing.get(src)
+        if prev:
+            prev_path = ROOT / prev.lstrip("/")
+            if prev_path.exists():
+                return prev, len(original), prev_path.stat().st_size
+        blob = make_thumb_cwebp(path, original, limit, quality, keep_if_same_size)
+    else:
+        blob = make_thumb_pillow(original, limit, quality, keep_if_same_size)
+    digest = hashlib.sha256(blob).hexdigest()[:16]
+    deck = src.split("/")[3]
+    target = DEST / deck / f"{path.stem}.{digest}.webp"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(blob)
+    return "/" + target.relative_to(ROOT).as_posix(), len(original), len(blob)
+
+
 assets = {}
 before = after = 0
 for deck, entry in data.items():
     indices = (0, 1, 2, 3) if entry["tiles"] else (2, 4, 0)
+    limit = 180 if entry["tiles"] else 420
     for i in indices:
         src = entry["faces"][i]
-        original = (ROOT / src.lstrip("/")).read_bytes()
-        with Image.open(io.BytesIO(original)) as image:
-            # At most ~135 CSS px tall (120 mm x .9 x 1.25); 420px covers 3x DPR.
-            limit = 180 if entry["tiles"] else 420
-            thumb = image.copy()
-            thumb.thumbnail((limit, limit), Image.Resampling.LANCZOS)
-            out = io.BytesIO()
-            thumb.save(out, "WEBP", quality=82, method=6)
-            blob = out.getvalue()
-            if image.size == thumb.size and len(original) < len(blob):
-                blob = original
-        digest = hashlib.sha256(blob).hexdigest()[:16]
-        target = DEST / deck / f"{Path(src).stem}.{digest}.webp"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(blob)
-        assets[src] = "/" + target.relative_to(ROOT).as_posix()
-        before += len(original)
-        after += len(blob)
+        url, b, a = build_asset(src, limit, 82, keep_if_same_size=True)
+        assets[src] = url
+        before += b
+        after += a
 
-# The deck backs shown in the drawer cubbies: they are drawn about 100 CSS px wide,
-# so the full 500px files only slow the drawer down on a weak signal.
 for src in sorted(set(re.findall(r"thumbUrl: '(/cards/decks/[^']+\.webp)'", (TABLE / "tools.js").read_text()))):
     path = ROOT / src.lstrip("/")
     if not path.exists() or src in assets:
         continue
-    original = path.read_bytes()
-    with Image.open(io.BytesIO(original)) as image:
-        thumb = image.copy()
-        thumb.thumbnail((300, 300), Image.Resampling.LANCZOS)
-        out = io.BytesIO()
-        thumb.save(out, "WEBP", quality=80, method=6)
-        blob = out.getvalue()
-    if len(original) < len(blob):
-        blob = original
-    deck = src.split("/")[3]
-    target = DEST / deck / f"{path.stem}.{hashlib.sha256(blob).hexdigest()[:16]}.webp"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(blob)
-    assets[src] = "/" + target.relative_to(ROOT).as_posix()
-    before += len(original)
-    after += len(blob)
+    url, b, a = build_asset(src, 300, 80, keep_if_same_size=False)
+    assets[src] = url
+    before += b
+    after += a
 
-# Delete only obsolete generated derivatives; the immutable URL changes when bytes change.
 keep = {ROOT / path.lstrip("/") for path in assets.values()}
 for path in DEST.rglob("*.webp"):
     if path not in keep:
         path.unlink()
-(TABLE / "drawer-preview-assets.js").write_text(
+ASSETS_JS.write_text(
     "// Generated by tools/decks/build_drawer_previews.py; do not hand-edit.\n"
     + "export const PREVIEW_ASSETS = " + json.dumps(assets, indent=2) + ";\n"
 )

@@ -378,7 +378,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=56', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=57', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -1240,7 +1240,7 @@ export function initObservatory() {
       const inst = {
         cx: mix(from.cx, W / 2, go),
         cy: mix(from.cy - from.S * RISE, H * ((state.horizonMode ? 0.78 : 0.73) - state.rise), go),
-        S: from.S * ((Math.min(W * (showOuter ? 0.78 : 0.84), H * (state.horizonMode ? 0.43 : 0.5)) / from.S) ** go),
+        S: from.S * ((Math.min(W * (W < 520 ? (showOuter ? 0.39 : 0.42) : (showOuter ? 0.78 : 0.84)), H * (state.horizonMode ? 0.43 : 0.5)) / from.S) ** go),
         slant: mix(from.slant, 0.55, go),
       };
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);

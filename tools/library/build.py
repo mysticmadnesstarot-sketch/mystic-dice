@@ -135,7 +135,8 @@ def build():
         about = m.get('about') or {}
         dpath = f'/library/tarot/{did}/'
         img = lambda c: f"/cards/decks/{did}/{c['image']}"
-        decks.append((m, dpath, about, cards[0]))
+        cover = next((c for c in cards if not c.get('sideways')), cards[0])
+        decks.append((m, dpath, about, cover))
 
         # card pages
         for i, c in enumerate(cards):
@@ -192,7 +193,7 @@ def build():
 {gallery}'''
         title = f"{m['name']}: history and card meanings"
         desc = clip(' '.join(about.get('history', [])[:1]) or m.get('description', ''))
-        write(dpath, page(title, desc, dpath, body, BASE + img(cards[0]), [('Tarot library', '/library/tarot/'), (m['name'], None)]))
+        write(dpath, page(title, desc, dpath, body, BASE + img(cover), [('Tarot library', '/library/tarot/'), (m['name'], None)]))
         urls.append(dpath)
 
     # library home
