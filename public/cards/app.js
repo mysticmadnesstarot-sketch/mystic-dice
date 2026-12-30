@@ -1,38 +1,38 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=342';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=346';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=84';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=24';
+import { getSpreadById } from './data/spreads.js?v=88';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=28';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=152';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=184';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=156';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=188';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=236';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=240';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=196';
+import { DeckGestureController } from './input/gesture-controller.js?v=200';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=563';
+import { TableDrawerController } from '../table/drawer.js?v=567';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=448';
-import { refreshDiceBox } from '../table/wood.js?v=124';
+import { TABLE_TOOLS } from '../table/tools.js?v=452';
+import { refreshDiceBox } from '../table/wood.js?v=128';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=232';
-import { initShareSpread } from './share-spread.js?v=218';
-import { initJournal } from '../journal/journal.js?v=92';
+import { TableMats } from './render/table-mats.js?v=236';
+import { initShareSpread } from './share-spread.js?v=222';
+import { initJournal } from '../journal/journal.js?v=96';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=89';
-import { createCrowProp } from './render/crow-prop.js?v=179';
-import { LIMITS } from '../table/sitting.js?v=95';
-import { initWick } from '../table/wick.js?v=191';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=93';
+import { createCrowProp } from './render/crow-prop.js?v=183';
+import { LIMITS } from '../table/sitting.js?v=99';
+import { initWick } from '../table/wick.js?v=195';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=448';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=452';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -819,21 +819,20 @@ async function initTarotCards() {
     const now = activeSpreadId === 'twelve-nights' && deckOnTable && nightNow();
     if (!now) return;
     const saved = loadNights(now.year);
-    if (saved.deck && saved.deck !== activeDeckId) return;
     for (const [i, id] of sim.getSpreadRenderState()?.occupied || []) {
       const card = model.getCard(id), n = i + 1;
       if (!card || card.zone !== 'on-table' || n > now.night) continue;
       let night = saved.nights[n];
       if (!night) {
-        if (Object.values(saved.nights).some((x) => x.id === id)) continue; // moved, not drawn
+        if (Object.values(saved.nights).some((x) => x.id === id && x.deck === activeDeckId)) continue; // moved, not drawn
         saved.deck = activeDeckId;
-        night = saved.nights[n] = { id, reversed: card.reversed, seen: false };
+        night = saved.nights[n] = { id, deck: activeDeckId, reversed: card.reversed, seen: false }; // each night may come from its own deck
         saveNights(saved);
       }
-      if (night.id === id && card.faceUp && !night.seen && journalReady) {
+      if (night.id === id && night.deck === activeDeckId && card.faceUp && !night.seen && journalReady) {
         night.seen = true;
         saveNights(saved);
-        readingJournal.record({ spread: { id: 'twelve-nights', name: 'Twelve Nights' }, entries: collectTableEntriesForReading().entries.filter((e) => e.card.id === id).map((e) => ({ ...e, slotLabel: MONTHS[i] })) });
+        readingJournal.record({ spread: { id: 'twelve-nights', name: 'Twelve Nights' }, entries: collectTableEntriesForReading().entries.filter((e) => e.slotIndex === i).map((e) => ({ ...e, slotLabel: MONTHS[i] })) });
       }
     }
   }
@@ -848,28 +847,37 @@ async function initTarotCards() {
     setOpenTray(null);
     dayWanted = false; // the day's card can wait; it isn't counted as pulled
     if (dailyId) { dailyId = null; dailyEl?.remove(); }
-    const saved = loadNights(now.year), deck = saved.deck;
+    const saved = loadNights(now.year);
     if (sim.isInHand) actions.setViewMode('table');
+    if (activeSpreadId === 'twelve-nights') actions.selectSpread('free'); // set out again from clean
     actions.gatherAll();
-    if (deck && ALLOWED_DECK_IDS.has(deck) && !(deckOnTable && activeDeckId === deck)) {
-      quietTable = true;
-      try { if (isOut(deck)) await makeDeckLive(deck); else await placeTool(deck); } finally { quietTable = false; }
-    } else if (!deckOnTable) await placeTool(activeDeckId);
-    if (deckOnTable) { const c = clampToCloth(activeDeckId, 0, 3.5); sim.setDeckHome(c.x, c.y, false); } // above January to April
     const spread = getSpreadById('twelve-nights');
     spread.open = now.night;
-    actions.selectSpread('twelve-nights');
-    for (const [n, night] of Object.entries(saved.nights)) {
-      const at = model.deckIds.indexOf(night.id);
-      if (at < 0) continue;
-      model.deckIds.push(...model.deckIds.splice(at, 1));
-      model.getCard(night.id).reversed = night.reversed;
-      const card = model.drawTopCard({ faceUp: night.seen, force: true });
-      if (!card) continue;
-      sim.wantedSlot = n - 1;
-      sim.placeDrawnCard(card.id, sittingSpot());
-      card.faceUp = night.seen;
+    // Every deck that has given a night comes out with its cards; the one used last is dealt last, so it is in hand
+    const used = [...new Set(Object.values(saved.nights).map((x) => x.deck))].filter((d) => d !== saved.deck && ALLOWED_DECK_IDS.has(d));
+    const decks = [...used, saved.deck && ALLOWED_DECK_IDS.has(saved.deck) ? saved.deck : activeDeckId];
+    for (const deck of decks) {
+      if (!(deckOnTable && activeDeckId === deck)) {
+        quietTable = true;
+        try { if (isOut(deck)) await makeDeckLive(deck); else await placeTool(deck); } finally { quietTable = false; }
+      }
+      if (activeSpreadId !== 'twelve-nights') actions.selectSpread('twelve-nights');
+      syncResting();
+      for (const [n, night] of Object.entries(saved.nights)) {
+        if (night.deck !== activeDeckId) continue;
+        const at = model.deckIds.indexOf(night.id);
+        if (at < 0) continue;
+        model.deckIds.push(...model.deckIds.splice(at, 1));
+        model.getCard(night.id).reversed = night.reversed;
+        const card = model.drawTopCard({ faceUp: night.seen, force: true });
+        if (!card) continue;
+        sim.wantedSlot = n - 1;
+        sim.placeDrawnCard(card.id, sittingSpot());
+        card.faceUp = night.seen;
+      }
     }
+    if (deckOnTable) { const c = clampToCloth(activeDeckId, 0, 3.5); sim.setDeckHome(c.x, c.y, false); } // above January to April
+    syncResting();
     updateHud();
     const s = twelveStatus();
     if (!Object.keys(saved.nights).length && !metTwelve(now.year)) wick?.tell(twelveIntro());
@@ -1056,6 +1064,12 @@ async function initTarotCards() {
       d.sim.syncSpreadAssignments();
       for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
     }
+    // A night drawn from a deck that isn't out (three is the most the cloth holds) still keeps its month
+    if (activeSpreadId === 'twelve-nights') {
+      for (const [n, night] of Object.entries(loadNights(nightNow()?.year).nights)) {
+        if (!(deckOnTable && night.deck === activeDeckId) && !parked.has(night.deck)) taken.add(n - 1);
+      }
+    }
     sim.reservedSlots = taken;
     // Every deck knows where the others' cards lie, so a card set down on them rests on top
     const every = () => [...(deckOnTable ? [{ model, sim }] : []), ...parked.values()];
@@ -1125,8 +1139,6 @@ async function initTarotCards() {
       parked.delete(deckId);
       deckManifest = nextManifest;
       activeDeckId = deckId;
-      const kept = activeSpreadId === 'twelve-nights' && loadNights(nightNow()?.year).deck;
-      if (kept && kept !== deckId) activeSpreadId = 'free';
       deckOnTable = true;
       if (deckSelect) deckSelect.value = deckId;
       saveTableState(deckId);
@@ -1213,7 +1225,7 @@ async function initTarotCards() {
   }
   function drawFromEvery() {
     if (bagged()) { actions.drawTopCard(); return; }
-    if (sim.isInHand || !parked.size) { actions.drawTopCard(); return; }
+    if (sim.isInHand || !parked.size || activeSpreadId === 'twelve-nights') { actions.drawTopCard(); return; } // one night, one card
     if (guideStep !== 'done' || (wick?.sitting && wick.sitting !== 'talk')) { actions.drawTopCard(); return; } // these are with one deck
     const mine = sim.reservedSlots;
     const laidBy = (other) => allDecks().filter((d) => d.sim !== other).flatMap((d) => d.model.tableIds.map((id) => d.sim.bodies.get(id))
@@ -1357,7 +1369,7 @@ async function initTarotCards() {
     selectSpread(spreadId) {
       const spread = getSpreadById(spreadId);
       // Putting the mat away takes its cards with it: they're kept already, and mustn't count as a new reading.
-      if (activeSpreadId === 'twelve-nights' && spread.id !== 'twelve-nights' && model.tableIds.length) actions.gatherCards();
+      if (activeSpreadId === 'twelve-nights' && spread.id !== 'twelve-nights' && [{ model }, ...parked.values()].some((d) => d.model.tableIds.length)) actions.gatherAll();
       activeSpreadId = spread.id;
       sim.setActiveSpread(spread);
       syncResting();
@@ -2391,7 +2403,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=109').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=113').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2478,6 +2490,7 @@ async function initTarotCards() {
       });
       if (focus) Promise.resolve(live).then(() => {
         if (activeDeckId !== id) return;
+        if (activeSpreadId === 'twelve-nights') return; // another deck for another night: the mat stays out
         if (activeSpreadId !== 'free') actions.selectSpread('free');
         actions.setViewMode('in-hand');
       });

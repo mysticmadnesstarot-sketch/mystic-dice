@@ -1,7 +1,7 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=169';
-import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=6';
+import { createLanternProp } from './lantern-prop.js?v=173';
+import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=10';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -403,7 +403,7 @@ export function createCrowProp(renderer) {
           feast.spots = SPOTS.map((spot) => {
             const m = stance(spot, 1), [x, y, z] = tip.at, row = (r) => { const o = (tip.joint * 3 + r) * 4; return bones[o] * x + bones[o + 1] * y + bones[o + 2] * z + bones[o + 3]; };
             const [a_, b_, c_] = [row(0), row(1), row(2)];
-            return renderer.projectWorldToScreen(m[0] * a_ + m[4] * b_ + m[8] * c_ + m[12], m[1] * a_ + m[5] * b_ + m[9] * c_ + m[13], m[2] * a_ + m[6] * b_ + m[10] * c_ + m[14]);
+            return [m[0] * a_ + m[4] * b_ + m[8] * c_ + m[12], m[1] * a_ + m[5] * b_ + m[9] * c_ + m[13], m[2] * a_ + m[6] * b_ + m[10] * c_ + m[14]];
           });
         }
         const now = feast && feast.at !== null ? peckAt(time - feast.at) : null;

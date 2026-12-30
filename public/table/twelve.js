@@ -12,7 +12,7 @@ export function nightNow(d = new Date()) {
   return null;
 }
 export function loadNights(year) {
-  try { const s = JSON.parse(window.localStorage.getItem(KEY) || 'null'); if (s?.year === year) return s; } catch (_) {}
+  try { const s = JSON.parse(window.localStorage.getItem(KEY) || 'null'); if (s?.year === year) { for (const n of Object.values(s.nights)) n.deck ||= s.deck; return s; } } catch (_) {}
   return { year, deck: null, nights: {} };
 }
 export function saveNights(s) { try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (_) {} }
@@ -44,5 +44,5 @@ export function twelveIntro() {
 }
 /** Whether they've heard it this winter. Asking marks it as heard. */
 export function metTwelve(year) {
-  try { const heard = window.localStorage.getItem('mm_twelve_met') === String(year); window.localStorage.setItem('mm_twelve_met', String(year)); return heard; } catch (_) { return true; }
+  try { const heard = window.localStorage.getItem('mm_twelve_intro') === String(year); window.localStorage.setItem('mm_twelve_intro', String(year)); return heard; } catch (_) { return true; }
 }

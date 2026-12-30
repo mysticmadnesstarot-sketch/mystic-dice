@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=95';
-import { askCrow, cardsFor } from './talk.js?v=88';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=89';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=99';
+import { askCrow, cardsFor } from './talk.js?v=92';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=93';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -135,9 +135,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
   const form = $('.wick-form'), box = form.querySelector('textarea'), tellBtn = $('.wick-tell'), passBtn = $('.wick-pass');
+  let closing = 0;
   const sheet = {
-    open() { say.classList.remove('is-out'); },
-    close(done) { say.classList.add('is-out'); setTimeout(done, 160); },
+    // Opening again calls off a close still on its way, or it would shut the new words (the twelve nights' first ones)
+    open() { clearTimeout(closing); say.classList.remove('is-out'); },
+    close(done) { say.classList.add('is-out'); clearTimeout(closing); closing = setTimeout(done, 160); },
   };
   const mem = remember((() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })(), Date.now());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };

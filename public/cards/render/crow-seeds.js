@@ -35,7 +35,7 @@ const ART = [
   ['M12 1.5C17.5 5.5 20 11 19 15.5 18 20.5 15 22.5 12 22.5S6 20.5 5 15.5C4 11 6.5 5.5 12 1.5Z', '#e0a66c', '#a4602f', '#5a2d12', ['M12 5C11 10 11 16 12 20M8.5 9C7.5 12 7.5 15 8.8 18M15.5 9C16.5 12 16.5 15 15.2 18', '#6b3415', 0.8, 0.7]], // almond
   ['M3 17C4 9.5 12 3 21 4.5 21.5 13 14.5 20.5 6.5 20 4.5 19.8 3.2 18.8 3 17Z', '#fbf0cc', '#dcc58c', '#93753d', ['M5.5 17.5C10 14 14.5 10 19 6', '#8f7440', 0.9, 0.8]], // oat
 ];
-const SIZE = 26; // css pixels across a seed
+const SIZE = 0.36; // table units across a seed, so it keeps its size beside him at any zoom
 /** One seed, lit from the upper left like everything on the table, with its own shadow. 96px square, the seed in the middle 72. */
 function paint([shape, light, mid, dark, [marks, ink, width, alpha]]) {
   const canvas = document.createElement('canvas');
@@ -75,11 +75,15 @@ export function createSeeds(renderer) {
     return t;
   };
   return {
-    /** spots: points on the glass. t: seconds since they were put down. */
-    draw(spots, t) {
+    /** places: points on the table [x, y, z]. t: seconds since they were put down. */
+    draw(places, t) {
       gl.activeTexture(gl.TEXTURE0);
       textures ||= ART.map((art) => upload(paint(art)));
       const rect = renderer.canvas.getBoundingClientRect();
+      // Looked up each frame: the table can be zoomed or moved while he eats
+      const spots = places.map((p) => renderer.projectWorldToScreen(...p));
+      const [mx, my, mz] = places[0], a = spots[0], b = renderer.projectWorldToScreen(mx + 1, my, mz);
+      const unit = Math.hypot(b.x - a.x, b.y - a.y), k = unit / 72; // css pixels to a table unit, and against the usual phone view
       const depth = gl.isEnabled(gl.DEPTH_TEST), blend = gl.isEnabled(gl.BLEND), src = gl.getParameter(gl.BLEND_SRC_RGB), dst = gl.getParameter(gl.BLEND_DST_RGB);
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
@@ -93,7 +97,7 @@ export function createSeeds(renderer) {
       // tossed in from your side of the table: they fade in on the way, fly apart, hop once and skid to where they lie
       const mid = spots.reduce((a, p) => [a[0] + p.x / spots.length, a[1] + p.y / spots.length], [0, 0]);
       const toward = [rect.left + rect.width / 2 - mid[0], rect.top + rect.height * 0.72 - mid[1]], far = Math.hypot(...toward) || 1;
-      const reach = Math.min(170, far), from = [mid[0] + (toward[0] / far) * reach, mid[1] + (toward[1] / far) * reach];
+      const reach = Math.min(170 * k, far), from = [mid[0] + (toward[0] / far) * reach, mid[1] + (toward[1] / far) * reach];
       spots.forEach((spot, i) => {
         const size = 1 - smooth((t - EATEN[i]) / 0.1); // gone as the beak closes on it
         const air = Math.min(1, Math.max(0, (t - i * 0.025) / 0.45)), after = Math.min(1, Math.max(0, (t - i * 0.025 - 0.45) / 0.25));
@@ -101,8 +105,8 @@ export function createSeeds(renderer) {
         if (size <= 0 || fallen <= 0) return;
         // they land a little short of their place and slide the rest, hopping once on the way
         const along = 0.82 * air + 0.18 * (1 - (1 - after) ** 2);
-        const height = Math.sin(Math.PI * air) * (45 + (i % 3) * 8) + Math.sin(Math.PI * after) * (7 + (i % 3) * 3);
-        const half = (SIZE * 96 / 72 / 2) * size;
+        const height = (Math.sin(Math.PI * air) * (45 + (i % 3) * 8) + Math.sin(Math.PI * after) * (7 + (i % 3) * 3)) * k;
+        const half = (SIZE * unit * 96 / 72 / 2) * size;
         const rest = ((i * 67) % 180 - 90) * Math.PI / 180, spin = (i % 2 ? 1 : -1) * (3.5 + (i % 3));
         const turn = rest + spin * (1 - (0.7 * air + 0.3 * after));
         const x = from[0] + (spot.x - from[0]) * along - rect.left, y = from[1] + (spot.y - from[1]) * along - rect.top - height;
