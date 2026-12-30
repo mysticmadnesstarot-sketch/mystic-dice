@@ -6,7 +6,7 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=38';
+import { adviceFor } from '../sky/advice.js?v=40';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -71,7 +71,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=39')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=41')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -604,10 +604,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   /** Right: theirs. Every reading and note from the day, and room for more. */
+  function writeButton(of) {
+    const write = el('button', { type: 'button', className: 'jq-save', textContent: 'Write', onclick: () => { const day = typeof of === 'function' ? of() : of; writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }); } });
+    return write;
+  }
   function yourPage(day, all, { changed = () => {} } = {}) {
     const isToday = day === today(), list = entriesOn(all, day);
-    const add = el('button', { type: 'button', className: 'journal-lines', onclick: () => writeSheet({ opener: add, draft: makeEntry({ entries: [], spread: null, question: '', now: isToday ? Date.now() : momentOn(day), id: newId() }) }) },
-      el('span', { textContent: list.length ? 'Write something more…' : isToday ? 'What’s on your mind today?' : 'What do you remember of this day?' }));
+    // One Write button: it floats at the foot of the sheet, then comes to rest here, where the kept pages begin
+    const dock = el('div', { className: 'journal-dock' }, writeButton(day));
     const item = (e) => {
       const r = e.reading, gone = e.decks.filter((d) => !hasDeck(d.id)), box = el('article', { className: 'journal-item tile' });
       box.dataset.id = e.id;
@@ -634,8 +638,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     // Signed out, the page says plainly where this is being kept (the app's voice, docs/VOICE.md)
     const ask = keeping().offered && (isToday || list.length) ? el('div', { className: 'journal-signin tile' }, el('p', { textContent: 'Sign in to keep your journal. Until then it’s only on this device, and it can be lost.' }), button('Sign in', () => signIn())) : '';
     return [el('div', { className: 'journal-scroll' }, el('h2', { className: 'journal-title', tabIndex: -1, textContent: isToday ? 'Your day' : 'That day' }),
-      add, ...list.map(item).reverse(),
-      list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), isToday ? lately(all) : '', ask)];
+      isToday ? lately(all) : '', ask, dock,
+      list.length || isToday ? '' : el('p', { className: 'journal-empty', textContent: 'Nothing kept from this day.' }), ...list.map(item).reverse())];
   }
   let confirming = null;
 
@@ -672,7 +676,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const book = el('div', { className: 'journal-book is-desk' }, el('div', { className: 'desk-bar' }, back, label, on), body);
     const close = el('button', { type: 'button', className: 'jq-close', textContent: '×', onclick: () => shut() });
     close.setAttribute('aria-label', 'Close journal');
-    const write = el('button', { type: 'button', className: 'jq-save', textContent: 'Write', onclick: () => writeSheet({ opener: write, draft: day === today() ? null : makeEntry({ entries: [], spread: null, question: '', now: momentOn(day), id: newId(), imageOf }) }) });
+    const write = writeButton(() => day);
     const top = el('div', { className: 'meaning-card-top' }, el('div', { className: 'sheet-handle' }), el('div', { className: 'meaning-card-head' }, list, el('h2', { className: 'meaning-card-title', id: 'journal-title', textContent: 'Journal' }), close));
     const sheet = el('section', { className: 'meaning-card journal-sheet' }, top, book, el('div', { className: 'journal-footer' }, write));
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'journal-title');
