@@ -3,7 +3,7 @@
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=18';
+import { daySky, dayStart } from './day.js?v=19';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];
@@ -52,8 +52,8 @@ const LINES = {
   },
   Intuition: {
     low: ['That’s not a sign. That’s nerves in a nice coat.', 'Your gut’s loud and a little wrong. Check the facts.', 'Foggy in there. Don’t make it mean something.', 'Not everything’s a message. Some things are just {weekday}.', 'Ask the cards one question, not the same one five times.', 'You’re picking up everyone’s mood. Put some of it back.', 'Wait for the second feeling. The first one’s tired.', 'If you’re unsure, that’s your answer for now.'],
-    mid: ['You’ll know. Give it a minute.', 'Notice what you keep noticing.', 'Pull one card. One.', 'Quiet in there, in a good way.', 'Your dreams are doing paperwork. Let them.', 'Trust it a little. Check it a little.', 'Something’s forming. No need to poke it.', 'Write down the odd detail.'],
-    high: ['You already know. That’s why you keep asking.', 'Go with the first answer.', 'You’ll hear what they’re not saying.', 'Good day to pull cards. Ask something real.', 'The hunch is right. The timing’s up to you.', 'Pay attention to what shows up twice.', 'Your dreams are being unusually direct.', 'You’re reading the room before you’re in it.'],
+    mid: ['You’ll know. Give it a minute.', 'Notice what you keep noticing.', 'Draw one card. One.', 'Quiet in there, in a good way.', 'Your dreams are doing paperwork. Let them.', 'Trust it a little. Check it a little.', 'Something’s forming. No need to poke it.', 'Write down the odd detail.'],
+    high: ['You already know. That’s why you keep asking.', 'Go with the first answer.', 'You’ll hear what they’re not saying.', 'Good day to draw cards. Ask something real.', 'The hunch is right. The timing’s up to you.', 'Pay attention to what shows up twice.', 'Your dreams are being unusually direct.', 'You’re reading the room before you’re in it.'],
   },
 };
 

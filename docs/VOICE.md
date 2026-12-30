@@ -25,3 +25,11 @@ A spiritual guide (Matthew, 2026-12-28). He knows the tools, the cards, their hi
 - First visit, in order: the opening sentence, the app's walkthrough, then him. He says a short hello and offers a reading or the drawer.
 - Limits, prices and locks are always in the system voice. The bird can be hushed, and nobody should miss a limit because of that. Keep money out of his mouth.
 - A deck counted against the weekly free cards says so as soon as it lands, before the first draw.
+
+## Words for what happens at the table (Matthew, 2026-12-30: keep them consistent)
+
+- **Draw**: take a card or a tile from a deck or a pile. Never "pull" for this.
+- **Cast**: dice and runes, anything thrown.
+- **Spread**: only the layout of places the cards go.
+- **Reading**: what is on the table and what you make of it.
+- **Pull**: only the gesture, as in pull down the drawer or pull up the panel.

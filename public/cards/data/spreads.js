@@ -14,7 +14,7 @@ export const SPREADS = [
   },
   {
     id: 'single',
-    name: 'Single Pull',
+    name: 'Single Card',
     shortName: '1 Card',
     description: 'One focused draw in the heart of the table',
     slots: [
