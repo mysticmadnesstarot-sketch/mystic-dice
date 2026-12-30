@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=111';
-import { askCrow, cardsFor } from './talk.js?v=104';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=105';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=112';
+import { askCrow, cardsFor } from './talk.js?v=105';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=106';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -307,6 +307,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
   }
 
   // ---------- Sitting with the reader ----------
+  // They've had the drawer shown to them, or have simply opened it themselves
+  const knowsDrawer = () => Boolean(mem.sat.tour || mem.did.drawer || mem.did.decks || mem.asked?.tour || mem.asked?.decks);
   function sitWith(kind, { full = false, opening = '' } = {}) {
     quiet = gone = false;
     hint = stuck = owed = null;
@@ -316,7 +318,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     if (kind === 'around') mark(kind);
     const s = state() || {};
     if (!say.hidden && !leaving) saying = { line: null }; // an open paper stays open
-    sit = sitDown(kind, { first, laying, pictures: !mem.sat.three && (mem.later.three || 0) < 2, shuffles: s.shuffles, moves: s.moves, had: s.onTable, opening, toured: Boolean(mem.sat.tour) });
+    sit = sitDown(kind, { first, laying, pictures: !mem.sat.three && (mem.later.three || 0) < 2, shuffles: s.shuffles, moves: s.moves, had: s.onTable, opening, toured: knowsDrawer() });
     had = { onTable: s.onTable || 0, faceUp: s.faceUp || 0, fanned: s.fanned, shuffles: s.shuffles };
     tick();
   }
@@ -504,7 +506,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     if (!s) return;
     quiet = gone = false;
     hint = owed = null;
-    const { text, ask: choices, again } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
+    const { text, ask: choices, again } = options({ ...s, canTalk, toured: knowsDrawer() }, more);
     if (!say.hidden && !leaving) saying = { line: null };
     speak(text, { choices, menu: true, marks: !again });
     saying = { line: null, menu: true };

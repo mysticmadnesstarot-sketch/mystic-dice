@@ -136,15 +136,17 @@ const TOUR = [
 export function options(s, more = false) {
   const p = pieceOf(s);
   const talk = (words) => (s.canTalk ? [['talk', words]] : []);
-  const look = s.toured ? ['decks', 'Look through the drawer'] : ['tour', 'A quick look at the drawer and tools'];
+  // Showing them round is said until it's done once: after that they know where things are
+  const look = s.toured ? [] : [['tour', 'A quick look at the drawer and tools']];
+  const walk = s.walked ? [] : [['walk', 'Show me how the table works']];
   if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}`], ['three', `Three ${p.many}`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
   if (s.onTable > 0) {
     const it = these(s);
     // Where he can talk, he does the reading himself: one "Read", no panel
-    if (s.canTalk) return { text: 'What next?', again: true, ask: [['talk', `Read ${it}`], ['keep', `Write about ${it}`], ...(s.faceUp ? [['share', `Share ${it}`]] : []), ['more', 'Start a new reading'], look] };
-    return { text: 'What next?', again: true, ask: [['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
+    if (s.canTalk) return { text: 'What next?', again: true, ask: [['talk', `Read ${it}`], ['keep', `Write about ${it}`], ...(s.faceUp ? [['share', `Share ${it}`]] : []), ['more', 'Start a new reading'], ...look] };
+    return { text: 'What next?', again: true, ask: [['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], ...look] };
   }
-  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['treat', 'Give the bird a treat'], ['lantern', 'I’m good for now']] };
+  return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], ...look, ['dice', 'Cast some dice'], ...walk, ['treat', 'Give the bird a treat'], ['lantern', 'I’m good for now']] };
 }
 
 /** How many cards each of his readings uses. */

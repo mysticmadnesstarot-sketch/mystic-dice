@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=464';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=465';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=108';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=358';
+import { showDeckIntro } from './deck-intro.js?v=109';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=359';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=176';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=177';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites, isFavorite, toggleFavorite } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=140';
+import { getDiceBoxCanvases } from './wood.js?v=141';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -279,6 +279,7 @@ export class TableDrawerController {
     if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== this._shelfKey()) this._renderShelf();
     if (!this.isOpen && this.pages?.length) this._goToPage(this._openIndex());
     this.isOpen = true;
+    window.dispatchEvent(new CustomEvent('mm:did', { detail: 'drawer' }));
     this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
     this.drawerEl.style.transform = '';
