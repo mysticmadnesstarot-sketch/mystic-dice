@@ -895,8 +895,8 @@ export function createRuneCast({
     const renderX = bagWx + (focusX - bagWx) * hl;
     const renderY = bagWy + (focusY - bagWy) * hl;
     const renderZ = baseZ + (focusZ - baseZ) * hl;
-    // Tip top back (-54 deg around X) so the front Othala face & tassels face the camera
-    const focusTiltX = -0.94 * hl;
+    // Slight forward lean (~-35.5 deg around X) so the front Othala face & tassels read cleanly while revealing the gathered top rim
+    const focusTiltX = -0.62 * hl;
     const shadowFade = Math.max(0, 1 - hl * 1.15);
 
     const bagState = {
