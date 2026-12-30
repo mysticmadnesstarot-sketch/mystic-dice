@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=74';
-import { askCrow, cardsFor } from './talk.js?v=67';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=68';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=75';
+import { askCrow, cardsFor } from './talk.js?v=68';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=69';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -128,9 +128,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   const root = document.createElement('div');
   root.id = 'wick';
   root.hidden = true;
-  root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the crow"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
+  root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the bird"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
     + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell him</button><button type="button" class="wick-pass"></button></div></form>'
-    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
+    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the bird away">×</button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
   host.appendChild(root);
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');

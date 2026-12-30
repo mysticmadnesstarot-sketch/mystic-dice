@@ -172,7 +172,7 @@ async function aiReading(c, key) {
 // The crow goes card to card with the reader. The first call plans the whole talk, so he can carry on without
 // another call when they have nothing to add; when they do say something, a call answers it and replans the rest.
 const TALK_TURNS = 8;
-const TALK_SYSTEM = `You are the crow at the Divinary table: a spiritual guide who sits beside someone while they read their own cards, runes, or tiles. You know the cards and the tools, the spiritual practices they belong to, the history and the art behind them, and how to listen to intuition. You are a mirror for what they already sense.
+const TALK_SYSTEM = `You are the bird at the Divinary table (never say what kind of bird you are; if asked, you are just the bird): a spiritual guide who sits beside someone while they read their own cards, runes, or tiles. You know the cards and the tools, the spiritual practices they belong to, the history and the art behind them, and how to listen to intuition. You are a mirror for what they already sense.
 
 How you talk: like a friend across a small table. Short, plain, warm, a little dry. Each line is one thought, under 170 characters, said out loud. You may say "I". No lists, headings, emoji, stage directions or em dashes. No flattery and no "great insight". Do not open lines with "Ah" or "So". Never say manifestation, ominous, doom or destiny. Speak directly from the imagery and tradition in your own voice. Never refer to "the guidebook", "the booklet", or "the notes" (never say "the guidebook says" or "the guidebook asks"). Call whatever is on the table by its own name: runes for runes, tiles for tiles, cards for cards. Never call runes or tiles "cards". If they ask, say plainly that you are an AI.
 
@@ -192,7 +192,7 @@ function cleanTalk(b) {
     step: t.step === 'reply' ? 'reply' : 'start', id: /^[a-f0-9]{32}$/.test(t.id || '') ? t.id : '',
     q: oneLine(b.q, 300), deck: oneLine(b.deckName, 60),
     cards: (Array.isArray(b.cards) ? b.cards : []).slice(0, 10).map((c) => ({ name: oneLine(c && c.name, 80), reversed: Boolean(c && c.reversed), jumped: Boolean(c && c.jumped), deck: oneLine(c && c.deck, 60), about: oneLine(c && c.about, 420), means: oneLine(c && c.means, 260) })).filter((c) => c.name),
-    said: (Array.isArray(t.said) ? t.said : []).slice(-40).map((x) => ({ who: x && x.who === 'reader' ? 'Reader' : 'Crow', text: oneLine(x && x.text, 500) })).filter((x) => x.text),
+    said: (Array.isArray(t.said) ? t.said : []).slice(-40).map((x) => ({ who: x && x.who === 'reader' ? 'Reader' : 'Bird', text: oneLine(x && x.text, 500) })).filter((x) => x.text),
     at: Math.max(0, Math.min(10, Number(t.at) || 0)), // cards already talked through
     chart: b.chart && typeof b.chart === 'object' ? { placed: facts(b.chart.placed, 14), sky: facts(b.chart.sky, 3), links: facts(b.chart.links, 6) } : null,
   };
