@@ -335,15 +335,34 @@ export function createRuneCast({
     else audio.playCardThrow();
   }
 
+  function armGatherSettle(h) {
+    clearTimeout(h.settleTimer);
+    h.settleTimer = setTimeout(() => {
+      h.settleTimer = null;
+      if (held !== h || h.mode !== 'gather' || h.settled) return;
+      h.settled = true;
+      h.n = 0;
+      count.hidden = true;
+      if (!reduceMotion()) {
+        jiggle.vsq += 0.12;
+      }
+      audio.playBagSet?.();
+    }, 580);
+  }
+
   function startGather(h, initialCount = 1) {
     if (!h || h.mode !== 'pending') return;
     const entry = activeRunesEntry();
     if (!entry || entry.isParked || !entry.model.deckIds.length) return;
     clearPendingTap();
     lastTapTs = 0;
+    const now = performance.now();
     h.mode = 'gather';
+    h.settled = false;
+    h.lastMotionTs = now;
+    h.shakeTravel = 0;
     h.n = Math.min(initialCount, MAX_HANDFUL, entry.model.deckIds.length);
-    h.lastShakeTickTs = performance.now();
+    h.lastShakeTickTs = now;
     jostle();
     count.textContent = String(h.n);
     count.hidden = false;
@@ -351,20 +370,7 @@ export function createRuneCast({
     else if (audio.playStoneClick) audio.playStoneClick(0.95);
     else audio.playCardLand(false);
     vibrate(8);
-    h.tickTimer = setInterval(() => {
-      const cur = activeRunesEntry();
-      if (!cur || cur.isParked || h.n >= Math.min(MAX_HANDFUL, cur.model.deckIds.length)) return;
-      const tNow = performance.now();
-      if (tNow - (h.lastShakeTickTs || 0) < 260) return;
-      h.n += 1;
-      h.lastShakeTickTs = tNow;
-      count.textContent = String(h.n);
-      jostle();
-      if (audio.playStoneRattle) audio.playStoneRattle(0.82, 2 + (h.n > 3 ? 1 : 0));
-      else if (audio.playStoneClick) audio.playStoneClick(0.95 + h.n * 0.04);
-      else audio.playCardLand(false);
-      vibrate(8);
-    }, 300);
+    armGatherSettle(h);
   }
 
   function startMove(h) {
@@ -372,8 +378,10 @@ export function createRuneCast({
     clearPendingTap();
     lastTapTs = 0;
     clearTimeout(h.holdTimer);
+    clearTimeout(h.settleTimer);
     clearInterval(h.tickTimer);
     h.holdTimer = null;
+    h.settleTimer = null;
     h.tickTimer = null;
     h.mode = 'move';
     bag.classList.add('is-moving');
@@ -388,6 +396,7 @@ export function createRuneCast({
     clearPendingTap();
     if (!held) return;
     clearTimeout(held.holdTimer);
+    clearTimeout(held.settleTimer);
     clearInterval(held.tickTimer);
     if (held.mode === 'move') endMoveBag?.(held.x0 + held.dx, held.y0 + held.dy, true);
     held = null;
@@ -455,7 +464,11 @@ export function createRuneCast({
       dirFlips: 0,
       trail: [{ x: e.clientX, y: e.clientY, t: now }],
       holdTimer: null,
+      settleTimer: null,
       tickTimer: null,
+      settled: false,
+      lastMotionTs: now,
+      shakeTravel: 0,
       startBottom: lastBagRect.bottom,
     };
     // Card-onboarding parity: hold still to pick up and carry the resting sack across the table
@@ -521,15 +534,37 @@ export function createRuneCast({
       if (reversedThisStep) {
         h.reversals.push(now);
         while (h.reversals.length && now - h.reversals[0] > 550) h.reversals.shift();
-        if (h.mode === 'gather') {
+        if (h.mode === 'gather' && !reduceMotion()) {
           h.shook = true;
-          if (!reduceMotion()) {
-            jiggle.vsq += clamp(speed * 0.22, 0.12, 0.24);
-            impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
-          }
-          const curShake = activeRunesEntry();
-          if (curShake && !curShake.isParked && speed >= 0.20 && now - (h.lastShakeTickTs || 0) >= 170 && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
+          jiggle.vsq += clamp(speed * 0.22, 0.12, 0.24);
+          impulseTassels(-ux * 2.2 - 1.2, -ux * 2.2 + 1.2);
+        }
+      }
+    }
+
+    // Active motion-driven shaking: stopping clears the count so releasing sets the sack down cleanly
+    if (h.mode === 'gather') {
+      const curShake = activeRunesEntry();
+      h.shakeTravel = (h.shakeTravel || 0) + stepLen;
+      if (reversedThisStep || (stepLen >= 4 && speed >= 0.14)) {
+        h.lastMotionTs = now;
+        armGatherSettle(h);
+        if (h.settled && (reversedThisStep || speed >= 0.28) && curShake && !curShake.isParked && curShake.model.deckIds.length) {
+          h.settled = false;
+          h.n = 1;
+          h.shakeTravel = 0;
+          h.lastShakeTickTs = now;
+          count.textContent = '1';
+          count.hidden = false;
+          jostle();
+          shookAccent = true;
+          vibrate(8);
+        } else if (!h.settled && curShake && !curShake.isParked && h.n < Math.min(MAX_HANDFUL, curShake.model.deckIds.length)) {
+          const revInc = reversedThisStep && speed >= 0.20 && now - (h.lastShakeTickTs || 0) >= 170;
+          const sustainedInc = h.shakeTravel >= 72 && speed >= 0.24 && now - (h.lastShakeTickTs || 0) >= 260;
+          if (revInc || sustainedInc) {
             h.n += 1;
+            h.shakeTravel = 0;
             h.lastShakeTickTs = now;
             count.textContent = String(h.n);
             shookAccent = true;
@@ -554,6 +589,7 @@ export function createRuneCast({
       } else if (hasStones && h.reversals.length === 0 && h.dirFlips === 0 && h.dy > 52 && Math.abs(h.dy) > Math.abs(h.dx) * 1.15 && h.startBottom > 0 && e.clientY > h.startBottom + 8) {
         // Straight pull down off the sack spills 1 stone onto the mat (card downward draw parity)
         clearTimeout(h.holdTimer);
+        clearTimeout(h.settleTimer);
         clearInterval(h.tickTimer);
         held = null;
         bag.classList.remove('is-moving');
@@ -590,6 +626,7 @@ export function createRuneCast({
     const releaseWx = h.dwx || 0;
     const releaseWy = h.dwy || 0;
     clearTimeout(h.holdTimer);
+    clearTimeout(h.settleTimer);
     clearInterval(h.tickTimer);
     held = null;
     bag.classList.remove('is-moving');
@@ -637,6 +674,16 @@ export function createRuneCast({
     const v = view();
     const curForCast = activeRunesEntry();
     const wasInHand = Boolean(curForCast && !curForCast.isParked && curForCast.sim.isInHand);
+    // If shaking stopped before release, clear the cast and simply set the sack down
+    if (h.settled || h.n <= 0 || (now - (h.lastMotionTs || h.t0) > 520 && speed < 0.22)) {
+      if (wasInHand) setFocus?.('table');
+      else audio.playBagSet ? audio.playBagSet() : audio.playDeckPickOrSet?.(false);
+      if (!reduceMotion()) {
+        jiggle.vsq += 0.14;
+        impulseTassels(-0.6, 0.7);
+      }
+      return;
+    }
     const bagScreenX = lastBagPos.x || e.clientX;
     const bagScreenY = lastBagPos.y || e.clientY;
     let x;
@@ -900,7 +947,11 @@ export function createRuneCast({
     const noteX = Math.round(clamp(mid.x, v.left + padX, v.left + v.w - padX));
     note.style.transform = `translate3d(${noteX}px,${noteY}px,0) translateX(-50%)`;
 
-    if (held?.mode === 'gather') hint.textContent = 'Keep shaking for more · release to spill';
+    if (held?.mode === 'gather') {
+      hint.textContent = held.settled
+        ? 'Release to set down · shake again to spill'
+        : 'Release to spill · stop shaking to cancel';
+    }
     else if (held?.mode === 'move') hint.textContent = 'Slide to move · top strip puts away';
     else if (isInHand) hint.textContent = 'Shake back & forth to spill · double-tap to mix';
     hint.hidden = entry.isParked || (!isInHand && !held);
