@@ -83,13 +83,13 @@ const FEATHER = '<img src="/journal/quill.webp" alt="" draggable="false">'; // p
  * starts writing when they do, keeps going through the small pauses, holds still a moment after they stop, and if
  * nothing more comes slips back down under the sheet and fades. Closing the sheet sends it back to its ink.
  */
-const HOLD_MS = 700, REST_MS = 1600;
+const HOLD_MS = 700; // how long after the last key its hand stops
 function quillPen() {
   const calm = !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pen = el('div', { className: 'jq-quill' }), feather = el('div', { innerHTML: FEATHER });
   pen.setAttribute('aria-hidden', 'true');
   pen.append(feather);
-  let hop = null, along = null, dance = null, holding = 0, leaving = 0, out = false, span = 200, tucked = '';
+  let hop = null, along = null, dance = null, holding = 0, out = false, span = 200, tucked = '';
   const where = (x) => getComputedStyle(x).transform;
   const stop = () => { hop?.cancel(); along?.cancel(); dance?.cancel(); hop = along = dance = null; };
   const home = () => [...document.querySelectorAll('.quill-home')].filter((q) => q.getClientRects().length && !q.closest('[inert]')).at(-1) || null;
@@ -109,7 +109,7 @@ function quillPen() {
     dance.cancel(); dance = null;
     feather.animate([{ transform: bent }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
   };
-  // Between words it slips back down under the sheet, fading as it goes
+  // When they leave the writing it slips back down under the sheet, fading as it goes
   async function tuckAway() {
     if (!out) return;
     const from = where(pen);
@@ -121,7 +121,7 @@ function quillPen() {
     show(false); mine.cancel(); hop = null;
   }
   async function goHome() {
-    clearTimeout(holding); clearTimeout(leaving);
+    clearTimeout(holding);
     if (!out) return;
     const q = home(), from = where(pen);
     stop();
@@ -134,6 +134,8 @@ function quillPen() {
   }
   return {
     pen, goHome,
+    /** They've left the writing: it goes back under the sheet. */
+    rest() { clearTimeout(holding); tuckAway(); },
     /** Behind the edge of the drawer, and across the page being written on when the journal is in sight. */
     stand(sheet) {
       const left = innerWidth > sheet.offsetWidth + 4 && sheet.style.left ? parseFloat(sheet.style.left) - sheet.offsetWidth / 2 : (innerWidth - sheet.offsetWidth) / 2;
@@ -147,8 +149,8 @@ function quillPen() {
     write(sheet) {
       this.stand(sheet);
       if (calm) return;
-      clearTimeout(holding); clearTimeout(leaving);
-      holding = setTimeout(hold, HOLD_MS); leaving = setTimeout(tuckAway, REST_MS);
+      clearTimeout(holding);
+      holding = setTimeout(hold, HOLD_MS);
       if (dance) return;
       const pose = (x, y, r, offset) => ({ transform: `translate(${x}px, ${y}px) rotate(${r}deg)`, offset });
       // Small loops and strokes, never quite even
@@ -303,6 +305,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     moonOn(of.at).then((m) => { if (m) when.textContent = `${shortDate(of.at)} · ${m.name} · Moon in ${m.sign}`; });
     const ready = () => { save.disabled = !area.value.trim() && !cards.length; };
     area.addEventListener('input', (e) => { if (!e.inputType?.startsWith('delete')) quill.write(sheet); }); // a quill writes; it doesn't rub out
+    area.addEventListener('blur', () => quill.rest()); // it stays up for as long as the box has them
     area.addEventListener('input', () => { said.textContent = ''; ready(); });
     ready();
 
