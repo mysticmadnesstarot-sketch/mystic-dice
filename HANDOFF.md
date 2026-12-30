@@ -10,6 +10,11 @@ On `test-preview` only. Payments are now ONE server switch, no host gate in the 
 
 Dev-only on `test-preview` (`main` untouched). Phases 1 & 2 applied cleanly on top of `58070aac`.
 
+## 2026-12-29 (Antigravity): Wick Option `02` Detached Floating Pills (`ag/wick-floating-pills`)
+- Updated `public/table/wick.js` (`?v=144`) from the stacked wireframe box + `>` chevron menu to **Option `02` · Detached Floating Pills** from `divinary-crow-dialogue-board.html`: compact Card `01` Crystal Dusk speech bubble (`.wick-paper`, Poetic Italic prompt on `.is-menu` + circular crystal `×`), detached Smoked Crystal reply pills (`.wick-ask button`) floating over the live mat with `✦` (fresh), `✓` dimmed (explored via `mem.sat` / `mem.did.decks` / new `mem.asked`), and separated `↩` muted ghost leave pill (`.is-leave`). Clamped desktop `is-menu` height safely above the bottom FAB dock.
+- **Backdrop-filter fix**: caught during screenshot QA that `animation: wickIn ... both` and permanent `transform: translateY(0)` on `.wick-say` created a Chromium backdrop root blocking `backdrop-filter` blur on `.wick-paper` and `.wick-ask button`; moved `wickIn`/`wickOut` onto the leaf elements and applied `transform` only when the mobile keyboard is actually open.
+- Bumped `app.js?v=9698a` and `index.html`. Verified: `5/5` targeted Node tests pass (+ `wick.test.mjs` re-run after blur fix), `0` version splits across 9 files, desktop (`1280×800`) + mobile (`390×844`) screenshots confirmed true frosted glass refraction over the WebGL mat, clean clearances, and `0` JS errors.
+
 ## 2026-12-29 (Antigravity): Matched Journal Card of the Day to top drawer (`ag/journal-daycard-match`)
 - Swapped `CARD_BACK` in `public/journal/journal.js` (`?v=47`) from `/journal/charms/intuition.webp` to the exact black nested-diamond SVG used in `public/table/drawer.js`.
 - Updated `.card-back`, `.day-card .face` (`position: relative; isolation: isolate;` + `margin-bottom: 5px` when holding `.card-back`), and `.journal-book .day-card` (`gap: 18px`) in `public/journal/journal.css` (`?v=14`) to match `.drawer-daycard-face.is-empty` verbatim (gilded stacked bottom edges + breathing teal/violet `dayPulse` halo with reduced-motion fallback). Bumped `app.js?v=9696a` & `index.html`.

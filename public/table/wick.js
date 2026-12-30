@@ -29,21 +29,32 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-/* Exact Card 01 Crystal Dusk glass, matching every Divinary sheet and control */
-#wick .wick-say{display:block;padding:0;border-radius:22px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,244,238,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,250,245,.82),inset 0 -1px 0 rgba(232,188,210,.28),inset 1px 0 0 rgba(255,242,235,.34),0 20px 44px rgba(12,6,26,.46));color:var(--ui-ink,#fffaf5);animation:wickIn .24s cubic-bezier(.2,.8,.2,1) both}
-#wick .wick-say.is-out{animation:wickOut .16s ease-in both}
+/* Exact Card 01 Crystal Dusk speech bubble on .wick-paper + detached Option 02 Smoked Crystal floating reply pills on .wick-ask */
+#wick .wick-say{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;color:var(--ui-ink,#fffaf5)}
+#wick .wick-paper,#wick .wick-ask button{animation:wickIn .24s cubic-bezier(.2,.8,.2,1)}
+#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation:wickOut .16s ease-in forwards}
 @keyframes wickIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes wickOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
-@media (prefers-reduced-motion:reduce){#wick .wick-say,#wick .wick-say.is-out{animation-duration:.01s}}
-#wick .wick-paper{position:relative;padding:16px 18px}
+@media (prefers-reduced-motion:reduce){#wick .wick-paper,#wick .wick-ask button,#wick .wick-say.is-out .wick-paper,#wick .wick-say.is-out .wick-ask button{animation-duration:.01s}}
+#wick .wick-paper{position:relative;overflow:hidden;padding:13px 16px 14px;border-radius:20px 20px 20px 6px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(255,244,238,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(255,250,245,.82),inset 0 -1px 0 rgba(232,188,210,.28),inset 1px 0 0 rgba(255,242,235,.34),0 20px 44px rgba(12,6,26,.46));color:var(--ui-ink,#fffaf5);pointer-events:auto}
 #wick .wick-words>p{padding-right:34px}
-#wick .wick-say p{font-weight:600;letter-spacing:.005em;text-wrap:pretty}
+#wick .wick-say p{font-weight:500;letter-spacing:.005em;text-wrap:pretty}
+#wick.is-menu .wick-words>p{font:italic 500 20px/1.22 var(--font-display,"Cormorant Garamond",Georgia,serif);letter-spacing:.008em}
 #wick .wick-say p span{visibility:hidden}
-#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:32px;height:32px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,242,236,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(255,244,238,.18),rgba(52,30,68,.24)));box-shadow:inset 0 1px 0 rgba(255,250,245,.66),0 6px 16px rgba(14,6,26,.30);color:var(--ui-ink,#fffaf5);font-size:18px;line-height:1;opacity:.9}
-#wick .wick-ask{gap:8px;margin-top:12px}
-#wick .wick-ask button{padding:0 16px;border-radius:999px;background:var(--ui-cta-bg,linear-gradient(160deg,rgba(255,250,246,.32),rgba(255,240,244,.14)));border:1px solid var(--ui-cta-border,rgba(255,255,255,.68));box-shadow:var(--ui-cta-rim,inset 0 1.5px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,232,240,.28),0 8px 20px rgba(14,8,30,.34));color:#fffaf5;text-shadow:0 1px 4px rgba(18,10,36,.45);font-size:14px;transition:background .15s ease,box-shadow .15s ease}
+#wick button.wick-hush{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:10px;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--ui-border,rgba(255,242,236,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(255,244,238,.18),rgba(52,30,68,.24)));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,250,245,.66),0 6px 16px rgba(14,6,26,.30);color:var(--ui-ink,#fffaf5);font-size:16px;line-height:1;opacity:.92;pointer-events:auto}
+#wick .wick-ask{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding-left:6px;pointer-events:none}
+#wick .wick-ask:empty{display:none}
+#wick .wick-ask button{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;padding:8px 16px 8px 13px;border-radius:999px;background:linear-gradient(160deg,rgba(255,250,246,.28) 0%,rgba(255,240,244,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.84),inset 0 -1px 0 rgba(255,232,240,.24),0 8px 20px rgba(14,8,30,.34);color:#fffaf5;text-shadow:0 1px 4px rgba(18,10,36,.45);font-size:14px;font-weight:500;line-height:1.25;text-align:left;pointer-events:auto;transition:transform .16s cubic-bezier(.22,1,.36,1),background .18s ease,box-shadow .18s ease,border-color .18s ease,opacity .18s ease}
+#wick .wick-ask .wick-ico{flex:none;font-size:12px;opacity:.9}
+#wick .wick-ask button.is-seen{background:linear-gradient(155deg,rgba(255,244,238,.12),rgba(44,26,60,.22));border-color:rgba(255,242,236,.30);box-shadow:inset 0 1px 0 rgba(255,250,245,.38),0 4px 12px rgba(12,6,26,.24);color:rgba(255,242,236,.60)}
+#wick .wick-ask button.is-leave{margin-top:4px;background:linear-gradient(155deg,rgba(255,244,238,.10),rgba(34,20,50,.18));border-color:rgba(255,242,236,.28);box-shadow:inset 0 1px 0 rgba(255,250,245,.30),0 4px 12px rgba(12,6,26,.20);color:rgba(255,242,236,.72);font-size:13.5px;font-weight:400}
 #wick .wick-ask button:active{transform:scale(.97)}
-@media (hover:hover){#wick .wick-ask button:hover,#wick button.wick-hush:hover{background:var(--ui-cta-bg-hover,linear-gradient(160deg,rgba(255,252,250,.42),rgba(255,244,248,.22)));opacity:1}}
+@media (hover:hover){
+  #wick .wick-ask button:hover{background:linear-gradient(160deg,rgba(255,252,250,.40) 0%,rgba(255,244,248,.20) 100%);box-shadow:inset 0 1.5px 0 #ffffff,0 0 18px rgba(255,244,238,.34),0 10px 24px rgba(14,8,30,.40);transform:translateX(4px) translateY(-1px)}
+  #wick .wick-ask button.is-seen:hover{color:#fffaf5;border-color:rgba(255,248,242,.54)}
+  #wick .wick-ask button.is-leave:hover{color:#fffaf5;border-color:rgba(255,248,242,.52)}
+  #wick button.wick-hush:hover{background:var(--ui-surface-raised,linear-gradient(155deg,rgba(255,248,242,.28),rgba(62,36,80,.32)));border-color:rgba(255,255,255,.68);opacity:1}
+}
 #wick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
@@ -52,7 +63,7 @@ const CSS = `
 #wick.is-sitting .wick-say{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)!important;right:16px!important;left:16px!important;margin:0 auto!important;max-width:360px}
 #wick.is-sitting .wick-say p{font-size:16px;line-height:1.42}
 /* With room beside the cards he talks from where he stands, so nothing on a card is covered. */
-@media (min-width:900px){#wick.is-3d.is-sitting .wick-say{left:auto!important;right:24px!important;top:var(--say-top,330px)!important;bottom:auto!important;margin:0!important;width:min(340px,calc((100vw - 300px)/2));max-width:none}#wick.is-3d.is-sitting.is-low .wick-say{top:auto!important;bottom:34px!important}}
+@media (min-width:900px){#wick.is-3d.is-sitting .wick-say{left:auto!important;right:24px!important;top:var(--say-top,330px)!important;bottom:auto!important;margin:0!important;width:min(340px,calc((100vw - 300px)/2));max-width:none}#wick.is-3d.is-sitting.is-menu .wick-say{top:min(var(--say-top,330px),calc(100dvh - 380px))!important}#wick.is-3d.is-sitting.is-low .wick-say{top:auto!important;bottom:34px!important}}
 /* Looking into the open drawer: his words and his tap sit above it, at the very bottom of the screen */
 #wick.is-tour{z-index:56}
 #wick.is-tour.is-sitting .wick-say{bottom:max(16px,env(safe-area-inset-bottom))!important}
@@ -60,23 +71,14 @@ const CSS = `
 @media (min-width:900px){#wick.is-3d.is-sitting.is-tour .wick-say{right:180px!important}}
 .stage:has(#wick.is-tour) .fab-cluster{visibility:hidden}
 #wick.is-sitting .wick-words{flex:1;min-width:0}
-#wick.is-sitting .wick-ask{flex-direction:row}
-#wick.is-sitting .wick-ask:empty{display:none}
-/* A list of things to do: quiet rows with a hairline between, nothing else */
-#wick.is-sitting .wick-ask:has(button:nth-child(3)){flex-direction:column;align-items:stretch;gap:0;margin:8px 0 -6px}
-#wick.is-sitting .wick-ask button{min-height:44px;font-size:15px}
-#wick.is-sitting .wick-ask:has(button:nth-child(3)) button{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 2px;border-radius:0;background:none;box-shadow:none;font-weight:500;text-align:left}
-#wick.is-sitting .wick-ask:has(button:nth-child(3)) button+button{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-#wick.is-sitting .wick-ask:has(button:nth-child(3)) button::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 12px;border:solid rgba(255,255,255,.5);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
-#wick.is-sitting .wick-ask:has(button:nth-child(3)) button:active{opacity:.6}
-#wick.is-sitting.can-tap .wick-say{cursor:pointer}
+#wick.is-sitting.can-tap .wick-paper{cursor:pointer}
 #wick .wick-on{display:none}
 #wick.can-tap .wick-on{display:inline-flex;align-items:center;min-height:36px;margin:4px 0 -8px;padding:0 12px 0 0;background:none;font-size:14px;font-weight:600;opacity:.85}
 #wick .wick-on::after{content:"";width:7px;height:7px;margin-left:7px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg);animation:wickOn 1.6s ease-in-out infinite}
 #wick .wick-on span:empty+*{margin-left:0}
 @keyframes wickOn{50%{transform:translateX(3px) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}
-#wick.is-sitting .wick-say{transform:translateY(calc(-1px * var(--kb,0)))}
+/* Avoid permanent transform on .wick-say so child backdrop-filter blurs the live WebGL table */
 .crow-talks .toast-hint{bottom:auto;top:66px;max-width:calc(100vw - 120px)}
 #wick .wick-form{display:none}
 #wick.can-write .wick-form{display:block;margin:10px 0 -4px}
@@ -106,9 +108,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   const root = document.createElement('div');
   root.id = 'wick';
   root.hidden = true;
-  root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the crow"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p><div class="wick-ask"></div>'
+  root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the crow"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
     + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell him</button><button type="button" class="wick-pass"></button></div></form>'
-    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div></div>';
+    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the crow away">×</button></div><div class="wick-ask"></div></div>';
   host.appendChild(root);
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
@@ -201,18 +203,29 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
    * Says a line. choices: [id, label] answers. tap: a tap moves on (true, or the words for it). input: { hint, pass } to write back.
    * In a conversation the paper stays open and only the words change.
    */
-  function speak(text, { choices = [], tap = false, input = null, thinking = false } = {}) {
+  const isLeave = (id) => id === 'lantern' || id === 'end' || id.startsWith('later:');
+  const isSeen = (id) => (id === 'more' && Boolean(mem.sat.one && mem.sat.three)) || Boolean(mem.sat[id] || (id === 'decks' && mem.did.decks) || mem.asked?.[id]);
+  function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false } = {}) {
     ask.replaceChildren(...choices.map(([id, label]) => {
+      const leave = isLeave(id), seen = !leave && menu && isSeen(id);
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = label;
+      if (leave) b.classList.add('is-leave');
+      else if (seen) b.classList.add('is-seen');
+      const ico = document.createElement('span');
+      ico.className = 'wick-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = leave ? '↩' : seen ? '✓' : '✦';
+      const txt = document.createElement('span');
+      txt.textContent = label;
+      b.append(ico, txt);
       b.addEventListener('click', (e) => { e.stopPropagation(); choose(id); });
       return b;
     }));
     const open = !say.hidden && !leaving && saying;
     root.classList.add('is-sitting');
     host.classList.add('crow-talks'); // the app's own messages move up out of his way
-    root.classList.toggle('is-menu', choices.length > 3);
+    root.classList.toggle('is-menu', Boolean(menu));
     root.classList.toggle('can-tap', Boolean(tap));
     root.classList.toggle('can-write', Boolean(input));
     root.classList.toggle('is-thinking', thinking);
@@ -275,6 +288,10 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   // What a tap on one of his questions does
   function choose(id) {
     const [what, which] = id.split(':');
+    if (['decks', 'dice', 'walk', 'one', 'three', 'talk', 'tour'].includes(id)) {
+      (mem.asked ||= {})[id] = Date.now();
+      save();
+    }
     if (what === 'answer') { sit.answer = which; next(); return; }
     if (hint?.ask && !mem.seen.includes(hint.id)) { mem.seen.push(hint.id); save(); }
     if (what === 'later') {
@@ -371,7 +388,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   const vv = window.visualViewport;
   const lift = () => {
     const covered = document.activeElement === box && vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
-    root.style.setProperty('--kb', String(Math.max(0, Math.round(covered - 100))));
+    const kb = Math.max(0, Math.round(covered - 100));
+    root.style.setProperty('--kb', String(kb));
+    say.style.transform = kb ? `translateY(-${kb}px)` : '';
   };
   vv?.addEventListener('resize', lift);
   vv?.addEventListener('scroll', lift);
@@ -385,7 +404,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     hint = owed = null;
     const { text, ask: choices } = options({ ...s, canTalk, toured: Boolean(mem.sat.tour) }, more);
     if (!say.hidden && !leaving) saying = { line: null };
-    speak(text, { choices });
+    speak(text, { choices, menu: true });
     saying = { line: null, menu: true };
   }
   bird.addEventListener('click', () => { if (sit) goOn(); else if (saying?.menu && !say.hidden) getUp(); else offer(); });
