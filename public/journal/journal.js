@@ -455,13 +455,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const { t, k, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
     const all = mine.personal ? t.dayPage(A, day, { natal: null }) : mine; // everyone's, with no chart mixed in
     const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
-    const short = { month: 'short', day: 'numeric' };
-    const fact = (name, text, what) => el('button', { type: 'button', className: 'dash-fact', onclick: () => openSky(what, day) }, el('span', { textContent: name }), el('b', { textContent: text }));
-    const everyone = el('section', { className: 'dash-part tile' }, el('h3', { textContent: isToday ? 'Today, for everyone' : 'That day, for everyone' }),
+    const line = (text, what, className = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day), textContent: text });
+    const label = (text) => el('h3', { textContent: text });
+    const aspects = sky.sky.filter((x) => !/Moon moves|quarter Moon/.test(x.text)).slice(0, 2); // the header already says the phase
+    const everyone = el('div', { className: 'dash-part' }, label('Everyone'),
       el('p', { className: 'day-head', textContent: all.headline }),
-      fact('Moon', `${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon'),
-      ...sky.sky.filter((x) => !/Moon moves/.test(x.text) && !/quarter Moon/.test(x.text)).slice(0, 2).map((x) => fact('Sky', x.text, /Moon|eclipse/.test(x.text) ? 'moon' : 'sky')),
-      fact('Retrograde', dates.back.length ? dates.back.map((b) => `${b.name}${b.until ? ` to ${dateLine(b.until, short)}` : ''}`).join(', ') : 'Nothing', 'sky'));
+      line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon'),
+      ...(aspects.length ? [line(aspects.map((x) => x.text).join(' · '), aspects.some((x) => /Moon|eclipse/.test(x.text)) ? 'moon' : 'sky')] : []),
+      ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky')] : []));
     // the five areas sit with whoever they were read for
     const areas = el('div', { className: 'dash-areas' }, ...mine.areas.map((a) => {
       const chip = el('button', { type: 'button', className: `dash-area is-${a.band}`, onclick: () => {
@@ -473,12 +474,13 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       chip.setAttribute('aria-label', `${a.name}: ${a.word}`);
       return chip;
     }));
-    const you = mine.personal
-      ? el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
-        ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => fact('Your chart', x.text.replace(/^The /, ''), 'you')) : [el('p', { className: 'dash-note', textContent: 'Nothing sharp on your chart today.' })]), areas)
-      : el('section', { className: 'dash-part tile' }, el('h3', { textContent: 'For you' }), el('p', { className: 'dash-note', textContent: 'Add when and where you were born to see what today does to your chart.' }), button('Add birth details', () => openSky('you', day)));
-    if (!mine.personal) everyone.append(areas);
-    dash.replaceChildren(everyone, you);
+    const you = el('div', { className: 'dash-part' }, label('You'),
+      ...(mine.personal
+        ? [mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
+          line(sky.you?.length ? sky.you.slice(0, 2).map((x) => x.text.replace(/^The /, '')).join(' · ') : 'Nothing sharp on your chart today.', 'you')]
+        : [line('Add birth details to see what today does to your chart ›', 'you', 'is-link')]));
+    (mine.personal ? you : everyone).append(areas);
+    dash.replaceChildren(el('section', { className: 'tile dash' }, everyone, you));
   }
 
   /** What keeps coming up, from their own pages. */
