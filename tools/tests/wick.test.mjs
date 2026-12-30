@@ -64,10 +64,11 @@ assert(/shuffle/.test(says(sit, at(0, 0))), 'lays cards first');
 assert(!whereAt(sit, at(2, 1, { shuffles: 1 })).tap && whereAt(sit, at(2, 2)).tap, 'and waits until they are all face up');
 sit = sitDown('talk', { laying: false });
 assert(whereAt(sit, at(2, 2)).line.input === 'question', 'or starts from the cards already there');
+assert(/Turn them over/.test(says(sitDown('talk', { laying: false }), at(2, 0))), 'but not from their backs');
 const plan = { care: '', reply: [], cards: [{ card: 1, lines: ['a', 'b'], ask: 'c?' }, { card: 2, lines: ['d'], ask: '' }], close: { lines: ['e'], ask: 'f?' } };
 let lines = talkLines(plan, { canReply: true });
 assert(lines.map((x) => x.point || '-').join() === 'card:0,card:0,card:0,card:1,-,-,-', 'points at each card in turn');
-assert(lines[2].input && lines[5].input && lines.at(-1).ask({ onTable: 1, cards: [] }).length === 3, 'they can answer, and there is an end');
+assert(lines[2].input && lines[5].input && lines.at(-1).ask({ onTable: 1, cards: [] }).length === 4, 'they can answer, and there is an end');
 assert(!talkLines(plan, { canReply: false }).some((x) => x.input), 'no asking once the replies are used');
 assert(talkLines({ ...plan, care: 'x' }, { canReply: true }).length === 1, 'care comes alone');
 
@@ -114,14 +115,14 @@ assert(guidebook({ ...star, reversed: true })[0].startsWith('The Star, upside do
 assert(!words.some((t) => /\bAI\b|manifest|\brub\b|—/i.test(t)), 'voice rules');
 // Piece-aware nouns: runes, tiles, cards, and mixed tables
 const runeState = (n, up = n) => at(n, up, { deck: 'elder-futhark', canTalk: true, cards: Array.from({ length: n }, () => ({ ...star, faceUp: true, reversed: false, deckId: 'elder-futhark' })) });
-assert(options(runeState(3)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk these runes through|Read these runes|Write about these runes', 'calls multiple runes runes');
-assert(options(runeState(1)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk this rune through|Read this rune|Write about this rune', 'calls one rune this rune');
+assert(options(runeState(3)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read these runes|Write about these runes|Share these runes', 'calls multiple runes runes');
+assert(options(runeState(1)).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read this rune|Write about this rune|Share this rune', 'calls one rune this rune');
 assert(options(runeState(0), true).ask[0][1] === 'One rune', 'offers one rune');
 const tileState = at(2, 2, { deck: 'celestial-tiles', canTalk: true, cards: [{ ...star, faceUp: true, deckId: 'celestial-tiles' }, { ...star, faceUp: true, deckId: 'celestial-tiles' }] });
-assert(options(tileState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk these tiles through|Read these tiles|Write about these tiles', 'calls tiles tiles');
+assert(options(tileState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read these tiles|Write about these tiles|Share these tiles', 'calls tiles tiles');
 const mixState = at(2, 2, { deck: 'elder-futhark', canTalk: true, cards: [{ ...star, faceUp: true, deckId: 'elder-futhark' }, { ...star, faceUp: true, deckId: 'rws-1909' }] });
-assert(options(mixState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk what’s here through|Read what’s here|Write about what’s here', 'calls mixed pieces what’s here');
-assert(options(at(2, 2, { deck: 'rws-1909', canTalk: true })).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Talk these cards through|Read these cards|Write about these cards', 'still calls cards cards');
+assert(options(mixState).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read what’s here|Write about what’s here|Share what’s here', 'calls mixed pieces what’s here');
+assert(options(at(2, 2, { deck: 'rws-1909', canTalk: true })).ask.map(([, t]) => t).slice(0, 3).join('|') === 'Read these cards|Write about these cards|Share these cards', 'still calls cards cards');
 const runeThree = heard(Object.assign(sitDown('three', { first: true }), { style: 'pictures' }), at(3, 3, { deck: 'elder-futhark', cards: runeState(3).cards }));
 assert(/Three runes this time/.test(says(sitDown('three', { first: true }), runeState(0))) && runeThree.some((x) => x.tap === 'Next rune'), 'three-rune reading uses rune nouns');
 console.log('PASS: the crow waits for them, goes at their pace, helps when they are stuck, and otherwise keeps quiet');

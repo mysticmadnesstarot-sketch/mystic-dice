@@ -134,13 +134,18 @@ export function options(s, more = false) {
   if (more) return { text: 'What kind?', ask: [['one', `One ${p.one}`], ['three', `Three ${p.many}`], ...talk(p.one === 'card' ? 'Talk a spread through' : 'Talk a reading through')] };
   if (s.onTable > 0) {
     const it = these(s);
-    return { text: 'What next?', again: true, ask: [...(s.faceUp ? talk(`Talk ${it} through`) : []), ['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
+    // Where he can talk, he does the reading himself: one "Read", no panel
+    if (s.canTalk) return { text: 'What next?', again: true, ask: [['talk', `Read ${it}`], ['keep', `Write about ${it}`], ...(s.faceUp ? [['share', `Share ${it}`]] : []), ['more', 'Start a new reading'], look] };
+    return { text: 'What next?', again: true, ask: [['sheet', `Read ${it}`], ['keep', `Write about ${it}`], ['more', 'Start a new reading'], look] };
   }
   return { text: 'What would you like to do?', ask: [['more', 'A reading, with you'], look, ['dice', 'Cast some dice'], ['walk', 'Show me how the table works'], ['lantern', 'I’m good for now']] };
 }
 
 /** How many cards each of his readings uses. */
 export const LIMITS = { one: 1, three: 3 };
+
+/** Their birth chart, switched where the question is asked. */
+export const chartLabel = (on) => (on ? 'With my birth chart ✓' : 'Add my birth chart');
 
 const BOOK = [
   { expand: (s) => s.cards.map((c, i) => [c, i]).filter(([c]) => c.faceUp).slice(0, 10).map(([c, i], n, all) => ({ text: guidebook(c, { brief: true })[0], point: `card:${i}`, tap: n < all.length - 1 ? `Next ${pieceOf(s).one}` : true })) },
@@ -153,12 +158,15 @@ const TALK = [
   { laying: true, ...settle },
   { laying: true, point: (s) => (s.onTable && !allUp(s) ? facedown(s) : 'draw'), tap: (s) => (allUp(s) ? 'That’s all of them' : false),
     text: (s) => (!s.onTable ? 'Draw as many as you like. One is plenty.' : allUp(s) ? 'Draw another, or we can look at what’s here.' : 'Turn them over whenever you’re ready.') },
-  { input: 'question', pass: 'Keep it to myself', hint: 'A question, or what’s going on', text: 'What are we looking at? Tell me, or keep it to yourself.' },
+  // cards that were already down, still face down: he can't read the backs
+  { point: (s) => facedown(s), until: (s) => allUp(s), text: 'Turn them over, and I’ll read them.' },
+  { input: 'question', pass: 'Keep it to myself', hint: 'A question, or what’s going on', text: 'What are we looking at? Tell me, or keep it to yourself.',
+    ask: (s) => (s.chart === null || s.chart === undefined ? [] : [['chart', chartLabel(s.chart)]]) },
   { wait: 'start', text: 'Let me have a look.' },
 ];
 // Once they've talked it over, one more card to shed light on it (while the cloth has room)
 const clarifier = (s) => (s.onTable < 10 ? [['clarify', `Draw a clarifying ${pieceOf(s).one}`]] : []);
-const TALK_END = { text: 'Good talking it through with you.', ask: (s) => [...clarifier(s), ['keep', 'Keep this'], ['end', 'Done']] };
+const TALK_END = { text: 'Good talking it through with you.', ask: (s) => [...clarifier(s), ['keep', 'Keep this'], ['share', 'Share this'], ['end', 'Done']] };
 const newest = (s) => Math.max(0, s.cards.length - 1);
 const CLARIFY = [
   { point: 'draw', until: (s, sit) => s.onTable > sit.had, text: (s) => `Ask what you're still unsure of, then draw one more ${pieceOf(s).one}.` },

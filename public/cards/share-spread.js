@@ -433,6 +433,7 @@ export function initShareSpread({ after, layer, collect, question, summary }) {
   }
   button.addEventListener('click', open);
   return {
+    open,
     /** Shows the button once there is a face-up card. */
     sync(entries) { button.hidden = !entries.some((e) => e.faceUp); },
     /** Remembers which cards a finished reading covers, and whether it used the birth chart. */

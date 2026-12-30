@@ -1,9 +1,11 @@
+import { loadNatal } from '../sky/natal.js?v=5';
+import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4';
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options } from './sitting.js?v=65';
-import { askCrow, cardsFor } from './talk.js?v=58';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=59';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=66';
+import { askCrow, cardsFor } from './talk.js?v=59';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=60';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -343,6 +345,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
       return;
     }
     if (what === 'more') { offer(true); return; }
+    if (what === 'chart') { // flips in place, so what they're typing stays
+      setWantsChart(!wantsChart());
+      ask.querySelector('button span:last-child').textContent = chartLabel(wantsChart());
+      return;
+    }
     if (what === 'join' || what === 'member') { // off to Settings, where accounts and membership live
       getUp();
       window.dispatchEvent(new Event(what === 'join' ? 'mm:signin' : 'mm:membership'));
@@ -415,13 +422,17 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
   async function fetchTalk(l, s) {
     const mine = sit, starting = l.wait === 'start';
     if (starting) mine.cards = cardsFor(s.cards);
-    const j = await askCrow({ step: l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
+    const chart = wantsChart() ? (await addChart({ sections: [] }, s.cards.filter((c) => c.faceUp))).chart : null;
+    if (sit !== mine) return;
+    const j = await askCrow({ chart, step: l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
     if (sit !== mine) return; // they left while he was thinking
     if (Number.isFinite(j.left)) act.left?.(j);
     if (j.mode === 'talk') {
       if (starting) { mem.did.ai ||= Date.now(); save(); }
       mine.talkId = j.id;
-      mine.lines.splice(mine.i, Infinity, ...talkLines(j.talk, { canReply: j.turns > 0, from: { point: l.point, card: l.card, whole: l.whole } }));
+      const said = talkLines(j.talk, { canReply: j.turns > 0, from: { point: l.point, card: l.card, whole: l.whole } });
+      if (starting && !j.talk.care && !j.signin && Number.isFinite(j.left)) said[0].note = `${j.left} of ${j.limit} readings left today.`;
+      mine.lines.splice(mine.i, Infinity, ...said);
     } else if (starting) {
       act.limit?.(j);
       mine.lines.splice(mine.i, Infinity, refusal(j, window.mmPay));
@@ -433,7 +444,15 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     const text = box.value.replace(/\s+/g, ' ').trim(), l = saying?.line;
     if (!text || !sit || !l?.input) return;
     box.blur();
-    if (l.input === 'question') { sit.question = text; next(); return; }
+    if (l.input === 'question') {
+      // the owner passcode goes in the question box, as it did on the reading panel
+      if (act.passcode && /^(?=.*[a-zA-Z])(?=.*\d)\S{8,64}$/.test(text) && !text.includes('@')) {
+        box.value = '';
+        act.passcode(text).then((said) => { const small = root.querySelector('.wick-note'); small.textContent = said; small.hidden = !said; });
+        return;
+      }
+      sit.question = text; next(); return;
+    }
     sit.said.push({ who: 'crow', text: saying.text }, { who: 'reader', text });
     sit.lines.splice(sit.i, 1, { wait: 'reply', at: l.whole ? sit.cards.length : l.card || 0, text: 'Give me a second.', point: l.point, card: l.card, whole: l.whole });
     tick();
@@ -541,7 +560,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, h
     if (mixed && (now - mixing > 450 || now - mixed > 1500)) { mixed = 0; if (!mem.did.jumper) api.tried('jumper'); }
     if (s.candleLit && !mem.did.candle) { mem.did.candle = Date.now(); save(); }
     had = { onTable: s.onTable, faceUp: s.faceUp, fanned: s.fanned, shuffles: s.shuffles };
-    Object.assign(s, { sameDeck: mem.deck?.id === s.deck ? mem.deck.n : 0, canTalk });
+    Object.assign(s, { sameDeck: mem.deck?.id === s.deck ? mem.deck.n : 0, canTalk, chart: canTalk && loadNatal() ? wantsChart() : null });
     if (sit) converse(s);
     // he aims his beak at what he is talking about
     if (body) {

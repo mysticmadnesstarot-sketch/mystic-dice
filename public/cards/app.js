@@ -1,37 +1,37 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=312';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=313';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=122';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=154';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=123';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=155';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=206';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=207';
 import { createRuneCast } from '../table/runes.js?v=22';
-import { DeckGestureController } from './input/gesture-controller.js?v=165';
+import { DeckGestureController } from './input/gesture-controller.js?v=166';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=532';
+import { TableDrawerController } from '../table/drawer.js?v=533';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=418';
-import { refreshDiceBox } from '../table/wood.js?v=94';
+import { TABLE_TOOLS } from '../table/tools.js?v=419';
+import { refreshDiceBox } from '../table/wood.js?v=95';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=202';
-import { initShareSpread } from './share-spread.js?v=188';
-import { initJournal } from '../journal/journal.js?v=62';
+import { TableMats } from './render/table-mats.js?v=203';
+import { initShareSpread } from './share-spread.js?v=189';
+import { initJournal } from '../journal/journal.js?v=63';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=59';
-import { createCrowProp } from './render/crow-prop.js?v=149';
-import { LIMITS } from '../table/sitting.js?v=65';
-import { initWick } from '../table/wick.js?v=161';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=60';
+import { createCrowProp } from './render/crow-prop.js?v=150';
+import { LIMITS } from '../table/sitting.js?v=66';
+import { initWick } from '../table/wick.js?v=162';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=3';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=418';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=419';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2312,7 +2312,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=79').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=80').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4366,6 +4366,8 @@ async function initTarotCards() {
         },
         journal: () => readingJournal.open(),
         sheet: () => openTableReading(),
+        share: () => shareSpread.open(),
+        async passcode(val) { await tryOwnerUnlockFromQuestion(val); return readingBudgetEl.textContent; },
         // A talk goes into the journal with what each of them said
         keep(sit) {
           const turns = [];
@@ -4721,7 +4723,7 @@ async function initTarotCards() {
   });
 
   // On an empty cloth, Read calls the crow over. With cards down it opens the reading (on dev, he offers to talk it through).
-  btnRead.addEventListener('click', () => { if (wick && (window.mmDev || !cardsOnTable())) wick.sit(); else openTableReading(); });
+  btnRead.addEventListener('click', () => { if (wick && (window.mmDev || !cardsOnTable())) wick.sit(window.mmDev && cardsOnTable() ? 'talk' : undefined); else openTableReading(); });
   btnReadingClose.addEventListener('click', () => closeTableReading());
   readingBackdrop.addEventListener('click', (e) => {
     if (e.target === readingBackdrop) closeTableReading();
