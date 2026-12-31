@@ -1,5 +1,5 @@
-import { CARD_ZONES } from '../engine/deck-model.js?v=178';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=210';
+import { CARD_ZONES } from '../engine/deck-model.js?v=179';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=211';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -129,6 +129,19 @@ export class DeckGestureController {
     return bestIdx;
   }
 
+  /** Let go of a turned card and it squares up: sideways or upright, at least one quarter from where it was. */
+  _settleTurn(turn) {
+    const card = this.model.getCard(turn.id);
+    if (!card || card.zone !== CARD_ZONES.ON_TABLE) return;
+    const quarter = Math.PI / 2;
+    let to = Math.round((turn.from - turn.total) / quarter) * quarter;
+    if (to === Math.round(turn.from / quarter) * quarter) to -= Math.sign(turn.total) * quarter;
+    let delta = to - card.tableRotation;
+    delta = Math.atan2(Math.sin(delta), Math.cos(delta)); // the short way round
+    this.model.rotateCard(turn.id, delta);
+    this.actions.onCardTurned?.();
+  }
+
   _onPointerDown(e) {
     if (e.button === 2 && !this.sim.isInHand) {
       // Right-drag pans camera on desktop
@@ -191,6 +204,12 @@ export class DeckGestureController {
         nextJumperAllowedTs: 0,
         didShuffle: false,
       };
+      // Two fingers with a table card between them may be turning it. Which it is shows in the first bit of movement.
+      const under = this.multi.mode === 'pan-zoom' ? this.renderer.hitTestCard(midX, midY) : null;
+      const card = under && this.model.getCard(under.cardId ?? under.id ?? under);
+      if (card && card.zone === CARD_ZONES.ON_TABLE) {
+        this.multi.turn = { id: card.id, from: card.tableRotation || 0, total: 0, startDist: this.multi.lastDist, on: false, undecided: true };
+      }
       this.gesture = null;
       return;
     }
@@ -440,6 +459,27 @@ export class DeckGestureController {
           this.sim.rotateInspectSpin(-dAngle);
         }
         this.multi.lastAngle = angle;
+      } else if (this.multi.mode === 'pan-zoom' && this.multi.turn?.undecided) {
+        const turn = this.multi.turn;
+        let dAngle = angle - this.multi.lastAngle;
+        while (dAngle > Math.PI) dAngle -= Math.PI * 2;
+        while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+        turn.total += dAngle;
+        this.multi.lastAngle = angle;
+        if (Math.abs(Math.log(Math.max(20, dist) / turn.startDist)) > 0.16) this.multi.turn = null; // a pinch after all
+        else if (Math.abs(turn.total) > 0.2) {
+          turn.undecided = false;
+          turn.on = true;
+          this.model.bringToTop(turn.id);
+          this.model.rotateCard(turn.id, -turn.total);
+        }
+      } else if (this.multi.mode === 'pan-zoom' && this.multi.turn?.on) {
+        let dAngle = angle - this.multi.lastAngle;
+        while (dAngle > Math.PI) dAngle -= Math.PI * 2;
+        while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+        this.multi.turn.total += dAngle;
+        this.multi.lastAngle = angle;
+        this.model.rotateCard(this.multi.turn.id, -dAngle);
       } else if (this.multi.mode === 'pan-zoom') {
         const zoomFactor = dist / this.multi.lastDist;
         if (Math.abs(zoomFactor - 1) > 0.002) {
@@ -1310,6 +1350,7 @@ export class DeckGestureController {
           this.actions.onShuffleGestureEnd();
         }
       }
+      if (this.multi.turn?.on) this._settleTurn(this.multi.turn);
       this.multi = null;
     }
 

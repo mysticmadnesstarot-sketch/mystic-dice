@@ -87,6 +87,23 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
     press(false);
     await wait(220, me);
   }
+  /** Two fingertips on a card, turned a quarter: it goes sideways. */
+  async function twist(id, me) {
+    const p = cardAt(id);
+    const at = (a) => { for (const i of [0, 1]) { const s = i ? -1 : 1; put({ x: p.x + Math.cos(a) * 42 * s, y: p.y + Math.sin(a) * 42 * s }, i); } };
+    const start = -Math.PI / 4;
+    at(start);
+    for (const i of [0, 1]) show(true, i);
+    await wait(300, me);
+    for (const i of [0, 1]) press(true, i);
+    await wait(180, me);
+    model.bringToTop(id);
+    let turned = 0;
+    await tween(800, me, (u) => { const a = (Math.PI / 2) * u; at(start + a); model.rotateCard(id, turned - a); turned = a; });
+    for (const i of [0, 1]) press(false, i);
+    await wait(150, me);
+    for (const i of [0, 1]) show(false, i);
+  }
   /** Lays cards out to be moved, turned or gathered. */
   function lay(count, faceUp = false, spot = null) {
     const out = [];
@@ -138,7 +155,7 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         show(false);
         await wait(900, me);
       } },
-    { title: 'Lay out your spread however you like.', more: touch ? 'Touch and drag any card to place it.' : 'Click and drag any card to place it.',
+    { title: 'Lay out your spread however you like.', more: touch ? 'Drag any card to place it. Twist two fingers on it to turn it.' : 'Drag any card to place it. X turns the one you picked sideways.',
       async play(me) {
         // Three in a little pile, then arranged: a row of three, and then one laid across another
         const c = middle(), pile = { x: c.x, y: c.y - 3.4 };
@@ -149,15 +166,15 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         model.bringToTop(a);
         await wait(900, me);
         await carry(b, { x: pile.x, y: pile.y }, me);
-        actions.crossCard90(b);
         show(false);
+        await wait(300, me);
+        if (touch) await twist(b, me); else actions.crossCard90(b);
         await wait(1500, me);
       } },
     { title: touch ? 'Double-tap the table to zoom, or pinch.' : 'Double-click the table to zoom, or scroll.', more: 'Drag the cloth to look around.',
       async play(me) {
-        lay(3, true);
-        await wait(800, me);
-        const r = renderer.canvas.getBoundingClientRect(), spot = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.66 };
+        // No cards out for this one: the fingertip has to land plainly on the cloth
+        const r = renderer.canvas.getBoundingClientRect(), spot = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.6 };
         for (let k = 0; k < 2; k++) {
           await tap(spot, me, 2);
           actions.toggleTableZoom(renderer.screenToTable(spot.x, spot.y, 0));

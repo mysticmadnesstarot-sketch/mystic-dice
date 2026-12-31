@@ -169,6 +169,9 @@ const TALK = [
     text: (s) => (!s.onTable ? 'Draw as many as you like. One is plenty.' : allUp(s) ? 'Draw another, or we can look at what’s here.' : 'Turn them over whenever you’re ready.') },
   // cards that were already down, still face down: he can't read the backs
   { point: (s) => facedown(s), until: (s) => allUp(s), text: 'Turn them over, and I’ll read them.' },
+  // A reading is one of the day's few, so nothing is used until they say so (the app's voice, not the bird's)
+  { skip: (s, sit) => sit.begun || Boolean(s.reads && !(s.reads.left > 0)), text: (s) => (s.reads ? `You have ${s.reads.left} of ${s.reads.limit} readings left today. Begin with ${these(s)} on the table?` : `Begin a reading with ${these(s)} on the table?`),
+    ask: [['begin', 'Begin'], ['end', 'Not now']] },
   { input: 'question', pass: 'Keep it to myself', hint: 'A question, or what’s going on', text: 'What are we looking at? Tell me, or keep it to yourself.',
     ask: (s) => (s.chart === null || s.chart === undefined ? [] : [['chart', chartLabel(s.chart)]]) },
   { wait: 'start', text: 'Let me have a look.' },

@@ -597,6 +597,7 @@ export class DeckModel {
     }
 
     card.zone = CARD_ZONES.HELD;
+    card.heldFrom = prevZone;
     this.heldCardId = cardId;
     this.heldFromZone = prevZone;
     this.selectedCardId = cardId;
