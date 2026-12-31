@@ -2,7 +2,8 @@
 
 - Live (main): 1bf77279 (opening line, bird stays open while a card moves, two-finger twist, Begin step before a reading).
 - test-preview only: one reading path where the bird talks (no one-or-three question); picking a mat peeks at the table; read-aloud (public/table/reader.js) on the bird and card meanings; hold-and-flick mentioned in walkthrough and help.
-- Open, from Matthew: Lilac Fairy deck needs the story behind each card; rune walkthrough (Jerry found runes clumsy); journal astrology as a daily "weather report", personal and everyone's (ponder and propose, don't build); read-aloud elsewhere (journal, runes, dice).
+- test-preview only: today's weather in the journal (public/sky/weather.js: a line pair for every two planets), full forecast on the astrolabe.
+- Open, from Matthew: Lilac Fairy deck needs the story behind each card; rune walkthrough (Jerry found runes clumsy); read-aloud elsewhere (journal, runes, dice).
 
 # Handoff · Claude · 2026-12-30 (walkthrough plays itself; test-preview only)
 - Matthew's call: the walkthrough now SHOWS each move (public/cards/demo.js), looping until Next; Skip always there; last card says replay is in Settings. Starts on first visit and from Settings. Not pushed to main; he wants someone to try it first.

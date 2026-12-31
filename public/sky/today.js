@@ -3,7 +3,7 @@
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=60';
+import { daySky, dayStart } from './day.js?v=61';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];
@@ -71,7 +71,7 @@ const HEADS = {
 };
 // A little scene from the day: the quirky part (Matthew, 2026-12-29: "quirky life descriptions like co-star"). Ours, and
 // always about something small. First the days that planet is making it hard, then the days it is making it easy.
-const STORY = {
+export const STORY = {
   Sun: [['You’ll tell a story and someone will check their phone at the good part. Finish it for the dog.', 'You’ve been rehearsing being casual about this since breakfast. It shows, and it’s fine.', 'Somebody’s going to get credit for your idea. You’ll get credit for being so calm about it.', 'You’re waiting to be noticed by someone who hasn’t noticed their own shoelace.', 'You’ll wave back at someone who was waving at someone else. Commit to it.'], ['You’ll walk into a room like you know where the light switch is. You do.', 'A stranger will ask you for directions. You’ve got that kind of face today.', 'The outfit works. Even the sock thing.', 'Someone will repeat your joke later and forget to say it was yours. That’s fame.', 'You’ll parallel park in one go. Nobody will see it. Carry it with you.']],
   Moon: [['You’ll get misty over a commercial for paper towels. It’s not about the paper towels.', 'You’ll say “I’m fine” in the voice of someone closing a cabinet.', 'Somebody’s tone is going to live in your head until about 4 PM.', 'You want to cancel the plans and also be missed. Both are on the schedule.', 'You’ll reorganize one drawer instead of making one phone call.'], ['Someone will send you a picture of a bird because it made them think of you.', 'You’ll hear a song you forgot you loved and sit in the parked car until it’s over.', 'The good blanket’s free. Take it as a sign, just this once.', 'You’ll know who’s calling before you look. Answer anyway.', 'Somebody’s going to feel better after talking to you and not know why. You’ll know.']],
   Mercury: [['You’ll type three paragraphs, delete them, and send “sounds good.”', 'You’ll walk into a room and forget why. The room won’t tell you.', 'You’ll explain it perfectly, later, to the bathroom mirror.', 'You’re going to think “as per my last email.” Keep it in there.', 'Two people will give you two versions. Both of them were there.'], ['The right word will show up on time. Not at 3 AM. On time.', 'The person you’ve been meaning to call is going to call. Act surprised.', 'You’ll find the thing you lost last week, in the first place you looked.', 'Someone will say “that’s exactly it.” Write down whatever you just said.', 'Two minutes in a hallway will do more than the whole meeting.']],
@@ -134,7 +134,7 @@ const OFTEN = (a, b, verb) => {
 const CUTS = { sky: [-0.7, -0.2, 0.43, 1.02], you: [-1.45, -0.35, 0.85, 1.95] };
 const level = (score, cuts) => 1 + cuts.filter((c) => score > c).length;
 
-const tone = (t) => (t.verb === 'meets' ? (KIND[t.a] + KIND[t.b]) / 2 : TONE[t.verb]);
+export const tone = (t) => (t.verb === 'meets' ? (KIND[t.a] + KIND[t.b]) / 2 : TONE[t.verb]);
 
 /** One plain sentence for what two planets are doing. */
 export const plainly = (t) => `${NOW[t.a]} ${DOES[t.verb][t.a === 'Jupiter' ? 1 : 0]} ${t.your ? YOUR[t.b] : lower(NOW[t.b])}.`;

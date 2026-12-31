@@ -11,16 +11,18 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=120';
+} from './brass.js?v=121';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=119';
+} from './look-up.js?v=120';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=120';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=117';
+} from './sky-date.js?v=121';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=118';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
+import { dayWeather } from './weather.js?v=2';
+import * as reader from '../table/reader.js?v=2';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -725,6 +727,7 @@ export function initAstrolabe() {
 
     const close = () => {
       if (state.dir < 0) return;
+      reader.stop();
       state.dir = -1;
       state.start = performance.now() - (1 - state.t) * Math.max(1, state.length);
       el.classList.add('is-leaving');
@@ -743,8 +746,56 @@ export function initAstrolabe() {
     const bar = dateBar(el.querySelector('.sky-top'), (day) => {
       if (day === dayKey()) resetSkyMoment('astrolabe');
       else setSkyMoment(momentOf(day), 'astrolabe');
+      queueMicrotask(() => { const s = el.querySelector('.sky-forecast'); if (s && !s.hidden) el.dispatchEvent(new Event('mm:forecast-day')); });
     });
     bar.set(dayKey(state.moment));
+
+    // The day's forecast, every aspect in plain words, over the instrument
+    const sheet = document.createElement('div');
+    sheet.className = 'sky-forecast';
+    sheet.hidden = true;
+    const ask = document.createElement('button');
+    ask.type = 'button';
+    ask.className = 'sky-back sky-forecast-btn';
+    el.querySelector('.sky-top-row').append(ask);
+    el.appendChild(sheet);
+    const node = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+    const part = (title, f) => {
+      const box = node('section', '');
+      box.append(node('h3', title), node('h2', f.sky));
+      if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
+      for (const x of f.items) {
+        const it = node('article', '');
+        it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', x.exact));
+        box.append(it);
+      }
+      return box;
+    };
+    const showForecast = (on) => {
+      sheet.hidden = !on;
+      ask.textContent = on ? 'See the chart' : 'Forecast';
+      card.style.display = on ? 'none' : '';
+      reader.stop();
+      if (!on) return;
+      loadAstronomy().then((A) => {
+        const w = dayWeather(A, dayKey(state.moment), { natal: loadNatal() });
+        const hear = node('button', 'Read it to me', 'sky-back sky-forecast-hear');
+        hear.type = 'button';
+        hear.addEventListener('click', () => {
+          if (hear.textContent === 'Stop') { reader.stop(); return; }
+          reader.wake();
+          const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
+          reader.read(words, () => { hear.textContent = 'Read it to me'; });
+          hear.textContent = 'Stop';
+        });
+        sheet.replaceChildren(hear, node('p', longDay(state.moment), 'sky-forecast-day'), part('Everyone', w.everyone),
+          w.you ? part('You', w.you) : node('p', 'Add your birth chart below the chart to get your own forecast.'));
+        sheet.scrollTop = 0;
+      }).catch(() => { sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
+    };
+    ask.addEventListener('click', () => showForecast(sheet.hidden));
+    el.addEventListener('mm:forecast-day', () => showForecast(true));
+    showForecast(initialMode === 'forecast');
 
     const triggerDrop = () => {
       state.plateDrop = still() ? 1 : 0;

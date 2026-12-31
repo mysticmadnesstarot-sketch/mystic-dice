@@ -6,7 +6,6 @@
 // their account (sync.js). No tracking calls.
 import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
-import { adviceFor } from '../sky/advice.js?v=60';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined && k !== '')); return n; };
@@ -71,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=2'), import('../sky/day.js?v=61')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=3'), import('../sky/day.js?v=62')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -563,13 +562,20 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const aspects = sky.sky.filter((x) => !/Moon moves|quarter Moon/.test(x.text)).slice(0, 2); // the header already says the phase
-    const used = new Set();
-    const aspect = (x, what) => { const b = line(x.text.replace(/^The /, ''), what, 'dash-aspect', x.verb || (/turns/.test(x.text) ? 'back' : 'moon')), say = adviceFor(x, used); if (say) b.lastChild.append(el('em', { textContent: say })); return b; };
-    const everyone = el('div', { className: 'dash-part' }, label('Everyone'),
-      el('p', { className: 'day-head', textContent: all.headline }),
+    const weather = (await import('../sky/weather.js?v=2')).dayWeather(A, day, { natal });
+    // What it may feel like, how to meet it, and one small scene from the day; the rest is on the astrolabe
+    const report = (f) => {
+      const [first, second] = f.items;
+      return el('button', { type: 'button', className: 'dash-weather', onclick: () => openSky('forecast', day) },
+        el('b', { textContent: f.sky }),
+        ...(first ? [el('p', { textContent: [first.weather, second && second.weather !== first.weather ? second.weather : ''].filter(Boolean).join(' ') }),
+          el('p', {}, el('span', { textContent: 'Handle it: ' }), first.handle),
+          el('p', { className: 'dash-scene', textContent: first.example })]
+          : [el('p', { textContent: 'Nothing is pulling hard today. Go at your own pace.' })]),
+        el('small', { textContent: 'Full forecast ›' }));
+    };
+    const everyone = el('div', { className: 'dash-part' }, label('Everyone’s weather'), report(weather.everyone),
       line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
-      ...aspects.map((x) => aspect(x, /Moon|eclipse/.test(x.text) ? 'moon' : 'sky')),
       ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky', '', 'back')] : []));
     // the five areas sit with whoever they were read for; each is a tab that opens its details right under the row
     const panel = el('div', { className: 'dash-panel', id: `dash-panel-${day}`, hidden: true });
@@ -588,11 +594,9 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       return chip;
     });
     const areas = el('div', { className: 'dash-areas' }, ...chips);
-    const you = el('div', { className: 'dash-part' }, label('You'), ...(card ? [card] : []),
-      ...(mine.personal
-        ? [mine.headline === all.headline ? '' : el('p', { className: 'day-head', textContent: mine.headline }),
-          ...(sky.you?.length ? sky.you.slice(0, 2).map((x) => aspect(x, 'you')) : [line('Nothing sharp on your chart today.', 'you')])]
-        : [line('Add your birth chart to see what today does to it ›', 'you', 'is-link')]));
+    const you = el('div', { className: 'dash-part' }, label('Your weather'),
+      ...(weather.you ? [report(weather.you)] : [line('Add your birth chart to see what today does to it ›', 'you', 'is-link')]),
+      ...(card ? [card] : []));
     (mine.personal ? you : everyone).append(areas, panel);
     dash.replaceChildren(...[el('section', { className: 'tile dash' }, everyone, you), nights].filter(Boolean));
   }
