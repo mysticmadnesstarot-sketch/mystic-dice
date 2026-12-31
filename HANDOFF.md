@@ -296,3 +296,8 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 **Favorites:** every deck preview (`showDeckIntro`), open or locked, signed in or not, has the same circled star as the deck's own sheet, beside the close button. `toggleFavorite` fires `mm:favorites` and the open drawer re-shelves without losing its place. Favorites are still kept on the device, not the account.
 
 **Aztec Day Signs, 12-29 (dev, Matthew to review):** the faces were small signs on blank paper. Each now sits on the 20-day wheel with its own day lit, in its direction's color (East red, North black, West pale, South blue-green, one common version of the old scheme; sources differ), with a setting drawn from what its meaning says. Signs are redrawn from the 193px Codex Laud scans in tools/decks/aztec-src; everything around them is ours. New file names (`-v2`) so phones don't keep the old art.
+
+## 2026-12-30 late (dev only, not live)
+- Planets drawn as gem stones (`public/sky/gems.js`) on the flat wheel and the orrery.
+- Journal dashboard is now high level: chart wheel, day word, one line. Tapping the wheel unfolds into the orrery (`sky/chart-wheel.js`). Areas, moon and retrograde moved into the shared forecast sheet (`sky/forecast.js`), also on the orrery.
+- Second reading kind, "The bird's telling" (`table/telling.js`, `talk.step: 'tell'` in reading.mjs): whole reading at once, card by card. Name is Claude's pick, not yet Matthew's. Checked with a faked AI reply only; try a real one on dev.

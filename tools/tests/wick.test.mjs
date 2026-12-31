@@ -64,7 +64,7 @@ sit = sitDown('talk', { laying: true }); sit.i = 1; // past the reversals questi
 assert(/shuffle/.test(says(sit, at(0, 0))), 'lays cards first');
 assert(!whereAt(sit, at(2, 1, { shuffles: 1 })).tap && whereAt(sit, at(2, 2)).tap, 'and waits until they are all face up');
 sit = sitDown('talk', { laying: false });
-assert(whereAt(sit, at(2, 2)).line.ask.map(([id]) => id).join() === 'begin,end:notnow', 'asks before using a reading');
+assert(whereAt(sit, at(2, 2)).line.ask.map(([id]) => id).join() === 'begin,telling,end:notnow', 'asks before using a reading, and which kind');
 sit.begun = true;
 assert(whereAt(sit, at(2, 2)).line.input === 'question', 'then starts from the cards already there');
 assert(/Turn them over/.test(says(sitDown('talk', { laying: false }), at(2, 0))), 'but not from their backs');

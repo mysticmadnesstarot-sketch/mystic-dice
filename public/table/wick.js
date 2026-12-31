@@ -3,10 +3,11 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=130';
-import * as reader from './reader.js?v=6';
-import { askCrow, cardsFor } from './talk.js?v=123';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=124';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=132';
+import * as reader from './reader.js?v=8';
+import { openTelling, tellingText } from './telling.js?v=3';
+import { askCrow, cardsFor } from './talk.js?v=125';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=126';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -370,7 +371,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       save();
     }
     if (what === 'answer') { sit.answer = which; next(); return; }
-    if (what === 'begin') { sit.begun = true; tick(); return; }
+    if (what === 'begin' || what === 'telling') { sit.begun = true; sit.telling = what === 'telling'; tick(); return; }
+    if (what === 'reread' && sit?.report) { showTelling(); return; }
     if (id === 'end:notnow') { getUp(); return; } // nothing was used, so no goodbye
     if (what === 'rev') { reversals?.(which === 'yes'); next(); return; }
     if (what === 'style') { sit.style = which; next(); return; }
@@ -421,6 +423,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     if (what === 'decks' && sit?.kind === 'welcome') { mark('welcome'); mem.later.three ||= 1; mem.laterAt = mem.finished; save(); }
     if (act[what]) {
       const was = sit;
+      if (was?.report) was.tellingText = tellingText({ pieces: was.pieces, report: was.report });
       getUp();
       if (!mem.sat.around) owed = reading ? 'around' : was?.kind === 'welcome' ? 'here' : null;
       act[what](was);
@@ -479,15 +482,24 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
   }
   async function fetchTalk(l, s) {
     const mine = sit, starting = l.wait === 'start';
-    if (starting) mine.cards = cardsFor(s.cards);
+    if (starting) { mine.cards = cardsFor(s.cards); mine.pieces = s.cards.filter((c) => c.faceUp).slice(0, 10); }
     const chart = wantsChart() ? (await addChart({ sections: [] }, s.cards.filter((c) => c.faceUp))).chart : null;
     if (sit !== mine) return;
-    const j = await askCrow({ chart, step: l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
+    const j = await askCrow({ chart, step: starting && mine.telling ? 'tell' : l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
     if (sit !== mine) return; // they left while he was thinking
     if (Number.isFinite(j.left)) act.left?.(j);
     if (j.mode === 'talk') {
       if (starting) { mem.did.ai ||= Date.now(); save(); }
       mine.talkId = j.id;
+      if (starting && mine.telling && !j.talk.care) {
+        mine.report = j.talk;
+        mine.said = [];
+        const left = !j.signin && Number.isFinite(j.left) ? `${j.left} of ${j.limit} readings left today.` : '';
+        mine.lines.splice(mine.i, Infinity, { text: 'There it is. Take your time with it.', note: left, ask: [['reread', 'Read it again'], ['keep', 'Keep this'], ['share', 'Share the cards'], ['end', 'Done']] });
+        showTelling();
+        tick();
+        return;
+      }
       const said = talkLines(j.talk, { canReply: j.turns > 0, from: { point: l.point, card: l.card, whole: l.whole } });
       if (starting && !j.talk.care && !j.signin && Number.isFinite(j.left)) said[0].note = `${j.left} of ${j.limit} readings left today.`;
       mine.lines.splice(mine.i, Infinity, ...said);
@@ -496,6 +508,10 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       mine.lines.splice(mine.i, Infinity, refusal(j, window.mmPay));
     } else mine.lines.splice(mine.i, 1, { text: 'I lost my thread there. Let’s carry on.', tap: true });
     tick();
+  }
+  function showTelling() {
+    const mine = sit;
+    openTelling({ pieces: mine.pieces, report: mine.report, question: mine.question, onKeep: () => { if (sit === mine) choose('keep'); } });
   }
   // What they wrote back
   function tellHim() {
@@ -687,7 +703,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       tellNext();
     },
     /** Starts a sitting, or with no kind asks which one they would like. full: explain everything, as if it were their first. */
-    sit(kind, opts) { if (kind) sitWith(kind, opts); else if (!sit) offer(!state()?.onTable); },
+    sit(kind, opts) {
+      if (kind) sitWith(kind, opts);
+      else if (!sit && canTalk && !state()?.onTable) sitWith('talk'); // nothing to choose between before the cards are down
+      else if (!sit) offer(!state()?.onTable);
+    },
     get sitting() { return sit?.kind || null; },
     /** They tried something and it didn't do what they wanted. Enough of those in a row and he comes over. */
     tried(id) {

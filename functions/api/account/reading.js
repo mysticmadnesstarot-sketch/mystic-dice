@@ -189,7 +189,7 @@ const oneLine = (x, n) => S(x, n).replace(/\s+/g, ' ').trim();
 function cleanTalk(b) {
   const t = b.talk && typeof b.talk === 'object' ? b.talk : {};
   return {
-    step: t.step === 'reply' ? 'reply' : 'start', id: /^[a-f0-9]{32}$/.test(t.id || '') ? t.id : '',
+    step: ['reply', 'tell'].includes(t.step) ? t.step : 'start', id: /^[a-f0-9]{32}$/.test(t.id || '') ? t.id : '',
     q: oneLine(b.q, 300), deck: oneLine(b.deckName, 60),
     cards: (Array.isArray(b.cards) ? b.cards : []).slice(0, 10).map((c) => ({ name: oneLine(c && c.name, 80), reversed: Boolean(c && c.reversed), jumped: Boolean(c && c.jumped), deck: oneLine(c && c.deck, 60), about: oneLine(c && c.about, 420), means: oneLine(c && c.means, 260) })).filter((c) => c.name),
     said: (Array.isArray(t.said) ? t.said : []).slice(-40).map((x) => ({ who: x && x.who === 'reader' ? 'Reader' : 'Bird', text: oneLine(x && x.text, 500) })).filter((x) => x.text),
@@ -211,6 +211,12 @@ function talkPrompt(c) {
   const rules = `"lines" for a ${one}: ${n <= 3 ? '2 or 3' : n <= 5 ? '2' : '1 or 2'} lines. ${every.replace('piece', one)}, "ask" is one short, open question about that ${one} for them to answer from what they see or their life, under 90 characters; otherwise "". Make each question different. "close": 2 or 3 lines that bring the ${many} together as one thought and hand it back to them, then one question that is worth sitting with.`;
   const head = `${label}: ${c.deck || 'tarot'}\n${listTitle} on the table, in the order they were drawn:\n${cards}\n\n${c.q ? `What they brought to the table: "${c.q}"` : 'They kept what they brought to themselves. Do not guess at it or ask what it is.'}\n\n${talkChart(c)}`;
   if (c.step === 'start') return `${head}Talk them through these ${many}, one at a time, from ${one} 1 to ${one} ${n}.\nReturn JSON only: {"care": string, ${shape}}.\n${rules}\n"care" is "" unless it is needed.`;
+  if (c.step === 'tell') return `${head}This time they want the whole reading written out to read on their own, all at once, not a talk. Write it for the page, still in your voice and fun to read: playful, specific, plain words. The limit of one short thought per line does not apply.
+Return JSON only: {"care": string, "opening": string, "cards": [{"card": number, "lines": [string]}], "close": {"lines": [string], "ask": string}}.
+"opening": two or three sentences saying what the whole spread is about${c.q ? ', answering what they brought' : ''}.
+"cards": every ${one} from 1 to ${n}. "lines": ${n <= 3 ? '3 or 4' : n <= 5 ? '3' : '2'} sentences for that ${one}: something really in its picture or history, what it tends to mean, and what it says here. One sentence each.
+"close": 2 or 3 sentences on how the ${many} fit together and what they could do, then "ask", one question worth keeping.
+"care" is "" unless it is needed.`;
   const rest = c.at < n;
   return `${head}The conversation so far:\n${c.said.map((x) => `${x.who}: ${x.text}`).join('\n')}\n\nAnswer what the reader just said, then carry on. ${rest ? `You still have ${one} ${c.at + 1}${c.at + 1 < n ? ` to ${one} ${n}` : ''} to go through; let what they have told you shape it.` : `Every ${one} has been talked through.`} Do not repeat yourself.\nReturn JSON only: {"care": string, "reply": [string], ${shape}}.\n"reply": 1 to 3 lines answering them, starting from their words. ${rest ? rules : '"cards" is []. "close": "lines" is [], and "ask" is one more question if there is a real one, or "" if this is a good place to stop.'}\n"care" is "" unless it is needed.`;
 }
@@ -219,19 +225,19 @@ async function aiTalk(c, key) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: Netlify.env.get('READING_MODEL') || 'claude-haiku-5-5', max_tokens: 2400, system: TALK_SYSTEM, messages: [{ role: 'user', content: talkPrompt(c) }] }),
+    body: JSON.stringify({ model: Netlify.env.get('READING_MODEL') || 'claude-haiku-5-5', max_tokens: c.step === 'tell' ? 3200 : 2400, system: TALK_SYSTEM, messages: [{ role: 'user', content: talkPrompt(c) }] }),
   });
   if (!r.ok) { const err = new Error('reading-upstream'); err.status = r.status; throw err; }
   const v = readJSON(((await r.json()).content || []).map((x) => x.text || '').join('')) || {};
   const close = v.close && typeof v.close === 'object' ? v.close : {};
   const out = {
-    care: oneLine(v.care, 700), reply: lines(v.reply, 3),
-    cards: (Array.isArray(v.cards) ? v.cards : []).map((x) => ({ card: Number(x && x.card), lines: lines(x && x.lines, 3), ask: oneLine(x && x.ask, 160) }))
+    care: oneLine(v.care, 700), reply: lines(v.reply, 3), opening: oneLine(v.opening, 600),
+    cards: (Array.isArray(v.cards) ? v.cards : []).map((x) => ({ card: Number(x && x.card), lines: lines(x && x.lines, c.step === 'tell' ? 5 : 3), ask: oneLine(x && x.ask, 160) }))
       .filter((x) => Number.isInteger(x.card) && x.card > (c.step === 'reply' ? c.at : 0) && x.card <= c.cards.length && x.lines.length).sort((a, b) => a.card - b.card),
     close: { lines: lines(close.lines, 3), ask: oneLine(close.ask, 160) },
   };
   if (out.care) return { care: out.care, reply: [], cards: [], close: { lines: [], ask: '' } };
-  if (c.step === 'start' ? !out.cards.length : !out.reply.length) { const err = new Error('reading-format'); err.format = true; throw err; }
+  if (c.step === 'reply' ? !out.reply.length : !out.cards.length) { const err = new Error('reading-format'); err.format = true; throw err; }
   return out;
 }
 /** One turn of a talk. The first counts as a reading; the replies in it are free, up to TALK_TURNS. */
@@ -239,7 +245,7 @@ async function talkTurn(body, store, k, a, fixed) {
   const c = cleanTalk(body), key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (!c.cards.length) return json({ error: 'No cards to talk about.' }, 400);
   if (!key || !store.reserve) return json({ mode: 'none', reason: 'unavailable', ...publicAllowance(a) });
-  const start = c.step === 'start', turns = (id) => 'talk/' + k + '/' + id;
+  const start = c.step !== 'reply', turns = (id) => 'talk/' + k + '/' + id;
   let id = c.id, slot = k, count;
   if (start) {
     count = a.left > 0 ? await store.reserve(k, a.used, a.limit) : null;

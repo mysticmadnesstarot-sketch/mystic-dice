@@ -1,40 +1,40 @@
-import * as reader from '../table/reader.js?v=6';
-import { createDemo } from './demo.js?v=14';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=377';
+import * as reader from '../table/reader.js?v=8';
+import { createDemo } from './demo.js?v=16';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=379';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=119';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=59';
+import { getSpreadById } from './data/spreads.js?v=121';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=61';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=187';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=219';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=189';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=221';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=271';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=273';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=231';
+import { DeckGestureController } from './input/gesture-controller.js?v=233';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=598';
+import { TableDrawerController } from '../table/drawer.js?v=600';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=483';
-import { refreshDiceBox } from '../table/wood.js?v=159';
+import { TABLE_TOOLS } from '../table/tools.js?v=485';
+import { refreshDiceBox } from '../table/wood.js?v=161';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=267';
-import { initShareSpread } from './share-spread.js?v=253';
-import { initJournal } from '../journal/journal.js?v=131';
+import { TableMats } from './render/table-mats.js?v=269';
+import { initShareSpread } from './share-spread.js?v=255';
+import { initJournal } from '../journal/journal.js?v=135';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=124';
-import { createCrowProp } from './render/crow-prop.js?v=214';
-import { LIMITS } from '../table/sitting.js?v=130';
-import { initWick } from '../table/wick.js?v=226';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=126';
+import { createCrowProp } from './render/crow-prop.js?v=216';
+import { LIMITS } from '../table/sitting.js?v=132';
+import { initWick } from '../table/wick.js?v=228';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=483';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=485';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2416,7 +2416,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=144').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=146').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4558,6 +4558,7 @@ async function initTarotCards() {
           const asked = sit?.asked ?? sit?.question;
           if (asked) turns.unshift({ who: 'asked', text: asked });
           const who = { asked: 'I asked', reader: 'Me', crow: 'The bird' };
+          if (sit?.tellingText) { readingJournal.write({ title: 'The bird’s telling', question: asked, note: sit.tellingText }); return; }
           readingJournal.write(turns.length ? {
             title: 'Talked through with the bird', question: asked,
             note: turns.map((t) => `${who[t.who]}: ${t.text}`).join('\n\n'),
@@ -4643,7 +4644,7 @@ async function initTarotCards() {
         const c = wickCandle?.state;
         return {
           deck: activeDeckId, deckName: deckManifest?.name || '', inHand: sim.isInHand, shuffles: model.shuffleCount, moves: deckMoves,
-          cards: laid.map(({ card, deck, deckId }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, meaning: getCardMeaning(card), deckName: several ? deck : '', deckId })),
+          cards: laid.map(({ card, deck, deckId }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, image: card.image ? `/cards/decks/${deckId}/${card.image}` : '', meaning: getCardMeaning(card), deckName: several ? deck : '', deckId })),
           onTable: cards.length,
           reads: readingBudget && !readingBudget.signin ? { left: readingBudget.left, limit: readingBudget.limit } : null, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
           decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,
