@@ -11,19 +11,19 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=136';
+} from './brass.js?v=138';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=135';
+} from './look-up.js?v=137';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=136';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=133';
+} from './sky-date.js?v=138';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=135';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import * as reader from '../table/reader.js?v=17';
-import { gem } from './gems.js?v=16';
-import { mountForecast } from './forecast.js?v=16';
+import * as reader from '../table/reader.js?v=19';
+import { gem } from './gems.js?v=18';
+import { mountForecast } from './forecast.js?v=18';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -98,10 +98,21 @@ export function spreadMarkers(bodies, minDeg = 8.5) {
   return sorted;
 }
 
+// On a tipped wheel the sides are squeezed, so markers are spread by the distance they really have on screen.
+function spreadTipped(list, minDeg, refLon, tilt) {
+  const sum = [0];
+  for (let d = 0; d < 360; d++) { const t = wheelAngle(d + 0.5, refLon); sum.push(sum[d] + Math.hypot(Math.sin(t), tilt * Math.cos(t))); }
+  const total = sum[360];
+  const along = (lon) => { const l = norm(lon), d = Math.floor(l); return (sum[d] + (sum[d + 1] - sum[d]) * (l - d)) * 360 / total; };
+  const back = (u) => { const want = norm(u) * total / 360; let d = 0; while (d < 359 && sum[d + 1] < want) d++; return d + (want - sum[d]) / (sum[d + 1] - sum[d]); };
+  return spreadMarkers(list.map((b) => ({ ...b, lon: along(b.lon), was: b })), minDeg * 360 / total).map(({ b, drawLon }) => ({ b: b.was, drawLon: back(drawLon) }));
+}
+
 /** Draws the flat brass Astrolabe chart wheel / bi-wheel centered at (cx, cy). */
 function drawAstrolabe(g, opts) {
   const {
     cx, cy, R,
+    tilt = 1, // below 1 the caller has squashed the canvas; stones and lettering stand back up
     mode = 'sky', // 'sky' | 'natal' | 'pair'
     skyBodies = [],
     natalChart = null,
@@ -432,9 +443,12 @@ function drawAstrolabe(g, opts) {
     g.restore();
   }
 
+  const upright = (x, y, draw) => { g.save(); g.translate(x, y); g.scale(1, 1 / tilt); g.translate(-x, -y); draw(); g.restore(); };
+
   // Draw planet glyphs/tokens with collision-aware spacing and leader ticks to true degree
   const drawTrack = (list, trackR, tickTargetR, shape, markerScale = 1, alphaMul = 1) => {
-    const spread = spreadMarkers(list, open && trackR < R * 0.65 ? 14 : R > 130 ? 11.5 : 14); // the inner hoop is tighter, so wider apart there
+    const minDeg = open && trackR < R * 0.65 ? 14 : R > 130 ? 11.5 : 14; // the inner hoop is tighter, so wider apart there
+    const spread = tilt < 1 ? spreadTipped(list, minDeg, refLon, tilt) : spreadMarkers(list, minDeg);
     g.save();
     g.globalAlpha = alphaMul * (1 - rete);
     for (const { b, drawLon } of spread) {
@@ -452,6 +466,7 @@ function drawAstrolabe(g, opts) {
 
       const mr = Math.max(4.5, R * 0.054 * markerScale * stoneScale);
       const isSel = selected?.kind === 'body' && selected.body.name === b.name && selected.body.track === b.track;
+      upright(x, y, () => {
       if (isSel) {
         g.strokeStyle = '#ffffff';
         g.lineWidth = Math.max(1.5, R * 0.01);
@@ -488,6 +503,7 @@ function drawAstrolabe(g, opts) {
         g.textBaseline = 'middle';
         g.fillText('℞', x + mr * 1.08, y - mr * 0.9);
       }
+      });
       hits.push({ x, y, r: Math.max(18, mr * 1.5), p: 1, kind: 'body', body: b });
     }
     g.restore();

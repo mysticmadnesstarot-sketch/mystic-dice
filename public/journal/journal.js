@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=18'), import('../sky/day.js?v=77')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=20'), import('../sky/day.js?v=79')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -561,8 +561,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=17')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=16');
+    const weather = (await import('../sky/weather.js?v=19')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=18');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
@@ -570,7 +570,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const drawn = chart.paintWheel(canvas, A, moment, Math.max(220, Math.min(320, (dash.clientWidth || 320) - 28)));
     const face = el('button', { type: 'button', className: 'dash-wheel', onclick: () => {
       const rect = canvas.getBoundingClientRect(), k = rect.width / parseFloat(canvas.style.width);
-      const flat = { canvas, rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height }, ref: drawn.ref, houses: drawn.houses, planets: drawn.planets.map((p) => ({ name: p.name, x: rect.left + p.x * k, y: rect.top + p.y * k })), natal: drawn.natal.map((p) => ({ name: p.name, lon: p.lon, x: rect.left + p.x * k, y: rect.top + p.y * k })), scroll: face.closest('.journal-body')?.scrollTop };
+      const flat = { canvas, rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height }, ref: drawn.ref, tilt: drawn.tilt, houses: drawn.houses, planets: drawn.planets.map((p) => ({ name: p.name, x: rect.left + p.x * k, y: rect.top + p.y * k })), natal: drawn.natal.map((p) => ({ name: p.name, lon: p.lon, x: rect.left + p.x * k, y: rect.top + p.y * k })), scroll: face.closest('.journal-body')?.scrollTop };
       canvas.style.visibility = 'hidden'; // the sky view draws it from here on
       openSky('wheel', day, flat);
     } }, canvas);

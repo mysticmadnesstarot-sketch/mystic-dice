@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=136';
+} from './brass.js?v=138';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=135';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=137';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=136';
+} from './sky-date.js?v=138';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=16';
-import { gem } from './gems.js?v=16';
+import { mountForecast } from './forecast.js?v=18';
+import { gem } from './gems.js?v=18';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -340,7 +340,7 @@ function zodiacFigures() {
 // Between the journal's flat chart and the orrery: the same rings and planets, travelling. k is 0 on the page, 1 in the sky.
 function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
   const fx = flat.rect.left + flat.rect.width / 2, fy = flat.rect.top + flat.rect.height / 2, R = flat.rect.width * 0.455;
-  const x0 = mix(fx, cx, k), y0 = mix(fy, cy, k), sl = mix(1, slant, k);
+  const x0 = mix(fx, cx, k), y0 = mix(fy, cy, k), lay = flat.tilt || 1, sl = mix(lay, slant, k);
   const turn = wrap(90 + az - flat.ref) * RAD * k; // the wheel comes round to face the way the orrery does
   const flatAngle = (lon) => Math.PI - wrap(lon - flat.ref) * RAD;
   const tx = makeBrassTextures(g, x0, y0, Math.max(0.3, S / 260));
@@ -380,7 +380,7 @@ function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
   for (const h of made.hits) {
     const was = flat.planets.find((p) => p.name === h.b.name), lane = moving.find((m) => m.name === h.b.name);
     if (!was || !lane) continue;
-    const from = Math.atan2(was.y - fy, was.x - fx), true_ = flatAngle(h.b.lon);
+    const from = Math.atan2((was.y - fy) / lay, was.x - fx), true_ = flatAngle(h.b.lon);
     const a = from + (turn / (k || 1) + Math.atan2(Math.sin(true_ - from), Math.cos(true_ - from))) * k;
     const size = mix(R * 0.062, S * (0.028 + h.b.size * 0.0028) * 1.18, k);
     gem(g, x0 + Math.cos(a) * lane.r, y0 + Math.sin(a) * lane.r * sl - S * 0.11 * k, size, h.b.name);
@@ -388,7 +388,7 @@ function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
   for (const was of flat.natal || []) {
     const lane = moving.find((m) => m.name === was.name);
     if (!lane) continue;
-    const from = Math.atan2(was.y - fy, was.x - fx), real = flatAngle(was.lon);
+    const from = Math.atan2((was.y - fy) / lay, was.x - fx), real = flatAngle(was.lon);
     const a = from + (turn / (k || 1) + Math.atan2(Math.sin(real - from), Math.cos(real - from))) * k;
     const r = mix(R * 0.585, lane.r, k), x = x0 + Math.cos(a) * r, y = y0 + Math.sin(a) * r * sl;
     const ringed = smooth((k - 0.45) / 0.4), size = S * 0.024;
@@ -427,7 +427,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=154', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=156', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -1489,7 +1489,7 @@ export function initObservatory() {
       // the chart stays put where it landed while the journal comes back up behind it
       const flat = loose ? opts.flat : null;
       if (flat) {
-        Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, pointerEvents: 'none', visibility: 'visible', margin: 0 });
+        Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, pointerEvents: 'none', visibility: 'visible', margin: 0, filter: 'drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35))' });
         document.body.appendChild(flat.canvas);
       }
       Promise.resolve(opts.back()).finally(() => {
