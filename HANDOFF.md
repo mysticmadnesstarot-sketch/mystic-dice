@@ -1,3 +1,11 @@
+# Handoff · Claude · 2026-12-31 (payments are ON, live)
+
+- Matthew set `STRIPE_LIVE_OK="yes"` in Cloudflare Production and redeployed `main` (1bf77279). Locks and account limits now apply on the live site. No code was pushed to `main`.
+- Checked from his screenshots: live webhook active (6 events), Managed Payments ready, customer portal cancels at period end with pause off, live Checkout opens showing $4.99 a month plus sales tax.
+- NOT yet checked: a real purchase (unlock on return, cancel, refund). Watch the first member.
+- Open: `hilma-af-klint` is now sold as part of membership although docs/DECK-STATUS.md says to confirm rights before any sale. Recommended holding it back; Matthew has not decided.
+- A local-only branch that hid paid decks from live was not pushed and is no longer needed.
+
 # Handoff · Claude · 2026-12-30 evening
 
 - Live (main): 1bf77279 (opening line, bird stays open while a card moves, two-finger twist, Begin step before a reading).
