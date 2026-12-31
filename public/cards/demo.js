@@ -153,6 +153,30 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         show(false);
         await wait(1500, me);
       } },
+    { title: touch ? 'Double-tap the table to zoom, or pinch.' : 'Double-click the table to zoom, or scroll.', more: 'Drag the cloth to look around.',
+      async play(me) {
+        lay(3, true);
+        await wait(800, me);
+        const r = renderer.canvas.getBoundingClientRect(), spot = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.66 };
+        for (let k = 0; k < 2; k++) {
+          await tap(spot, me, 2);
+          actions.toggleTableZoom(renderer.screenToTable(spot.x, spot.y, 0));
+          show(false);
+          await wait(1300, me);
+        }
+        renderer.resetCamera();
+        if (!touch) return;
+        const apart = (d) => { for (const i of [0, 1]) put({ x: spot.x + (i ? d : -d), y: spot.y + (i ? -d : d) * 0.6 }, i); };
+        apart(22);
+        for (const i of [0, 1]) { show(true, i); press(true, i); }
+        await wait(250, me);
+        const z = renderer.camera.zoom;
+        await tween(900, me, (u) => { apart(22 + 70 * u); renderer.setTargetZoom(z * (1 + 0.5 * u)); });
+        await wait(600, me);
+        await tween(900, me, (u) => { apart(92 - 70 * u); renderer.setTargetZoom(z * (1.5 - 0.5 * u)); });
+        for (const i of [0, 1]) { press(false, i); show(false, i); }
+        await wait(700, me);
+      } },
     touch ? { title: 'Swipe a card sideways to turn it over.', more: 'Swipe up or down to reverse it.',
       async play(me) {
         const [id] = lay(1);
