@@ -1758,4 +1758,4 @@ body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .
 body:has(#demo) .fab-cluster { visibility: hidden; }
 /* With room to spare, the words stand to one side of the cards instead of on them */
 @media (min-width: 900px) { .demo-bar { left: 24px; bottom: 24px; transform: none; width: 340px; } }
-body:has(#demo) .meaning-sheet { visibility: hidden; }
+body:has(#demo) #meaning-sheet { display: none !important; }
