@@ -1,3 +1,7 @@
+# Handoff · Claude · 2026-12-30 16:10 (live = ed445bd4)
+
+`main` = `ed445bd4`, on Matthew's "yes": everything in the 14:25 entry below, plus the journal (opens in one piece with a fade, kept readings last, Write button floats then settles above them), the reading corner by the lantern (`render/books-prop.js`; the bird reads about 25s before dozing), smaller seeds, the bird no longer offering the drawer or walkthrough once done, and Settings → Help → Replay the walkthrough. Checked in headless Chromium, not on a real phone by Claude. Next: payments on live (waits on Stripe account verification).
+
 # Handoff · Claude · 2026-12-30 (Twelve Nights live; payments next)
 
 `main` = `54053bd0`, on Matthew's "push to prod": Twelve Nights, card of the day under "You", wax, the bird.
