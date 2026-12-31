@@ -1,40 +1,40 @@
-import * as reader from '../table/reader.js?v=3';
-import { createDemo } from './demo.js?v=11';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=374';
+import * as reader from '../table/reader.js?v=6';
+import { createDemo } from './demo.js?v=14';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=377';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=116';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=56';
+import { getSpreadById } from './data/spreads.js?v=119';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=184';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=216';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=187';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=219';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=268';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=271';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=228';
+import { DeckGestureController } from './input/gesture-controller.js?v=231';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=595';
+import { TableDrawerController } from '../table/drawer.js?v=598';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=480';
-import { refreshDiceBox } from '../table/wood.js?v=156';
+import { TABLE_TOOLS } from '../table/tools.js?v=483';
+import { refreshDiceBox } from '../table/wood.js?v=159';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=264';
-import { initShareSpread } from './share-spread.js?v=250';
-import { initJournal } from '../journal/journal.js?v=125';
+import { TableMats } from './render/table-mats.js?v=267';
+import { initShareSpread } from './share-spread.js?v=253';
+import { initJournal } from '../journal/journal.js?v=131';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=121';
-import { createCrowProp } from './render/crow-prop.js?v=211';
-import { LIMITS } from '../table/sitting.js?v=127';
-import { initWick } from '../table/wick.js?v=223';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=124';
+import { createCrowProp } from './render/crow-prop.js?v=214';
+import { LIMITS } from '../table/sitting.js?v=130';
+import { initWick } from '../table/wick.js?v=226';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=480';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=483';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2416,7 +2416,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=141').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=144').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4300,12 +4300,19 @@ async function initTarotCards() {
     async dayMeaning(deck, id) { const found = (await loadDeckManifest(deck)).cards.find((c) => c.id === id); return found ? getCardMeaning(found) : null; },
     signIn: () => { readingJournal.close(); if (tableDrawer?.isOpen) tableDrawer.close(); account?.open(); },
     // A line on the day's sky opens the tool it comes from, set to that day
-    openSky(what, day) {
-      readingJournal.close();
-      if (tableDrawer?.isOpen) tableDrawer.close();
+    openSky(what, day, wheel = null) {
       const [y, m, d] = day.split('-').map(Number), noon = new Date(y, m - 1, d, 12);
-      if (noon.toDateString() === new Date().toDateString()) resetSkyMoment('journal'); else setSkyMoment(noon, 'journal');
-      if (what === 'forecast') { window.__MM_ASTROLABE__?.open('forecast'); return; }
+      const leave = () => {
+        readingJournal.close();
+        if (tableDrawer?.isOpen) tableDrawer.close();
+        if (noon.toDateString() === new Date().toDateString()) resetSkyMoment('journal'); else setSkyMoment(noon, 'journal');
+      };
+      if (what === 'wheel') { // the flat chart lifts off the page and unfolds into the orrery
+        wheel.unfold(() => { leave(); window.__MM_ORRERY__?.place({ openNow: true, arrived: true }); });
+        return;
+      }
+      leave();
+      if (what === 'forecast') { window.__MM_ORRERY__?.place({ openNow: true, arrived: true, forecast: true }); return; }
       ({ moon: window.__MM_VOLVELLE__, you: window.__MM_ASTROLABE__ }[what] || window.__MM_ORRERY__)?.place({ openNow: true });
     },
   });

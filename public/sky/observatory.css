@@ -167,3 +167,7 @@
 .sky .sky-forecast .sky-forecast-scene { font-style: italic; opacity: .82; }
 .sky .sky-forecast-day { opacity: .7; }
 .sky .sky-forecast-hear { float: right; }
+.sky .sky-forecast .sky-forecast-by { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(238, 245, 255, .16); }
+.wheel-veil { position: fixed; inset: 0; z-index: 2000; overflow: hidden; }
+.wheel-veil .wheel-night { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, #1c2450, #070a1a 70%); opacity: 0; }
+.wheel-veil canvas { transform-origin: 50% 50%; }

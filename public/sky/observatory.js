@@ -8,18 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=121';
+} from './brass.js?v=124';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=120';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=123';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=121';
+} from './sky-date.js?v=124';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, placeForm, buildTimeFlight,
 } from './sky-cinema.js?v=2';
+import { mountForecast } from './forecast.js?v=4';
+import { gem } from './gems.js?v=2';
 
 const OUTER_KEY = 'mmtc-orrery-outer';
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
@@ -174,24 +176,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
     const size = S * (0.028 + b.size * 0.0028);
     g.strokeStyle = '#caa45f'; g.lineWidth = S * 0.01; g.beginPath(); g.moveTo(foot.x, foot.y); g.lineTo(top.x, top.y); g.stroke();
     ball(g, foot.x, foot.y, S * 0.013, '#fff0c4', '#b88f4e', '#3c2a12');
-    if (b.name === 'Sun') {
-      const halo = g.createRadialGradient(top.x, top.y, size * 0.7, top.x, top.y, size * 2.6);
-      halo.addColorStop(0, 'rgba(255,196,80,.55)'); halo.addColorStop(1, 'rgba(255,196,80,0)');
-      g.fillStyle = halo; g.beginPath(); g.arc(top.x, top.y, size * 2.6, 0, Math.PI * 2); g.fill();
-    }
-    const saturnRing = (from, to) => {
-      g.strokeStyle = '#e9d8a4'; g.lineWidth = size * 0.22;
-      g.beginPath(); g.ellipse(top.x, top.y, size * 1.8, size * 0.6, -0.25, from, to); g.stroke();
-    };
-    if (b.name === 'Saturn') saturnRing(Math.PI, Math.PI * 2);
-    ball(g, top.x, top.y, size, ...SKIN[b.name]);
-    if (b.name === 'Jupiter') {
-      g.save(); g.beginPath(); g.arc(top.x, top.y, size, 0, Math.PI * 2); g.clip();
-      g.fillStyle = 'rgba(120,70,35,.4)';
-      for (const d of [-0.45, 0.05, 0.5]) g.fillRect(top.x - size, top.y + d * size, size * 2, size * 0.18);
-      g.restore();
-    }
-    if (b.name === 'Saturn') saturnRing(0, Math.PI);
+    gem(g, top.x, top.y, size * 1.18, b.name); // the same stones as on the flat chart
     names.push({ text: b.retro ? `${b.name} ℞` : b.name, x: top.x, y: top.y - size - 10, retro: b.retro });
     hits.push({ x: top.x, y: top.y, r: Math.max(24, size * 1.6), p: 0, b });
   }
@@ -378,7 +363,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=139', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=142', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -410,7 +395,7 @@ export function initObservatory() {
       table.camera.targetPanX = anchor.x;
       table.camera.targetPanY = anchor.y - table.baseTargetY + 1.25;
     }
-    if (openNow) open();
+    if (openNow) open(opts);
   };
   onSkyMoment((date) => {
     if (Aref && !view) {
@@ -519,7 +504,7 @@ export function initObservatory() {
   peek.addEventListener('contextmenu', (e) => e.preventDefault());
   peek.addEventListener('click', () => { if (!skipTap) open(); skipTap = false; });
 
-  function open() {
+  function open(opts = {}) {
     if (view) return null;
     const from = tableSpot();
     if (!from) return null;
@@ -557,7 +542,7 @@ export function initObservatory() {
     const length = LIFT_MS;
     const initialMoment = getSkyMoment();
     const state = view = {
-      t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [],
+      t: opts?.arrived ? 1 : 0, start: performance.now() - (opts?.arrived ? length : 0), dir: 1, length, az: az0(), up: 0, goal: null, hits: [],
       raf: 0, tall: false, moment: initialMoment, day: dayKey(initialMoment), sky: null,
       flight: null, skyBaseAz: null, skyTurnGoal: 0,
       horizonMode: false, horizonAz: 98, lastHorizonY: null,
@@ -615,6 +600,8 @@ export function initObservatory() {
       if (still()) done();
     };
     el.querySelector('.sky-back').addEventListener('click', close);
+    const forecast = mountForecast(el, { card, getMoment: () => state.moment });
+    if (opts?.forecast) forecast.show(true);
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
       const form = el.querySelector('.sky-birth');
@@ -718,6 +705,7 @@ export function initObservatory() {
       cinemaSkip.hidden = true;
       if (day === dayKey()) resetSkyMoment('orrery');
       else setSkyMoment(momentOf(day), 'orrery');
+      if (forecast.isOpen()) queueMicrotask(() => el.dispatchEvent(new Event('mm:forecast-day')));
     });
     bar.el.hidden = true;
     bar.set(state.day);

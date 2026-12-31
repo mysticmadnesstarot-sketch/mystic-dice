@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=3'), import('../sky/day.js?v=62')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=6'), import('../sky/day.js?v=65')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -557,48 +557,30 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
 
   /** The day at a glance: the sky everyone is under, then what it does to their own chart. */
   async function summary(day, mine, dash, card, nights) {
-    const { t, k, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
-    const all = mine.personal ? t.dayPage(A, day, { natal: null }) : mine; // everyone's, with no chart mixed in
-    const sky = k.daySky(A, day, { natal, most: 3 }), dates = t.skyDates(A, day), until = dates.moon.until;
+    const { t, A } = await skyTables(), natal = loadNatal(), isToday = day === today();
+    const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=2')).dayWeather(A, day, { natal });
-    // What it may feel like, how to meet it, and one small scene from the day; the rest is on the astrolabe
-    const report = (f) => {
-      const [first, second] = f.items;
-      return el('button', { type: 'button', className: 'dash-weather', onclick: () => openSky('forecast', day) },
-        el('b', { textContent: f.sky }),
-        ...(first ? [el('p', { textContent: [first.weather, second && second.weather !== first.weather ? second.weather : ''].filter(Boolean).join(' ') }),
-          el('p', {}, el('span', { textContent: 'Handle it: ' }), first.handle),
-          el('p', { className: 'dash-scene', textContent: first.example })]
-          : [el('p', { textContent: 'Nothing is pulling hard today. Go at your own pace.' })]),
-        el('small', { textContent: 'Full forecast ›' }));
-    };
-    const everyone = el('div', { className: 'dash-part' }, label('Everyone’s weather'), report(weather.everyone),
+    const weather = (await import('../sky/weather.js?v=5')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=4');
+    const moment = isToday ? new Date() : momentOn(day);
+    // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
+    const canvas = el('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    chart.paintWheel(canvas, A, moment, Math.max(220, Math.min(320, (dash.clientWidth || 320) - 28)));
+    const face = el('button', { type: 'button', className: 'dash-wheel', onclick: () => openSky('wheel', day, { unfold: (arrive) => chart.unfold(canvas.getBoundingClientRect(), A, moment, arrive) }) }, canvas);
+    face.setAttribute('aria-label', 'Open this day’s sky');
+    const report = weather.you || weather.everyone, [first] = report.items;
+    const until = dates.moon.until;
+    dash.replaceChildren(...[el('section', { className: 'tile dash' },
+      face,
+      label(weather.you ? 'Your weather' : 'Everyone’s weather'),
+      el('b', { className: 'dash-word', textContent: report.sky }),
+      el('p', { className: 'dash-one', textContent: first ? first.handle : 'Nothing is pulling hard today. Go at your own pace.' }),
       line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
-      ...(dates.back.length ? [line(`Retrograde: ${dates.back.map((x) => x.name).join(', ')}`, 'sky', '', 'back')] : []));
-    // the five areas sit with whoever they were read for; each is a tab that opens its details right under the row
-    const panel = el('div', { className: 'dash-panel', id: `dash-panel-${day}`, hidden: true });
-    let openArea = '';
-    const chips = mine.areas.map((a) => {
-      const chip = el('button', { type: 'button', className: `dash-area is-${a.band}`, onclick: () => {
-        openArea = openArea === a.name ? '' : a.name;
-        for (const c of chips) c.setAttribute('aria-expanded', String(c === chip && openArea === a.name));
-        panel.hidden = !openArea;
-        panel.className = `dash-panel is-${a.band}`;
-        panel.replaceChildren(el('header', {}, el('b', { textContent: a.name }), el('span', { className: 'day-word', textContent: a.word })), el('p', { textContent: a.line }), el('p', { className: 'day-because', textContent: `${a.why}${a.exact ? ` ${a.exact}.` : ''}` }));
-      } }, bubble(a.name), el('small', { textContent: a.word }));
-      chip.setAttribute('aria-label', `${a.name}: ${a.word}`);
-      chip.setAttribute('aria-expanded', 'false');
-      chip.setAttribute('aria-controls', panel.id);
-      return chip;
-    });
-    const areas = el('div', { className: 'dash-areas' }, ...chips);
-    const you = el('div', { className: 'dash-part' }, label('Your weather'),
-      ...(weather.you ? [report(weather.you)] : [line('Add your birth chart to see what today does to it ›', 'you', 'is-link')]),
-      ...(card ? [card] : []));
-    (mine.personal ? you : everyone).append(areas, panel);
-    dash.replaceChildren(...[el('section', { className: 'tile dash' }, everyone, you), nights].filter(Boolean));
+      line('Full forecast ›', 'forecast', 'is-link'),
+      ...(weather.you ? [] : [line('Add your birth chart to fill in the middle ›', 'you', 'is-link')]),
+      ...(card ? [card] : [])), nights].filter(Boolean));
   }
 
   /** What keeps coming up, from their own pages. */

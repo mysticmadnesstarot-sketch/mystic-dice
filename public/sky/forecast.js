@@ -1,0 +1,72 @@
+// The day's forecast in plain words, laid over whichever sky instrument is open.
+import { loadAstronomy } from './ephemeris.js?v=2';
+import { loadNatal } from './natal.js?v=5';
+import { dayWeather } from './weather.js?v=5';
+import { dayPage, skyDates } from './today.js?v=62';
+import { dayKey, longDay } from './sky-date.js?v=124';
+import * as reader from '../table/reader.js?v=5';
+
+const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+
+function part(title, f, areas) {
+  const box = node('section');
+  box.append(node('h3', title), node('h2', f.sky));
+  if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
+  for (const x of f.items) {
+    const it = node('article');
+    it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', x.exact));
+    box.append(it);
+  }
+  if (areas) {
+    const list = node('div', '', 'sky-forecast-areas');
+    for (const a of areas) {
+      const row = node('p');
+      row.append(node('b', `${a.name}: ${a.word}. `), a.line);
+      list.append(row);
+    }
+    box.append(node('h4', 'By area', 'sky-forecast-by'), list);
+  }
+  return box;
+}
+
+/**
+ * Adds the Forecast button to the sky's top row. `card` is what steps aside while the sheet is up.
+ * @returns {{ show(on: boolean): void, isOpen(): boolean }}
+ */
+export function mountForecast(el, { card, getMoment, chartName = 'sky' }) {
+  const sheet = node('div', '', 'sky-forecast');
+  sheet.hidden = true;
+  const ask = node('button', 'Forecast', 'sky-back sky-forecast-btn');
+  ask.type = 'button';
+  el.querySelector('.sky-top-row').append(ask);
+  el.appendChild(sheet);
+
+  const show = (on) => {
+    sheet.hidden = !on;
+    ask.textContent = on ? `See the ${chartName}` : 'Forecast';
+    card.style.display = on ? 'none' : '';
+    reader.stop();
+    if (!on) return;
+    loadAstronomy().then((A) => {
+      const moment = getMoment(), day = dayKey(moment), natal = loadNatal();
+      const w = dayWeather(A, day, { natal }), mine = dayPage(A, day, { natal }), dates = skyDates(A, day);
+      const hear = node('button', 'Read it to me', 'sky-back sky-forecast-hear');
+      hear.type = 'button';
+      hear.addEventListener('click', () => {
+        if (hear.textContent === 'Stop') { reader.stop(); return; }
+        reader.wake();
+        const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
+        reader.read(words, () => { hear.textContent = 'Read it to me'; });
+        hear.textContent = 'Stop';
+      });
+      const back = dates.back.length ? ` Retrograde: ${dates.back.map((x) => x.name).join(', ')}.` : '';
+      sheet.replaceChildren(hear, node('p', longDay(moment), 'sky-forecast-day'), node('p', `Moon in ${dates.moon.sign}.${back}`, 'sky-forecast-day'),
+        part('Everyone', w.everyone, w.you ? null : mine.areas),
+        w.you ? part('You', w.you, mine.areas) : node('p', 'Add your birth chart to get your own forecast.'));
+      sheet.scrollTop = 0;
+    }).catch(() => { sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
+  };
+  ask.addEventListener('click', () => show(sheet.hidden));
+  el.addEventListener('mm:forecast-day', () => show(true));
+  return { show, isOpen: () => !sheet.hidden };
+}

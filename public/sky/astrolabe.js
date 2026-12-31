@@ -11,18 +11,19 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=121';
+} from './brass.js?v=124';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=120';
+} from './look-up.js?v=123';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=121';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=118';
+} from './sky-date.js?v=124';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=121';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=2';
-import * as reader from '../table/reader.js?v=2';
+import * as reader from '../table/reader.js?v=5';
+import { gem } from './gems.js?v=4';
+import { mountForecast } from './forecast.js?v=4';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -111,6 +112,8 @@ function drawAstrolabe(g, opts) {
     scrubActive = false,
     detail = 1,
     hang = 0, reach = R * 4, now = 0, swing = 0, rete = 1,
+    stoneScale = 1,
+    vacant = false, // the sky ring alone, the middle left open until there is a birth chart
   } = opts;
   if (R < 4) return { hits: [], alidadePts: null };
 
@@ -122,7 +125,7 @@ function drawAstrolabe(g, opts) {
 
   const rimW = R * 0.135;
   const zodiacIn = R - rimW;
-  const biWheel = (mode === 'natal' && natalChart && showTransits) || (mode === 'pair' && natalChart && otherChart);
+  const biWheel = vacant || (mode === 'natal' && natalChart && showTransits) || (mode === 'pair' && natalChart && otherChart);
   const outerRingOut = zodiacIn - R * 0.015;
   const outerRingIn = biWheel ? R * 0.67 : zodiacIn;
   const innerTrackR = biWheel ? R * 0.585 : R * 0.755;
@@ -258,7 +261,9 @@ function drawAstrolabe(g, opts) {
   let innerList = [];
   let outerList = [];
   let aspects = [];
-  if (mode === 'sky') {
+  if (vacant) {
+    outerList = skyBodies.map((b) => ({ ...b, track: 'transit' }));
+  } else if (mode === 'sky') {
     innerList = skyBodies.map((b) => ({ ...b, track: 'sky' }));
     aspects = findAspects(innerList.filter((b) => !/Node/.test(b.name)), null, 5);
   } else if (mode === 'natal' && natalChart) {
@@ -408,7 +413,7 @@ function drawAstrolabe(g, opts) {
 
   // Draw planet glyphs/tokens with collision-aware spacing and leader ticks to true degree
   const drawTrack = (list, trackR, tickTargetR, shape, markerScale = 1, alphaMul = 1) => {
-    const spread = spreadMarkers(list, R > 130 ? 9 : 12);
+    const spread = spreadMarkers(list, R > 130 ? 11.5 : 14);
     g.save();
     g.globalAlpha = alphaMul * (1 - rete);
     for (const { b, drawLon } of spread) {
@@ -424,7 +429,7 @@ function drawAstrolabe(g, opts) {
       g.lineTo(cx + Math.cos(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)), cy + Math.sin(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)));
       g.stroke();
 
-      const mr = Math.max(5, R * 0.045 * markerScale);
+      const mr = Math.max(4.5, R * 0.054 * markerScale * stoneScale);
       const isSel = selected?.kind === 'body' && selected.body.name === b.name && selected.body.track === b.track;
       if (isSel) {
         g.strokeStyle = '#ffffff';
@@ -433,33 +438,27 @@ function drawAstrolabe(g, opts) {
         g.arc(x, y, mr * 1.45, 0, Math.PI * 2);
         g.stroke();
       }
-      if (shape === 'diamond') {
-        const d = mr * 1.12;
-        g.fillStyle = '#181c28';
+      if (shape === 'diamond') { // theirs sits in silver, so the two charts never blur together
         g.strokeStyle = '#dfe5f4';
-        g.lineWidth = Math.max(1.1, R * 0.008);
+        g.lineWidth = Math.max(1.4, R * 0.011);
         g.beginPath();
-        g.moveTo(x, y - d);
-        g.lineTo(x + d, y);
-        g.lineTo(x, y + d);
-        g.lineTo(x - d, y);
-        g.closePath();
-        g.fill();
-        g.stroke();
-      } else {
-        ball(g, x, y, mr, '#2b2219', '#191410', '#0d0a08');
-        g.strokeStyle = b.colour || BODY_META[b.name]?.colour || '#e6c882';
-        g.lineWidth = Math.max(1.2, R * 0.009);
-        g.beginPath();
-        g.arc(x, y, mr, 0, Math.PI * 2);
+        g.arc(x, y, mr * 1.1, 0, Math.PI * 2);
         g.stroke();
       }
-      if (R > 82) {
-        g.font = `700 ${Math.max(8, mr * 1.18)}px Georgia, serif`;
-        g.fillStyle = shape === 'diamond' ? '#edf1fb' : (b.colour || BODY_META[b.name]?.colour || '#f4e8ce');
+      gem(g, x, y, mr, b.name);
+      if (R > 112) { // a small gold tag names the stone
+        const tx2 = x + mr * 0.78, ty2 = y + mr * 0.78, tr = mr * 0.56;
+        ball(g, tx2, ty2, tr, '#34271a', '#1c140c', '#0d0905');
+        g.strokeStyle = 'rgba(244,212,138,.85)';
+        g.lineWidth = Math.max(0.7, R * 0.003);
+        g.beginPath();
+        g.arc(tx2, ty2, tr, 0, Math.PI * 2);
+        g.stroke();
+        g.font = `700 ${Math.max(7, tr * 1.45)}px Georgia, serif`;
+        g.fillStyle = '#fbe7b4';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(BODY_META[b.name]?.glyph || b.name[0], x, y + 0.4);
+        g.fillText(BODY_META[b.name]?.glyph || b.name[0], tx2, ty2 + 0.4);
       }
       if (b.retro && R > 125) {
         g.font = `700 ${Math.max(7, R * 0.028)}px Inter, system-ui, sans-serif`;
@@ -751,50 +750,7 @@ export function initAstrolabe() {
     bar.set(dayKey(state.moment));
 
     // The day's forecast, every aspect in plain words, over the instrument
-    const sheet = document.createElement('div');
-    sheet.className = 'sky-forecast';
-    sheet.hidden = true;
-    const ask = document.createElement('button');
-    ask.type = 'button';
-    ask.className = 'sky-back sky-forecast-btn';
-    el.querySelector('.sky-top-row').append(ask);
-    el.appendChild(sheet);
-    const node = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
-    const part = (title, f) => {
-      const box = node('section', '');
-      box.append(node('h3', title), node('h2', f.sky));
-      if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
-      for (const x of f.items) {
-        const it = node('article', '');
-        it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', x.exact));
-        box.append(it);
-      }
-      return box;
-    };
-    const showForecast = (on) => {
-      sheet.hidden = !on;
-      ask.textContent = on ? 'See the chart' : 'Forecast';
-      card.style.display = on ? 'none' : '';
-      reader.stop();
-      if (!on) return;
-      loadAstronomy().then((A) => {
-        const w = dayWeather(A, dayKey(state.moment), { natal: loadNatal() });
-        const hear = node('button', 'Read it to me', 'sky-back sky-forecast-hear');
-        hear.type = 'button';
-        hear.addEventListener('click', () => {
-          if (hear.textContent === 'Stop') { reader.stop(); return; }
-          reader.wake();
-          const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
-          reader.read(words, () => { hear.textContent = 'Read it to me'; });
-          hear.textContent = 'Stop';
-        });
-        sheet.replaceChildren(hear, node('p', longDay(state.moment), 'sky-forecast-day'), part('Everyone', w.everyone),
-          w.you ? part('You', w.you) : node('p', 'Add your birth chart below the chart to get your own forecast.'));
-        sheet.scrollTop = 0;
-      }).catch(() => { sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
-    };
-    ask.addEventListener('click', () => showForecast(sheet.hidden));
-    el.addEventListener('mm:forecast-day', () => showForecast(true));
+    const { show: showForecast } = mountForecast(el, { card, getMoment: () => state.moment, chartName: 'chart' });
     showForecast(initialMode === 'forecast');
 
     const triggerDrop = () => {
