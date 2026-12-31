@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=10'), import('../sky/day.js?v=69')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=11'), import('../sky/day.js?v=70')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -561,8 +561,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=9')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=8');
+    const weather = (await import('../sky/weather.js?v=10')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=9');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
@@ -572,15 +572,17 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     face.setAttribute('aria-label', 'Open this day’s sky');
     const report = weather.you || weather.everyone, [first] = report.items;
     const until = dates.moon.until;
-    dash.replaceChildren(...[el('section', { className: 'tile dash' },
-      face,
-      label(weather.you ? 'Your weather' : 'Everyone’s weather'),
-      el('b', { className: 'dash-word', textContent: report.sky }),
-      el('p', { className: 'dash-one', textContent: first ? first.handle : 'Nothing is pulling hard today. Go at your own pace.' }),
-      line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
-      line('Full forecast ›', 'forecast', 'is-link'),
-      ...(weather.you ? [] : [line('Add your birth chart to fill in the middle ›', 'you', 'is-link')]),
-      ...(card ? [card] : [])), nights].filter(Boolean));
+    // The day's card and the twelve nights lead, then the weather in words, then the chart and what's behind it
+    dash.replaceChildren(...[card, nights,
+      el('section', { className: 'tile dash' },
+        label(weather.you ? 'Your weather' : 'Everyone’s weather'),
+        el('b', { className: 'dash-word', textContent: report.sky }),
+        el('p', { className: 'dash-one', textContent: first ? first.handle : 'Nothing is pulling hard today. Go at your own pace.' })),
+      el('section', { className: 'tile dash' },
+        face,
+        line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
+        line('Full forecast ›', 'forecast', 'is-link'),
+        ...(weather.you ? [] : [line('Add your birth chart to fill in the middle ›', 'you', 'is-link')]))].filter(Boolean));
   }
 
   /** What keeps coming up, from their own pages. */
