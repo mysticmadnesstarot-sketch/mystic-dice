@@ -30,12 +30,14 @@ export function peckAt(t) {
 const ART = [
   ['M12 1.5C16.5 6 19 12.5 17 17.5 15.5 21.5 13.5 22.5 12 22.5S8.5 21.5 7 17.5C5 12.5 7.5 6 12 1.5Z', '#6b625a', '#332d29', '#14110f', ['M12 3.5V21M9.5 7.5C8.3 12 8.3 16 9.8 19.5M14.5 7.5C15.7 12 15.7 16 14.2 19.5', '#efe7d4', 1.1, 0.85]], // sunflower
   ['M12 2.5C17.5 5.5 20.5 13 17.5 18.5 16 21.5 13.5 22 12 22S8 21.5 6.5 18.5C3.5 13 6.5 5.5 12 2.5Z', '#e3ecb4', '#9bb262', '#566b30', ['M12 5C16 8 17.5 14 15.5 18.5M12 5C8 8 6.5 14 8.5 18.5', '#eef3cd', 0.9, 0.75]], // pumpkin
-  ['M4.5 8C7 3.5 17 3.5 19.5 8 20.5 12.5 17 19 12 21.5 7 19 3.5 12.5 4.5 8Z', '#fff1ae', '#f1b52c', '#a9670f', ['M9 17C10.5 15 13.5 15 15 17', '#fdf2c8', 2.2, 0.8]], // corn
-  ['M12 4C17 4 20.5 8 20.5 13S17 21.5 12 21.5 3.5 18 3.5 13 7 4 12 4Z', '#f07a8c', '#b02545', '#560d22', ['M12 4.5C12.5 2.5 14 1.5 16 1.8', '#6d7a3a', 1.4, 1]], // berry
+  ['M4.5 7.5C5.5 3.5 9.5 2.8 12 4 14.5 2.8 18.5 3.5 19.5 7.5 20.5 12 16 18.5 12 22 8 18.5 3.5 12 4.5 7.5Z', '#ffe98a', '#efa91f', '#a5600c', ['M12 10C15 12.5 14.5 17 12 19.5 9.5 17 9 12.5 12 10Z', '#fdf0c4', 2, 0.85]], // corn kernel
+  ['M12 3C17 6 19.5 11 18.5 15.5 17.5 19.5 14.5 21.5 12 21.5S6.5 19.5 5.5 15.5C4.5 11 7 6 12 3Z', '#c9bb95', '#857350', '#473a24', ['M12 4C10.5 9 10.5 16 12 20.5M8 11C9 12 9 14 8.5 16M16 12C15 13.5 15.2 15 15.8 16.5', '#3b3020', 0.9, 0.7]], // hemp
   ['M12 1.5C17.5 5.5 20 11 19 15.5 18 20.5 15 22.5 12 22.5S6 20.5 5 15.5C4 11 6.5 5.5 12 1.5Z', '#e0a66c', '#a4602f', '#5a2d12', ['M12 5C11 10 11 16 12 20M8.5 9C7.5 12 7.5 15 8.8 18M15.5 9C16.5 12 16.5 15 15.2 18', '#6b3415', 0.8, 0.7]], // almond
   ['M3 17C4 9.5 12 3 21 4.5 21.5 13 14.5 20.5 6.5 20 4.5 19.8 3.2 18.8 3 17Z', '#fbf0cc', '#dcc58c', '#93753d', ['M5.5 17.5C10 14 14.5 10 19 6', '#8f7440', 0.9, 0.8]], // oat
 ];
-const SIZE = 0.28; // table units across a seed, so it keeps its size beside him at any zoom
+const SIZE = 0.28; // table units across the drawing of a seed, so it keeps its size beside him at any zoom
+// No two alike: sunflower, corn and almond are the big ones, the rest are bits. In ART's order.
+const BULK = [0.92, 0.72, 0.8, 0.42, 0.82, 0.48];
 /** One seed, lit from the upper left like everything on the table, with its own shadow. 96px square, the seed in the middle 72. */
 function paint([shape, light, mid, dark, [marks, ink, width, alpha]]) {
   const canvas = document.createElement('canvas');
@@ -49,7 +51,7 @@ function paint([shape, light, mid, dark, [marks, ink, width, alpha]]) {
   c.fillStyle = fill; c.fill(body);
   c.shadowColor = 'transparent';
   c.globalAlpha = alpha; c.strokeStyle = ink; c.lineWidth = width; c.lineCap = 'round'; c.stroke(new Path2D(marks));
-  c.globalAlpha = 0.45; c.fillStyle = '#fff';
+  c.globalAlpha = 0.2; c.fillStyle = '#fff'; // only a little shine, or they read as beads
   c.beginPath(); c.ellipse(9, 7.5, 2.2, 1.2, -0.6, 0, 7); c.fill();
   return canvas;
 }
@@ -106,7 +108,7 @@ export function createSeeds(renderer) {
         // they land a little short of their place and slide the rest, hopping once on the way
         const along = 0.82 * air + 0.18 * (1 - (1 - after) ** 2);
         const height = (Math.sin(Math.PI * air) * (45 + (i % 3) * 8) + Math.sin(Math.PI * after) * (7 + (i % 3) * 3)) * k;
-        const half = (SIZE * unit * 96 / 72 / 2) * size;
+        const half = (SIZE * BULK[i] * unit * 96 / 72 / 2) * size;
         const rest = ((i * 67) % 180 - 90) * Math.PI / 180, spin = (i % 2 ? 1 : -1) * (3.5 + (i % 3));
         const turn = rest + spin * (1 - (0.7 * air + 0.3 * after));
         const x = from[0] + (spot.x - from[0]) * along - rect.left, y = from[1] + (spot.y - from[1]) * along - rect.top - height;
