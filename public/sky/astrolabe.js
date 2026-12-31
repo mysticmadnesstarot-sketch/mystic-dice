@@ -11,19 +11,19 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=138';
+} from './brass.js?v=140';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=137';
+} from './look-up.js?v=139';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=138';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=135';
+} from './sky-date.js?v=140';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=137';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import * as reader from '../table/reader.js?v=19';
-import { gem } from './gems.js?v=18';
-import { mountForecast } from './forecast.js?v=18';
+import * as reader from '../table/reader.js?v=21';
+import { gem, girth } from './gems.js?v=20';
+import { mountForecast } from './forecast.js?v=20';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -464,7 +464,8 @@ function drawAstrolabe(g, opts) {
       g.lineTo(cx + Math.cos(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)), cy + Math.sin(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)));
       g.stroke();
 
-      const mr = Math.max(4.5, R * 0.054 * markerScale * stoneScale);
+      const base = Math.max(4.5, R * 0.054 * markerScale * stoneScale);
+      const mr = open ? base * girth(b.name) : base; // on the page, each sized against the others
       const isSel = selected?.kind === 'body' && selected.body.name === b.name && selected.body.track === b.track;
       upright(x, y, () => {
       if (isSel) {
@@ -483,7 +484,7 @@ function drawAstrolabe(g, opts) {
       }
       gem(g, x, y, mr, b.name);
       if (R > 112) { // a small gold tag names the stone
-        const tx2 = x + mr * 0.78, ty2 = y + mr * 0.78, tr = mr * 0.56;
+        const tx2 = x + mr * 0.78, ty2 = y + mr * 0.78, tr = (open ? base : mr) * 0.56; // the tags stay one readable size
         ball(g, tx2, ty2, tr, '#34271a', '#1c140c', '#0d0905');
         g.strokeStyle = 'rgba(244,212,138,.85)';
         g.lineWidth = Math.max(0.7, R * 0.003);

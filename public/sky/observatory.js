@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=138';
+} from './brass.js?v=140';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=137';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=139';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=138';
+} from './sky-date.js?v=140';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=18';
-import { gem } from './gems.js?v=18';
+import { mountForecast } from './forecast.js?v=20';
+import { gem, girth } from './gems.js?v=20';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -170,7 +170,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
   let hubDrawn = false;
   for (const { b, foot, top } of list) {
     if (!hubDrawn && foot.depth >= 0) { hub(); hubDrawn = true; }
-    const size = S * (0.028 + b.size * 0.0028);
+    const size = S * 0.044 * girth(b.name); // the same proportions as on the journal chart
     g.strokeStyle = '#caa45f'; g.lineWidth = S * 0.01; g.beginPath(); g.moveTo(foot.x, foot.y); g.lineTo(top.x, top.y); g.stroke();
     ball(g, foot.x, foot.y, S * 0.013, '#fff0c4', '#b88f4e', '#3c2a12');
     gem(g, top.x, top.y, size * 1.18, b.name); // the same stones as on the flat chart
@@ -382,7 +382,7 @@ function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
     if (!was || !lane) continue;
     const from = Math.atan2((was.y - fy) / lay, was.x - fx), true_ = flatAngle(h.b.lon);
     const a = from + (turn / (k || 1) + Math.atan2(Math.sin(true_ - from), Math.cos(true_ - from))) * k;
-    const size = mix(R * 0.062, S * (0.028 + h.b.size * 0.0028) * 1.18, k);
+    const size = mix(R * 0.058 * girth(h.b.name), S * 0.044 * girth(h.b.name) * 1.18, k);
     gem(g, x0 + Math.cos(a) * lane.r, y0 + Math.sin(a) * lane.r * sl - S * 0.11 * k, size, h.b.name);
   }
   for (const was of flat.natal || []) {
@@ -392,7 +392,7 @@ function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
     const a = from + (turn / (k || 1) + Math.atan2(Math.sin(real - from), Math.cos(real - from))) * k;
     const r = mix(R * 0.585, lane.r, k), x = x0 + Math.cos(a) * r, y = y0 + Math.sin(a) * r * sl;
     const ringed = smooth((k - 0.45) / 0.4), size = S * 0.024;
-    if (ringed < 1) { g.save(); g.globalAlpha = 1 - ringed; gem(g, x, y, mix(R * 0.05, size, k), was.name); g.restore(); }
+    if (ringed < 1) { g.save(); g.globalAlpha = 1 - ringed; gem(g, x, y, mix(R * 0.058 * girth(was.name), size, k), was.name); g.restore(); }
     if (ringed > 0) {
       g.save(); g.globalAlpha = ringed;
       g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(x, y, size, 0, Math.PI * 2); g.stroke();
@@ -427,7 +427,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=156', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=158', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');

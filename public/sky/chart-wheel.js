@@ -1,7 +1,7 @@
 // The small gold chart in the journal.
 import { skySnapshot } from './ephemeris.js?v=2';
 import { loadNatal, chartFor } from './natal.js?v=5';
-import { __draw as drawWheel } from './astrolabe.js?v=138';
+import { __draw as drawWheel } from './astrolabe.js?v=140';
 
 /** Paints the chart on a square canvas: today's sky around the outside, their own chart within. */
 const marbles = (track, hits) => hits.filter((h) => h.kind === 'body' && h.body.track === track).map((h) => ({ name: h.body.name, lon: h.body.lon, x: h.x, y: h.y }));
@@ -22,7 +22,7 @@ export function paintWheel(canvas, A, moment, size, tilt = 0.7) {
   const { hits } = drawWheel(g, {
     cx: size / 2, cy: size / 2, R: size * 0.455, tilt,
     mode: 'natal', natalChart: natal, vacant: !natal, skyBodies: sky.bodies,
-    detail: 1, rete: 0, stoneScale: 1.25, open: true, hang: 0.999, reach: -size, // no chain: it lies flat on the page
+    detail: 1, rete: 0, stoneScale: 1.08, open: true, hang: 0.999, reach: -size, // no chain: it lies flat on the page
   });
   // where everything landed, so the sky view can pick these planets up and carry them
   const houses = natal?.asc !== null && natal?.asc !== undefined;

@@ -89,6 +89,10 @@ function cut(name, px) {
 }
 
 /** Stamps a planet marble of radius r at (x, y) in the current drawing space. */
+// Bigger worlds draw bigger, in the right order but squeezed together so none is a speck or a giant.
+const GIRTH = { Sun: 1.3, Jupiter: 1.22, Saturn: 1.14, Uranus: 1.02, Neptune: 1, Venus: 0.92, Mars: 0.84, Moon: 0.82, Mercury: 0.77, Pluto: 0.72 };
+export const girth = (name) => GIRTH[name] || 0.78;
+
 export function gem(g, x, y, r, name) {
   const m = g.getTransform?.(), dpr = m ? Math.hypot(m.a, m.b) : 1;
   const px = Math.max(12, Math.min(96, Math.ceil((r * dpr) / 8) * 8)); // one sprite per size step, sharp enough for the screen
