@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=132';
+} from './brass.js?v=136';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=131';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=135';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=132';
+} from './sky-date.js?v=136';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=12';
-import { gem } from './gems.js?v=12';
+import { mountForecast } from './forecast.js?v=16';
+import { gem } from './gems.js?v=16';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -337,6 +337,74 @@ function zodiacFigures() {
   return (figures = window.MMTCCONSTELLATIONS.filter((f) => f.id !== 'Oph').map((f) => f.geometry.coordinates.map((line) => line.map(place))));
 }
 
+// Between the journal's flat chart and the orrery: the same rings and planets, travelling. k is 0 on the page, 1 in the sky.
+function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
+  const fx = flat.rect.left + flat.rect.width / 2, fy = flat.rect.top + flat.rect.height / 2, R = flat.rect.width * 0.455;
+  const x0 = mix(fx, cx, k), y0 = mix(fy, cy, k), sl = mix(1, slant, k);
+  const turn = wrap(90 + az - flat.ref) * RAD * k; // the wheel comes round to face the way the orrery does
+  const flatAngle = (lon) => Math.PI - wrap(lon - flat.ref) * RAD;
+  const tx = makeBrassTextures(g, x0, y0, Math.max(0.3, S / 260));
+  const ring = (r, w, alpha = 1) => {
+    if (alpha <= 0) return;
+    const path = (dy) => { g.beginPath(); g.ellipse(x0, y0 + dy, r + w / 2, (r + w / 2) * sl, 0, 0, Math.PI * 2); g.ellipse(x0, y0 + dy, Math.max(1, r - w / 2), Math.max(1, (r - w / 2) * sl), 0, 0, Math.PI * 2); };
+    g.save(); g.globalAlpha = alpha;
+    // thickness grows as the flat drawing tips over into a solid thing
+    for (let d = Math.ceil(w * 0.3 * k); d > 0; d -= 1) { path(d); g.fillStyle = '#4a3419'; g.fill('evenodd'); }
+    path(0); g.fillStyle = brassLinearGradient(g, x0 - r, y0 - S * 0.6, x0 + r, y0 + S * 0.4, false); g.fill('evenodd');
+    tx((p) => { path(0); g.fillStyle = p; g.fill('evenodd'); });
+    g.strokeStyle = 'rgba(255,244,205,.7)'; g.lineWidth = 1; g.beginPath(); g.ellipse(x0, y0, r + w * 0.4, (r + w * 0.4) * sl, 0, 0, Math.PI * 2); g.stroke();
+    g.restore();
+  };
+  // the birth chart's own hoop and houses stay behind, fading
+  const stay = 1 - smooth(k / 0.45);
+  ring(R * 0.585, R * 0.018, stay);
+  if (flat.houses) ring(R * 0.4525, R * 0.075, stay);
+  // the zodiac band becomes the outer dial
+  const dial = mix(R * 0.9325, made.dial, k), dw = mix(R * 0.135, made.dw, k);
+  ring(dial, dw);
+  g.save();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2b1a07'; g.strokeStyle = 'rgba(45,28,8,.8)'; g.lineWidth = 1.2;
+  g.font = `700 ${mix(R * 0.044, Math.max(9, S * 0.032), k)}px Georgia, serif`;
+  SIGNS.forEach((s, i) => {
+    const edge = flatAngle(i * 30) + turn, mid = flatAngle(i * 30 + 15) + turn;
+    g.beginPath(); g.moveTo(x0 + Math.cos(edge) * (dial - dw / 2), y0 + Math.sin(edge) * (dial - dw / 2) * sl); g.lineTo(x0 + Math.cos(edge) * (dial + dw / 2), y0 + Math.sin(edge) * (dial + dw / 2) * sl); g.stroke();
+    let lean = Math.atan2(Math.cos(mid) * sl, -Math.sin(mid));
+    if (Math.abs(lean) > Math.PI / 2) lean -= Math.sign(lean) * Math.PI;
+    g.save(); g.translate(x0 + Math.cos(mid) * dial, y0 + Math.sin(mid) * dial * sl); g.rotate(lean); g.fillText(s.name.slice(0, 3).toUpperCase(), 0, 0); g.restore();
+  });
+  g.restore();
+  // one hoop of planets opens out into a ring for each of them
+  // the planets you were born with leave their hoop for those rings too, turning into the small gold circles
+  const moving = ORDER_ALL.map((name, i) => ({ name, r: mix(R * 0.76, S * (0.29 + i * 0.072), k) }));
+  for (let i = moving.length - 1; i >= 0; i--) ring(moving[i].r, mix(R * 0.018, S * 0.023, k));
+  for (const h of made.hits) {
+    const was = flat.planets.find((p) => p.name === h.b.name), lane = moving.find((m) => m.name === h.b.name);
+    if (!was || !lane) continue;
+    const from = Math.atan2(was.y - fy, was.x - fx), true_ = flatAngle(h.b.lon);
+    const a = from + (turn / (k || 1) + Math.atan2(Math.sin(true_ - from), Math.cos(true_ - from))) * k;
+    const size = mix(R * 0.062, S * (0.028 + h.b.size * 0.0028) * 1.18, k);
+    gem(g, x0 + Math.cos(a) * lane.r, y0 + Math.sin(a) * lane.r * sl - S * 0.11 * k, size, h.b.name);
+  }
+  for (const was of flat.natal || []) {
+    const lane = moving.find((m) => m.name === was.name);
+    if (!lane) continue;
+    const from = Math.atan2(was.y - fy, was.x - fx), real = flatAngle(was.lon);
+    const a = from + (turn / (k || 1) + Math.atan2(Math.sin(real - from), Math.cos(real - from))) * k;
+    const r = mix(R * 0.585, lane.r, k), x = x0 + Math.cos(a) * r, y = y0 + Math.sin(a) * r * sl;
+    const ringed = smooth((k - 0.45) / 0.4), size = S * 0.024;
+    if (ringed < 1) { g.save(); g.globalAlpha = 1 - ringed; gem(g, x, y, mix(R * 0.05, size, k), was.name); g.restore(); }
+    if (ringed > 0) {
+      g.save(); g.globalAlpha = ringed;
+      g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(x, y, size, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = SKIN[was.name][0]; g.lineWidth = size * 0.44; g.beginPath(); g.arc(x, y, size, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+  }
+  // the chart exactly as it was on the page, giving way in the first moments
+  const page = 1 - smooth(k / 0.18);
+  if (page > 0) { g.save(); g.globalAlpha = page; g.drawImage(flat.canvas, flat.rect.left, flat.rect.top, flat.rect.width, flat.rect.height); g.restore(); }
+}
+
 export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
@@ -359,7 +427,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=150', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=154', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -509,7 +577,7 @@ export function initObservatory() {
     const loose = !spot && Boolean(opts?.loose);
     const from = spot || (loose ? { cx: innerWidth / 2, cy: innerHeight * 0.86, S: Math.min(innerWidth, innerHeight) * 0.2, lean: 0, slant: 0.62 } : null);
     if (!from) return null;
-    let leftFor = '';
+    let spare = null;
     const deck = document.getElementById('deck-canvas'), box = deck.getBoundingClientRect();
     const el = document.createElement('div');
     el.className = 'sky';
@@ -541,7 +609,8 @@ export function initObservatory() {
     document.body.appendChild(el);
     const canvas = el.querySelector('canvas'), g = canvas.getContext('2d');
     const card = el.querySelector('.sky-card'), head = card.querySelector('.meaning-card-top');
-    const length = LIFT_MS;
+    const flat = loose ? opts.flat || null : null; // the chart on the journal page, if that's what they tapped
+    const length = flat ? LIFT_MS * 1.6 : LIFT_MS;
     const initialMoment = getSkyMoment();
     const state = view = {
       t: opts?.arrived ? 1 : 0, start: performance.now() - (opts?.arrived ? length : 0), dir: 1, length, az: az0(), up: 0, goal: null, hits: [],
@@ -738,11 +807,6 @@ export function initObservatory() {
       if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
       b.addEventListener('click', go); me.appendChild(b);
     };
-    const openAstrolabe = (mode) => {
-      leftFor = 'astrolabe';
-      close();
-      setTimeout(() => window.__MM_ASTROLABE__?.open?.(mode), still() ? 40 : LIFT_MS + 80);
-    };
     // 3-Act cinematic birth sequence: Rewind -> Horizon & Golden Ring Imprint -> Return to Today
     const startBirthSequence = () => {
       if (!record || !Aref) return;
@@ -781,9 +845,18 @@ export function initObservatory() {
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
       button('Retrogrades', showing === 'retro', () => { if (showing === 'retro') { setTall(false); showSky(); } else { showRetrogrades(); setTall(true); } });
-      // The orrery is the sky itself, on any day. What it means for one person is the astrolabe's work.
-      button('Your birth chart', null, () => openAstrolabe());
-      if (chart) button('The sky you were born under', null, startBirthSequence);
+      const mine = ['chart', 'you', 'pair'].includes(showing);
+      button('Your birth chart', showing === 'chart', () => {
+        if (!chart) editBirth();
+        else { setTall(false); if (showing === 'chart') showSky(); else showChart(); }
+      });
+      if (mine && chart) {
+        button(isToday() ? 'You today' : 'You that day', showing === 'you', () => { setTall(false); showYou(); });
+        button('With someone else', showing === 'pair', () => { setTall(false); showPair(); });
+        button('The sky you were born under', null, startBirthSequence);
+        if (showing === 'pair') button(theirs ? `Edit ${other.name}` : 'Add someone', null, editOther);
+        else button('Edit', null, editBirth);
+      }
       me.children[held]?.focus();
     };
     const editBirth = () => {
@@ -870,7 +943,7 @@ export function initObservatory() {
         keys: `○ You · ◆ ${name}`,
         blurb: list.length ? contactLine(list[0], name) : `No close contacts between your planets and ${name}’s. That says nothing for or against the two of you.`,
         copy: list.slice(1).map((c) => contactLine(c, name)).join('\n\n'),
-        ask: 'These are leanings to notice and talk about, not a verdict on the two of you. Tap “Open flat Astrolabe” for the full bi-wheel.',
+        ask: 'These are leanings to notice and talk about, not a verdict on the two of you.',
         note: [`Side by side, you then ${name}`, ...CLASSICAL_NAMES.map((p) => `${p}: ${spot(chart, p)} · ${spot(theirs, p)}`), `Rising: ${rise(chart)} · ${rise(theirs)}`,
           untimed ? `Without ${untimed} birth time there is no rising sign or houses, and the Moon is left out of the contacts because it moves too far in a day.` : '', warning].filter(Boolean).join('\n'),
         meta: 'Rings mark where your planets stood at birth, diamonds mark theirs, on the same tropical zodiac.',
@@ -981,8 +1054,9 @@ export function initObservatory() {
       bar.el.hidden = false;
       state.az = az0();
       readChart();
-      showSky(); // it opens on the sky; a birth chart is the astrolabe's
+      showSky(); // it opens on the sky
       if (opts?.forecast) setTall(true);
+      if (opts?.chart) { if (chart) showChart(); else editBirth(); }
     }).catch(() => say({ title: 'The sky is out of reach', keys: 'Check your connection and try again.', copy: 'The planet tables did not load.' }));
 
     // Pointer handling: outer zodiac rim = spin-to-scrub time; elsewhere = pan sky & rings.
@@ -1086,6 +1160,7 @@ export function initObservatory() {
         canvas.height = Math.round(H * dpr);
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (flat && state.dir > 0 && !state.sky) state.start = now; // hold on the page until the planets are known
       if (state.dir) state.t = still() ? (state.dir > 0 ? 1 : 0) : clamp(state.dir > 0 ? (now - state.start) / length : 1 - (now - state.start) / length);
       if (state.dir < 0 && state.t <= 0) return done();
       const { go, tilt } = liftStage(state.t);
@@ -1155,14 +1230,25 @@ export function initObservatory() {
         state.up += (state.goal.up - state.up) * 0.09;
       }
       const az = az0() + wrap(state.az - az0()) * go;
-      const rise = state.pair ? 0.07 : 0;
-      state.rise = still() ? rise : mix(state.rise, rise, 0.1);
+      // lift the orrery clear of the drawer while it's only peeking
+      if (card.dataset.state === 'peek') state.peekH = card.offsetHeight;
+      const widest = Math.min(W * (W < 520 ? (showOuter ? 0.39 : 0.42) : (showOuter ? 0.78 : 0.84)), H * (state.horizonMode ? 0.43 : 0.5));
+      // on a wide, short window it also shrinks to fit between the date and the drawer
+      const size = state.horizonMode || state.tall ? widest : Math.min(widest, (H - (state.peekH || 200) - 100) / 1.35);
+      const clear = state.horizonMode || state.tall ? 0 : Math.min(0.34, 0.73 - (H - (state.peekH || 200) - size * 0.72) / H);
+      const rise = Math.max(state.pair ? 0.07 : 0, clear);
+      state.rise = still() || (flat && state.t < 1) ? rise : mix(state.rise, rise, 0.1);
+      state.size = still() || !state.size || (flat && state.t < 1) ? size : mix(state.size, size, 0.1);
       const inst = {
         cx: mix(from.cx, W / 2, go),
         cy: mix(from.cy - from.S * RISE, H * ((state.horizonMode ? 0.78 : 0.73) - state.rise), go),
-        S: from.S * ((Math.min(W * (W < 520 ? (showOuter ? 0.39 : 0.42) : (showOuter ? 0.78 : 0.84)), H * (state.horizonMode ? 0.43 : 0.5)) / from.S) ** go),
+        S: from.S * ((state.size / from.S) ** go),
         slant: mix(from.slant, 0.55, go),
       };
+      if (flat) { // the orrery waits where it will end up; the ferry does the travelling
+        inst.cx = W / 2; inst.cy = H * (0.73 - state.rise); inst.slant = 0.55;
+        inst.S = state.size;
+      }
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
       if (loose) carryTable(deck, box, { x: W / 2, y: H / 2 }, { x: W / 2, y: H / 2 + H * 0.4 * go }, 1); // the table drops away as they look up
       else carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
@@ -1363,14 +1449,26 @@ export function initObservatory() {
       paintCloth(g, W, H, horizon, state.t);
       g.save();
       leanOver(g, (from.lean || 0) * (1 - go), foot);
-      if (loose) g.globalAlpha = smooth(go);
+      const ride = flat ? smooth(state.t) : 1; // 0 on the page, 1 in the sky
+      if (flat && ride < 1) { if (!spare) spare = document.createElement('canvas'); }
+      else if (loose) g.globalAlpha = smooth(go);
       else stand(g, { ...inst, cy: foot }, 1 - go);
-      const made = orrery(g, {
+      let pen = g;
+      if (ride < 1) { // drawn off to one side, to be faded in as the rings arrive
+        if (spare.width !== canvas.width || spare.height !== canvas.height) { spare.width = canvas.width; spare.height = canvas.height; }
+        pen = spare.getContext('2d'); pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, spare.width, spare.height); pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      const made = orrery(pen, {
         ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies,
         natal: state.natal, natalAlpha: state.natalAlpha, natalPulse: state.natalPulse,
         pair: state.pair, labels: smooth((state.t - 0.7) / 0.3),
         showOuter, scrubActive: state.scrubActive, archAlpha: state.horizonMode ? 0.16 : 1,
       });
+      if (ride < 1) {
+        ferry(g, ride, flat, made, { ...inst, az });
+        const arrive = smooth((ride - 0.8) / 0.2);
+        if (arrive > 0) { g.globalAlpha = arrive; g.drawImage(spare, 0, 0, W, H); }
+      }
       g.restore();
       state.lastInst = { ...inst, dial: made.dial, dw: made.dw };
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(state.sky.bodies.find((b) => b.name === h.b.name)) });
@@ -1387,7 +1485,17 @@ export function initObservatory() {
       el.remove();
       view = null;
       drawn = '';
-      if (leftFor !== 'astrolabe') opts?.back?.();
+      if (!opts?.back) return;
+      // the chart stays put where it landed while the journal comes back up behind it
+      const flat = loose ? opts.flat : null;
+      if (flat) {
+        Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, pointerEvents: 'none', visibility: 'visible', margin: 0 });
+        document.body.appendChild(flat.canvas);
+      }
+      Promise.resolve(opts.back()).finally(() => {
+        if (!flat) return;
+        setTimeout(() => flat.canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.then(() => flat.canvas.remove()), 450);
+      });
     }
     state.raf = requestAnimationFrame(frame);
     return state;

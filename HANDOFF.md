@@ -1,5 +1,10 @@
 # Handoff · Claude · 2026-12-31 (payments are ON, live)
 
+## Dev only, waiting on Matthew's "push" (sky and journal)
+
+- Journal chart tile and orrery are one motion: rings and planets travel between them both ways (`ferry()` in public/sky/observatory.js).
+- The birth chart now lives in the orrery (chart, you today, two charts, edit). The astrolabe tool is still on the table with its own chart screen; whether to retire it is Matthew's call.
+
 - Matthew set `STRIPE_LIVE_OK="yes"` in Cloudflare Production and redeployed `main` (1bf77279). Locks and account limits now apply on the live site. No code was pushed to `main`.
 - Checked from his screenshots: live webhook active (6 events), Managed Payments ready, customer portal cancels at period end with pause off, live Checkout opens showing $4.99 a month plus sales tax.
 - NOT yet checked: a real purchase (unlock on return, cancel, refund). Watch the first member.

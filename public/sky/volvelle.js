@@ -8,15 +8,15 @@ import {
 import {
   ball, brassLinearGradient, brassRadialGradient, makeBrassTextures,
   drawEngravedTicks, moonGlobeCanvas, playBrassTick,
-} from './brass.js?v=132';
+} from './brass.js?v=136';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=131';
+} from './look-up.js?v=135';
 import {
   dateBar, dayKey, momentOf, longDay, shortDateTime, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=132';
-import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=129';
+} from './sky-date.js?v=136';
+import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=133';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -471,7 +471,7 @@ export function initVolvelle() {
       }
       mkBtn('Your birth chart', () => {
         close();
-        setTimeout(() => window.__MM_ASTROLABE__?.open?.(), LIFT_MS + 80);
+        setTimeout(() => window.__MM_ORRERY__?.place?.({ openNow: true, loose: true, chart: true }), LIFT_MS + 80);
       });
       if (announce) {
         el.querySelector('.sky-said').textContent = `${info.phaseName}, ${info.lit}% lit, ${formatDeg(info.moonLon)} on ${longDay(state.moment)}.`;
