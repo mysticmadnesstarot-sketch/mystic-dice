@@ -1,8 +1,8 @@
 // The small gold chart in the journal, and the way it opens: up, then tipping back into the orrery's sky.
 import { skySnapshot } from './ephemeris.js?v=2';
 import { loadNatal, chartFor } from './natal.js?v=5';
-import { __draw as drawWheel } from './astrolabe.js?v=127';
-import { gem } from './gems.js?v=7';
+import { __draw as drawWheel } from './astrolabe.js?v=128';
+import { gem } from './gems.js?v=8';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,7 +19,7 @@ export function paintWheel(canvas, A, moment, size) {
   drawWheel(g, {
     cx: size / 2, cy: size / 2, R: size * 0.455,
     mode: 'natal', natalChart: natal, vacant: !natal, skyBodies: sky.bodies,
-    detail: 1, rete: 0, stoneScale: 1.25, hang: 0.999, reach: -size, // no chain: it lies flat on the page
+    detail: 1, rete: 0, stoneScale: 1.25, open: true, hang: 0.999, reach: -size, // no chain: it lies flat on the page
   });
   return sky;
 }
