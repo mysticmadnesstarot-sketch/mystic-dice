@@ -1,10 +1,10 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=10';
-import { dayPage, skyDates } from './today.js?v=67';
-import { dayKey, longDay } from './sky-date.js?v=129';
-import * as reader from '../table/reader.js?v=10';
+import { dayWeather } from './weather.js?v=13';
+import { dayPage, skyDates } from './today.js?v=70';
+import { dayKey, longDay } from './sky-date.js?v=132';
+import * as reader from '../table/reader.js?v=13';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -33,18 +33,23 @@ function part(title, f, areas) {
  * Adds the Forecast button to the sky's top row. `card` is what steps aside while the sheet is up.
  * @returns {{ show(on: boolean): void, isOpen(): boolean }}
  */
-export function mountForecast(el, { card, getMoment, chartName = 'sky' }) {
-  const sheet = node('div', '', 'sky-forecast');
+export function mountForecast(el, { card, getMoment, chartName = 'sky', into = null }) {
+  // Given somewhere to live (the orrery's drawer), it is simply part of that view: no button, no second sheet
+  const sheet = node('div', '', into ? 'sky-forecast is-inline' : 'sky-forecast');
+  let shown = '';
   sheet.hidden = true;
   const ask = node('button', 'Forecast', 'sky-back sky-forecast-btn');
   ask.type = 'button';
-  el.querySelector('.sky-top-row').append(ask);
-  el.appendChild(sheet);
+  if (into) into.prepend(sheet);
+  else { el.querySelector('.sky-top-row').append(ask); el.appendChild(sheet); }
 
   const show = (on) => {
     sheet.hidden = !on;
     ask.textContent = on ? `See the ${chartName}` : 'Forecast';
-    card.style.display = on ? 'none' : '';
+    if (!into) card.style.display = on ? 'none' : '';
+    const want = on ? dayKey(getMoment()) + JSON.stringify(loadNatal()) : '';
+    if (into && on && want === shown) return; // the same day again: leave it, and whatever is being read aloud
+    shown = want;
     reader.stop();
     if (!on) return;
     loadAstronomy().then((A) => {
@@ -64,7 +69,8 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky' }) {
         part('Everyone', w.everyone, w.you ? null : mine.areas),
         w.you ? part('You', w.you, mine.areas) : node('p', 'Add your birth chart to get your own forecast.'));
       sheet.scrollTop = 0;
-    }).catch(() => { sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
+    }).catch(() => {
+      shown = ''; sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
   };
   ask.addEventListener('click', () => show(sheet.hidden));
   el.addEventListener('mm:forecast-day', () => show(true));

@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=11'), import('../sky/day.js?v=70')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=14'), import('../sky/day.js?v=73')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -561,14 +561,14 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=10')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=9');
+    const weather = (await import('../sky/weather.js?v=13')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=12');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     chart.paintWheel(canvas, A, moment, Math.max(220, Math.min(320, (dash.clientWidth || 320) - 28)));
-    const face = el('button', { type: 'button', className: 'dash-wheel', onclick: () => openSky('wheel', day, { unfold: (arrive) => chart.unfold(canvas.getBoundingClientRect(), A, moment, arrive) }) }, canvas);
+    const face = el('button', { type: 'button', className: 'dash-wheel', onclick: () => openSky('wheel', day) }, canvas);
     face.setAttribute('aria-label', 'Open this day’s sky');
     const report = weather.you || weather.everyone, [first] = report.items;
     const until = dates.moon.until;
@@ -814,6 +814,13 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     /** A new entry, about whatever is on the table. */
     note: (opener) => writeSheet({ opener }),
     open: (opener) => openBook({ opener }),
+    // Coming back from the sky: the same day, at the chart they left from
+    async back(day) {
+      await openBook({ day });
+      let tries = 40;
+      const find = () => { const at = document.querySelector('.journal-sheet .dash-wheel'); if (at) at.scrollIntoView({ block: 'center' }); else if (tries--) setTimeout(find, 150); };
+      find();
+    },
     close: () => desk?.shut(),
     /** Something arrived from the account, or they signed in or out. */
     refresh: () => { refresh.mini?.(); if (!layer.hidden) sync(); },

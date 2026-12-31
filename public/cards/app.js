@@ -1,40 +1,40 @@
-import * as reader from '../table/reader.js?v=11';
-import { createDemo } from './demo.js?v=19';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=382';
+import * as reader from '../table/reader.js?v=14';
+import { createDemo } from './demo.js?v=22';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=385';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=124';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=64';
+import { getSpreadById } from './data/spreads.js?v=127';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=67';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=192';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=224';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=195';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=227';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=276';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=279';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=236';
+import { DeckGestureController } from './input/gesture-controller.js?v=239';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=603';
+import { TableDrawerController } from '../table/drawer.js?v=606';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=488';
-import { refreshDiceBox } from '../table/wood.js?v=164';
+import { TABLE_TOOLS } from '../table/tools.js?v=491';
+import { refreshDiceBox } from '../table/wood.js?v=167';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=272';
-import { initShareSpread } from './share-spread.js?v=258';
-import { initJournal } from '../journal/journal.js?v=141';
+import { TableMats } from './render/table-mats.js?v=275';
+import { initShareSpread } from './share-spread.js?v=261';
+import { initJournal } from '../journal/journal.js?v=147';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=129';
-import { createCrowProp } from './render/crow-prop.js?v=219';
-import { LIMITS } from '../table/sitting.js?v=135';
-import { initWick } from '../table/wick.js?v=231';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=132';
+import { createCrowProp } from './render/crow-prop.js?v=222';
+import { LIMITS } from '../table/sitting.js?v=138';
+import { initWick } from '../table/wick.js?v=234';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=488';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=491';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2416,7 +2416,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=149').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=152').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4300,20 +4300,17 @@ async function initTarotCards() {
     async dayMeaning(deck, id) { const found = (await loadDeckManifest(deck)).cards.find((c) => c.id === id); return found ? getCardMeaning(found) : null; },
     signIn: () => { readingJournal.close(); if (tableDrawer?.isOpen) tableDrawer.close(); account?.open(); },
     // A line on the day's sky opens the tool it comes from, set to that day
-    openSky(what, day, wheel = null) {
+    openSky(what, day) {
       const [y, m, d] = day.split('-').map(Number), noon = new Date(y, m - 1, d, 12);
       const leave = () => {
         readingJournal.close();
         if (tableDrawer?.isOpen) tableDrawer.close();
         if (noon.toDateString() === new Date().toDateString()) resetSkyMoment('journal'); else setSkyMoment(noon, 'journal');
       };
-      if (what === 'wheel') { // the flat chart lifts off the page and unfolds into the orrery
-        wheel.unfold(() => { leave(); window.__MM_ORRERY__?.place({ openNow: true, arrived: true }); });
-        return;
-      }
       leave();
-      if (what === 'forecast') { window.__MM_ORRERY__?.place({ openNow: true, arrived: true, forecast: true }); return; }
-      ({ moon: window.__MM_VOLVELLE__, you: window.__MM_ASTROLABE__ }[what] || window.__MM_ORRERY__)?.place({ openNow: true });
+      // The chart and the forecast go from the table straight up to the sky; nothing is set down on the cloth
+      if (what === 'wheel' || what === 'forecast') { window.__MM_ORRERY__?.place({ openNow: true, loose: true, forecast: what === 'forecast', back: () => readingJournal.back(day) }); return; }
+      ({ moon: window.__MM_VOLVELLE__, you: window.__MM_ASTROLABE__ }[what] || window.__MM_ORRERY__)?.place({ openNow: true, ...(['moon', 'you'].includes(what) ? {} : { back: () => readingJournal.back(day) }) });
     },
   });
   journalReady = true;

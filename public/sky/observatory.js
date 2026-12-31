@@ -8,22 +8,21 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=129';
+} from './brass.js?v=132';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=128';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=131';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=129';
+} from './sky-date.js?v=132';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
-  loadSkyPlace, forgetSkyPlace, placeForm, buildTimeFlight,
+  loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=9';
-import { gem } from './gems.js?v=9';
+import { mountForecast } from './forecast.js?v=12';
+import { gem } from './gems.js?v=12';
 
-const OUTER_KEY = 'mmtc-orrery-outer';
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
 const SKIN = Object.fromEntries(Object.entries(BODY_META).map(([k, v]) => [k, v.skin]));
@@ -31,8 +30,6 @@ const WORLD_RADIUS = 2.2; // centerpiece tabletop scale (clearly bigger than Ast
 const RISE = 1.15; // how far above the table the instrument sits, in its own radius units
 const still = () => isReducedMotion();
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const loadOuterPref = () => { try { return localStorage.getItem(OUTER_KEY) === 'on'; } catch { return false; } };
-const saveOuterPref = (on) => { try { localStorage.setItem(OUTER_KEY, on ? 'on' : 'off'); } catch { /* temporary */ } };
 
 // ---- the great orrery: brass rings seen at a slant, cropped by the screen.
 // Each planet rides its own ring at its real zodiac longitude; ring sizes are for reading, not real distances.
@@ -351,7 +348,6 @@ export function initObservatory() {
     forgetNatal(otherForm.key);
     forgetSkyPlace();
     try {
-      localStorage.removeItem(OUTER_KEY);
       localStorage.removeItem('mmtc-chart-reading');
     } catch { /* ignore */ }
     resetSkyMoment('fresh');
@@ -363,7 +359,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=147', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=150', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -371,7 +367,8 @@ export function initObservatory() {
   const peek = document.createElement('button');
   peek.type = 'button'; peek.className = 'sky-peek'; peek.setAttribute('aria-label', 'Look up at today’s sky');
   document.body.appendChild(peek);
-  let view = null, anchor = null, drawn = '', data = null, moving = null, showOuter = loadOuterPref(), Aref = null;
+  let view = null, anchor = null, drawn = '', data = null, moving = null, Aref = null;
+  const showOuter = true; // every planet, always
   const changed = () => dispatchEvent(new Event('mm:tools'));
   const remove = () => { anchor = null; drawn = ''; prop.hidden = peek.hidden = true; changed(); };
   const defaultAnchor = (table) => {
@@ -384,6 +381,7 @@ export function initObservatory() {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj) return;
     const openNow = Boolean(opts?.openNow);
+    if (opts?.loose && !anchor) { open(opts); return; }
     const isFresh = !anchor;
     if (isFresh) {
       anchor = opts?.at ? { x: opts.at.x, y: opts.at.y } : defaultAnchor(table);
@@ -506,15 +504,19 @@ export function initObservatory() {
 
   function open(opts = {}) {
     if (view) return null;
-    const from = tableSpot();
+    // Opened from the journal there is nothing on the table: it comes up from the middle, and nothing is left behind
+    const spot = tableSpot();
+    const loose = !spot && Boolean(opts?.loose);
+    const from = spot || (loose ? { cx: innerWidth / 2, cy: innerHeight * 0.86, S: Math.min(innerWidth, innerHeight) * 0.2, lean: 0, slant: 0.62 } : null);
     if (!from) return null;
+    let leftFor = '';
     const deck = document.getElementById('deck-canvas'), box = deck.getBoundingClientRect();
     const el = document.createElement('div');
     el.className = 'sky';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Today’s sky');
     el.innerHTML = `<canvas></canvas>
       <div class="sky-top">
-        <div class="sky-top-row"><button type="button" class="sky-back">Back to the table</button></div>
+        <div class="sky-top-row"><button type="button" class="sky-back">Back to the ${opts?.back ? 'journal' : 'table'}</button></div>
         <div class="sky-hours" hidden role="group" aria-label="Time of day">
           <button type="button" data-hr="-2" aria-label="Two hours earlier">−2h</button>
           <span class="sky-hour-label"></span>
@@ -600,8 +602,7 @@ export function initObservatory() {
       if (still()) done();
     };
     el.querySelector('.sky-back').addEventListener('click', close);
-    const forecast = mountForecast(el, { card, getMoment: () => state.moment });
-    if (opts?.forecast) forecast.show(true);
+    const forecast = mountForecast(el, { card, getMoment: () => state.moment, into: card.querySelector('.meaning-card-body') });
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
       const form = el.querySelector('.sky-birth');
@@ -622,6 +623,7 @@ export function initObservatory() {
     head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!state.tall); } });
 
     const say = ({ title, keys, blurb = '', copy, ask = '', note = '', meta = '' }) => {
+      if (showing !== 'sky') forecast.show(false); // the forecast belongs to the sky view alone
       const put = (sel, text) => { const n = card.querySelector(sel); n.textContent = text; n.hidden = !text; };
       put('.meaning-card-title', title); put('.meaning-keywords-line', keys); put('.sky-blurb', blurb); put('.meaning-copy', copy);
       put('.meaning-guidance', ask); put('.meaning-context', note); put('.meaning-meta', meta);
@@ -705,7 +707,6 @@ export function initObservatory() {
       cinemaSkip.hidden = true;
       if (day === dayKey()) resetSkyMoment('orrery');
       else setSkyMoment(momentOf(day), 'orrery');
-      if (forecast.isOpen()) queueMicrotask(() => el.dispatchEvent(new Event('mm:forecast-day')));
     });
     bar.el.hidden = true;
     bar.set(state.day);
@@ -738,41 +739,10 @@ export function initObservatory() {
       b.addEventListener('click', go); me.appendChild(b);
     };
     const openAstrolabe = (mode) => {
+      leftFor = 'astrolabe';
       close();
       setTimeout(() => window.__MM_ASTROLABE__?.open?.(mode), still() ? 40 : LIFT_MS + 80);
     };
-    const editPlace = () => {
-      if (!state.sky || el.querySelector('.sky-birth')) return;
-      setTall(false);
-      placeForm(el, {
-        place: skyPlace,
-        onSave: (next) => {
-          skyPlace = next;
-          state.horizonMode = true;
-          state.horizonAz = next.lat < 0 ? 68 : 108;
-          state.goal = null;
-          updateHoursBar();
-          tabs();
-          const asc = Aref ? ascendantLon(Aref, state.moment, next) : null;
-          if (asc !== null) {
-            say({
-              title: `${next.name.split(',')[0]} horizon`,
-              keys: `${SIGNS[signIndex(asc)].name} ${Math.floor(asc % 30)}° rising`,
-              blurb: `From ${next.name}, ${SIGNS[signIndex(asc)].name} is rising over the eastern horizon right now — making it House 1.`,
-              copy: 'Drag along the horizon ridge, or tap −2h / +2h above, to watch signs and planets rise in the east and wheel across the sky.',
-              meta: `${fmtClock(state.moment, next)} · Local horizon`,
-            });
-          }
-        },
-        onForget: () => {
-          skyPlace = null;
-          if (!record?.place) state.horizonMode = false;
-          updateHoursBar();
-          showSky();
-        },
-      });
-    };
-
     // 3-Act cinematic birth sequence: Rewind -> Horizon & Golden Ring Imprint -> Return to Today
     const startBirthSequence = () => {
       if (!record || !Aref) return;
@@ -810,50 +780,10 @@ export function initObservatory() {
       updateHoursBar();
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
-      button('The sky', showing === 'sky', () => {
-        setTall(false);
-        const live = getSkyMoment();
-        if (Math.abs(state.moment.getTime() - live.getTime()) > 60_000) {
-          showing = 'sky';
-          applyMoment(live, true, false);
-        } else {
-          showSky();
-        }
-      });
-      const p = activePlace();
-      if (!p) {
-        button('Set location', null, editPlace);
-      } else {
-        button(state.horizonMode ? 'Horizon: on' : 'Horizon: off', state.horizonMode, () => {
-          state.horizonMode = !state.horizonMode;
-          if (state.horizonMode) state.horizonAz = p.lat < 0 ? 68 : 108;
-          state.goal = null;
-          updateHoursBar();
-          tabs();
-          if (state.horizonMode && Aref) {
-            const asc = ascendantLon(Aref, state.moment, p);
-            if (asc !== null) {
-              el.querySelector('.sky-said').textContent = `Local horizon for ${p.name}: ${formatDeg(asc)} rising.`;
-            }
-          }
-        });
-      }
-      button('Retrogrades', showing === 'retro', () => { showRetrogrades(); setTall(true); });
-      button(showOuter ? 'Outer: on' : 'Outer: off', showOuter, () => {
-        showOuter = !showOuter;
-        saveOuterPref(showOuter);
-        if (Aref) {
-          state.flight = null;
-          state.sky = skySnapshot(Aref, state.moment, { includeOuter: showOuter });
-          data = state.sky;
-          readChart();
-          refreshCurrentView(true);
-        }
-      });
+      button('Retrogrades', showing === 'retro', () => { if (showing === 'retro') { setTall(false); showSky(); } else { showRetrogrades(); setTall(true); } });
       // The orrery is the sky itself, on any day. What it means for one person is the astrolabe's work.
       button('Your birth chart', null, () => openAstrolabe());
       if (chart) button('The sky you were born under', null, startBirthSequence);
-      if (state.horizonMode && skyPlace && showing === 'sky') button('Location', null, editPlace);
       me.children[held]?.focus();
     };
     const editBirth = () => {
@@ -992,6 +922,7 @@ export function initObservatory() {
       .map((m) => `the next ${m.name} Moon is ${m.at.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}`).join(' and ');
     const showSky = () => {
       showing = 'sky'; tabs();
+      forecast.show(true);
       const moon = state.sky.bodies[1], sun = state.sky.bodies[0];
       const rx = state.sky.retrogrades.map((b) => b.name);
       say({
@@ -1051,6 +982,7 @@ export function initObservatory() {
       state.az = az0();
       readChart();
       showSky(); // it opens on the sky; a birth chart is the astrolabe's
+      if (opts?.forecast) setTall(true);
     }).catch(() => say({ title: 'The sky is out of reach', keys: 'Check your connection and try again.', copy: 'The planet tables did not load.' }));
 
     // Pointer handling: outer zodiac rim = spin-to-scrub time; elsewhere = pan sky & rings.
@@ -1232,7 +1164,8 @@ export function initObservatory() {
         slant: mix(from.slant, 0.55, go),
       };
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
-      carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
+      if (loose) carryTable(deck, box, { x: W / 2, y: H / 2 }, { x: W / 2, y: H / 2 + H * 0.4 * go }, 1); // the table drops away as they look up
+      else carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
 
       // Gently lift the sky pitch slightly when in Local Horizon view so the Eastern horizon ridge,
       // compass bearings, and gleaming ASC marker sit cleanly above the Orrery rings.
@@ -1430,7 +1363,8 @@ export function initObservatory() {
       paintCloth(g, W, H, horizon, state.t);
       g.save();
       leanOver(g, (from.lean || 0) * (1 - go), foot);
-      stand(g, { ...inst, cy: foot }, 1 - go);
+      if (loose) g.globalAlpha = smooth(go);
+      else stand(g, { ...inst, cy: foot }, 1 - go);
       const made = orrery(g, {
         ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies,
         natal: state.natal, natalAlpha: state.natalAlpha, natalPulse: state.natalPulse,
@@ -1453,6 +1387,7 @@ export function initObservatory() {
       el.remove();
       view = null;
       drawn = '';
+      if (leftFor !== 'astrolabe') opts?.back?.();
     }
     state.raf = requestAnimationFrame(frame);
     return state;
