@@ -1,38 +1,39 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=364';
+import { createDemo } from './demo.js?v=2';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=365';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=106';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=46';
+import { getSpreadById } from './data/spreads.js?v=107';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=47';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=174';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=206';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=175';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=207';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=258';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=259';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=218';
+import { DeckGestureController } from './input/gesture-controller.js?v=219';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=585';
+import { TableDrawerController } from '../table/drawer.js?v=586';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=470';
-import { refreshDiceBox } from '../table/wood.js?v=146';
+import { TABLE_TOOLS } from '../table/tools.js?v=471';
+import { refreshDiceBox } from '../table/wood.js?v=147';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=254';
-import { initShareSpread } from './share-spread.js?v=240';
-import { initJournal } from '../journal/journal.js?v=114';
+import { TableMats } from './render/table-mats.js?v=255';
+import { initShareSpread } from './share-spread.js?v=241';
+import { initJournal } from '../journal/journal.js?v=115';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=111';
-import { createCrowProp } from './render/crow-prop.js?v=201';
-import { LIMITS } from '../table/sitting.js?v=117';
-import { initWick } from '../table/wick.js?v=213';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=112';
+import { createCrowProp } from './render/crow-prop.js?v=202';
+import { LIMITS } from '../table/sitting.js?v=118';
+import { initWick } from '../table/wick.js?v=214';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=470';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=471';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -297,27 +298,33 @@ async function initTarotCards() {
   }
 
   /** Shows how the table works, from the top. Used on a first visit, and again whenever someone asks for it. */
+  // The walkthrough plays itself (demo.js): the table shows each move until they tap Next
+  let demo = null;
   function startGuide() {
-    if (!deckOnTable) placeTool(activeDeckId || 'rws-1909');
+    const bag = getToolById(activeDeckId)?.kind === 'bag';
+    if (!deckOnTable || bag) placeTool(bag ? 'rws-1909' : activeDeckId || 'rws-1909');
     if (tableDrawer?.isOpen) tableDrawer.close();
     if (sim.isInspectingCard) sim.setInspectedCard(null);
     if (sim.isInHand) actions.setViewMode('table');
     if (cardsOnTable()) actions.gatherAll();
     if (activeSpreadId !== 'free') actions.selectSpread('free');
-    renderer.resetCamera();
-    const c = centerSpot(activeDeckId);
-    sim.setDeckHome(c.x, c.y, false);
-    // The one card it uses comes out the right way up: reversals are a reading question, not a button
-    model.upright = true;
-    for (const id of model.deckIds) model.getCard(id).reversed = false;
-    guideCardId = null;
-    guideTo('arrange-deck');
+    clearGuideTimers();
+    guideStep = 'demo';
+    updateOnboardingUi();
+    updateHud();
+    demo ||= createDemo({
+      actions, deck: () => model, table: () => sim, renderer, stage: stageEl,
+      drawer: () => tableDrawer, home: () => centerSpot(activeDeckId), ready: () => deckOnTable && !deckLoading && model.getRemainingDeckCount() > 1, // a fanned deck counts
+      settle: () => updateHud(), done: () => finishGuide(),
+    });
+    demo.start();
   }
 
   /** The end of it, or "Skip" at any point. On a first visit the crow comes in next. */
   function finishGuide() {
     if (guideStep === 'done') return;
     clearGuideTimers();
+    demo?.stop();
     guideStep = 'done';
     guideCardId = null;
     model.upright = false;
@@ -732,7 +739,7 @@ async function initTarotCards() {
   }
 
   function guideLocksDrawer() {
-    return deckOnTable && guideStep !== 'done';
+    return deckOnTable && guideStep !== 'done' && guideStep !== 'demo'; // the demo opens the drawer itself
   }
 
   // The moves as pictures, with nothing said: a hand showing one over the thing it is for. The app does this when someone
@@ -2403,7 +2410,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=131').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=132').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();

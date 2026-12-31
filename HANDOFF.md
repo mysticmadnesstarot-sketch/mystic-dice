@@ -1,3 +1,8 @@
+# Handoff · Claude · 2026-12-30 (walkthrough plays itself; test-preview only)
+- Matthew's call: the walkthrough now SHOWS each move (public/cards/demo.js), looping until Next; Skip always there; last card says replay is in Settings. Starts on first visit and from Settings. Not pushed to main; he wants someone to try it first.
+- The old step-by-step walkthrough code in app.js (arrange-deck … gather, guideWords, guideWatch) is now unreachable. Remove it once he approves the new one.
+- Checked in headless Chromium at 414x800 and 1440x800; not on a real phone.
+
 # Handoff · Claude · 2026-12-30 16:10 (live = ed445bd4)
 
 `main` = `ed445bd4`, on Matthew's "yes": everything in the 14:25 entry below, plus the journal (opens in one piece with a fade, kept readings last, Write button floats then settles above them), the reading corner by the lantern (`render/books-prop.js`; the bird reads about 25s before dozing), smaller seeds, the bird no longer offering the drawer or walkthrough once done, and Settings → Help → Replay the walkthrough. Checked in headless Chromium, not on a real phone by Claude. Next: payments on live (waits on Stripe account verification).

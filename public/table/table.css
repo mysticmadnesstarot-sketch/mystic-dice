@@ -1737,3 +1737,25 @@ body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .
 #btn-crow.is-ringing svg { transform-origin: 50% 12%; animation: bellRing .75s ease-out; }
 @keyframes bellRing { 0% { transform: rotate(0); } 12% { transform: rotate(18deg); } 28% { transform: rotate(-15deg); } 44% { transform: rotate(11deg); } 60% { transform: rotate(-8deg); } 78% { transform: rotate(4deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { #btn-crow.is-ringing svg { animation-duration: .01s; } }
+
+/* The walkthrough that plays itself (cards/demo.js). Over everything, so a stray touch can't move the table under it. */
+#demo { position: fixed; inset: 0; z-index: 400; touch-action: none; }
+.demo-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100% - 24px)); box-sizing: border-box; padding: 16px 18px 12px; border-radius: 18px; background: rgba(24,27,46,.94); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 34px rgba(0,0,0,.45); color: #f4efe6; text-align: center; }
+.demo-title { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.demo-more { margin: 6px 0 0; font-size: .9rem; opacity: .72; }
+.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.demo-row button { min-width: 76px; min-height: 44px; border-radius: 22px; font: inherit; cursor: pointer; color: inherit; }
+.demo-skip { background: none; border: 0; opacity: .7; }
+.demo-skip[hidden] { display: block; visibility: hidden; }
+.demo-next { background: rgba(116,126,190,.55); border: 1px solid rgba(255,255,255,.22); padding: 0 18px; }
+.demo-dots { display: flex; gap: 6px; }
+.demo-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .28; }
+.demo-dots i.is-on { opacity: 1; }
+.demo-finger { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.demo-finger::before { content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.38); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 4px 16px rgba(0,0,0,.45); opacity: 0; transform: scale(1.15); transition: opacity .2s ease, transform .12s ease; }
+.demo-finger.is-on::before { opacity: 1; }
+.demo-finger.is-down::before { transform: scale(.78); background: rgba(255,255,255,.62); }
+body:has(#demo) .fab-cluster { visibility: hidden; }
+/* With room to spare, the words stand to one side of the cards instead of on them */
+@media (min-width: 900px) { .demo-bar { left: 24px; bottom: 24px; transform: none; width: 340px; } }
+body:has(#demo) .meaning-sheet { visibility: hidden; }
