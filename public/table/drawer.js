@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=476';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=477';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=120';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=370';
+import { showDeckIntro } from './deck-intro.js?v=121';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=371';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=188';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=189';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites, isFavorite, toggleFavorite } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=152';
+import { getDiceBoxCanvases } from './wood.js?v=153';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -302,6 +302,25 @@ export class TableDrawerController {
     this.drawerEl.setAttribute('aria-hidden', 'true');
     this.scrimEl.classList.remove('is-open');
     this.handleEl.setAttribute('aria-expanded', 'false');
+  }
+
+  /** Step out of the way to show what changed on the table, then come back to the same page and place. */
+  peek(ms = 1700) {
+    if (!this.isOpen) return;
+    const page = this.pageIndex;
+    const places = [...(this.drawerEl.querySelectorAll?.('*') || [])].filter((el) => el.scrollTop > 0).map((el) => [el, el.scrollTop]);
+    this.close();
+    clearTimeout(this.peekTimer);
+    // touching the table in the meantime means they want to stay there
+    const stay = () => clearTimeout(this.peekTimer);
+    window.addEventListener('pointerdown', stay, { capture: true, once: true });
+    this.peekTimer = setTimeout(() => {
+      window.removeEventListener('pointerdown', stay, { capture: true });
+      if (this.isOpen) return;
+      this.open();
+      this._goToPage(page);
+      for (const [el, top] of places) el.scrollTop = top;
+    }, ms);
   }
 
   toggle() {
