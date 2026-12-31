@@ -40,7 +40,7 @@ export function counting() {
 // Never tried. `s` is the table now, `m` is what he remembers about this reader.
 export const NEVER = [
   { id: 'talk', when: (s, m) => s.canTalk && s.faceUp >= 3 && !m.sat.talk, text: 'That’s a good spread. Want to talk it through?', ask: [['talk', 'Let’s do it'], ['end', 'Not now']] },
-  { id: 'three', when: (s, m) => m.threes >= 2 && !m.sat.three && !m.later.three && s.onTable === 0, text: 'You like threes. Ever read them as a story, just from the pictures?', ask: [['three', 'Show me'], ['later:three', 'Maybe later']] },
+  { id: 'three', when: (s, m) => !s.canTalk && m.threes >= 2 && !m.sat.three && !m.later.three && s.onTable === 0, text: 'You like threes. Ever read them as a story, just from the pictures?', ask: [['three', 'Show me'], ['later:three', 'Maybe later']] },
   { id: 'one', when: (s, m) => m.visits >= 3 && !m.finished && !m.sat.one && s.onTable === 0, text: 'Want me to walk you through a reading? It’s quick.', ask: [['one', 'Sure'], ['end', 'Not now']] },
   { id: 'info', point: 'deck', when: (s, m) => s.sameDeck >= 3 && !m.did.info, text: (s) => `There’s a story behind this ${setWord(s)}. Pick it up, then pull the panel up to read it.` },
   { id: 'decks', point: 'drawer', when: (s) => s.sameDeck >= 5, text: (s) => `You’ve been with this ${setWord(s)} a while. There are others in the drawer if you want a change.` },

@@ -3,9 +3,9 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=122';
-import { askCrow, cardsFor } from './talk.js?v=115';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=116';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=123';
+import { askCrow, cardsFor } from './talk.js?v=116';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=117';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -230,7 +230,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
    * Says a line. choices: [id, label] answers. tap: a tap moves on (true, or the words for it). input: { hint, pass } to write back.
    * In a conversation the paper stays open and only the words change.
    */
-  const isLeave = (id) => id === 'lantern' || id === 'end' || id.startsWith('later:');
+  const isLeave = (id) => id === 'lantern' || id === 'end' || id === 'end:notnow' || id.startsWith('later:');
   const isSeen = (id) => (id === 'more' && Boolean(mem.sat.one && mem.sat.three)) || Boolean(mem.sat[id] || (id === 'decks' && mem.did.decks) || mem.asked?.[id]);
   function speak(text, { choices = [], tap = false, input = null, thinking = false, menu = false, marks = true, note = '' } = {}) {
     const small = root.querySelector('.wick-note'); // the app speaking, under him
@@ -309,12 +309,12 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
   // ---------- Sitting with the reader ----------
   // They've had the drawer shown to them, or have simply opened it themselves
   const knowsDrawer = () => Boolean(mem.sat.tour || mem.did.drawer || mem.did.decks || mem.asked?.tour || mem.asked?.decks);
-  function sitWith(kind, { full = false, opening = '' } = {}) {
+  function sitWith(kind, { full = false, opening = '', fresh = false } = {}) {
     quiet = gone = false;
     hint = stuck = owed = null;
     root.classList.toggle('is-tour', kind === 'tour');
     const first = !['book', 'around', 'tour'].includes(kind) && (full || !mem.sat[kind]);
-    const laying = begin?.(kind, first) !== false; // false: the cards for it are already down
+    const laying = begin?.(kind, first, fresh) !== false; // false: the cards for it are already down
     if (kind === 'around') mark(kind);
     const s = state() || {};
     if (!say.hidden && !leaving) saying = { line: null }; // an open paper stays open
@@ -344,6 +344,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     }
     if (what === 'answer') { sit.answer = which; next(); return; }
     if (what === 'begin') { sit.begun = true; tick(); return; }
+    if (id === 'end:notnow') { getUp(); return; } // nothing was used, so no goodbye
     if (what === 'rev') { reversals?.(which === 'yes'); next(); return; }
     if (what === 'style') { sit.style = which; next(); return; }
     if (hint?.ask && !mem.seen.includes(hint.id)) { mem.seen.push(hint.id); save(); }
@@ -355,6 +356,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       getUp('No problem. Tap me whenever you like.');
       return;
     }
+    // Where the bird can talk there is one kind of reading: draw what you like, then he reads it
+    if (canTalk && ['more', 'one', 'three'].includes(what)) { if (sit) mark(sit.kind); sitWith('talk', { fresh: what === 'more' }); return; }
     if (what === 'more') { offer(true); return; }
     if (what === 'more-telling') { tellNext(); return; }
     if (what === 'told') { rest(); return; }
@@ -628,7 +631,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     }
     if (suggested) return;
     if (finishedAt && now - finishedAt < 8000 && still > PAUSE_MS) {
-      const back = comeback(mem);
+      const back = canTalk ? null : comeback(mem);
       if (back) { suggested = true; giveHint(back, s); return; }
     }
     if (still < QUIET_MS) return;

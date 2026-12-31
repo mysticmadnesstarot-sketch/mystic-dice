@@ -1,39 +1,39 @@
-import { createDemo } from './demo.js?v=6';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=369';
+import { createDemo } from './demo.js?v=7';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=370';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=111';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=51';
+import { getSpreadById } from './data/spreads.js?v=112';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=52';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=179';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=211';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=180';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=212';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=263';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=264';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=223';
+import { DeckGestureController } from './input/gesture-controller.js?v=224';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=590';
+import { TableDrawerController } from '../table/drawer.js?v=591';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=475';
-import { refreshDiceBox } from '../table/wood.js?v=151';
+import { TABLE_TOOLS } from '../table/tools.js?v=476';
+import { refreshDiceBox } from '../table/wood.js?v=152';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=259';
-import { initShareSpread } from './share-spread.js?v=245';
-import { initJournal } from '../journal/journal.js?v=119';
+import { TableMats } from './render/table-mats.js?v=260';
+import { initShareSpread } from './share-spread.js?v=246';
+import { initJournal } from '../journal/journal.js?v=120';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=116';
-import { createCrowProp } from './render/crow-prop.js?v=206';
-import { LIMITS } from '../table/sitting.js?v=122';
-import { initWick } from '../table/wick.js?v=218';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=117';
+import { createCrowProp } from './render/crow-prop.js?v=207';
+import { LIMITS } from '../table/sitting.js?v=123';
+import { initWick } from '../table/wick.js?v=219';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=475';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=476';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2415,7 +2415,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=136').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=137').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4468,7 +4468,7 @@ async function initTarotCards() {
       canTalk: Boolean(window.mmDev), // the AI conversation: dev copies only for now
       seasonal: twelveNudge,
       // Sets the cloth for a sitting. Until they've done one, every card comes out the right way up.
-      begin(kind, first) {
+      begin(kind, first, fresh) {
         firstSit = false;
         saveGuideDone();
         if (sim.isInspectingCard) sim.setInspectedCard(null);
@@ -4476,7 +4476,7 @@ async function initTarotCards() {
         if (!deckOnTable) placeTool(activeDeckId || 'rws-1909'); // he needs a deck to read from
         limitCards(kind);
         const down = cardsOnTable();
-        if (kind === 'talk' && down) { model.upright = false; return false; }
+        if (kind === 'talk' && down && !fresh) { model.upright = false; return false; }
         if (down) actions.gatherAll();
         if (activeSpreadId !== 'free') actions.selectSpread('free');
         // the cards go where a deck in the middle would be, so he moves it up
