@@ -234,7 +234,7 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         press(false); show(false);
         await wait(900, me);
       } },
-    { title: touch ? 'Tap the deck with two fingers to gather.' : 'Gather brings your cards back to the deck.', more: touch ? 'Your cards come back to it.' : '',
+    { title: touch ? 'Tap the deck with two fingers to gather.' : 'Gather brings your cards back to the deck.', more: touch ? 'To clear the table, hold it until the decks lift, then flick up.' : '',
       async play(me) {
         lay(3, true);
         await wait(900, me);
