@@ -1,14 +1,14 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=208';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=209';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=175';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=148';
+import { CARD_ZONES } from '../engine/deck-model.js?v=176';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=149';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -2101,7 +2101,9 @@ export class WebGLDeckRenderer {
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
-    if (this.candle) this.candleProp.drawBody(this.candle);
+    // A fan sweeps right through where the candle stands, so it steps out of the way until the deck is squared again
+    const candle = this.sim?.model?.isFanned ? null : this.candle;
+    if (candle) this.candleProp.drawBody(candle);
     if (this.runeBag?.visible) {
       this.runeBagProp.draw(this.runeBag, {
         lit: burning,
@@ -2125,7 +2127,7 @@ export class WebGLDeckRenderer {
       gl.depthMask(true);
       this._drawProps();
       this._drawRestingDecks();
-      if (this.candle) this.candleProp.drawFlame(this.candle, t);
+      if (candle) this.candleProp.drawFlame(candle, t);
       return;
     }
 
@@ -2429,6 +2431,6 @@ export class WebGLDeckRenderer {
     if (hasStackedShadow) {
       gl.depthMask(true);
     }
-    if (this.candle) this.candleProp.drawFlame(this.candle, t);
+    if (candle) this.candleProp.drawFlame(candle, t);
   }
 }

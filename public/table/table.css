@@ -1745,8 +1745,9 @@ body .jq-save, .deck-intro-foot button.is-main, [data-account-row]:not(.is-in) .
 .demo-more { margin: 6px 0 0; font-size: .9rem; opacity: .72; }
 .demo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .demo-row button { min-width: 76px; min-height: 44px; border-radius: 22px; font: inherit; cursor: pointer; color: inherit; }
-.demo-skip { background: none; border: 0; opacity: .7; }
-.demo-skip[hidden] { display: block; visibility: hidden; }
+.demo-back { background: none; border: 0; opacity: .8; }
+.demo-back[hidden] { display: block; visibility: hidden; }
+.demo-skip { position: absolute; right: 12px; min-width: 76px; min-height: 44px; border-radius: 22px; font: inherit; color: #f4efe6; background: rgba(24,27,46,.9); border: 1px solid rgba(255,255,255,.2); cursor: pointer; }
 .demo-next { background: rgba(116,126,190,.55); border: 1px solid rgba(255,255,255,.22); padding: 0 18px; }
 .demo-dots { display: flex; gap: 6px; }
 .demo-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .28; }
@@ -1759,3 +1760,5 @@ body:has(#demo) .fab-cluster { visibility: hidden; }
 /* With room to spare, the words stand to one side of the cards instead of on them */
 @media (min-width: 900px) { .demo-bar { left: 24px; bottom: 24px; transform: none; width: 340px; } }
 body:has(#demo) #meaning-sheet { display: none !important; }
+body:has(#demo) .utility-cluster { visibility: hidden; }
+body:has(#demo) :is(#hsPill, #hsSheet, #hsArrow) { display: none !important; }

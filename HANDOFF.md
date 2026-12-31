@@ -1,5 +1,6 @@
 # Handoff · Claude · 2026-12-30 (walkthrough plays itself; test-preview only)
 - Matthew's call: the walkthrough now SHOWS each move (public/cards/demo.js), looping until Next; Skip always there; last card says replay is in Settings. Starts on first visit and from Settings. Not pushed to main; he wants someone to try it first.
+- Matthew's phone notes applied: Back where Skip was, Skip top right; three-card spread arranging; deck-name tap for the drawer; candle steps aside whenever a deck is fanned (webgl-renderer.js, applies outside the demo too).
 - The old step-by-step walkthrough code in app.js (arrange-deck … gather, guideWords, guideWatch) is now unreachable. Remove it once he approves the new one.
 - Checked in headless Chromium at 414x800 and 1440x800; not on a real phone.
 

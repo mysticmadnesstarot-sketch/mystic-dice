@@ -18,7 +18,13 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
   const onGlass = (x, y, z = 0.2) => { const p = renderer.projectWorldToScreen(x, y, z); return { x: p.x, y: p.y }; };
   const deckAt = () => { const d = sim.getDeckHome(); return onGlass(d.x, d.y, 0.8); };
   const cardAt = (id) => { const b = sim.bodies.get(id); return onGlass(b.x, b.y, 0.15); };
-  const bare = () => { const r = renderer.canvas.getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.56 }; };
+  // The middle of the deck as it's held: it sits well off its resting place
+  const heldAt = () => {
+    const pts = model.deckIds.map((id) => sim.bodies.get(id)).filter(Boolean).map((b) => onGlass(b.x, b.y, b.z));
+    return pts.length ? { x: pts.reduce((n, p) => n + p.x, 0) / pts.length, y: pts.reduce((n, p) => n + p.y, 0) / pts.length } : deckAt();
+  };
+  // Open cloth beside a card held up in the middle of the table
+  const bare = () => { const r = renderer.canvas.getBoundingClientRect(); return { x: r.left + r.width * 0.09, y: r.top + r.height * 0.55 }; };
 
   // ---------- timing: every wait gives up the moment the step changes ----------
   const STOP = Symbol('stop');
@@ -68,8 +74,21 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
     for (const i of [0, 1]) { show(false, i); press(false, i); }
     settle();
   }
+  /** A fingertip picks a card up and sets it down somewhere else. */
+  async function carry(id, to, me) {
+    const body = sim.bodies.get(id), from = { x: body.x, y: body.y };
+    await arrive(cardAt(id), me); press(true); await wait(150, me);
+    model.beginHoldCard(id);
+    await tween(700, me, (u) => { const x = from.x + (to.x - from.x) * u, y = from.y + (to.y - from.y) * u; sim.setHeldPosition(x, y, 0.8); put(onGlass(x, y, 0.8)); });
+    // The card trails the finger; let it arrive before letting go of it
+    for (let n = 0; n < 40 && Math.hypot(body.x - to.x, body.y - to.y) > 0.12; n++) await wait(100, me);
+    sim.commitHeldDropPosition(id);
+    model.releaseHeldToTable();
+    press(false);
+    await wait(220, me);
+  }
   /** Lays cards out to be moved, turned or gathered. */
-  function lay(count, faceUp = false) {
+  function lay(count, faceUp = false, spot = null) {
     const out = [];
     for (let i = 0; i < count; i++) {
       const card = model.drawTopCard({ faceUp, force: true });
@@ -77,7 +96,7 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
       card.reversed = false;
       card.tableRotation = 0;
       const c = middle();
-      sim.placeDrawnCard(card.id, { x: c.x + (i - (count - 1) / 2) * 2.3, y: c.y - 3.6 });
+      sim.placeDrawnCard(card.id, spot ? spot(i) : { x: c.x + (i - (count - 1) / 2) * 1.5, y: c.y - 3.6 });
       out.push(card.id);
     }
     return out;
@@ -85,20 +104,23 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
 
   // ---------- the moves ----------
   const script = (touch) => [
-    { title: touch ? 'Slide back and forth on the deck to shuffle.' : 'Drag side to side on the deck to shuffle.', more: 'Cards that jump out are jumpers.',
+    { title: touch ? 'Slide back and forth on the deck to shuffle.' : 'Drag side to side on the deck to shuffle.', more: 'The faster you shuffle, the more cards jump out.',
       async play(me) {
-        const d = deckAt();
-        await arrive(d, me); press(true);
         actions.setViewMode('in-hand');
+        await wait(650, me); // let the deck come up to the hand
+        const d = heldAt(), along = { x: 0.5, y: -0.87 }, reach = 85; // the way the deck leans: low left to high right
+        const at = (n) => ({ x: d.x + along.x * reach * n, y: d.y + along.y * reach * n });
+        await arrive(at(-1), me); press(true);
         for (let k = 0; k < 6; k++) {
-          await tween(230, me, (u) => put({ x: d.x + (k % 2 ? 1 : -1) * 60 * (1 - 2 * u), y: d.y }));
-          actions.gentleShuffle({ silent: k % 2 === 1 });
+          const dir = k % 2 ? -1 : 1;
+          await tween(230, me, (u) => put(at(dir * (2 * u - 1))));
+          actions.gentleShuffle({ silent: k % 2 === 1, axisX: 0.5, axisY: 0.87 });
           if (k === 3) { const out = model.popOrganicJumpers(1); if (out.length) sim.launchJumpers(out, 0.7); }
         }
         press(false); show(false);
         await wait(1100, me);
       } },
-    { title: touch ? 'Double-tap the deck for a bridge shuffle.' : 'Double-click the deck for a bridge shuffle.', more: 'Press and hold Shuffle for cut, fan and more.',
+    { title: touch ? 'Double-tap the deck for a bridge shuffle.' : 'Double-click the deck for a bridge shuffle.', more: '',
       async play(me) { await tap(deckAt(), me, 2); actions.bridgeShuffle(); show(false); await wait(1700, me); } },
     { title: 'Swipe sideways from the middle of the deck to fan it.', more: 'Then pull a card down to take it.',
       async play(me) {
@@ -116,19 +138,20 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         show(false);
         await wait(900, me);
       } },
-    { title: touch ? 'Touch and drag any card to move it.' : 'Click and drag any card to move it.', more: 'Lay your spread however you like.',
+    { title: 'Lay out your spread however you like.', more: touch ? 'Touch and drag any card to place it.' : 'Click and drag any card to place it.',
       async play(me) {
-        const [id] = lay(1);
-        await wait(700, me);
-        const b = sim.bodies.get(id), from = { x: b.x, y: b.y }, a = cardAt(id);
-        const to = { x: from.x - 2.6, y: from.y + 1.6 };
-        await arrive(a, me); press(true); await wait(160, me);
-        model.beginHoldCard(id);
-        await tween(900, me, (u) => { const x = from.x + (to.x - from.x) * u, y = from.y + (to.y - from.y) * u; sim.setHeldPosition(x, y, 0.8); put(onGlass(x, y, 0.8)); });
-        sim.commitHeldDropPosition(id);
-        model.releaseHeldToTable();
-        press(false); show(false);
+        // Three in a little pile, then arranged: a row of three, and then one laid across another
+        const c = middle(), pile = { x: c.x, y: c.y - 3.4 };
+        const [a, b, d] = lay(3, false, (i) => ({ x: pile.x + (i - 1) * 0.1, y: pile.y - (i - 1) * 0.1 }));
+        await wait(800, me);
+        await carry(d, { x: pile.x - 1.5, y: pile.y }, me);
+        await carry(b, { x: pile.x + 1.5, y: pile.y }, me);
+        model.bringToTop(a);
         await wait(900, me);
+        await carry(b, { x: pile.x, y: pile.y }, me);
+        actions.crossCard90(b);
+        show(false);
+        await wait(1500, me);
       } },
     touch ? { title: 'Swipe a card sideways to turn it over.', more: 'Swipe up or down to reverse it.',
       async play(me) {
@@ -189,10 +212,10 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
         for (const i of [0, 1]) show(false, i);
         await wait(1100, me);
       } },
-    { title: 'There’s more tucked away at the top.', more: 'Pull down for decks, runes, dice and other tools.',
+    { title: 'There’s more tucked away at the top.', more: (touch ? 'Tap' : 'Click') + ' the deck name for decks, runes, dice and other tools.',
       async play(me) {
-        const h = document.getElementById('drawer-handle').getBoundingClientRect(), a = { x: h.left + h.width / 2, y: h.top + h.height / 2 };
-        await swipe(a, { x: a.x, y: a.y + 130 }, me, 500);
+        const h = document.getElementById('drawer-handle').getBoundingClientRect();
+        await tap({ x: h.left + h.width / 2, y: h.top + h.height / 2 }, me);
         drawer()?.open(); show(false);
         await wait(2600, me);
         drawer()?.close();
@@ -221,6 +244,7 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
     q('.demo-more').hidden = !s.more;
     q('.demo-next').textContent = s.last ? 'Start' : 'Next';
     q('.demo-skip').hidden = Boolean(s.last);
+    q('.demo-back').hidden = at === 0;
     dots.forEach((d, n) => d.classList.toggle('is-on', n === at));
     loop(++run);
   }
@@ -236,7 +260,7 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
   const finish = () => { stop(); done(); };
   // Keys would move the table under the demo; Enter and Escape drive it instead
   const keys = (e) => {
-    if (e.key === 'Tab' || e.target.closest?.('.demo-bar')) return;
+    if (e.key === 'Tab' || e.target.closest?.('#demo')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (e.key === 'Escape') finish();
   };
@@ -247,11 +271,13 @@ export function createDemo({ actions, deck, table, renderer, stage, drawer, home
       steps = script(!matchMedia('(hover: hover) and (pointer: fine)').matches);
       root = Object.assign(document.createElement('div'), { id: 'demo' });
       root.innerHTML = '<div class="demo-finger" aria-hidden="true"></div><div class="demo-finger" aria-hidden="true"></div>'
-        + '<div class="demo-bar" role="dialog" aria-label="How the table works"><p class="demo-title" aria-live="polite"></p><p class="demo-more"></p>'
-        + '<div class="demo-row"><button type="button" class="demo-skip">Skip</button><span class="demo-dots" aria-hidden="true"></span><button type="button" class="demo-next">Next</button></div></div>';
+        + '<button type="button" class="demo-skip">Skip</button><div class="demo-bar" role="dialog" aria-label="How the table works"><p class="demo-title" aria-live="polite"></p><p class="demo-more"></p>'
+        + '<div class="demo-row"><button type="button" class="demo-back">Back</button><span class="demo-dots" aria-hidden="true"></span><button type="button" class="demo-next">Next</button></div></div>';
       document.body.appendChild(root);
       dots = steps.map(() => q('.demo-dots').appendChild(document.createElement('i')));
       q('.demo-skip').addEventListener('click', finish);
+      q('.demo-skip').style.top = `${stage.getBoundingClientRect().top + 10}px`;
+      q('.demo-back').addEventListener('click', () => go(Math.max(0, at - 1)));
       q('.demo-next').addEventListener('click', () => (at === steps.length - 1 ? finish() : go(at + 1)));
       stage.classList.add('is-demo');
       addEventListener('keydown', keys, true);
