@@ -1,8 +1,8 @@
 // The small gold chart in the journal, and the way it opens: up, then tipping back into the orrery's sky.
 import { skySnapshot } from './ephemeris.js?v=2';
 import { loadNatal, chartFor } from './natal.js?v=5';
-import { __draw as drawWheel } from './astrolabe.js?v=126';
-import { gem } from './gems.js?v=6';
+import { __draw as drawWheel } from './astrolabe.js?v=127';
+import { gem } from './gems.js?v=7';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

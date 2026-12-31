@@ -21,7 +21,7 @@ const BUNDLES = {
   'batch:nature': { name: 'Natural history bundle', decks: ['audubon-birds', 'bloch-fishes', 'merian-insects', 'haeckel-forms'], cents: 899, tax: 'txcd_10505001' },
   'batch:flowers': { name: 'Flowers bundle', decks: ['redoute-lilies', 'redoute-roses', 'temple-flora', 'grandville-flowers'], cents: 899, tax: 'txcd_10505001' },
   'batch:manuscripts': { name: 'Illuminated manuscripts bundle', decks: ['bamberg-apocalypse', 'tres-riches-heures', 'book-of-wonders'], cents: 699, tax: 'txcd_10505001' },
-  'batch:visionaries': { name: 'Visionary artists bundle', decks: ['blake-dante', 'blake-job', 'dore-bible', 'dore-comedy', 'hilma-af-klint', 'simeon-solomon', 'sascha-schneider', 'thought-forms', 'mucha-panels'], cents: 1499, tax: 'txcd_10505001' },
+  'batch:visionaries': { name: 'Visionary artists bundle', decks: ['blake-dante', 'blake-job', 'dore-bible', 'dore-comedy', 'simeon-solomon', 'sascha-schneider', 'thought-forms', 'mucha-panels'], cents: 1499, tax: 'txcd_10505001' },
   'batch:street': { name: 'Festivals and street prints bundle', decks: ['halloween-cards', 'svyatki-oracle', 'posada-street', 'dance-of-death'], cents: 899, tax: 'txcd_10505001' },
   'batch:traditions': { name: 'Signs and traditions bundle', decks: ['iching', 'elder-futhark', 'ogham', 'geomancy', 'aztec-daysigns', 'borbonicus', 'tsakli', 'ravi-varma'], cents: 1499, tax: 'txcd_10505001' },
   'batch:mmtc': { name: 'Mystic Madness originals bundle', decks: ['jtow-2e', 'jtow-pocket', 'animal-arcana', 'celestial-tiles'], cents: 899, tax: 'txcd_10505001' },
@@ -29,7 +29,7 @@ const BUNDLES = {
 // One deck bought on its own, kept for good. Same draft price for every deck until Matthew sets it.
 const DECK_CENTS = 299;
 // Never sold: the always-free decks. Must match FREE in public/table/paid-preview.js (a test checks).
-const FREE_DECKS = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
+const FREE_DECKS = new Set(['egyptian-pantheon', 'hilma-af-klint', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
 // label only names the line on the buyer's own receipt; the price never comes from the app.
 const forSale = (id, label) => {
   if (Object.hasOwn(CATALOG, id)) return CATALOG[id];
