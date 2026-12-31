@@ -1762,3 +1762,7 @@ body:has(#demo) .fab-cluster { visibility: hidden; }
 body:has(#demo) #meaning-sheet { display: none !important; }
 body:has(#demo) .utility-cluster { visibility: hidden; }
 body:has(#demo) :is(#hsPill, #hsSheet, #hsArrow) { display: none !important; }
+
+.meaning-read svg { fill: none; }
+.meaning-read[aria-pressed="true"] { background: #f8fbff; color: #1f2d5c; }
+#meaning-sheet .meaning-fav[hidden] ~ .meaning-read { margin-left: auto; }

@@ -32,9 +32,9 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/cards/styles.css?v=221" />
-    <link rel="stylesheet" href="/table/table.css?v=430" />
-    <link rel="stylesheet" href="/journal/journal.css?v=99" />
+    <link rel="stylesheet" href="/cards/styles.css?v=222" />
+    <link rel="stylesheet" href="/table/table.css?v=431" />
+    <link rel="stylesheet" href="/journal/journal.css?v=100" />
     <script>
       // Dev copies only: /?new opens the table as a first-time visitor would find it.
       // Keeps the journal, favorites, birth charts, sign-in and reading counts.
@@ -445,6 +445,7 @@
             <button type="button" class="meaning-fav" id="meaning-fav" hidden aria-pressed="false" aria-label="Favorite this deck">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg>
             </button>
+            <button type="button" class="meaning-fav meaning-read" id="meaning-read" aria-pressed="false" aria-label="Read this aloud"></button>
             <span class="meaning-chevron" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 15l6-6 6 6" />
@@ -773,11 +774,11 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9800a"></script>
+    <script type="module" src="/cards/app.js?v=9801a"></script>
     <script type="module">
-      import { initObservatory } from "/sky/observatory.js?v=156";
-      import { initVolvelle } from "/sky/volvelle.js?v=147";
-      import { initAstrolabe } from "/sky/astrolabe.js?v=147";
+      import { initObservatory } from "/sky/observatory.js?v=157";
+      import { initVolvelle } from "/sky/volvelle.js?v=148";
+      import { initAstrolabe } from "/sky/astrolabe.js?v=148";
       initObservatory();
       initVolvelle();
       initAstrolabe();

@@ -3,9 +3,10 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=125';
-import { askCrow, cardsFor } from './talk.js?v=118';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=119';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=126';
+import * as reader from './reader.js?v=2';
+import { askCrow, cardsFor } from './talk.js?v=119';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=120';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -43,7 +44,10 @@ const CSS = `
 #wick .wick-note{margin:6px 0 0;padding:9px 14px;border-radius:14px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(238,245,255,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85));color:#f8fbff;font-size:12.5px;line-height:1.45}
 #wick .wick-note[hidden]{display:none}
 #wick .wick-paper{position:relative;overflow:hidden;padding:13px 16px 14px;border-radius:20px 20px 20px 6px;background:var(--ui-surface);border:1px solid var(--ui-border,rgba(238,245,255,.46));-webkit-backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));backdrop-filter:var(--ui-blur,blur(20px) saturate(1.85) contrast(1.05));box-shadow:var(--ui-rim-float,inset 0 1.5px 0 rgba(248,251,255,.82),inset 0 -1px 0 rgba(188,210,246,.28),inset 1px 0 0 rgba(238,245,255,.34),0 20px 44px rgba(8,13,30,.46));color:var(--ui-ink,#f8fbff);pointer-events:auto}
-#wick .wick-words>p{padding-right:34px}
+#wick .wick-words>p{padding-right:70px}
+#wick button.wick-read{display:grid;place-items:center;position:absolute;z-index:1;top:10px;right:46px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:1px solid var(--ui-border,rgba(238,245,255,.44));background:var(--ui-surface-pill,linear-gradient(155deg,rgba(240,246,255,.18),rgba(31,45,92,.26)));color:var(--ui-ink,#f8fbff);pointer-events:auto}
+#wick button.wick-read svg{width:16px;height:16px}
+#wick button.wick-read[aria-pressed="true"]{background:#f8fbff;color:#1f2d5c}
 #wick .wick-say p{font-weight:500;letter-spacing:.005em;text-wrap:pretty}
 #wick.is-menu .wick-words>p{font:italic 500 20px/1.22 var(--font-display,"Cormorant Garamond",Georgia,serif);letter-spacing:.008em}
 #wick .wick-say p span{visibility:hidden}
@@ -134,10 +138,29 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
   root.hidden = true;
   root.innerHTML = '<button type="button" class="wick-bird" aria-label="Ask the bird"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p>'
     + '<form class="wick-form"><textarea rows="2" maxlength="400" enterkeyhint="send"></textarea><div><button type="submit" class="wick-tell">Tell the bird</button><button type="button" class="wick-pass"></button></div></form>'
-    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the bird away">×</button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
+    + '<button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Send the bird away">×</button><button type="button" class="wick-read" aria-pressed="false" aria-label="Read the bird aloud"></button></div><p class="wick-note" role="status" hidden></p><div class="wick-ask"></div></div>';
   host.appendChild(root);
   const $ = (q) => root.querySelector(q);
   const bird = $('.wick-bird'), say = $('.wick-say'), line = $('.wick-say p'), ask = $('.wick-ask'), on = $('.wick-on');
+  // Once they ask for it read, every new line is read, with the answers on offer, until they turn it off
+  const readBtn = $('.wick-read');
+  let lineNow = '', lineRead = '';
+  const paintRead = () => {
+    const is = reader.autoRead();
+    readBtn.innerHTML = reader.speakerIcon;
+    readBtn.setAttribute('aria-pressed', String(is));
+    readBtn.setAttribute('aria-label', is ? 'Stop reading aloud' : 'Read the bird aloud');
+  };
+  const readLine = () => { if (reader.autoRead() && lineNow !== lineRead) reader.read(lineRead = lineNow); };
+  readBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    reader.wake();
+    reader.setAutoRead(!reader.autoRead());
+    paintRead();
+    lineRead = '';
+    if (reader.autoRead()) readLine(); else reader.stop();
+  });
+  paintRead();
   const form = $('.wick-form'), box = form.querySelector('textarea'), tellBtn = $('.wick-tell'), passBtn = $('.wick-pass');
   let closing = 0;
   const sheet = {
@@ -208,6 +231,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
   // ---------- Speaking ----------
   const MODES = ['is-sitting', 'is-menu', 'can-tap', 'can-write', 'is-thinking'];
   function rest() {
+    reader.stop();
+    lineRead = '';
     saying = hint = pointing = lightAt = null;
     hand?.(null);
     hideAt = 0;
@@ -252,6 +277,8 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       b.addEventListener('click', (e) => { e.stopPropagation(); choose(id); });
       return b;
     }));
+    lineNow = [text, note, choices.length ? `You can choose: ${choices.map(([, label]) => label).join(', or ')}.` : ''].filter(Boolean).join(' ');
+    readLine();
     const open = !say.hidden && !leaving && saying;
     root.classList.add('is-sitting');
     host.classList.add('crow-talks'); // the app's own messages move up out of his way
@@ -516,7 +543,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     saying = { line: null, menu: true };
   }
   bird.addEventListener('click', () => { if (sit) goOn(); else if (saying?.menu && !say.hidden) getUp(); else offer(); });
-  say.addEventListener('click', (e) => { if (!e.target.closest('.wick-hush,.wick-ask,.wick-form')) goOn(); });
+  say.addEventListener('click', (e) => { if (!e.target.closest('.wick-hush,.wick-read,.wick-ask,.wick-form')) goOn(); });
   $('.wick-hush').addEventListener('click', (e) => {
     e.stopPropagation();
     if (sit) {
