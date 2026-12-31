@@ -8,15 +8,15 @@ import {
 import {
   ball, brassLinearGradient, brassRadialGradient, makeBrassTextures,
   drawEngravedTicks, moonGlobeCanvas, playBrassTick,
-} from './brass.js?v=107';
+} from './brass.js?v=108';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=106';
+} from './look-up.js?v=107';
 import {
   dateBar, dayKey, momentOf, longDay, shortDateTime, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=107';
-import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=104';
+} from './sky-date.js?v=108';
+import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=105';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -459,7 +459,7 @@ export function initVolvelle() {
         me.appendChild(b);
       };
       if (!record) {
-        mkBtn('Add birth details', () => {
+        mkBtn('Add your birth chart', () => {
           if (el.querySelector('.sky-birth')) return;
           setTall(false);
           birthForm(el, {
