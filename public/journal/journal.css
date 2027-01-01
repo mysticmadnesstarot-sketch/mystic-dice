@@ -174,7 +174,7 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 .tile.dash.sky-day > .dash-one { margin-bottom: 2px; } .tile.dash.sky-day > .dash-why { margin: 2px auto 0; }
 .journal-book .tile.dash.sky-chart { justify-items: center; margin: 0 -8px; padding: 4px 0 0; border: 0; background: none; box-shadow: none; } /* it sits on the page itself, 8px from each side */
 .tile.dash.sky-chart .dash-wheel canvas { max-width: none; } .dash-moons { justify-content: center; align-items: center; }
-.journal-book .dash-moons button { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.journal-book .dash-moons button { flex-basis: 100%; justify-content: center; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .tile.dash .dash-wheel { display: grid; place-items: center; width: 100%; padding: 0; margin: 0 0 6px; border: 0; background: none; cursor: pointer; }
 .tile.dash .dash-wheel canvas { max-width: 100%; filter: drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35)); }
 .tile.dash > h3, .tile.dash > .dash-word, .tile.dash > .dash-one { justify-self: center; text-align: center; margin: 0; }
