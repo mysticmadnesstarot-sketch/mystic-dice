@@ -347,3 +347,5 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 - Matthew 2027-01-01: Sola Busca back should be illustrated in the deck’s own style again (checkered repeats blur together across decks); show options first. Next feature: print-on-demand proof deck. He is on wholesale outreach for ~2 weeks, so the app should run on its own.
 
 - 2027-01-01 15:05: pushed e0104392 to live (Matthew: "Push"). Includes the new Sola Busca back (medallions), Codex name, card-of-day fix, new forecast, sheets, dice box, Falconnier back. Backs: never show negative imagery (his rule). Definition bottom sheet and Codex book icon still unapproved.
+
+- 2027-01-01: dev only — bird talk now asks "From the pictures, or with the guidebook?". Pictures sends one JPEG of face-up cards (public/table/table-picture.js), no names or meanings. Not yet tried with the real model. Also on dev: drawer holds the 3D table still (stutter fix), Sola Busca back-v12. Open: forecast top, tap-a-word sheet, Sola Busca featured fan shows Three of Swords (Matthew: no negative imagery).

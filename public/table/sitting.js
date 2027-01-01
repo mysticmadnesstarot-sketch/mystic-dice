@@ -172,6 +172,9 @@ const TALK = [
   // A reading is one of the day's few, so nothing is used until they say so (the app's voice, not the bird's)
   { skip: (s, sit) => sit.begun || Boolean(s.reads && !(s.reads.left > 0)), text: (s) => (s.reads ? `You have ${s.reads.left} of ${s.reads.limit} readings left today. How shall we read ${these(s)} on the table?` : `How shall we read ${these(s)} on the table?`),
     ask: [['begin', 'Guided reading'], ['telling', 'The bird’s telling'], ['end:notnow', 'Not now']] },
+  // What the bird reads from: the art as it lies, or each card's page
+  { skip: (s, sit) => !sit.begun || Boolean(sit.source) || !s.cards.every((c) => !c.faceUp || c.image), text: 'From the pictures, or with the guidebook?',
+    ask: [['pictures', 'From the pictures'], ['guidebook', 'With the guidebook']] },
   { input: 'question', pass: 'Keep it to myself', hint: 'A question, or what’s going on', text: 'What are we looking at? Tell me, or keep it to yourself.',
     ask: (s) => (s.chart === null || s.chart === undefined ? [] : [['chart', chartLabel(s.chart)]]) },
   { wait: 'start', text: 'Let me have a look.' },

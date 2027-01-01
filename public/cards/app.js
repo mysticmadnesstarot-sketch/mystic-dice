@@ -1,42 +1,42 @@
-import { openBookSpot } from './render/books-prop.js?v=106';
-import * as reader from '../table/reader.js?v=88';
-import { createDemo } from './demo.js?v=97';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=460';
+import { openBookSpot } from './render/books-prop.js?v=107';
+import * as reader from '../table/reader.js?v=89';
+import { createDemo } from './demo.js?v=98';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=461';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=200';
-import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=142';
-import { showEventIntro, heardIntro } from '../table/event-intro.js?v=47';
+import { getSpreadById } from './data/spreads.js?v=201';
+import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=143';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=48';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=269';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=302';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=270';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=303';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=355';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=356';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=314';
+import { DeckGestureController } from './input/gesture-controller.js?v=315';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=682';
+import { TableDrawerController } from '../table/drawer.js?v=683';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=567';
-import { refreshDiceBox } from '../table/wood.js?v=240';
+import { TABLE_TOOLS } from '../table/tools.js?v=568';
+import { refreshDiceBox } from '../table/wood.js?v=241';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=351';
-import { initShareSpread } from './share-spread.js?v=334';
-import { initJournal } from '../journal/journal.js?v=295';
+import { TableMats } from './render/table-mats.js?v=352';
+import { initShareSpread } from './share-spread.js?v=335';
+import { initJournal } from '../journal/journal.js?v=297';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=205';
-import { createCrowProp } from './render/crow-prop.js?v=297';
-import { LIMITS } from '../table/sitting.js?v=213';
-import { initWick } from '../table/wick.js?v=309';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=206';
+import { createCrowProp } from './render/crow-prop.js?v=298';
+import { LIMITS } from '../table/sitting.js?v=214';
+import { initWick } from '../table/wick.js?v=310';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=6';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=567';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=568';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2599,7 +2599,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=225').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=226').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4571,7 +4571,7 @@ async function initTarotCards() {
   let deckMoves = 0; // times a deck has been carried across the cloth
   // Every card on the cloth, whichever deck it came from, in the order they were drawn
   const tableCards = () => [{ id: activeDeckId, manifest: deckManifest, model, sim }, ...parked.values()]
-    .flatMap((d) => [...d.model.tableIds, ...(d.model.getCard(d.model.heldCardId)?.heldFrom === 'on-table' ? [d.model.heldCardId] : [])].map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '', deckId: d.id || d.manifest?.id || '' })))
+    .flatMap((d) => [...d.model.tableIds, ...(d.model.getCard(d.model.heldCardId)?.heldFrom === 'on-table' ? [d.model.heldCardId] : [])].map((id) => ({ card: d.model.getCard(id), body: d.sim.bodies.get(id), deck: d.manifest?.name || '', deckId: d.id || d.manifest?.id || '', sim: d.sim })))
     .filter((t) => t.card && t.body).sort((a, b) => (a.card.drawnAt || 0) - (b.card.drawnAt || 0));
   // 'card' is the last one laid; 'card:0' the first, and so on
   // Cards that have been picked up and looked at during a sitting
@@ -4858,7 +4858,7 @@ async function initTarotCards() {
         const c = wickCandle?.state;
         return {
           deck: activeDeckId, deckName: deckManifest?.name || '', inHand: sim.isInHand, shuffles: model.shuffleCount, moves: deckMoves,
-          cards: laid.map(({ card, deck, deckId }) => ({ name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, image: card.image ? `/cards/decks/${deckId}/${card.image}` : '', meaning: getCardMeaning(card), deckName: several ? deck : '', deckId })),
+          cards: laid.map(({ card, deck, deckId, body, sim: s }) => ({ at: { x: body.x, y: body.y, rz: body.rz, w: s.cardW, h: s.cardH }, name: card.name, faceUp: card.faceUp, reversed: card.reversed, jumped: card.jumperOrigin, image: card.image ? `/cards/decks/${deckId}/${card.image}` : '', meaning: getCardMeaning(card), deckName: several ? deck : '', deckId })),
           onTable: cards.length,
           reads: readingBudget && !readingBudget.signin ? { left: readingBudget.left, limit: readingBudget.limit } : null, faceUp: up.length, reversed: up.filter((x) => x.reversed).length,
           decks: allDecks().length, touch: !desktopInput, fanned: model.isFanned,

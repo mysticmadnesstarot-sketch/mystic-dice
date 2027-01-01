@@ -45,4 +45,14 @@ sql.exec('DELETE FROM counters');
 reply = { care: '', cards: [{ card: 1, lines: ['An open torch.'], ask: '' }], close: { lines: ['Warmth.'], ask: '' } };
 r = await call({ talk: { step: 'start' }, cards: [{ name: 'Kenaz', means: 'Light and craft.' }], deckName: 'Elder Futhark Runes' });
 assert(r.j.mode === 'talk' && sent.messages[0].content.includes('Set: Elder Futhark Runes') && sent.messages[0].content.includes('Runes on the table'), 'uses rune phrasing for Elder Futhark Runes');
+// From the pictures: the art goes, the names and meanings don't
+sql.exec('DELETE FROM counters');
+reply = plan;
+r = await call({ talk: { step: 'start' }, picture: '/9j/AAAA', cards: [{ name: 'The Fool', means: 'Beginnings.' }, { name: 'The Star', reversed: true }], deckName: '1909 Tarot' });
+const [img, words] = sent.messages[0].content;
+assert(r.j.mode === 'talk' && img.type === 'image' && img.source.data === '/9j/AAAA', 'sends the picture');
+assert(!/The Fool|The Star|Beginnings|1909/.test(words.text) && words.text.includes('Upside down: 2.'), 'and only how the cards lie');
+sql.exec('DELETE FROM counters');
+r = await call({ talk: { step: 'start' }, picture: 'not a picture<', cards });
+assert(typeof sent.messages[0].content === 'string', 'anything else is not sent as a picture');
 console.log('PASS: the conversation starts, answers, ends, and never runs on the live site');

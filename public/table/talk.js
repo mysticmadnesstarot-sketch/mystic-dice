@@ -13,12 +13,13 @@ export const cardsFor = (cards) => cards.filter((c) => c.faceUp).slice(0, 10).ma
 }));
 
 /** One turn. Resolves to the service's answer, or { mode: 'none', reason } when there isn't one. */
-export async function askCrow({ step, id, at, said, question, cards, deckName, chart }) {
+export async function askCrow({ step, id, at, said, question, cards, deckName, chart, picture }) {
   const stop = new AbortController(), late = setTimeout(() => stop.abort(), 45000);
   try {
     const r = await fetch(window.mmtcReadingUrl || '/api/reading', {
       method: 'POST', headers: { 'content-type': 'application/json' }, signal: stop.signal,
-      body: JSON.stringify({ talk: { step, id, at, said }, q: question, cards, deckName, ...(chart ? { chart } : {}) }),
+      // From the pictures, the service is told only how each card lies, never what it is
+      body: JSON.stringify(picture ? { talk: { step, id, at, said }, q: question, picture, cards: cards.map((c) => ({ name: 'card', reversed: c.reversed, jumped: c.jumped })), ...(chart ? { chart } : {}) } : { talk: { step, id, at, said }, q: question, cards, deckName, ...(chart ? { chart } : {}) }),
     });
     const j = await r.json();
     return j && j.mode ? j : { mode: 'none', reason: 'unavailable' };

@@ -3,11 +3,12 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=213';
-import * as reader from './reader.js?v=88';
-import { openTelling, tellingText } from './telling.js?v=83';
-import { askCrow, cardsFor } from './talk.js?v=204';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=207';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=214';
+import * as reader from './reader.js?v=89';
+import { openTelling, tellingText } from './telling.js?v=84';
+import { askCrow, cardsFor } from './talk.js?v=205';
+import { tablePicture } from './table-picture.js?v=1';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=208';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;
@@ -372,6 +373,7 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     }
     if (what === 'answer') { sit.answer = which; next(); return; }
     if (what === 'begin' || what === 'telling') { sit.begun = true; sit.telling = what === 'telling'; tick(); return; }
+    if (sit && (what === 'pictures' || what === 'guidebook')) { sit.source = what; tick(); return; }
     if (what === 'reread' && sit?.report) { showTelling(); return; }
     if (id === 'end:notnow') { getUp(); return; } // nothing was used, so no goodbye
     if (what === 'rev') { reversals?.(which === 'yes'); next(); return; }
@@ -404,9 +406,9 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
       return;
     }
     if (what === 'clarify' && sit) { // one more card, keeping what has been said so far
-      const { said, question } = sit;
+      const { said, question, source } = sit;
       sitWith('clarify');
-      if (sit) Object.assign(sit, { said, question });
+      if (sit) Object.assign(sit, { said, question, source });
       tick();
       return;
     }
@@ -484,8 +486,11 @@ export function initWick({ host, state, crow, spot, under, lean, begin, ended, r
     const mine = sit, starting = l.wait === 'start';
     if (starting) { mine.cards = cardsFor(s.cards); mine.pieces = s.cards.filter((c) => c.faceUp).slice(0, 10); }
     const chart = wantsChart() ? (await addChart({ sections: [] }, s.cards.filter((c) => c.faceUp))).chart : null;
+    // One picture of the spread, taken when he first looks and kept for the rest of the talk (a clarifier takes a new one)
+    if (starting && mine.source === 'pictures') mine.picture = await tablePicture(mine.pieces);
     if (sit !== mine) return;
-    const j = await askCrow({ chart, step: starting && mine.telling ? 'tell' : l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName });
+    if (mine.source === 'pictures' && !mine.picture) { mine.lines.splice(mine.i, 1, { text: 'I can’t make out the pictures just now. Try me again.', tap: true }); tick(); return; }
+    const j = await askCrow({ chart, step: starting && mine.telling ? 'tell' : l.wait, id: mine.talkId, at: l.at, said: mine.said, question: mine.question, cards: mine.cards, deckName: s.deckName, picture: mine.source === 'pictures' ? mine.picture : '' });
     if (sit !== mine) return; // they left while he was thinking
     if (Number.isFinite(j.left)) act.left?.(j);
     if (j.mode === 'talk') {
