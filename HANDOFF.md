@@ -1,5 +1,8 @@
 # Handoff · Claude · 2026-12-31 (payments are ON, live)
 
+## Event intros (dev only, 2026-12-31)
+Template for seasonal rituals: a story object (`id, season, title, when, object, sections, begin, resume`; see `twelveStory` in public/table/twelve.js) shown by public/table/event-intro.js as a bottom drawer. Begin = joined: the event's object lies on the table for the season (tap to reread) and the table candle is put by until it ends. Not joined: it waits in the drawer under Ritual. Twelve Nights object is an incense pan, an original MMTC drawing (tools/table/make_smoke_bowl.py). Only Twelve Nights exists; drawer entry and table object are still wired to it by id, so generalise both when the next event is built.
+
 ## Dev only, waiting on Matthew's "push" (sky and journal)
 
 - Twelve Nights (Matthew 2026-12-31): the mat holds the nights. Decks that are away show as pictures on their months (tap to keep or remove); decks out lay real cards. Nothing fetches a deck for you. A card sent back to its deck, or a new one on the month, replaces the night, as with the card of the day. No put-away warning on this mat; other spreads ask first.

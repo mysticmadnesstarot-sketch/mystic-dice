@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=518';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=522';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=91';
-import { showDeckIntro } from './deck-intro.js?v=162';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=412';
+import { showDeckIntro } from './deck-intro.js?v=166';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=416';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=230';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=234';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites, isFavorite, toggleFavorite } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=194';
+import { getDiceBoxCanvases } from './wood.js?v=198';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -47,6 +47,7 @@ const sectionKeywords = item => {
   if (isDiceBox(item)) return 'dice casting box';
   if (isCastingSet(item)) return 'tiles runes coins casting';
   if (isSky(item)) return 'astrology sky astronomy brass';
+  if (item.id === 'twelve-nights') return 'twelve nights ritual season incense';
   if (isCandle(item)) return 'candle ritual flame';
   if (isMat(item)) return 'altar mat cloth';
   if (isTarot(item)) return 'tarot deck cards';

@@ -1774,3 +1774,7 @@ body:has(#demo) :is(#hsPill, #hsSheet, #hsArrow) { display: none !important; }
 .ask-sheet p { margin: 0 0 18px; }
 .ask-sheet div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ask-sheet button { min-height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; background: rgba(255,255,255,.08); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+/* A seasonal ritual's story: taller, with a heading for each part */
+.event-intro .deck-intro-panel { min-height: 70dvh; }
+.event-intro .deck-intro-story h3 { margin: 12px 0 4px; font: italic 600 19px/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
+.event-intro .deck-intro-head { cursor: default; padding-top: 8px; }

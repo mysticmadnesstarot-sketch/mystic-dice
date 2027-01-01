@@ -1,40 +1,41 @@
-import * as reader from '../table/reader.js?v=41';
-import { createDemo } from './demo.js?v=49';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=412';
+import * as reader from '../table/reader.js?v=45';
+import { createDemo } from './demo.js?v=53';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=416';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=154';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=94';
+import { getSpreadById } from './data/spreads.js?v=158';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=98';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=5';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=222';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=254';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=226';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=258';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=306';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=310';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=266';
+import { DeckGestureController } from './input/gesture-controller.js?v=270';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=633';
+import { TableDrawerController } from '../table/drawer.js?v=637';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=518';
-import { refreshDiceBox } from '../table/wood.js?v=194';
+import { TABLE_TOOLS } from '../table/tools.js?v=522';
+import { refreshDiceBox } from '../table/wood.js?v=198';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=302';
-import { initShareSpread } from './share-spread.js?v=288';
-import { initJournal } from '../journal/journal.js?v=201';
+import { TableMats } from './render/table-mats.js?v=306';
+import { initShareSpread } from './share-spread.js?v=292';
+import { initJournal } from '../journal/journal.js?v=209';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=159';
-import { createCrowProp } from './render/crow-prop.js?v=249';
-import { LIMITS } from '../table/sitting.js?v=165';
-import { initWick } from '../table/wick.js?v=261';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=163';
+import { createCrowProp } from './render/crow-prop.js?v=253';
+import { LIMITS } from '../table/sitting.js?v=169';
+import { initWick } from '../table/wick.js?v=265';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=518';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=522';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -904,6 +905,45 @@ async function initTarotCards() {
       return art.canvas && slot ? [{ slot: `night${n}`, key: art.key, canvas: art.canvas, x: slot.x, y: slot.y, w: sim.cardW, h: sim.cardH, rot: 0, alpha: 1, month: Number(n) }] : [];
     }) : [];
   }
+  // A seasonal ritual they've joined leaves its object on the table; tapping it tells the story again.
+  // It takes the candle's place: the candle is put by once, and comes back when the season is over.
+  const eventArt = new Image();
+  const CANDLE_BY = 'mm_event_candle';
+  let eventStory = null;
+  const noted = (v) => { try { if (v === undefined) return localStorage.getItem(CANDLE_BY) || ''; if (v) localStorage.setItem(CANDLE_BY, v); else localStorage.removeItem(CANDLE_BY); } catch { /* private window */ } return ''; };
+  function candleRestingSpot(down = 200) {
+    const r = renderer.canvas.getBoundingClientRect();
+    return innerWidth >= 700 ? { x: -3.6, y: down > 200 ? 0.6 : 3 } : renderer.screenToTable(r.left + 66, r.top + down);
+  }
+  function syncEventObject() {
+    if (!renderer.mats) return;
+    const now = nightNow();
+    if (now && eventStory?.season !== now.year) eventStory = twelveStory(now.year);
+    const joined = now && guideStep === 'done' && heardIntro(eventStory);
+    const by = noted();
+    if (!now && by && candleApi) { // the season is over: the candle goes back
+      if (by.endsWith(':had') && !candleApi.state) { const at = candleRestingSpot(); candleApi.place(at.x, at.y, 'Release', true); }
+      noted(null);
+    }
+    if (!joined) { renderer.mats.notes = []; return; }
+    if (candleApi && !by.startsWith(`${eventStory.season}:`)) {
+      noted(`${eventStory.season}:${candleApi.state ? 'had' : 'none'}`);
+      if (candleApi.state) { candleWas = null; candleApi.remove(); candleApi.save(); }
+    }
+    if (!eventArt.src) eventArt.src = eventStory.object;
+    if (!eventArt.complete || !eventArt.naturalWidth) { renderer.mats.notes = []; return; }
+    // In the empty middle of its own mat, otherwise where the candle stood; a candle they set out again keeps its spot
+    const candle = candleApi?.state;
+    const at = activeSpreadId === 'twelve-nights' ? { x: 0, y: candle ? -6.2 : -4.9 } : candleRestingSpot(candle ? 370 : 200);
+    if (at) renderer.mats.notes = [{ slot: 'event', key: `event:${eventStory.id}`, canvas: eventArt, x: at.x, y: at.y, w: 1.6, h: 1.6, rot: 0, alpha: 1 }];
+  }
+  /** The story, from the object or the drawer: it can set the mat out if it isn't already. */
+  function tellEvent() {
+    const now = nightNow();
+    if (!now) return;
+    const story = twelveStory(now.year), out = activeSpreadId === 'twelve-nights';
+    showEventIntro(story, out ? {} : { onBegin: openTwelve, started: heardIntro(story) });
+  }
   /** A tap on one of the mat's own cards says what it is, and can take it off so another is drawn. */
   function askKeptNight(month) {
     const now = nightNow(), night = now && loadNights(now.year).nights[month];
@@ -941,7 +981,9 @@ async function initTarotCards() {
       if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 8) return;
       const box = canvas.getBoundingClientRect(), pt = renderer.screenToTable(e.clientX, e.clientY, 0);
       const hit = pt && renderer.mats?.kept?.find((k) => Math.abs(pt.x - k.x) < k.w / 2 && Math.abs(pt.y - k.y) < k.h / 2);
-      if (hit && box.width) askKeptNight(hit.month);
+      if (hit && box.width) { askKeptNight(hit.month); return; }
+      const thing = pt && renderer.mats?.notes?.find((k) => Math.hypot(pt.x - k.x, pt.y - k.y) < k.w / 2);
+      if (thing && box.width) tellEvent();
     });
   }
   /** Sets out the mat with the nights drawn so far, ready for the next one. */
@@ -953,6 +995,9 @@ async function initTarotCards() {
     twelveNudge()?.seen(); // they've found it; no need for the crow to bring it up
     tableDrawer?.close();
     setOpenTray(null);
+    // The story comes first, once a season; nothing is set out until they choose to go on
+    const story = twelveStory(now.year);
+    if (!heardIntro(story)) { showEventIntro(story, { onBegin: openTwelve, started: Object.keys(loadNights(now.year).nights).length > 0 }); return; }
     dayWanted = false; // the day's card can wait; it isn't counted as pulled
     if (dailyId) { dailyId = null; dailyEl?.remove(); }
     const saved = loadNights(now.year);
@@ -977,8 +1022,7 @@ async function initTarotCards() {
     syncResting();
     updateHud();
     const s = twelveStatus();
-    if (!Object.keys(saved.nights).length && !metTwelve(now.year)) wick?.tell(twelveIntro());
-    else showToast(s.next ? `Night ${s.night} of 12. Draw ${MONTHS[s.next - 1]}’s card.` : 'You’re caught up. Come back tomorrow night.', 3600);
+    showToast(s.next ? `Night ${s.night} of 12. Draw ${MONTHS[s.next - 1]}’s card.` : 'You’re caught up. Come back tomorrow night.', 3600);
   }
   window.addEventListener('mm:twelve', () => { openTwelve(); });
 
@@ -2514,7 +2558,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=179').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=183').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2544,6 +2588,8 @@ async function initTarotCards() {
       tableDrawer?.peek();
       return;
     }
+    // A season's ritual starts with its story; the drawer is where it waits until they join
+    if (id === 'twelve-nights') { tableDrawer?.close(); tellEvent(); return; }
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
       recordRecent(id, TABLE_TOOLS);
@@ -4568,6 +4614,7 @@ async function initTarotCards() {
   function lean(dt) {
     if (activeSpreadId !== 'twelve-nights') stepAside(dt);
     mindCandle();
+    syncEventObject();
     if (!leaning.to && !leaning.back) return;
     const cam = renderer.camera, k = 1 - Math.exp(-(reducedMotion ? 30 : 3) * Math.min(dt, 0.3));
     const b = leaning.to && cardNamed(leaning.to);
