@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=262';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=264';
 
 import { DISSOLVE_MS, TAIL } from './mat-dissolve.js?v=1';
 
@@ -65,7 +65,13 @@ export function paintSpreadMat(slots, box, pair, w = CARD_W, h = CARD_H) {
     g.save();
     g.translate((s.x - box.x + box.w / 2) * px, H - (s.y - box.y + box.h / 2) * px); g.rotate(-(s.rot || 0));
     const cw = w * 1.1 * px, ch = h * 1.07 * px;
-    g.globalAlpha = 0.8; g.lineWidth = 2 * u; round(-cw / 2, -ch / 2, cw, ch, 9 * u); g.stroke();
+    g.globalAlpha = s.locked ? 0.32 : 0.8; g.lineWidth = 2 * u; g.setLineDash(s.locked ? [7 * u, 7 * u] : []);
+    round(-cw / 2, -ch / 2, cw, ch, 9 * u); g.stroke(); g.setLineDash([]);
+    if (s.locked) { // shut for now, and it says until when
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = 0.85;
+      g.font = `500 ${h * px * 0.082}px Figtree, system-ui, sans-serif`;
+      g.fillText('Opens', 0, -h * px * 0.055); g.fillText(s.locked, 0, h * px * 0.055);
+    }
     const crossing = Math.abs(Math.sin(s.rot || 0)) > 0.5;
     if (s.label) {
       let size = h * px * 0.082; g.font = `600 ${size}px Figtree, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -156,7 +162,7 @@ export class TableMats {
     }
     if (slots?.length) {
       const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;
-      const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;
+      const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label, s.locked || ''].join()).join('|')}`;
       if (this.spread?.key !== key) {
         const fresh = this.spread?.slots !== slots.length;
         this._dropSpread();

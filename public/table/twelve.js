@@ -16,6 +16,9 @@ export function loadNights(year) {
   return { year, deck: null, nights: {} };
 }
 export function saveNights(s) { try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (_) {} }
+/** The evening a month's place opens: night 1 is 25 December, night 8 is 1 January. */
+export const opensOn = (night) => (night <= 7 ? `Dec ${24 + night}` : `Jan ${night - 7}`);
+
 /** Tonight, how far they've got, and which month is drawn next (0 when they're caught up). */
 export function twelveStatus(d = new Date()) {
   const now = nightNow(d);
