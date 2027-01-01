@@ -2,11 +2,11 @@
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
 import { ASPECT_DEFS } from './ephemeris.js?v=2';
-import { dayWeather } from './weather.js?v=81';
-import { archMaker } from './arches.js?v=8';
-import { dayPage, skyDates } from './today.js?v=139';
-import { dayKey, longDay } from './sky-date.js?v=199';
-import * as reader from '../table/reader.js?v=82';
+import { dayWeather } from './weather.js?v=82';
+import { archMaker } from './arches.js?v=9';
+import { dayPage, skyDates } from './today.js?v=140';
+import { dayKey, longDay } from './sky-date.js?v=200';
+import * as reader from '../table/reader.js?v=83';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
