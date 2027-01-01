@@ -1,4 +1,6 @@
 # Handoff · Claude · 2026-12-31 late (everything pushed to live)
+
+**2027-01-01 12:20 PT (Claude):** Matthew said push. Live has the forecast dates/degrees/signs, the bird's book (angles, retrograde with year-long Mercury loop), the longer crow tail and the new Sola Busca back. His new standing ask: discuss an app change and get his yes before building it. Crow tail and book not yet checked on a real phone.
 - Matthew said "Push all" (23:44 PT). Live (main) is 65421fef, level with test-preview: the "dev only" and "test-preview only" notes below up to this date are now live.
 - Not yet checked: a real AI reply for The bird's telling; censer and smoke on a real iPhone; a real purchase.
 
