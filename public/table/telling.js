@@ -1,5 +1,5 @@
 // The bird's telling: the whole reading at once, written up card by card, to read at their own pace.
-import * as reader from './reader.js?v=60';
+import * as reader from './reader.js?v=61';
 
 const CSS = `
 .telling{position:fixed;inset:0;z-index:1500;display:flex;justify-content:center;background:rgba(10,8,16,.55);pointer-events:auto}
@@ -69,7 +69,7 @@ export function openTelling({ pieces, report, question, onKeep, onClose }) {
     reader.wake();
     const words = [...page.querySelectorAll('h3, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
     hear.textContent = 'Stop';
-    reader.read(words, () => { hear.textContent = 'Read it to me'; });
+    reader.read(words, () => { hear.textContent = 'Read it to me'; }, reader.BIRD);
   });
   return { close };
 }

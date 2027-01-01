@@ -53,8 +53,12 @@ function deviceVoice(text) {
   });
 }
 
-async function serviceVoice(text, mine) {
-  const r = await fetch('/api/voice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, voice: '' }) });
+/** The bird's own voice; everything else is read in the app's. Played faster to lift the pitch,
+ *  so it is asked for slower to keep an ordinary pace. */
+export const BIRD = { voice: 'sv-SE-Chirp3-HD-Enceladus', rate: 0.8, pitch: 1.25 };
+
+async function serviceVoice(text, mine, as) {
+  const r = await fetch('/api/voice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, voice: as?.voice || '', rate: as?.rate }) });
   if (!r.ok) throw new Error(`voice ${r.status}`);
   const bin = atob((await r.json()).audio);
   const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
@@ -64,6 +68,7 @@ async function serviceVoice(text, mine) {
   await new Promise((done) => {
     source = ctx.createBufferSource();
     source.buffer = buffer;
+    source.playbackRate.value = as?.pitch || 1;
     source.connect(ctx.destination);
     source.onended = done;
     source.start();
@@ -71,7 +76,7 @@ async function serviceVoice(text, mine) {
 }
 
 /** Reads text out, stopping whatever was being read. done runs when it ends or is stopped. */
-export async function read(text, done) {
+export async function read(text, done, as) {
   stop();
   const mine = turn;
   ended = done || null;
@@ -79,7 +84,7 @@ export async function read(text, done) {
     if (mine !== turn) return;
     try {
       if (noService) await deviceVoice(part);
-      else await serviceVoice(part, mine);
+      else await serviceVoice(part, mine, as);
     } catch {
       noService = true;
       if (mine === turn) await deviceVoice(part);
