@@ -382,7 +382,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/seals-and-spirits/back-v2.webp": "/table/previews/seals-and-spirits/back-v2.383648e705cb7a51.webp",
   "/cards/decks/sibylle-salons/back-v5.webp": "/table/previews/sibylle-salons/back-v5.e02d1df3a4b681a8.webp",
   "/cards/decks/simeon-solomon/back-v2.webp": "/table/previews/simeon-solomon/back-v2.7f352b1ea7dce33b.webp",
-  "/cards/decks/sola-busca/back-v9.webp": "/table/previews/sola-busca/back-v9.b126fe0d29f4a17f.webp",
+  "/cards/decks/sola-busca/back-v10.webp": "/table/previews/sola-busca/back-v10.6624f9364c5f1a60.webp",
   "/cards/decks/spirit-photographs/back-v5.webp": "/table/previews/spirit-photographs/back-v5.fde1864886d89e2a.webp",
   "/cards/decks/splendor-solis/back-v1.webp": "/table/previews/splendor-solis/back-v1.fc93e50804d7b93b.webp",
   "/cards/decks/svyatki-oracle/back-v2.webp": "/table/previews/svyatki-oracle/back-v2.bea8dde11ca9887f.webp",

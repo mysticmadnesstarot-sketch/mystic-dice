@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=127';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=445';
+import { nightNow } from './twelve.js?v=128';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=446';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -82,7 +82,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Sola Busca 1491',
     subtitle: 'Tarot · c. 1491',
     dimensionsMm: { width: 55, height: 97, depth: 26 },
-    thumbUrl: '/cards/decks/sola-busca/back-v9.webp',
+    thumbUrl: '/cards/decks/sola-busca/back-v10.webp',
     edgeColor: '#e9dcc0',
     shopId: null,
   },
