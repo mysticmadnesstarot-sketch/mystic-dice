@@ -1,41 +1,42 @@
-import * as reader from '../table/reader.js?v=66';
-import { createDemo } from './demo.js?v=75';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=438';
+import { openBookSpot } from './render/books-prop.js?v=87';
+import * as reader from '../table/reader.js?v=69';
+import { createDemo } from './demo.js?v=78';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=441';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=178';
-import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=120';
-import { showEventIntro, heardIntro } from '../table/event-intro.js?v=25';
+import { getSpreadById } from './data/spreads.js?v=181';
+import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=123';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=28';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=247';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=280';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=250';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=283';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=333';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=336';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=292';
+import { DeckGestureController } from './input/gesture-controller.js?v=295';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=660';
+import { TableDrawerController } from '../table/drawer.js?v=663';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=545';
-import { refreshDiceBox } from '../table/wood.js?v=218';
+import { TABLE_TOOLS } from '../table/tools.js?v=548';
+import { refreshDiceBox } from '../table/wood.js?v=221';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=329';
-import { initShareSpread } from './share-spread.js?v=312';
-import { initJournal } from '../journal/journal.js?v=251';
+import { TableMats } from './render/table-mats.js?v=332';
+import { initShareSpread } from './share-spread.js?v=315';
+import { initJournal } from '../journal/journal.js?v=257';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=183';
-import { createCrowProp } from './render/crow-prop.js?v=275';
-import { LIMITS } from '../table/sitting.js?v=191';
-import { initWick } from '../table/wick.js?v=287';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=186';
+import { createCrowProp } from './render/crow-prop.js?v=278';
+import { LIMITS } from '../table/sitting.js?v=194';
+import { initWick } from '../table/wick.js?v=290';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=6';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=545';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=548';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2598,7 +2599,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=203').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=206').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3083,6 +3084,22 @@ async function initTarotCards() {
       tableTools = tableTools.filter((x) => x !== press.t).concat(press.t);
       syncProps();
     };
+    // The bird's open book, out by his lantern. A tap opens it; a drag still moves the table.
+    const onBook = (e) => {
+      const crow = renderer.crow;
+      if (e.target !== canvasEl || !crow?.lantern || document.body.classList.contains('deck-up') || hitProp(e.clientX, e.clientY)) return false;
+      const b = openBookSpot(crow.lantern, crow.side), pt = renderer.screenToTable(e.clientX, e.clientY, b.z);
+      return Boolean(pt) && Math.abs(pt.x - b.x) <= b.w / 2 && Math.abs(pt.y - b.y) <= b.h / 2;
+    };
+    let bookPress = null;
+    window.addEventListener('pointerdown', (e) => { bookPress = e.isPrimary && onBook(e) ? { x: e.clientX, y: e.clientY, at: Date.now() } : null; }, true);
+    window.addEventListener('pointerup', (e) => {
+      const from = bookPress;
+      bookPress = null;
+      if (!from || Date.now() - from.at > 500 || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) return;
+      import('../table/bird-book.js?v=1').then((m) => m.showBirdBook());
+    }, true);
+    window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons && onBook(e)) canvasEl.style.cursor = 'pointer'; });
     window.addEventListener('pointerdown', (e) => {
       if (e.target !== canvasEl || !e.isPrimary) return;
       gestures.selectOnly = false;

@@ -157,3 +157,6 @@
 .sky .sky-forecast-day { opacity: .7; }
 .sky .sky-forecast-hear { float: right; }
 .sky .sky-forecast .sky-forecast-by { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(238, 245, 255, .16); }
+
+/* The angle line in a forecast opens the bird's book */
+.sky-forecast .sky-forecast-why { display: block; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.8em; text-align: left; text-decoration: underline; text-underline-offset: 3px; opacity: 0.8; cursor: pointer; }

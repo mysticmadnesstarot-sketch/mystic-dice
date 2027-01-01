@@ -118,6 +118,9 @@ function edges() {
 
 const solidCanvas = (color) => { const c = canvas(4, 4), g = c.getContext('2d'); g.fillStyle = color; g.fillRect(0, 0, 4, 4); return c; };
 
+/** Where the open book lies for a lantern spot, for taps. */
+export const openBookSpot = (lantern, side) => ({ x: lantern.x - 2.3 * side, y: lantern.y - 4.4, w: 3.6 * SMALL, h: 2.6 * SMALL, z: 0.3 * SMALL });
+
 export function createBooksProp(renderer) {
   const gl = renderer.gl;
   const program = (v, f) => {

@@ -1799,3 +1799,10 @@ body:has(#btn-active-spread:not([hidden])) .toast-hint { bottom: calc(max(16px, 
 .event-intro .event-read { position: absolute; top: 15px; right: 52px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid rgba(238, 245, 255, 0.44); background: linear-gradient(155deg, rgba(240, 246, 255, 0.18), rgba(31, 45, 92, 0.26)); color: #f8fbff; cursor: pointer; }
 .event-intro .event-read svg { width: 18px; height: 18px; }
 .event-intro .event-read.is-on { background: rgba(244, 248, 255, 0.92); color: #1b2447; }
+
+/* The bird's book: the angles, one to a line */
+.bird-book .book-angles { margin: 0 0 18px; }
+.bird-book .book-angles > div { padding: 10px 0; border-top: 1px solid rgba(238, 245, 255, 0.18); }
+.bird-book .book-angles dt { display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
+.bird-book .book-angles dt b { min-width: 3.2em; font-size: 1.2em; }
+.bird-book .book-angles dd { margin: 2px 0 0; opacity: 0.85; }

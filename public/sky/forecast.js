@@ -1,12 +1,20 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=65';
-import { dayPage, skyDates } from './today.js?v=123';
-import { dayKey, longDay } from './sky-date.js?v=183';
-import * as reader from '../table/reader.js?v=66';
+import { dayWeather } from './weather.js?v=68';
+import { dayPage, skyDates } from './today.js?v=126';
+import { dayKey, longDay } from './sky-date.js?v=186';
+import * as reader from '../table/reader.js?v=69';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+
+// The angle and its dates. A tap opens the bird's page on what the degrees mean.
+const why = (x) => {
+  const b = node('button', `${x.exact} · ${x.when}`, 'sky-forecast-why');
+  b.type = 'button';
+  b.addEventListener('click', () => import('../table/bird-book.js?v=1').then((m) => m.showBirdBook()));
+  return b;
+};
 
 function part(title, f, areas) {
   const box = node('section');
@@ -14,7 +22,7 @@ function part(title, f, areas) {
   if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
   for (const x of f.items) {
     const it = node('article');
-    it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', `${x.exact} · ${x.when}`));
+    it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), why(x));
     box.append(it);
   }
   if (areas) {

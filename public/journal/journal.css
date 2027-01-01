@@ -191,3 +191,6 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 
 /* The Moon lines sit up under the date and phase, above the chart */
 .journal-book .sky-chart > .dash-moons { margin: 0 0 8px; }
+
+/* The angle line opens the bird's book */
+.journal-sheet .dash-why.is-angle { text-wrap: balance; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
