@@ -334,3 +334,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 
 - 2027-01-01: The bird’s book is now called the **Almanac** (Matthew’s pick). Journal and forecast sheets run nearly full height, with the buttons and date controls behind them hidden. On dev.
 - Falconnier back option C applied (dev).
+
+- 2027-01-01: Fixed: putting a deck away (to swap it) no longer ends the card of the day or hides its mat. Dev only.
+- Name for the bird-book.js sheet is still open: “Almanac” is on dev but Matthew says it is wrong (it is an explainer). Waiting on Compendium / Lesson Book / Textbook.

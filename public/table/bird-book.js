@@ -1,6 +1,6 @@
 // The almanac (bird-book.js): short pages on the things someone meets at the table. It opens from the book by his lantern.
 import { retroDiagram } from './retro-diagram.js?v=1';
-import * as reader from './reader.js?v=74';
+import * as reader from './reader.js?v=75';
 
 const el = (tag, className, ...kids) => { const n = document.createElement(tag); if (className) n.className = className; n.append(...kids); return n; };
 

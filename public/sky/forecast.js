@@ -1,11 +1,11 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=79';
-import { aspectArches } from './arches.js?v=6';
-import { dayPage, skyDates } from './today.js?v=137';
-import { dayKey, longDay } from './sky-date.js?v=197';
-import * as reader from '../table/reader.js?v=80';
+import { dayWeather } from './weather.js?v=80';
+import { aspectArches } from './arches.js?v=7';
+import { dayPage, skyDates } from './today.js?v=138';
+import { dayKey, longDay } from './sky-date.js?v=198';
+import * as reader from '../table/reader.js?v=81';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
