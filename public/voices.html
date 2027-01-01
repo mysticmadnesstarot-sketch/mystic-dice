@@ -25,7 +25,7 @@ button.is-on{background:#eef3ff;color:#141a33}
 <div id="list"></div>
 <script>
 // Picked for a crow: rough, dry or clipped. [label, voice name, accent]
-const VOICES = [['Algenib, gravelly','Algenib','en-US'],['Algenib, British','Algenib','en-GB'],['Algenib, Australian','Algenib','en-AU'],['Enceladus, breathy','Enceladus','en-US'],['Orus, American','Orus','en-US'],['Orus, British (the one you heard)','Orus','en-GB'],['Alnilam, firm','Alnilam','en-US'],['Fenrir, excitable, Australian','Fenrir','en-AU'],['Puck, cheeky, British','Puck','en-GB'],['Sadaltager, know-it-all','Sadaltager','en-US'],['Iapetus, crisp, British','Iapetus','en-GB']];
+const VOICES = [['Algenib, gravelly','Algenib','en-US'],['Algenib, British','Algenib','en-GB'],['Algenib, Australian','Algenib','en-AU'],['Enceladus, breathy','Enceladus','en-US'],['Orus, Norwegian lilt','Orus','nb-NO'],['Orus, Romanian lilt','Orus','ro-RO'],['Orus, Australian','Orus','en-AU'],['Orus, American','Orus','en-US'],['Orus, British (the one you heard)','Orus','en-GB'],['Alnilam, firm','Alnilam','en-US'],['Fenrir, excitable, Australian','Fenrir','en-AU'],['Puck, cheeky, British','Puck','en-GB'],['Sadaltager, know-it-all','Sadaltager','en-US'],['Iapetus, crisp, British','Iapetus','en-GB']];
 const $ = (id) => document.getElementById(id);
 const player = new Audio();
 $('rate').oninput = () => { $('speed').textContent = Number($('rate').value).toFixed(2); };
