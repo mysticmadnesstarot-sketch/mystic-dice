@@ -1,9 +1,9 @@
 // The day's weather, read from the planets: what it may feel like, what may happen, and how to meet it.
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
-import { ASPECT_DEFS, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
+import { ASPECT_DEFS, SIGNS, signIndex, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=128';
-import { STORY, tone } from './today.js?v=126';
+import { dayStart } from './day.js?v=129';
+import { STORY, tone } from './today.js?v=127';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
@@ -150,6 +150,16 @@ export function timingLine({ start, end, peak, exact }, from) {
   return `${head} · ${end ? `gone after ${on(end)}` : 'around for a long while yet'}`;
 }
 
+/** The signs an aspect is happening in, and what each side may lean toward there. */
+export function signsLine({ a, b, verb, your, fixed = null }, bodies) {
+  const at = (lon) => SIGNS[signIndex(lon)], now = (name) => at(bodies.find((x) => x.name === name).lon);
+  const first = now(a), second = fixed == null ? now(b) : at(fixed);
+  const who = (name) => (name === 'Sun' || name === 'Moon' ? `the ${name}` : name), other = your ? `your ${b}` : who(b);
+  const head = `${who(a).replace(/^t/, 'T')} in ${first.name} ${verb} ${other} in ${second.name}.`;
+  if (first === second) return `${head} Both may lean toward ${first.theme}.`;
+  return `${head} ${who(a).replace(/^t/, 'T')} may lean toward ${first.theme}; ${other}, toward ${second.theme}.`;
+}
+
 /** day: 'YYYY-MM-DD'. natal: a saved birth record, or null. you is null without one. */
 export function dayWeather(A, day, { natal = null } = {}) {
   const start = dayStart(day), noon = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12);
@@ -174,7 +184,10 @@ export function dayWeather(A, day, { natal = null } = {}) {
     own.push({ a: t.now, b: t.then, verb: t.verb, your: true, reach, fixed: chart.bodies.find((x) => x.name === t.then).lon, size: (1 - t.off / reach) * (SLOW.has(t.now) && SLOW.has(t.then) ? 0.35 : 1.5) });
   }
   const dated = (report) => {
-    for (const it of report.items) it.when = timingLine(timing(A, it.touch, noon), noon);
+    for (const it of report.items) {
+      it.when = timingLine(timing(A, it.touch, noon), noon);
+      it.signs = signsLine(it.touch, bodies);
+    }
     return report;
   };
   return { everyone: dated(forecast(shared, turn)), you: chart ? dated(forecast(own, turn, CUTS.you)) : null };

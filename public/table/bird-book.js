@@ -1,5 +1,5 @@
 // The bird's book: short pages on the things someone meets at the table. It opens from the book by his lantern.
-import * as reader from './reader.js?v=63';
+import * as reader from './reader.js?v=64';
 
 const el = (tag, className, ...kids) => { const n = document.createElement(tag); if (className) n.className = className; n.append(...kids); return n; };
 
