@@ -172,10 +172,19 @@
 .dash-moons { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 4px; font-size: 13.5px; font-weight: 300; } .dash-moons i { display: inline-block; width: 18px; margin-right: 8px; font-style: normal; text-align: center; }
 button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } .sky-day > * { pointer-events: none; }
 .tile.dash.sky-day > .dash-one { margin-bottom: 2px; } .tile.dash.sky-day > .dash-why { margin: 2px auto 0; }
-.sky-chart { justify-items: center; } .dash-moons { justify-content: center; align-items: center; }
+.journal-book .tile.dash.sky-chart { justify-items: center; margin: 0 -8px; padding: 4px 0 0; border: 0; background: none; box-shadow: none; } /* it sits on the page itself, 8px from each side */
+.tile.dash.sky-chart .dash-wheel canvas { max-width: none; } .dash-moons { justify-content: center; align-items: center; }
 .journal-book .dash-moons button { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .tile.dash .dash-wheel { display: grid; place-items: center; width: 100%; padding: 0; margin: 0 0 6px; border: 0; background: none; cursor: pointer; }
 .tile.dash .dash-wheel canvas { max-width: 100%; filter: drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35)); }
 .tile.dash > h3, .tile.dash > .dash-word, .tile.dash > .dash-one { justify-self: center; text-align: center; margin: 0; }
 .tile.dash .dash-word { font: italic 500 28px/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
 .tile.dash > .dash-one { font-size: 14.5px; line-height: 1.45; margin: 2px auto 8px; max-width: 34ch; }
+/* The day's own card stands in the middle of the page, its words under it; once drawn it moves right and its words fill the left */
+.journal-book .dash-card > .day-card.tile { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; text-align: center; }
+.journal-book .dash-card > .day-card .face { width: 132px; }
+.journal-book .dash-card > .day-card p { max-width: 36ch; margin-inline: auto; }
+.journal-book .dash-card > .day-invite { justify-self: center; }
+.journal-book .dash-card > .day-card.tile.is-drawn { grid-template-columns: minmax(0, 1fr) 132px; gap: 16px; align-items: center; text-align: left; }
+.journal-book .dash-card > .day-card.is-drawn .face { grid-column: 2; grid-row: 1; }
+.journal-book .dash-card > .day-card.is-drawn > span { grid-column: 1; grid-row: 1; }

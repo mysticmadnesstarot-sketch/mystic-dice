@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=31'), import('../sky/day.js?v=90')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=33'), import('../sky/day.js?v=92')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -488,7 +488,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   /** The day's own card, and the question about it. It sits under "You" in the day's summary. */
   function cardBlock(day, all) {
     const isToday = day === today(), list = entriesOn(all, day);
-    const c = cardOf(day, all), seen = Boolean(c?.name), cardTile = isToday || c ? el(isToday || seen ? 'button' : 'div', { className: 'day-card tile', ...(isToday || seen ? { type: 'button', onclick: (ev) => { if (seen) return showCard(c, ev.currentTarget); desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Draw today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
+    const c = cardOf(day, all), seen = Boolean(c?.name), cardTile = isToday || c ? el(isToday || seen ? 'button' : 'div', { className: `day-card tile${seen ? ' is-drawn' : ''}`, ...(isToday || seen ? { type: 'button', onclick: (ev) => { if (seen) return showCard(c, ev.currentTarget); desk?.shut(); pullCard(); } } : {}) }, faceOf(c), el('span', {}, el('small', { textContent: 'Card of the day' }), el('b', { textContent: c?.name || (c?.waiting ? 'Turn it over' : 'Draw today’s card') }), c?.text ? el('p', { textContent: c.text }) : '')) : '';
     // Once it's turned, the day's card asks what they saw, until they've said
     let invite = '';
     if (seen) {
@@ -543,7 +543,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       // The dates take a little longer to find, so they come in after the page is up
       if (isToday) setTimeout(async () => {
         try {
-          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=30');
+          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=32');
           const next = t.comingUp(A, day, { most: 3 });
           if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up for everyone' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text, toExpect(x)))); }
         } catch { soon.append(el('p', { className: 'journal-quiet', textContent: lost })); }
@@ -558,13 +558,13 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=30')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=29');
+    const weather = (await import('../sky/weather.js?v=32')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=31');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    const drawn = chart.paintWheel(canvas, A, moment, Math.max(220, Math.min(320, (dash.clientWidth || 320) - 28)));
+    const drawn = chart.paintWheel(canvas, A, moment, Math.max(260, Math.min(560, (dash.closest('.journal-body')?.clientWidth || dash.clientWidth || 360) - 16))); // nearly edge to edge
     const face = el('button', { type: 'button', className: 'dash-wheel', onclick: () => {
       const rect = canvas.getBoundingClientRect(), k = rect.width / parseFloat(canvas.style.width);
       const flat = { canvas, rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height }, ref: drawn.ref, tilt: drawn.tilt, houses: drawn.houses, planets: drawn.planets.map((p) => ({ name: p.name, x: rect.left + p.x * k, y: rect.top + p.y * k })), natal: drawn.natal.map((p) => ({ name: p.name, lon: p.lon, x: rect.left + p.x * k, y: rect.top + p.y * k })), scroll: face.closest('.journal-body')?.scrollTop, top: face.closest('.journal-body')?.getBoundingClientRect().top || 0 };
@@ -574,7 +574,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     face.setAttribute('aria-label', 'Open this day’s sky');
     const report = weather.you || weather.everyone, [first] = report.items;
     const until = dates.moon.until;
-    // The chart peeks from the top, then today's check-in; their card and entries follow
+    // The chart, then today’s check-in; their card and entries follow
     const moonTo = until ? `Moon into ${dates.moon.next} ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : `Moon in ${dates.moon.sign}`;
     const ahead = [['○', 'New', dates.newMoon], ['●', 'Full', dates.fullMoon]].filter(([, , x]) => x).sort((a, b) => a[2] - b[2]) // on a dark page the lit moon is the filled one
       .map(([icon, name, x]) => el('span', {}, el('i', { textContent: icon, ariaHidden: 'true' }), `${name} ${dateLine(x, { month: 'short', day: 'numeric' })}`));
@@ -697,18 +697,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       // The day is shown whole, once the sky has been worked out, so nothing slides under a thumb as it arrives.
       // If that is slow, what is here shows anyway.
       let slow = 0;
-      delete body.dataset.kept;
-      let peeked = keepPlace;
-      // The chart leads, but starts half tucked under the date: a glance, and a pull brings the rest down
-      const peek = () => {
-        const chart = !peeked && !body.dataset.kept && body.querySelector('.dash-wheel canvas');
-        if (!chart) return;
-        peeked = true;
-        if (body.scrollTop < 4) body.scrollTop = Math.round(chart.getBoundingClientRect().top - body.getBoundingClientRect().top + chart.offsetHeight * 0.42);
-      };
       const ready = () => {
         clearTimeout(slow);
-        requestAnimationFrame(peek);
         if (!body.classList.contains('is-arriving')) return;
         body.classList.replace('is-arriving', 'is-arrived');
         setTimeout(() => body.classList.remove('is-arrived'), 900); // once only: later redraws don't replay it
@@ -843,7 +833,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
           if (!at) { if (tries--) setTimeout(find, 150); else done(); return; }
           const body = at.closest('.journal-body');
           const to = scroll ?? leftAt;
-          if (to !== undefined && body) { body.dataset.kept = '1'; body.scrollTop = to; } else at.scrollIntoView({ block: 'center' });
+          if (to !== undefined && body) body.scrollTop = to; else at.scrollIntoView({ block: 'center' });
           leftAt = undefined;
           done();
         };

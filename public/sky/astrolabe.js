@@ -11,19 +11,19 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=149';
+} from './brass.js?v=151';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=148';
+} from './look-up.js?v=150';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=149';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=146';
+} from './sky-date.js?v=151';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=148';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import * as reader from '../table/reader.js?v=30';
-import { gem, girth } from './gems.js?v=29';
-import { mountForecast } from './forecast.js?v=29';
+import * as reader from '../table/reader.js?v=32';
+import { gem, girth } from './gems.js?v=31';
+import { mountForecast } from './forecast.js?v=31';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=2';
 
@@ -112,6 +112,7 @@ function spreadTipped(list, minDeg, refLon, tilt) {
 function drawAstrolabe(g, opts) {
   const {
     cx, cy, R,
+    tags = true, // the little symbol discs and ℞ marks that name each planet
     tilt = 1, // below 1 the caller has squashed the canvas; stones and lettering stand back up
     mode = 'sky', // 'sky' | 'natal' | 'pair'
     skyBodies = [],
@@ -483,7 +484,7 @@ function drawAstrolabe(g, opts) {
         g.stroke();
       }
       gem(g, x, y, mr, b.name);
-      if (R > 112) { // a small gold tag names the stone
+      if (tags && R > 112) { // a small gold tag names the stone
         const tx2 = x + mr * 0.78, ty2 = y + mr * 0.78, tr = (open ? base : mr) * 0.56; // the tags stay one readable size
         ball(g, tx2, ty2, tr, '#34271a', '#1c140c', '#0d0905');
         g.strokeStyle = 'rgba(244,212,138,.85)';
@@ -497,7 +498,7 @@ function drawAstrolabe(g, opts) {
         g.textBaseline = 'middle';
         g.fillText(BODY_META[b.name]?.glyph || b.name[0], tx2, ty2 + 0.4);
       }
-      if (b.retro && R > 125) {
+      if (tags && b.retro && R > 125) {
         g.font = `700 ${Math.max(7, R * 0.028)}px Inter, system-ui, sans-serif`;
         g.fillStyle = '#f2a486';
         g.textAlign = 'center';

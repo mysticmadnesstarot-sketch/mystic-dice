@@ -1181,7 +1181,7 @@ if(EMBED&&parent!==window){const bare=t=>t===document.documentElement||t===docum
 // ---------- From the table: the box on the mat comes up as it is, then its clear lid slides off to the right ----------
 if(EMBED){
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=v=>calm?1:v;
- import('/table/wood.js?v=184').then(({getDiceBoxCanvases})=>{
+ import('/table/wood.js?v=186').then(({getDiceBoxCanvases})=>{
   const art=getDiceBoxCanvases(SETID),lid=document.createElement('canvas');lid.id='boxLid';lid.hidden=true;document.body.appendChild(lid);
   const paint=()=>{const g=art.glassCanvas,p=art.pane,w=Math.round(g.width*p.w),h=Math.round(g.height*p.h);lid.width=w;lid.height=h;lid.getContext('2d').drawImage(g,Math.round(g.width*p.x),Math.round(g.height*p.y),w,h,0,0,w,h);};paint();art.onUpdate(paint);
   let running=[];const stop=()=>{running.forEach(a=>a.cancel());running=[];};

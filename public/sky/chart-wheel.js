@@ -1,12 +1,12 @@
 // The small gold chart in the journal.
 import { skySnapshot } from './ephemeris.js?v=2';
 import { loadNatal, chartFor } from './natal.js?v=5';
-import { __draw as drawWheel } from './astrolabe.js?v=149';
+import { __draw as drawWheel } from './astrolabe.js?v=151';
 
 /** Paints the chart on a square canvas: today's sky around the outside, their own chart within. */
 const marbles = (track, hits) => hits.filter((h) => h.kind === 'body' && h.body.track === track).map((h) => ({ name: h.body.name, lon: h.body.lon, x: h.x, y: h.y }));
 
-export function paintWheel(canvas, A, moment, size, tilt = 0.7) {
+export function paintWheel(canvas, A, moment, size, tilt = 0.45) {
   const record = loadNatal(), natal = record ? chartFor(A, record) : null;
   const sky = skySnapshot(A, moment, { includeOuter: true });
   const dpr = Math.min(3, devicePixelRatio || 1);
@@ -20,7 +20,7 @@ export function paintWheel(canvas, A, moment, size, tilt = 0.7) {
   g.clearRect(0, 0, size, tall);
   g.translate(size / 2, tall / 2); g.scale(1, tilt); g.translate(-size / 2, -size / 2);
   const { hits } = drawWheel(g, {
-    cx: size / 2, cy: size / 2, R: size * 0.455, tilt,
+    cx: size / 2, cy: size / 2, R: size * 0.48, tilt, tags: false,
     mode: 'natal', natalChart: natal, vacant: !natal, skyBodies: sky.bodies,
     detail: 1, rete: 0, stoneScale: 1.08, open: true, hang: 0.999, reach: -size, // no chain: it lies flat on the page
   });
