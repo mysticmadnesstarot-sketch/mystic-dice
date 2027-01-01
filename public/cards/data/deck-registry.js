@@ -83,7 +83,7 @@ export const DECK_CATALOG = [
     fullName: 'Sola Busca Tarot (Public Domain)',
     manifestUrl: `${DECKS_ROOT}sola-busca/manifest.json`,
     baseUrl: `${DECKS_ROOT}sola-busca/`,
-    thumbUrl: `${DECKS_ROOT}sola-busca/back-v10.webp`,
+    thumbUrl: `${DECKS_ROOT}sola-busca/back-v11.webp`,
     aspect: 55 / 97,
     edgeColor: '#e9dcc0',
   },

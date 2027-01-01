@@ -1,45 +1,45 @@
-"""Sola Busca back (Matthew chose it 2027-01-01): an old printer's repeat in red on cream, drawn
-from scratch in code. No third-party or card art. The same either way up."""
-import math, numpy as np
+#!/usr/bin/env python3
+"""Sola Busca back (v11): the two laurel medallions of the deck's Two of Coins, linked by a rosette
+from its Three of Coins. A modern MMTC arrangement of the public-domain engravings, the same either
+way up. Not a historical back. Picked by Matthew 2027-01-01."""
 from pathlib import Path
-from PIL import Image, ImageDraw
-W,H,S=1000,1760,2   # drawn double size and shrunk, so lines stay crisp
-INK,CREAM,RED,BLUE,OCHRE,NIGHT=(38,28,24),(232,216,180),(150,48,36),(30,44,74),(190,142,62),(24,28,44)
-def canvas(col): im=Image.new('RGB',(W*S,H*S),col); return im,ImageDraw.Draw(im)
-def poly(d,pts,fill): d.polygon([(x*S,y*S) for x,y in pts],fill=fill)
-def circ(d,x,y,r,fill=None,line=None,w=0): d.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=fill,outline=line,width=int(w*S))
-def rect(d,m,col,w): d.rectangle((m*S,m*S,(W-m)*S,(H-m)*S),outline=col,width=w*S)
-def star(d,x,y,n,r1,r2,fill,turn=0):
-    poly(d,[(x+(r1 if i%2==0 else r2)*math.sin(math.pi*i/n+turn),y-(r1 if i%2==0 else r2)*math.cos(math.pi*i/n+turn)) for i in range(2*n)],fill)
-def petal(d,x,y,a,r0,r1,wid,fill):
-    pts=[]
-    for side in (1,-1):
-        for i in range(21):
-            t=i/20 if side==1 else 1-i/20
-            r=r0+(r1-r0)*t; o=side*wid*math.sin(math.pi*t)
-            pts.append((x+r*math.sin(a)+o*math.cos(a),y-r*math.cos(a)+o*math.sin(a)))
-    poly(d,pts,fill)
-def wear(im,seed):  # worn woodblock: uneven ink, speckle, soft paper
-    rng=np.random.default_rng(seed); a=np.asarray(im.resize((W,H),Image.LANCZOS)).astype(float)
-    blot=np.asarray(Image.fromarray(rng.integers(0,255,(44,25)).astype(np.uint8)).resize((W,H),Image.BICUBIC)).astype(float)/255
-    fine=np.asarray(Image.fromarray(np.clip(rng.normal(128,60,(H//2,W//2)),0,255).astype(np.uint8)).resize((W,H),Image.BICUBIC)).astype(float)
-    a+=(blot[...,None]-.5)*22; a[fine>205]+=(np.array(CREAM)-a[fine>205])*.22; a+=(fine[...,None]-128)*.08
-    return Image.fromarray(np.clip(a,0,255).astype(np.uint8))
-# H: old printer's repeat, red ink on cream: lattice with rosettes
-im,d=canvas(CREAM); step=176
-for gx in range(-1,8):
-    for gy in range(-1,12):
-        x,y=W/2+(gx-3)*step,H/2+(gy-5)*step
-        for i in range(8): petal(d,x,y,i*math.pi/4,14,66 if i%2==0 else 46,15 if i%2==0 else 9,RED)
-        circ(d,x,y,16,fill=INK)
-        mx,my=x+step/2,y+step/2
-        star(d,mx,my,4,30,8,INK)
-        for (ax,ay) in ((x+step,y+step),(x-step,y+step)):
-            n=11
-            for k in range(1,n):
-                t=k/n; px,py=x+(ax-x)*t,y+(ay-y)*t
-                if .34<t<.66: continue
-                circ(d,px,py,4.5,fill=RED)
-rect(d,0,CREAM,46); rect(d,46,RED,14); rect(d,70,RED,3); out=Path(__file__).resolve().parents[2]/'public/cards/decks/sola-busca/back-v10.webp'
-wear(im,2).resize((500,880),Image.LANCZOS).save(out,quality=90,method=6)
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+DECK = Path(__file__).resolve().parents[2] / 'public/cards/decks/sola-busca'
+W, H = 1000, 1840
+CREAM, INK, NAVY = (233, 220, 192), (40, 26, 20), (38, 45, 84)
+
+def circle(name, cx, cy, r, size):
+    im = Image.open(DECK / 'cards' / f'{name}.webp').convert('RGBA')
+    mask = Image.new('L', (im.width * 4, im.height * 4), 0)
+    ImageDraw.Draw(mask).ellipse([(cx - r) * 4, (cy - r) * 4, (cx + r) * 4, (cy + r) * 4], fill=255)
+    im.putalpha(mask.resize(im.size, Image.LANCZOS))
+    im = im.crop((cx - r, cy - r, cx + r, cy + r)).resize((size, size), Image.LANCZOS)
+    rgb = im.convert('RGB').filter(ImageFilter.UnsharpMask(1.6, 90, 2))
+    rgb.putalpha(im.getchannel('A'))
+    return rgb
+
+rng = np.random.default_rng(7)
+grain = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.1) * 11
+blot = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 40) * 190
+card = Image.fromarray(np.clip(np.array(NAVY, np.float32) + (grain + blot)[..., None], 0, 255).astype(np.uint8)).convert('RGBA')
+
+art = Image.new('RGBA', (W, H))
+medallion = circle('pentacles-02-two', 190, 226, 143, 672)
+art.alpha_composite(medallion, ((W - 672) // 2, H // 2 - 678))
+pair = art.rotate(180)
+pair.alpha_composite(art)
+rosette = circle('pentacles-03-three', 201, 101, 52, 230)
+pair.alpha_composite(rosette, ((W - 230) // 2, (H - 230) // 2))
+
+shadow = Image.new('RGBA', (W, H), (10, 6, 8, 0))
+shadow.putalpha(pair.getchannel('A').filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * 6 // 10))
+card.alpha_composite(shadow, (0, 10))
+card.alpha_composite(pair)
+d = ImageDraw.Draw(card)
+d.rectangle([0, 0, W - 1, H - 1], outline=CREAM, width=34)
+d.rectangle([34, 34, W - 35, H - 35], outline=INK, width=9)
+d.rectangle([60, 60, W - 61, H - 61], outline=CREAM, width=4)
+out = DECK / 'back-v11.webp'
+card.convert('RGB').resize((500, 920), Image.LANCZOS).save(out, quality=90, method=6)
 print(out)
