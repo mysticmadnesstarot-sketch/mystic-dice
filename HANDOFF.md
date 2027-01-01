@@ -345,3 +345,5 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 
 - 2027-01-01: Forecast says “in conjunction with”, not “together with”. Dev only.
 - Matthew 2027-01-01: Sola Busca back should be illustrated in the deck’s own style again (checkered repeats blur together across decks); show options first. Next feature: print-on-demand proof deck. He is on wholesale outreach for ~2 weeks, so the app should run on its own.
+
+- 2027-01-01 15:05: pushed e0104392 to live (Matthew: "Push"). Includes the new Sola Busca back (medallions), Codex name, card-of-day fix, new forecast, sheets, dice box, Falconnier back. Backs: never show negative imagery (his rule). Definition bottom sheet and Codex book icon still unapproved.
