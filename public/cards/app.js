@@ -1,41 +1,41 @@
-import * as reader from '../table/reader.js?v=62';
-import { createDemo } from './demo.js?v=71';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=434';
+import * as reader from '../table/reader.js?v=64';
+import { createDemo } from './demo.js?v=73';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=436';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=174';
-import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=116';
-import { showEventIntro, heardIntro } from '../table/event-intro.js?v=21';
+import { getSpreadById } from './data/spreads.js?v=176';
+import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=118';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=23';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=243';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=276';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=245';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=278';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=329';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=331';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=288';
+import { DeckGestureController } from './input/gesture-controller.js?v=290';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=656';
+import { TableDrawerController } from '../table/drawer.js?v=658';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=541';
-import { refreshDiceBox } from '../table/wood.js?v=214';
+import { TABLE_TOOLS } from '../table/tools.js?v=543';
+import { refreshDiceBox } from '../table/wood.js?v=216';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=325';
-import { initShareSpread } from './share-spread.js?v=308';
-import { initJournal } from '../journal/journal.js?v=243';
+import { TableMats } from './render/table-mats.js?v=327';
+import { initShareSpread } from './share-spread.js?v=310';
+import { initJournal } from '../journal/journal.js?v=247';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=179';
-import { createCrowProp } from './render/crow-prop.js?v=271';
-import { LIMITS } from '../table/sitting.js?v=187';
-import { initWick } from '../table/wick.js?v=283';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=181';
+import { createCrowProp } from './render/crow-prop.js?v=273';
+import { LIMITS } from '../table/sitting.js?v=189';
+import { initWick } from '../table/wick.js?v=285';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=6';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=541';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=543';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2598,7 +2598,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=199').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=201').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3473,21 +3473,23 @@ async function initTarotCards() {
   btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
   btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
   btnGatherAll.addEventListener('click', runTrayAction(() => actions.gatherAll()));
-  // Three decks you don't already have out take the place of whatever is on the table.
+  // Brings the table up to three decks. What is already out stays, cards and all.
   let dealingDecks = false;
   document.getElementById('btn-random').addEventListener('click', runTrayAction(async () => {
     if (dealingDecks || guideStep !== 'done') return;
+    // cards only: the rune bag and the tile sets aren't decks to them
+    const isCards = (t) => t.kind === 'deck' && !['elder-futhark', 'celestial-tiles', 'animal-arcana'].includes(t.id);
+    const decks = TABLE_TOOLS.filter((t) => isCards(t) && ALLOWED_DECK_IDS.has(t.id));
+    const need = MAX_DECKS - TABLE_TOOLS.filter((t) => isCards(t) && isOut(t.id)).length;
+    if (need <= 0) { showToast('Three decks are already out. Put one away first.', 2600); return; }
     dealingDecks = true;
     try {
-      const pool = TABLE_TOOLS.filter((t) => t.kind === 'deck' && ALLOWED_DECK_IDS.has(t.id) && !isOut(t.id));
+      const pool = decks.filter((t) => !isOut(t.id));
       const picks = [];
-      while (picks.length < MAX_DECKS && pool.length) picks.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+      while (picks.length < need && pool.length) picks.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
       if (sim.isInHand) actions.setViewMode('table');
-      actions.gatherAll();
       dayWanted = false;
-      if (activeSpreadId !== 'free') actions.selectSpread('free');
-      const out = [...parked.keys(), ...tableTools.map((t) => t.id), ...(deckOnTable ? [activeDeckId] : [])];
-      for (const id of out) if (getToolById(id)?.kind === 'deck') putAwayTool(id);
+      if (activeSpreadId === 'daily') actions.selectSpread('free'); // so a new deck doesn't take over the day's card
       for (const tool of picks) await placeTool(tool.id);
       showToast(picks.map((t) => t.label).join(' · '), 4200);
     } finally {

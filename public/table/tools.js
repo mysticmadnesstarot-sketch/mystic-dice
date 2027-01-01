@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=116';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=434';
+import { nightNow } from './twelve.js?v=118';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=436';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
