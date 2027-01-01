@@ -1,10 +1,10 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=63';
-import { dayPage, skyDates } from './today.js?v=121';
-import { dayKey, longDay } from './sky-date.js?v=181';
-import * as reader from '../table/reader.js?v=64';
+import { dayWeather } from './weather.js?v=64';
+import { dayPage, skyDates } from './today.js?v=122';
+import { dayKey, longDay } from './sky-date.js?v=182';
+import * as reader from '../table/reader.js?v=65';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -14,7 +14,7 @@ function part(title, f, areas) {
   if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
   for (const x of f.items) {
     const it = node('article');
-    it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', x.exact));
+    it.append(node('h4', x.title), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), node('small', `${x.exact} · ${x.when}`));
     box.append(it);
   }
   if (areas) {

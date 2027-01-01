@@ -19,6 +19,7 @@ const one = dayWeather(A, '2026-12-30', { natal }), again = dayWeather(A, '2026-
 assert(JSON.stringify(one) === JSON.stringify(again), 'the same day reads the same');
 assert(one.everyone.items.length && one.you, 'a chart adds their own');
 assert(dayWeather(A, '2026-12-30').you === null, 'no chart, no personal forecast');
+for (const it of [...one.everyone.items, ...one.you.items]) assert(/(peak|Peak|closest|Closest|close as)/.test(it.when) && /(gone after|long while)/.test(it.when), `each angle says its dates: ${it.when}`);
 let quiet = 0;
 for (let i = 1; i <= 28; i++) if (!dayWeather(A, `2027-02-${String(i).padStart(2, '0')}`).everyone.items.length) quiet++;
 assert(quiet < 3, 'almost every day has something to say');

@@ -1,9 +1,9 @@
 // The day's weather, read from the planets: what it may feel like, what may happen, and how to meet it.
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
-import { skySnapshot, findAspects } from './ephemeris.js?v=2';
+import { ASPECT_DEFS, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=123';
-import { STORY, tone } from './today.js?v=121';
+import { dayStart } from './day.js?v=124';
+import { STORY, tone } from './today.js?v=122';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
@@ -85,7 +85,7 @@ function item(t, turn, i) {
     title: cap(`${the(t.a)} ${GLYPH[t.verb]} ${t.your ? `your ${t.b}` : the(t.b)}`),
     exact: `${cap(the(t.a))} ${t.verb} ${t.your ? `your ${t.b}` : the(t.b)}`,
     rough, weather: words[rough ? 2 : 0], handle: words[rough ? 3 : 1],
-    example: scenes[(turn + i) % scenes.length], size: t.size,
+    example: scenes[(turn + i) % scenes.length], size: t.size, touch: t,
   };
 }
 
@@ -114,6 +114,42 @@ export function forecast(touches, turn, cuts = CUTS.sky) {
   return { score, sky: items.length ? SKIES[at < 0 ? 4 : at] : 'Quiet', items };
 }
 
+const DAY = 864e5;
+const shortDay = (d, from) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() === from.getFullYear() ? {} : { year: 'numeric' }) });
+
+/** When one angle comes in, is closest and lets go, found by walking the real positions each way
+ *  from `from` for as long as it stays within reach. `fixed` is a birth position, which never moves. */
+export function timing(A, { a, b, verb, reach, fixed = null }, from) {
+  const angle = ASPECT_DEFS.find((d) => d.verb === verb).angle;
+  const moving = fixed == null ? [a, b] : [a];
+  const step = moving.includes('Moon') ? DAY / 24 : moving.some((n) => ['Sun', 'Mercury', 'Venus', 'Mars'].includes(n)) ? DAY / 2 : DAY * 3;
+  const off = (ms) => {
+    const date = new Date(ms), apart = Math.abs(((bodyLongitude(A, a, date) - (fixed ?? bodyLongitude(A, b, date))) % 360 + 540) % 360 - 180);
+    return Math.abs(apart - angle);
+  };
+  const now = from.getTime();
+  let best = now, low = off(now);
+  const edge = (dir) => {
+    for (let i = 1; i <= 500; i++) {
+      const ms = now + dir * i * step, o = off(ms);
+      if (o > reach) return new Date(ms);
+      if (o < low) { low = o; best = ms; }
+    }
+    return null; // longer than we look
+  };
+  const start = edge(-1), end = edge(1);
+  return { start, end, peak: new Date(best), exact: low < 0.5 };
+}
+
+/** The same, in a line: where it is in its life and the dates that matter. */
+export function timingLine({ start, end, peak, exact }, from) {
+  const on = (d) => shortDay(d, from), same = peak.toDateString() === from.toDateString();
+  const head = same ? (exact ? 'At its peak' : 'As close as it gets') : peak > from
+    ? `Building${start ? ` since ${on(start)}` : ''} · ${exact ? 'peaks' : 'closest'} ${on(peak)}`
+    : `${exact ? 'Peaked' : 'Was closest'} ${on(peak)} · fading`;
+  return `${head} · ${end ? `gone after ${on(end)}` : 'around for a long while yet'}`;
+}
+
 /** day: 'YYYY-MM-DD'. natal: a saved birth record, or null. you is null without one. */
 export function dayWeather(A, day, { natal = null } = {}) {
   const start = dayStart(day), noon = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12);
@@ -126,7 +162,7 @@ export function dayWeather(A, day, { natal = null } = {}) {
     if (t.orb > reach) continue;
     const [a, b] = t.b === 'Moon' ? [t.b, t.a] : [t.a, t.b];
     // the slow pairs sit for months, so they speak softly
-    shared.push({ a, b, verb: t.verb, your: false, size: (1 - t.orb / reach) * (SLOW.has(a) && SLOW.has(b) ? 0.2 : fast ? 0.9 : 1) });
+    shared.push({ a, b, verb: t.verb, your: false, reach, size: (1 - t.orb / reach) * (SLOW.has(a) && SLOW.has(b) ? 0.2 : fast ? 0.9 : 1) });
   }
 
   let chart = null;
@@ -135,7 +171,11 @@ export function dayWeather(A, day, { natal = null } = {}) {
   if (chart) for (const t of transits(bodies, chart, 4)) {
     const reach = t.now === 'Moon' ? 4 : 2;
     if (t.off > reach || !ORDER.includes(t.then)) continue;
-    own.push({ a: t.now, b: t.then, verb: t.verb, your: true, size: (1 - t.off / reach) * (SLOW.has(t.now) && SLOW.has(t.then) ? 0.35 : 1.5) });
+    own.push({ a: t.now, b: t.then, verb: t.verb, your: true, reach, fixed: chart.bodies.find((x) => x.name === t.then).lon, size: (1 - t.off / reach) * (SLOW.has(t.now) && SLOW.has(t.then) ? 0.35 : 1.5) });
   }
-  return { everyone: forecast(shared, turn), you: chart ? forecast(own, turn, CUTS.you) : null };
+  const dated = (report) => {
+    for (const it of report.items) it.when = timingLine(timing(A, it.touch, noon), noon);
+    return report;
+  };
+  return { everyone: dated(forecast(shared, turn)), you: chart ? dated(forecast(own, turn, CUTS.you)) : null };
 }
