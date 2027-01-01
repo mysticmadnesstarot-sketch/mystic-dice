@@ -1,14 +1,15 @@
 import { createCandleProp } from './candle-prop.js?v=7';
+import { createCenserProp } from './censer-prop.js?v=2';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=259';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=261';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=226';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=199';
+import { CARD_ZONES } from '../engine/deck-model.js?v=228';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=201';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -605,6 +606,11 @@ export class WebGLDeckRenderer {
   setCandle(candle) {
     this.candle = candle || null;
     if (candle && !this.candleProp) this.candleProp = createCandleProp(this);
+  }
+
+  setCenser(censer) {
+    this.censer = censer || null;
+    if (censer && !this.censerProp) this.censerProp = createCenserProp(this);
   }
 
   setRuneBag(bag) {
@@ -2105,6 +2111,8 @@ export class WebGLDeckRenderer {
     // A fan sweeps right through where the candle stands, so it steps out of the way until the deck is squared again
     const candle = this.sim?.model?.isFanned ? null : this.candle;
     if (candle) this.candleProp.drawBody(candle);
+    const censer = this.sim?.model?.isFanned ? null : this.censer;
+    if (censer) this.censerProp.drawBody(censer, t);
     if (this.runeBag?.visible) {
       this.runeBagProp.draw(this.runeBag, {
         lit: burning,
@@ -2129,6 +2137,7 @@ export class WebGLDeckRenderer {
       this._drawProps();
       this._drawRestingDecks();
       if (candle) this.candleProp.drawFlame(candle, t);
+      if (censer) this.censerProp.drawSmoke(censer, t);
       return;
     }
 
@@ -2433,5 +2442,6 @@ export class WebGLDeckRenderer {
       gl.depthMask(true);
     }
     if (candle) this.candleProp.drawFlame(candle, t);
+    if (censer) this.censerProp.drawSmoke(censer, t);
   }
 }

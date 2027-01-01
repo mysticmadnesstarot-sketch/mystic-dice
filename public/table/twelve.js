@@ -40,7 +40,7 @@ export const twelveStory = (season) => ({
   id: 'twelve-nights',
   season,
   title: 'The Twelve Nights',
-  object: '/table/events/smoke-bowl.webp', // what stands on the table once they've joined in
+  object: 'censer', // what stands on the table once they've joined in (cards/render/censer-prop.js)
   when: '25 December to 5 January',
   sections: [
     { heading: 'What it is', text: `A card for each night, and a month for each card. The first night speaks for January ${season}, the second for February, on to December. Together they make a picture of your year.`,

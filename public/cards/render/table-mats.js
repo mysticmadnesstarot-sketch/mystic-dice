@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=259';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=261';
 
 import { DISSOLVE_MS, TAIL } from './mat-dissolve.js?v=1';
 
@@ -137,7 +137,7 @@ export class TableMats {
   }
   _flats(slots) {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
-    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.kept?.length && !this.notes?.length && !this.slots.size)) return;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.kept?.length && !this.slots.size)) return;
     const list = [];
     const next = this.altar && this._altarTexture(this.altar);
     // The old mat stays whole until the new one has arrived. Then it comes apart into wisps with the new one under it
@@ -167,7 +167,7 @@ export class TableMats {
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true, 0, 1]);
     } else this._dropSpread();
     // Cards the mat holds for itself (the nights whose deck is away) lie on it like anything else on the cloth
-    const lying = [...this.loose, ...(this.notes || []), ...((slots?.length && this.kept) || [])];
+    const lying = slots?.length && this.kept?.length ? [...this.loose, ...this.kept] : this.loose;
     if (!list.length && !lying.length && !this.slots.size) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted, gone, shade] of list) {

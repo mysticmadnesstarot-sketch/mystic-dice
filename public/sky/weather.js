@@ -2,8 +2,8 @@
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=104';
-import { STORY, tone } from './today.js?v=102';
+import { dayStart } from './day.js?v=106';
+import { STORY, tone } from './today.js?v=104';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);

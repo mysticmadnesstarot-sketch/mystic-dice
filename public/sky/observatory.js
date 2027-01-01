@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=164';
+} from './brass.js?v=166';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=163';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=165';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=164';
+} from './sky-date.js?v=166';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=44';
-import { gem, girth } from './gems.js?v=44';
+import { mountForecast } from './forecast.js?v=46';
+import { gem, girth } from './gems.js?v=46';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -430,7 +430,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=182', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=184', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');

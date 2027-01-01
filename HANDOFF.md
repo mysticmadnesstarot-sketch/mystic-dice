@@ -1,7 +1,7 @@
 # Handoff · Claude · 2026-12-31 (payments are ON, live)
 
 ## Event intros (dev only, 2026-12-31)
-Template for seasonal rituals: a story object (`id, season, title, when, object, sections, begin, resume`; see `twelveStory` in public/table/twelve.js) shown by public/table/event-intro.js as a bottom drawer. Begin = joined: the event's object lies on the table for the season (tap to reread) and the table candle is put by until it ends. Not joined: it waits in the drawer under Ritual. Twelve Nights object is an incense pan, an original MMTC drawing (tools/table/make_smoke_bowl.py). Only Twelve Nights exists; drawer entry and table object are still wired to it by id, so generalise both when the next event is built.
+Template for seasonal rituals: a story object (`id, season, title, when, object, sections, begin, resume`; see `twelveStory` in public/table/twelve.js) shown by public/table/event-intro.js as a bottom drawer. Begin = joined: the event's object lies on the table for the season (tap to reread) and the table candle is put by until it ends. Not joined: it waits in the drawer under Ritual. Twelve Nights object is a 3D brass censer with animated smoke, an original MMTC model (public/cards/render/censer-prop.js; drawer picture rendered by tools/table/make_smoke_bowl.py). Only Twelve Nights exists; drawer entry and table object are still wired to it by id, so generalise both when the next event is built.
 
 ## Dev only, waiting on Matthew's "push" (sky and journal)
 
