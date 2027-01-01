@@ -1,5 +1,5 @@
 // The bird's telling: the whole reading at once, written up card by card, to read at their own pace.
-import * as reader from './reader.js?v=83';
+import * as reader from './reader.js?v=84';
 
 const CSS = `
 .telling{position:fixed;inset:0;z-index:1500;display:flex;justify-content:center;background:rgba(10,8,16,.55);pointer-events:auto}

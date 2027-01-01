@@ -2,26 +2,27 @@
 // and the view travels over and tilts up into today's sky. Positions are real (Astronomy Engine, MIT).
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the star figures are real constellations.
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how the active date meets it.
+import { dragSheet } from './sheet-drag.js?v=1';
 import {
   RAD, DAY_MS, HOUR_MS, SIGNS, HOUSES, CLASSICAL_NAMES, OUTER_NAMES, BODY_META,
   norm, wrap, signIndex, loadAstronomy, skySnapshot, nextStation, formatDeg, houseOf,
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=202';
+} from './brass.js?v=203';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=199';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=200';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=200';
+} from './sky-date.js?v=201';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=4';
-import { mountForecast } from './forecast.js?v=81';
-import { gem, girth } from './gems.js?v=81';
+import { mountForecast } from './forecast.js?v=82';
+import { gem, girth } from './gems.js?v=82';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -430,7 +431,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=220', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=221', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -685,13 +686,7 @@ export function initObservatory() {
     addEventListener('keydown', onKey);
 
     const setTall = (tall) => { state.tall = tall; head.setAttribute('aria-expanded', String(tall)); };
-    let pull = null;
-    head.addEventListener('pointerdown', (e) => { pull = e.clientY; head.setPointerCapture?.(e.pointerId); });
-    head.addEventListener('pointerup', (e) => {
-      if (pull === null) return;
-      const dy = e.clientY - pull; pull = null;
-      setTall(Math.abs(dy) < 8 ? !state.tall : dy < 0);
-    });
+    dragSheet(card, { head, isTall: () => state.tall, setTall });
     head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!state.tall); } });
 
     const say = ({ title, keys, blurb = '', copy, ask = '', note = '', meta = '' }) => {
@@ -1485,7 +1480,7 @@ export function initObservatory() {
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(state.sky.bodies.find((b) => b.name === h.b.name)) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => state.sky && showSky() });
       el.querySelector('.sky-top').style.opacity = String(flat ? smooth((state.t - 0.6) / 0.4) : tilt);
-      card.dataset.state = state.t > 0.94 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';
+      card.dataset.state = state.t > 0.94 && state.dir >= 0 ? (state.tall || card.matches('.is-dragging, .is-settling') ? 'expanded' : 'peek') : 'hidden';
       state.raf = requestAnimationFrame(frame);
     }
     function done() {

@@ -339,3 +339,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 - The bird-book.js sheet is called the **Codex** (Matthew, 2027-01-01). Proposed, not yet approved: a small book icon beside every link that opens it.
 
 - 2027-01-01: Forecast blocks now carry their own aspect drawing and dates (solveAspect/archMaker in sky/arches.js); the separate “All active aspects” list is gone. Planets that overlap stay on the ring. Dev only.
+
+- 2027-01-01: The sky sheet and journal sheets follow the finger (sky/sheet-drag.js). Aspect replay is steady and to scale (no easing, no stretching near the line). Dev only, not tried on a phone.
+- Under discussion, do not build yet: compact moon lines in the forecast header, clearer Retrogrades / birth chart buttons, wording for “together” (conjunction), book icon on Codex links.

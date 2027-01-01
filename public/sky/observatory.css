@@ -172,3 +172,9 @@
    Lower the sheet and they come back. */
 .sky .sky-card[data-state="expanded"]:has(.sky-forecast:not([hidden])) { max-height: none; height: calc(100% - 56px - env(safe-area-inset-top)); }
 .sky:has(.sky-card[data-state="expanded"] .sky-forecast:not([hidden])) .sky-top { visibility: hidden; }
+
+/* the sheet follows the finger (sky/sheet-drag.js) */
+.sky .sky-card[data-state="peek"] { touch-action: none; }
+.sky .sky-card.is-dragging, .sky .sky-card.is-settling { max-height: none !important; overflow: hidden; }
+.sky .sky-card.is-dragging { transition: none; }
+.sky .sky-card.is-settling { transition: height .22s cubic-bezier(.2, .8, .3, 1); }

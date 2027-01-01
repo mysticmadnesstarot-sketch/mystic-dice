@@ -3,7 +3,7 @@
 // where they are now, with a tail for the way they are moving. Scrolled to the middle, it plays its last two days.
 // The look was worked out with Matthew in chat, 2027-01-01.
 import { ASPECT_DEFS, bodyLongitude, wrap } from './ephemeris.js?v=2';
-import { gem, girth } from './gems.js?v=81';
+import { gem, girth } from './gems.js?v=82';
 
 const NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const HOUR = 36e5, DAY = 864e5, BACK = 2 * DAY, SAMPLES = 24;
@@ -64,8 +64,9 @@ export function activeAspects(A, when) {
 const TAIL = { Sun: '#ffb547', Moon: '#dad8cf', Mercury: '#c6b7ac', Venus: '#f0ce8a', Mars: '#e4744c', Jupiter: '#e0ae86', Saturn: '#e6cf94', Uranus: '#9adfe2', Neptune: '#7c9df0', Pluto: '#d0b196' };
 const W = 380, H = 150, CX = 190, CY = 112, RX = 174, RY = 74, RAD = Math.PI / 180;
 const at = (deg, k = 1) => [CX + RX * k * Math.cos(deg * RAD), CY - RY * k * Math.sin(deg * RAD)];
-// how far from its line a planet is drawn: small gaps stretched so they show, big ones squeezed to fit
-const spread = (x) => (x ? Math.sign(x) * Math.min(70, 4 * Math.min(1, Math.abs(x) / 0.05) + 18 * Math.abs(x) / Math.sqrt(Math.abs(x) + 0.15)) : 0);
+// Degrees away from the line are drawn at one scale for the whole card, so the speed on screen is the real
+// speed (Matthew, 2027-01-01). The scale fits the furthest either planet gets, and never more than 60 to one.
+const REACH = 70, MOST = 60;
 
 function arc(g, from, to, k = 1) {
   g.beginPath();
@@ -111,7 +112,7 @@ function paint(canvas, card, p) {
   const index = p * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(index));
   const placed = bodies.map((body) => {
     const off = body.path[i] + (body.path[i + 1] - body.path[i]) * (index - i);
-    return { ...body, deg: body.line + spread(off) };
+    return { ...body, deg: body.line + off * card.scale };
   });
 
   for (const body of placed) {
@@ -166,7 +167,8 @@ function cardFor(A, x, now) {
   canvas.setAttribute('aria-label', `${x.a} and ${x.fixed === null ? '' : 'your '}${x.b}, ${x.angle} degrees, ${x.exact ? 'exact' : 'closest'} ${moment}. Tap to play the last two days.`);
   const lasts = x.start && x.end ? `Lasts ${span(x.end - x.start)} · ${span(now - x.start)} in · ${span(x.end - now)} left` : 'A long one: months either side';
   box.append(canvas, node('div', `${lead} · ${moment}`, 'sky-arch-when'), node('div', lasts, 'sky-arch-lasts'));
-  return { box, canvas, x, bodies, p: 1, frame: 0, seen: false };
+  const furthest = Math.max(...bodies.flatMap((body) => body.path.map(Math.abs)));
+  return { box, canvas, x, bodies, scale: Math.min(MOST, REACH / (furthest || 1)), p: 1, frame: 0, seen: false };
 }
 
 function play(card) {
@@ -175,7 +177,7 @@ function play(card) {
   const began = performance.now();
   const tick = (t) => {
     const k = Math.min(1, (t - began) / 2200);
-    card.p = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+    card.p = k; // steady: no easing
     paint(card.canvas, card, card.p);
     if (k < 1 && card.canvas.isConnected) card.frame = requestAnimationFrame(tick);
   };

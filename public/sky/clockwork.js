@@ -1,7 +1,7 @@
 // Clockwork for the pocket instruments: cut brass gears, a watch case with its crown and bow, and a chain.
 // Shared by the moon dial and the astrolabe, so both look like they came off one watchmaker's bench.
-import { ball, brassLinearGradient, makeBrassTextures, drawRivet } from './brass.js?v=202';
-import { smooth, mix, skyCamera, paintNight, paintStars, paintCloth, carryTable } from './look-up.js?v=199';
+import { ball, brassLinearGradient, makeBrassTextures, drawRivet } from './brass.js?v=203';
+import { smooth, mix, skyCamera, paintNight, paintStars, paintCloth, carryTable } from './look-up.js?v=200';
 
 const TAU = Math.PI * 2;
 const TONES = {
