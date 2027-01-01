@@ -2,7 +2,7 @@ import { createCandleProp } from './candle-prop.js?v=7';
 import { createCenserProp } from './censer-prop.js?v=9';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=268';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=269';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,

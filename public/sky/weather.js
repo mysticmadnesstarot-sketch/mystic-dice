@@ -3,7 +3,7 @@
 import { skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
 import { dayStart } from './day.js?v=113';
-import { STORY, tone } from './today.js?v=111';
+import { STORY, tone } from './today.js?v=112';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);

@@ -11,7 +11,7 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=173';
+} from './brass.js?v=174';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
 } from './look-up.js?v=172';
@@ -19,13 +19,13 @@ import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
 } from './sky-date.js?v=173';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=170';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=171';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import * as reader from '../table/reader.js?v=54';
 import { gem, girth } from './gems.js?v=53';
 import { mountForecast } from './forecast.js?v=53';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
-import { buildTimeFlight } from './sky-cinema.js?v=2';
+import { buildTimeFlight } from './sky-cinema.js?v=3';
 
 const WORLD_R = 0.6; // a pocket instrument, a little bigger than the moon dial
 // The works behind the star plate

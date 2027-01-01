@@ -2,7 +2,7 @@
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
 import { dayWeather } from './weather.js?v=54';
-import { dayPage, skyDates } from './today.js?v=111';
+import { dayPage, skyDates } from './today.js?v=112';
 import { dayKey, longDay } from './sky-date.js?v=173';
 import * as reader from '../table/reader.js?v=54';
 
