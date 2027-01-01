@@ -1,40 +1,40 @@
-import * as reader from '../table/reader.js?v=40';
-import { createDemo } from './demo.js?v=48';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=411';
+import * as reader from '../table/reader.js?v=41';
+import { createDemo } from './demo.js?v=49';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=412';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=153';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=93';
+import { getSpreadById } from './data/spreads.js?v=154';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=94';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=221';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=253';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=222';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=254';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=305';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=306';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=265';
+import { DeckGestureController } from './input/gesture-controller.js?v=266';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=632';
+import { TableDrawerController } from '../table/drawer.js?v=633';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=517';
-import { refreshDiceBox } from '../table/wood.js?v=193';
+import { TABLE_TOOLS } from '../table/tools.js?v=518';
+import { refreshDiceBox } from '../table/wood.js?v=194';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=301';
-import { initShareSpread } from './share-spread.js?v=287';
-import { initJournal } from '../journal/journal.js?v=199';
+import { TableMats } from './render/table-mats.js?v=302';
+import { initShareSpread } from './share-spread.js?v=288';
+import { initJournal } from '../journal/journal.js?v=201';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=158';
-import { createCrowProp } from './render/crow-prop.js?v=248';
-import { LIMITS } from '../table/sitting.js?v=164';
-import { initWick } from '../table/wick.js?v=260';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=159';
+import { createCrowProp } from './render/crow-prop.js?v=249';
+import { LIMITS } from '../table/sitting.js?v=165';
+import { initWick } from '../table/wick.js?v=261';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=517';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=518';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -831,21 +831,121 @@ async function initTarotCards() {
       const card = model.getCard(id), n = i + 1;
       if (!card || card.zone !== 'on-table' || n > now.night) continue;
       let night = saved.nights[n];
-      if (!night) {
-        if (Object.values(saved.nights).some((x) => x.id === id && x.deck === activeDeckId)) continue; // moved, not drawn
+      // A new card laid on the month takes the old one's place, as with the card of the day
+      if (!night || night.id !== id || night.deck !== activeDeckId) {
+        if (Object.values(saved.nights).some((other) => other.id === id && other.deck === activeDeckId)) continue; // moved, not drawn
         saved.deck = activeDeckId;
         night = saved.nights[n] = { id, deck: activeDeckId, reversed: card.reversed, seen: false }; // each night may come from its own deck
         saveNights(saved);
       }
       if (night.id === id && night.deck === activeDeckId && card.faceUp && !night.seen && journalReady) {
         night.seen = true;
+        const reading = String(getCardMeaning(card)?.[card.reversed ? 'reversed' : 'upright'] || '');
+        night.text = (reading.match(/^.*?[.!?](?=\s|$)/) || [reading])[0];
         saveNights(saved);
         readingJournal.record({ spread: { id: 'twelve-nights', name: 'Twelve Nights' }, entries: collectTableEntriesForReading().entries.filter((e) => e.slotIndex === i).map((e) => ({ ...e, slotLabel: MONTHS[i] })) });
       }
     }
   }
+  /** Lays the live deck's own nights back on their months. */
+  function layNights(saved) {
+    for (const [n, night] of Object.entries(saved.nights)) {
+      if (night.deck !== activeDeckId) continue;
+      const at = model.deckIds.indexOf(night.id);
+      if (at < 0) continue;
+      model.deckIds.push(...model.deckIds.splice(at, 1));
+      model.getCard(night.id).reversed = night.reversed;
+      const card = model.drawTopCard({ faceUp: night.seen, force: true });
+      if (!card) continue;
+      sim.wantedSlot = Number(n) - 1;
+      sim.placeDrawnCard(card.id, sittingSpot());
+      card.faceUp = night.seen;
+    }
+  }
+  // A month whose deck is away is held by the mat itself: a picture of the card, where it was laid.
+  const keptArt = new Map(), keptDecks = new Map();
+  const deckFile = (deck) => {
+    if (!keptDecks.has(deck)) keptDecks.set(deck, fetch(`/cards/decks/${deck}/manifest.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return keptDecks.get(deck);
+  };
+  function keptPicture(night) {
+    const key = `night:${night.deck}:${night.id}:${night.seen ? (night.reversed ? 'r' : 'u') : 'back'}`;
+    if (keptArt.has(key)) return keptArt.get(key);
+    const art = { key, canvas: null, name: '' };
+    keptArt.set(key, art);
+    deckFile(night.deck).then((file) => {
+      const card = file?.cards?.find((c) => c.id === night.id);
+      const src = night.seen ? card?.image : file?.back?.image;
+      art.name = card?.name || card?.title || '';
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 300; canvas.height = Math.round(300 * (sim.cardH || 1.72) / (sim.cardW || 1));
+        const g = canvas.getContext('2d');
+        g.beginPath(); g.roundRect(0, 0, canvas.width, canvas.height, 16); g.clip();
+        if (night.seen && night.reversed) { g.translate(canvas.width, canvas.height); g.rotate(Math.PI); }
+        const fit = Math.max(canvas.width / img.width, canvas.height / img.height);
+        g.drawImage(img, (canvas.width - img.width * fit) / 2, (canvas.height - img.height * fit) / 2, img.width * fit, img.height * fit);
+        art.canvas = canvas;
+        syncKeptNights();
+      };
+      img.src = `/cards/decks/${night.deck}/${src}`;
+    });
+    return art;
+  }
+  const nightAway = (night) => !(deckOnTable && night.deck === activeDeckId) && !parked.has(night.deck);
+  function syncKeptNights() {
+    if (!renderer.mats) return;
+    const now = activeSpreadId === 'twelve-nights' && nightNow();
+    const slots = now ? getSpreadById('twelve-nights').slots : [];
+    renderer.mats.kept = now ? Object.entries(loadNights(now.year).nights).filter(([, night]) => nightAway(night)).flatMap(([n, night]) => {
+      const art = keptPicture(night), slot = slots[n - 1];
+      return art.canvas && slot ? [{ slot: `night${n}`, key: art.key, canvas: art.canvas, x: slot.x, y: slot.y, w: sim.cardW, h: sim.cardH, rot: 0, alpha: 1, month: Number(n) }] : [];
+    }) : [];
+  }
+  /** A tap on one of the mat's own cards says what it is, and can take it off so another is drawn. */
+  function askKeptNight(month) {
+    const now = nightNow(), night = now && loadNights(now.year).nights[month];
+    if (!night || document.querySelector('.ask-sheet')) return;
+    const title = night.seen ? `${MONTHS[month - 1]}: ${keptPicture(night).name}` : `${MONTHS[month - 1]}’s card`;
+    ask({ title, text: night.seen ? night.text || '' : 'It hasn’t been turned over yet.', keep: 'Keep it', away: 'Remove it' }, () => {
+      const saved = loadNights(now.year);
+      delete saved.nights[month];
+      saveNights(saved);
+      syncResting();
+      updateHud();
+    });
+  }
+  function ask({ title, text, keep, away }, onAway, onKeep = () => {}) {
+    const sheet = document.createElement('dialog');
+    sheet.className = 'ask-sheet';
+    sheet.setAttribute('aria-labelledby', 'ask-title');
+    sheet.innerHTML = '<h2 id="ask-title"></h2><p></p><div><button type="button" value="keep"></button><button type="button" value="away"></button></div>';
+    sheet.querySelector('h2').textContent = title;
+    sheet.querySelector('p').textContent = text;
+    const [first, second] = sheet.querySelectorAll('button');
+    first.textContent = keep; second.textContent = away;
+    const done = (gone) => { sheet.close(); sheet.remove(); (gone ? onAway : onKeep)(); };
+    sheet.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) done(b.value === 'away'); else if (e.target === sheet) done(false); });
+    sheet.addEventListener('cancel', (e) => { e.preventDefault(); done(false); });
+    for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
+    document.body.appendChild(sheet);
+    sheet.showModal();
+  }
+  {
+    let press = null;
+    canvas.addEventListener('pointerdown', (e) => { press = { x: e.clientX, y: e.clientY }; });
+    canvas.addEventListener('pointerup', (e) => {
+      const from = press; press = null;
+      if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 8) return;
+      const box = canvas.getBoundingClientRect(), pt = renderer.screenToTable(e.clientX, e.clientY, 0);
+      const hit = pt && renderer.mats?.kept?.find((k) => Math.abs(pt.x - k.x) < k.w / 2 && Math.abs(pt.y - k.y) < k.h / 2);
+      if (hit && box.width) askKeptNight(hit.month);
+    });
+  }
   /** Sets out the mat with the nights drawn so far, ready for the next one. */
-  async function openTwelve(lead = null) {
+  async function openTwelve() {
     const now = nightNow();
     if (!now) return;
     if (firstSit) { firstSit = false; finishGuide(); }
@@ -861,11 +961,9 @@ async function initTarotCards() {
     actions.gatherAll();
     const spread = getSpreadById('twelve-nights');
     spread.open = now.night;
-    // Every deck that has given a night comes out with its cards; the one used last is dealt last, so it is in hand
-    const used = [...new Set(Object.values(saved.nights).map((x) => x.deck))].filter((d) => d !== saved.deck && ALLOWED_DECK_IDS.has(d));
-    let decks = [...used, saved.deck && ALLOWED_DECK_IDS.has(saved.deck) ? saved.deck : activeDeckId];
-    // A deck they've just picked for tonight comes out in hand, beside as many earlier ones as the cloth holds
-    if (lead) decks = [...decks.filter((d) => d !== lead).slice(-(MAX_DECKS - 1)), lead];
+    // Nothing comes to the table that wasn't there: decks already out get their nights back, the mat holds the others
+    const current = deckOnTable ? activeDeckId : (saved.deck && ALLOWED_DECK_IDS.has(saved.deck) ? saved.deck : activeDeckId);
+    const decks = [...[...parked.keys()].filter((d) => d !== current && getToolById(d)?.kind === 'deck'), current];
     for (const deck of decks) {
       if (!(deckOnTable && activeDeckId === deck)) {
         quietTable = true;
@@ -873,18 +971,7 @@ async function initTarotCards() {
       }
       if (activeSpreadId !== 'twelve-nights') actions.selectSpread('twelve-nights');
       syncResting();
-      for (const [n, night] of Object.entries(saved.nights)) {
-        if (night.deck !== activeDeckId) continue;
-        const at = model.deckIds.indexOf(night.id);
-        if (at < 0) continue;
-        model.deckIds.push(...model.deckIds.splice(at, 1));
-        model.getCard(night.id).reversed = night.reversed;
-        const card = model.drawTopCard({ faceUp: night.seen, force: true });
-        if (!card) continue;
-        sim.wantedSlot = n - 1;
-        sim.placeDrawnCard(card.id, sittingSpot());
-        card.faceUp = night.seen;
-      }
+      layNights(saved);
     }
     if (deckOnTable) { const c = clampToCloth(activeDeckId, 0, 3.5); sim.setDeckHome(c.x, c.y, false); } // above January to April
     syncResting();
@@ -940,6 +1027,7 @@ async function initTarotCards() {
     if (guideStep !== 'done') guideWatch();
     keepDayCard();
     keepNights();
+    syncKeptNights();
     if (journalReady && guideStep === 'done' && !firstSit) readingJournal.watch();
     const s = model.getSummary();
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
@@ -1081,6 +1169,7 @@ async function initTarotCards() {
       }
     }
     sim.reservedSlots = taken;
+    syncKeptNights();
     // Every deck knows where the others' cards lie, so a card set down on them rests on top
     const every = () => [...(deckOnTable ? [{ model, sim }] : []), ...parked.values()];
     for (const d of every()) {
@@ -1210,6 +1299,7 @@ async function initTarotCards() {
     deckOnTable = false;
     renderer.setDeckVisible(false);
     saveTableState(null);
+    syncResting();
     audio.playDeckPickOrSet(true);
     if (tableDrawer) {
       tableDrawer.updatePutAwayDropZone(false);
@@ -1680,6 +1770,12 @@ async function initTarotCards() {
 
     returnCardToDeck(cardId) {
       if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
+      const now = activeSpreadId === 'twelve-nights' && nightNow();
+      if (now) {
+        const saved = loadNights(now.year);
+        const n = Object.keys(saved.nights).find((k) => saved.nights[k].id === cardId && saved.nights[k].deck === activeDeckId);
+        if (n) { delete saved.nights[n]; saveNights(saved); }
+      }
       if (model.returnCardToDeck(cardId)) {
         if (bagged()) {
           audio.playStoneClick ? audio.playStoneClick(1.06) : audio.playCardSlide(0.45);
@@ -2418,7 +2514,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=178').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=179').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2497,10 +2593,14 @@ async function initTarotCards() {
     if (window.mmTrack) window.mmTrack('drawer', id);
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
-      // On the twelve nights mat, a new deck must not leave earlier months looking empty: their cards come back with it
-      const relay = !quietTable && activeSpreadId === 'twelve-nights' && Object.values(loadNights(nightNow()?.year).nights).some((n) => !isOut(n.deck)); // their own deck included, if it was just put away
+      const onNights = !quietTable && activeSpreadId === 'twelve-nights' && nightNow();
       const live = makeDeckLive(id, at);
-      if (relay) Promise.resolve(live).then(() => { if (activeDeckId === id && activeSpreadId === 'twelve-nights') openTwelve(id); });
+      if (onNights) Promise.resolve(live).then(() => {
+        if (activeDeckId !== id || activeSpreadId !== 'twelve-nights') return;
+        syncResting(); // its months are free for it now
+        layNights(loadNights(nightNow().year));
+        updateHud();
+      });
       if (stayOnDay) Promise.resolve(live).then(() => {
         if (activeDeckId !== id) return;
         actions.selectSpread('daily');
@@ -2525,25 +2625,13 @@ async function initTarotCards() {
   function askPutAway(id) {
     const live = deckOnTable && activeDeckId === id;
     const out = (live ? model : parked.get(id)?.model)?.tableIds.length || 0;
-    if (!out || guideStep !== 'done') { putAwayTool(id); return; }
+    // The twelve nights mat holds on to its cards, so putting a deck away there loses nothing
+    if (!out || guideStep !== 'done' || activeSpreadId === 'twelve-nights') { putAwayTool(id); return; }
     if (document.querySelector('.ask-sheet')) return;
-    const sheet = document.createElement('dialog');
-    sheet.className = 'ask-sheet';
-    sheet.setAttribute('aria-labelledby', 'ask-title');
-    const nights = activeSpreadId === 'twelve-nights' ? ' The nights you’ve drawn stay saved.' : '';
-    sheet.innerHTML = `<h2 id="ask-title">Put this deck away?</h2><p>Your spread with this deck will be cleared from the table.${nights}</p><div><button type="button" value="keep">Keep it out</button><button type="button" value="away">Put it away</button></div>`;
-    const done = (away) => {
-      sheet.close();
-      sheet.remove();
-      if (away) { putAwayTool(id); return; }
+    ask({ title: 'Put this deck away?', text: 'Your spread with this deck will be cleared from the table.', keep: 'Keep it out', away: 'Put it away' }, () => putAwayTool(id), () => {
       // It was likely dragged up to the edge to get here: stand it back where a deck rests
       if (live && sim.setDeckHome) { const c = deckColumn(id); sim.setDeckHome(c.x, c.y, true); saveTools(); }
-    };
-    sheet.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) done(b.value === 'away'); else if (e.target === sheet) done(false); });
-    sheet.addEventListener('cancel', (e) => { e.preventDefault(); done(false); });
-    for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
-    document.body.appendChild(sheet);
-    sheet.showModal();
+    });
   }
 
   function putAwayTool(id) {

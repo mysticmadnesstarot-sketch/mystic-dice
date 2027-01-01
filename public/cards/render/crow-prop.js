@@ -1,8 +1,8 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createBooksProp } from './books-prop.js?v=59';
-import { createLanternProp } from './lantern-prop.js?v=238';
-import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=75';
+import { createBooksProp } from './books-prop.js?v=60';
+import { createLanternProp } from './lantern-prop.js?v=239';
+import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=76';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const READS_FOR = 25; // seconds with his book before he nods off
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)

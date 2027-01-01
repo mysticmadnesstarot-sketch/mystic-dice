@@ -1,5 +1,5 @@
 // When the small Moon waits on the table, and what it says. No drawing here, so it can be tested on its own.
-import { dayKey, nextMoons } from '../sky/sky-date.js?v=158';
+import { dayKey, nextMoons } from '../sky/sky-date.js?v=159';
 
 const DAY = 864e5;
 const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];

@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=253';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=254';
 
 import { DISSOLVE_MS, TAIL } from './mat-dissolve.js?v=1';
 
@@ -137,7 +137,7 @@ export class TableMats {
   }
   _flats(slots) {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
-    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.slots.size)) return;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.kept?.length && !this.slots.size)) return;
     const list = [];
     const next = this.altar && this._altarTexture(this.altar);
     // The old mat stays whole until the new one has arrived. Then it comes apart into wisps with the new one under it
@@ -166,7 +166,9 @@ export class TableMats {
       const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true, 0, 1]);
     } else this._dropSpread();
-    if (!list.length && !this.loose.length && !this.slots.size) return;
+    // Cards the mat holds for itself (the nights whose deck is away) lie on it like anything else on the cloth
+    const lying = slots?.length && this.kept?.length ? [...this.loose, ...this.kept] : this.loose;
+    if (!list.length && !lying.length && !this.slots.size) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted, gone, shade] of list) {
       if (lifted && wisps) { r.matWisps(wisps[0], CENTER.x, CENTER.y, MAT_SIDE, -Math.PI / 4, wisps[1]); wisps = null; } // under the spread's own mat
@@ -180,9 +182,9 @@ export class TableMats {
     if (wisps) r.matWisps(wisps[0], CENTER.x, CENTER.y, MAT_SIDE, -Math.PI / 4, wisps[1]);
     r.useFlat();
     gl.uniform1f(r.cardLocs.uDissolve, 0);
-    for (const [slot, key] of this.slots) if (!this.loose.some((it) => it.slot === slot)) { const e = this.tex.get(key); if (e) gl.deleteTexture(e.tex); this.tex.delete(key); this.slots.delete(slot); }
+    for (const [slot, key] of this.slots) if (!lying.some((it) => it.slot === slot)) { const e = this.tex.get(key); if (e) gl.deleteTexture(e.tex); this.tex.delete(key); this.slots.delete(slot); }
     // Small things lying loose on the cloth, under every card: { slot, key, canvas, x, y, w, h, rot, alpha, thin }
-    for (const it of this.loose) {
+    for (const it of lying) {
       if (!(it.alpha > 0)) continue;
       const old = this.slots.get(it.slot);
       if (old !== it.key) { const e = this.tex.get(old); if (e) { gl.deleteTexture(e.tex); this.tex.delete(old); } this.slots.set(it.slot, it.key); }
