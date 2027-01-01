@@ -1,7 +1,7 @@
 // Weekly free draws. Nothing is limited until payments are open (the server's `ready`).
 // Dev and local copies only: ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
-import { showDeckIntro } from './deck-intro.js?v=173';
+import { showDeckIntro } from './deck-intro.js?v=175';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'hilma-af-klint', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
@@ -99,6 +99,14 @@ if (mode) {
       }
       for (const type of ['pointerdown', 'keydown']) set.addEventListener(type, (e) => e.stopPropagation());
       return set;
+    },
+    // For the tag on a deck out on the table: what's left this week (null when it has no limit), and why.
+    allowance(id) { const a = access(id); return a && ['trial', 'used-up'].includes(a.state) ? a.left : null; },
+    explain(id, name) {
+      const a = access(id);
+      if (a?.state !== 'trial') { lockSheet(id, name); return; }
+      showDeckIntro({ id, name, note: a.left + ' of this week’s ' + WEEKLY_FREE_DRAWS + ' free draws left with this deck. They reset Monday.',
+        actions: [{ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true }, ...offers(id, name)] });
     },
     closed(manifest, quiet) {
       const a = access(manifest.id);
