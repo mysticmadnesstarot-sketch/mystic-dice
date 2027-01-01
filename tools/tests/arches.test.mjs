@@ -11,7 +11,7 @@ const square = list.find((x) => x.a === 'Venus' && x.b === 'Jupiter');
 assert.equal(square.angle, 90);
 assert.ok(Math.abs(square.peak - new Date('2027-01-03T17:55Z')) < 20 * 60e3, square.peak.toISOString());
 assert.ok(square.start < now && square.end > square.peak && !square.passed && square.exact);
-assert.ok(square.motion.Venus > 0 && square.motion.Jupiter < 0, 'Jupiter is retrograde');
+assert.ok(square.motion[[square.a, square.b].indexOf('Venus')] > 0 && square.motion[[square.a, square.b].indexOf('Jupiter')] < 0, 'Jupiter is retrograde');
 // coming peaks first, soonest at the top; then those just past, latest first
 const coming = list.filter((x) => !x.passed), past = list.filter((x) => x.passed);
 assert.deepEqual(list, [...coming, ...past]);

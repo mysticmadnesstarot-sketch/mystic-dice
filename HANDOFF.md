@@ -337,3 +337,5 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 
 - 2027-01-01: Fixed: putting a deck away (to swap it) no longer ends the card of the day or hides its mat. Dev only.
 - Name for the bird-book.js sheet is still open: “Almanac” is on dev but Matthew says it is wrong (it is an explainer). Waiting on Compendium / Lesson Book / Textbook.
+
+- 2027-01-01: Forecast blocks now carry their own aspect drawing and dates (solveAspect/archMaker in sky/arches.js); the separate “All active aspects” list is gone. Planets that overlap stay on the ring. Dev only.

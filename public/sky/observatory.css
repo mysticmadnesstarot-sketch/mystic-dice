@@ -163,15 +163,10 @@
 .sky-forecast .sky-forecast-signs { opacity: 0.85; font-style: italic; }
 
 /* All active aspects (sky/arches.js), in the forecast sheet's own dress: hairlines between, the sheet's display face */
-.sky-forecast .sky-arches { margin-top: 18px; }
-.sky-forecast .sky-arch { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(238, 245, 255, .16); text-align: center; }
-.sky-forecast .sky-arch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-align: left; }
-.sky-forecast .sky-arch-head b { font: italic 500 22px/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
-.sky-forecast .sky-arch-head span { font-size: 12.5px; opacity: .7; text-align: right; white-space: nowrap; }
+.sky-forecast .sky-arch { text-align: center; margin: 2px 0 8px; }
 .sky .sky-forecast .sky-arch canvas { position: static; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 380 / 150; margin: 4px 0; touch-action: pan-y; pointer-events: auto; cursor: pointer; }
 .sky-forecast .sky-arch-when { font-size: 14px; }
 .sky-forecast .sky-arch-lasts, .sky-forecast .sky-arch-note { font-size: 12.5px; opacity: .6; }
-.sky-forecast .sky-arches-jump { margin: 6px 0; }
 
 /* The forecast sheet takes nearly the whole screen, and the date controls step away behind it (Matthew, 2027-01-01).
    Lower the sheet and they come back. */

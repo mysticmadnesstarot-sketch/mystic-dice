@@ -1,29 +1,30 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=80';
-import { aspectArches } from './arches.js?v=7';
-import { dayPage, skyDates } from './today.js?v=138';
-import { dayKey, longDay } from './sky-date.js?v=198';
-import * as reader from '../table/reader.js?v=81';
+import { ASPECT_DEFS } from './ephemeris.js?v=2';
+import { dayWeather } from './weather.js?v=81';
+import { archMaker } from './arches.js?v=8';
+import { dayPage, skyDates } from './today.js?v=139';
+import { dayKey, longDay } from './sky-date.js?v=199';
+import * as reader from '../table/reader.js?v=82';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
-// The angle and its dates. A tap opens the bird's page on what the degrees mean.
+// What the degrees mean: a tap opens that page.
 const why = (x) => {
-  const b = node('button', `${x.exact} · ${x.when}`, 'sky-forecast-why');
+  const b = node('button', `What ${ASPECT_DEFS.find((d) => d.verb === x.touch.verb).angle}° means ›`, 'sky-forecast-why');
   b.type = 'button';
   b.addEventListener('click', () => import('../table/bird-book.js?v=2').then((m) => m.showBirdBook()));
   return b;
 };
 
-function part(title, f, areas) {
+function part(title, f, areas, draw) {
   const box = node('section');
   box.append(node('h3', title), node('h2', f.sky));
   if (!f.items.length) box.append(node('p', 'Nothing is pulling hard. Go at your own pace.'));
   for (const x of f.items) {
     const it = node('article');
-    it.append(node('h4', x.title), node('p', x.signs, 'sky-forecast-signs'), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), why(x));
+    it.append(node('h4', x.title), draw(x.touch), node('p', x.signs, 'sky-forecast-signs'), node('p', x.weather), node('p', `Handle it: ${x.handle}`), node('p', x.example, 'sky-forecast-scene'), why(x));
     box.append(it);
   }
   if (areas) {
@@ -69,20 +70,16 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky', into = n
       hear.addEventListener('click', () => {
         if (hear.textContent === 'Stop') { reader.stop(); return; }
         reader.wake();
-        const words = [...sheet.querySelectorAll('h3, h2, h4:not(.sky-arches h4), p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
+        const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
         reader.read(words, () => { hear.textContent = 'Read it to me'; });
         hear.textContent = 'Stop';
       });
       const back = dates.back.length ? ` Retrograde: ${dates.back.map((x) => x.name).join(', ')}.` : '';
+      const draw = archMaker(A, moment);
       sheet.replaceChildren(hear, node('p', longDay(moment), 'sky-forecast-day'), node('p', `Moon in ${dates.moon.sign}.${back}`, 'sky-forecast-day'),
+        node('div', 'The fine lines mark the exact moment. Tap a picture to replay its last two days.', 'sky-arch-note'),
         // their own day first, so it matches the check-in they tapped from
-        ...(w.you ? [part('You', w.you, mine.areas), part('Everyone', w.everyone, null)] : [part('Everyone', w.everyone, mine.areas), node('p', 'Add your birth chart to get your own forecast.')]));
-      // every angle in effect, drawn: the technical view, under the plain words
-      const arches = aspectArches(A, moment), jump = node('button', 'All active aspects ↓', 'sky-back sky-arches-jump');
-      jump.type = 'button';
-      jump.addEventListener('click', () => arches.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-      [...sheet.querySelectorAll('.sky-forecast-day')].pop().after(jump);
-      sheet.append(arches);
+        ...(w.you ? [part('You', w.you, mine.areas, draw), part('Everyone', w.everyone, null, draw)] : [part('Everyone', w.everyone, mine.areas, draw), node('p', 'Add your birth chart to get your own forecast.')]));
       sheet.scrollTop = 0;
     }).catch(() => {
       shown = ''; sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
