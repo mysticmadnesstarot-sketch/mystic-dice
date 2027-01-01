@@ -55,7 +55,7 @@ function deviceVoice(text) {
 
 /** The bird's own voice; everything else is read in the app's. Played faster to lift the pitch,
  *  so it is asked for slower to keep an ordinary pace. */
-export const BIRD = { voice: 'sv-SE-Chirp3-HD-Enceladus', rate: 0.8, pitch: 1.25 };
+export const BIRD = { voice: 'sv-SE-Chirp3-HD-Enceladus', rate: 0.84, pitch: 1.25 };
 
 async function serviceVoice(text, mine, as) {
   const r = await fetch('/api/voice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, voice: as?.voice || '', rate: as?.rate }) });
