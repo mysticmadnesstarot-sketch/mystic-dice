@@ -92,39 +92,41 @@ const FLAT_FRAG = `
     gl_FragColor = vec4(uColor.rgb, uColor.a * a);
   }`;
 
-// One strand of smoke: a narrow thread at the coal that sways wider, curls and thins away as it climbs.
+// One strand of smoke: a narrow thread at the coal that sways wider, curls and thins away as it
+// climbs off the top of the screen. The curls are measured in height, so they keep their size however far it goes.
 const SMOKE_VERT = `
-  attribute vec2 aAt; // x: 0 at the coal, 1 at the top; y: -1 or 1 across the strand
+  attribute vec2 aAt; // x: 0 at the coal, 1 above the screen; y: -1 or 1 across the strand
   uniform mat4 uViewProj;
   uniform vec3 uBase, uRight, uUp;
   uniform mediump float uTime, uSeed;
   uniform float uTall;
   varying vec2 vAt;
-  float bend(float t) {
-    return pow(t, 1.35) * (0.34 * sin(t * 6.5 - uTime * 1.25 + uSeed * 2.1)
-      + 0.17 * sin(t * 13.0 - uTime * 2.2 + uSeed * 5.3)) + 0.22 * t * t * sin(uTime * 0.31 + uSeed);
-  }
+  varying float vH;
   void main() {
-    float t = aAt.x;
-    float wide = 0.05 + 0.34 * pow(t, 1.4);
-    float curl = pow(t, 2.0) * 0.13 * cos(t * 17.0 - uTime * 2.4 + uSeed * 3.0);
-    vec3 p = uBase + uUp * (t * uTall + curl) + uRight * (bend(t) + aAt.y * wide);
-    vAt = aAt;
+    float h = aAt.x * uTall;
+    float reach = min(h * 0.13, 0.62);
+    float bend = reach * (0.75 * sin(h * 1.7 - uTime * 1.25 + uSeed * 2.1) + 0.35 * sin(h * 3.6 - uTime * 2.2 + uSeed * 5.3))
+      + min(h * 0.07, 0.8) * sin(h * 0.33 - uTime * 0.31 + uSeed);
+    float wide = 0.05 + min(h * 0.085, 0.52);
+    float curl = min(h * 0.04, 0.12) * cos(h * 4.6 - uTime * 2.4 + uSeed * 3.0);
+    vec3 p = uBase + uUp * (h + curl) + uRight * (bend + aAt.y * wide);
+    vAt = aAt; vH = h;
     gl_Position = uViewProj * vec4(p, 1.0);
   }`;
 const SMOKE_FRAG = `
   precision mediump float;
   uniform float uTime, uSeed, uAlpha;
   varying vec2 vAt;
+  varying float vH;
   void main() {
-    float t = vAt.x, s = vAt.y;
-    float a1 = 0.42 * sin(t * 11.0 - uTime * 2.0 + uSeed), a2 = -0.5 * sin(t * 8.0 - uTime * 1.5 + uSeed * 2.0);
-    float thread = exp(-pow((s - a1 * t) * mix(3.2, 6.5, t), 2.0)) + 0.7 * exp(-pow((s - a2 * t) * mix(4.0, 7.5, t), 2.0));
-    float haze = (1.0 - s * s) * 0.22 * t;
-    float wisp = 0.72 + 0.28 * sin(t * 23.0 - uTime * 3.1 + s * 3.0 + uSeed);
-    float fade = smoothstep(0.0, 0.07, t) * (1.0 - smoothstep(0.45, 1.0, t));
+    float s = vAt.y, k = clamp(vH / 4.0, 0.0, 1.0);
+    float a1 = 0.42 * sin(vH * 3.0 - uTime * 2.0 + uSeed), a2 = -0.5 * sin(vH * 2.2 - uTime * 1.5 + uSeed * 2.0);
+    float thread = exp(-pow((s - a1 * k) * mix(3.2, 6.0, k), 2.0)) + 0.7 * exp(-pow((s - a2 * k) * mix(4.0, 7.0, k), 2.0));
+    float haze = (1.0 - s * s) * 0.20 * k;
+    float wisp = 0.72 + 0.28 * sin(vH * 6.5 - uTime * 3.1 + s * 3.0 + uSeed);
+    float fade = smoothstep(0.0, 0.22, vH) * (1.0 - 0.55 * smoothstep(0.1, 1.0, vAt.x));
     float a = (thread * wisp + haze) * fade * (1.0 - smoothstep(0.75, 1.0, abs(s))) * uAlpha;
-    gl_FragColor = vec4(mix(vec3(0.80, 0.79, 0.80), vec3(0.97, 0.95, 0.92), t), clamp(a, 0.0, 0.85));
+    gl_FragColor = vec4(mix(vec3(0.80, 0.79, 0.80), vec3(0.97, 0.95, 0.92), k), clamp(a, 0.0, 0.85));
   }`;
 
 const BOWL = [[0,0],[27,0],[30,2],[29,5],[21,7],[14,11],[13,14],[17,17],[31,21],[43,29],[49,39],[50,45],[53,46],[55,49],[54,52],[50,52],[47,50],[45,45],[43,40]];
@@ -134,7 +136,7 @@ const BEAD = [[0,0],[3.6,0.6],[4.2,2.8],[2.8,5],[0,5.6]];
 // [x, y, height, size, turn] for each lump lying on the ash
 const COALS = [[-9,-4,45,1.15,1], [10,-6,45,1.0,2], [1,10,45,1.05,3], [17,9,43.5,0.7,4], [-18,11,43.5,0.65,5]];
 const BEADS = [[-6,-4,55.5,0.85], [5,-7,54,0.65], [2,6,55,0.75], [-1,-1,53.5,0.6], [-25,-13,44,0.8], [22,-17,43.5,0.62], [27,3,43,0.55]];
-const STEPS = 56;
+const STEPS = 200;
 
 export function createCenserProp(renderer) {
   const gl = renderer.gl;
@@ -220,9 +222,16 @@ export function createCenserProp(renderer) {
       gl.vertexAttribPointer(smoke.aAt, 2, gl.FLOAT, false, 0, 0);
       gl.uniformMatrix4fv(smoke.uViewProj, false, renderer.viewProj);
       gl.uniform3fv(smoke.uRight, right); gl.uniform3fv(smoke.uUp, up);
-      for (const [x, y, z, tall, seed, alpha] of [[-7, -3, 58, 3.3, 0.4, 0.8], [8, -5, 55, 2.7, 2.6, 0.6], [2, 9, 56, 2.1, 4.4, 0.46]]) {
-        gl.uniform3f(smoke.uBase, c.x + x * U, c.y + y * U, z * U);
-        gl.uniform1f(smoke.uTall, tall); gl.uniform1f(smoke.uSeed, seed); gl.uniform1f(smoke.uAlpha, alpha);
+      // how far up the world a strand has to go to leave the screen from where it starts
+      const screenY = (p) => {
+        const m = renderer.viewProj, at = (r) => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r];
+        return at(1) / at(3);
+      };
+      for (const [x, y, z, seed, alpha] of [[-7, -3, 58, 0.4, 0.8], [8, -5, 55, 2.6, 0.6], [2, 9, 56, 4.4, 0.46]]) {
+        const base = [c.x + x * U, c.y + y * U, z * U];
+        const from = screenY(base), rise = screenY(base.map((v, i) => v + up[i])) - from;
+        gl.uniform3fv(smoke.uBase, base);
+        gl.uniform1f(smoke.uTall, Math.max(3, Math.min(40, (1.2 - from) / Math.max(rise, 0.001)))); gl.uniform1f(smoke.uSeed, seed); gl.uniform1f(smoke.uAlpha, alpha);
         gl.uniform1f(smoke.uTime, time);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, (STEPS + 1) * 2);
       }
