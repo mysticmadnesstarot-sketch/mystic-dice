@@ -1,7 +1,7 @@
 // Weekly free draws. Nothing is limited until payments are open (the server's `ready`).
 // Dev and local copies only: ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
-import { showDeckIntro } from './deck-intro.js?v=175';
+import { showDeckIntro } from './deck-intro.js?v=177';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'hilma-af-klint', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
@@ -58,20 +58,30 @@ export function markTile(tile, item, featured) {
   paint(tile);
 }
 
+// The reason, said first and in plain words: what ran out, and the day it comes back.
+function reason(a) {
+  if (a.state === 'sign-in') return { title: 'Sign in to draw from this deck', text: 'A free account gets ' + WEEKLY_FREE_DRAWS + ' cards a week with it.' };
+  const d = new Date();
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  const back = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  if (a.left) return { title: a.left + ' of ' + WEEKLY_FREE_DRAWS + ' free draws left', text: 'With this deck, this week. You get ' + WEEKLY_FREE_DRAWS + ' again on ' + back + '.' };
+  return { title: 'You’ve used all ' + WEEKLY_FREE_DRAWS + ' free draws', text: 'That’s this week’s limit for this deck. They come back ' + back + ', and your spread stays on the table.' };
+}
+function reasonBlock(a) {
+  const { title, text } = reason(a), box = document.createElement('div'), head = document.createElement('strong'), body = document.createElement('span');
+  box.className = 'deck-why';
+  head.textContent = title; body.textContent = text;
+  box.append(head, body);
+  return box;
+}
 // Says why a deck is locked and when it returns. open, when given, still lets them see the deck.
 function lockSheet(id, name, open) {
-  const actions = [];
-  let note;
-  if (pay.signedIn) {
-    note = 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back Monday, and your spread stays on the table. Favorite the deck and it’s first in the drawer when they do.';
-    actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
-  } else {
-    note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';
-    actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
-  }
+  const a = access(id) || { state: 'used-up', left: 0 }, actions = [];
+  if (pay.signedIn) actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
+  else actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   actions.push(...offers(id, name));
   if (open) actions.push({ label: 'Look at deck info', run: open });
-  showDeckIntro({ id, name, note, actions });
+  showDeckIntro({ id, name, why: reasonBlock(a), actions });
 }
 
 // Returns true when it showed the locked sheet in place of opening the deck.
@@ -87,9 +97,11 @@ if (mode) {
   globalThis.mmDraws = {
     // For the deck's info card: a buy button for a limited deck not yet owned, else nothing.
     buyButton(id, name) {
-      if (!pay?.deckCents || !access(id)) return null;
+      const a = access(id);
+      if (!a || a.state === 'featured') return null;
       const set = document.createElement('div');
       set.className = 'deck-buy';
+      set.append(reasonBlock(a));
       for (const { label, run } of offers(id, name)) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -102,12 +114,7 @@ if (mode) {
     },
     // For the tag on a deck out on the table: what's left this week (null when it has no limit), and why.
     allowance(id) { const a = access(id); return a && ['trial', 'used-up'].includes(a.state) ? a.left : null; },
-    explain(id, name) {
-      const a = access(id);
-      if (a?.state !== 'trial') { lockSheet(id, name); return; }
-      showDeckIntro({ id, name, note: a.left + ' of this week’s ' + WEEKLY_FREE_DRAWS + ' free draws left with this deck. They reset Monday.',
-        actions: [{ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true }, ...offers(id, name)] });
-    },
+    explain(id, name) { lockSheet(id, name); },
     closed(manifest, quiet) {
       const a = access(manifest.id);
       if (!['used-up', 'sign-in'].includes(a?.state)) return false;
