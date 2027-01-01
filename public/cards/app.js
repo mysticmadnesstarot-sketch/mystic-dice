@@ -1,41 +1,41 @@
-import * as reader from '../table/reader.js?v=56';
-import { createDemo } from './demo.js?v=65';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=428';
+import * as reader from '../table/reader.js?v=58';
+import { createDemo } from './demo.js?v=67';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=430';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=168';
-import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=110';
-import { showEventIntro, heardIntro } from '../table/event-intro.js?v=15';
+import { getSpreadById } from './data/spreads.js?v=170';
+import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=112';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=17';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=237';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=270';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=239';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=272';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=323';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=325';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=282';
+import { DeckGestureController } from './input/gesture-controller.js?v=284';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=650';
+import { TableDrawerController } from '../table/drawer.js?v=652';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=535';
-import { refreshDiceBox } from '../table/wood.js?v=208';
+import { TABLE_TOOLS } from '../table/tools.js?v=537';
+import { refreshDiceBox } from '../table/wood.js?v=210';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=319';
-import { initShareSpread } from './share-spread.js?v=302';
-import { initJournal } from '../journal/journal.js?v=231';
+import { TableMats } from './render/table-mats.js?v=321';
+import { initShareSpread } from './share-spread.js?v=304';
+import { initJournal } from '../journal/journal.js?v=235';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=173';
-import { createCrowProp } from './render/crow-prop.js?v=265';
-import { LIMITS } from '../table/sitting.js?v=181';
-import { initWick } from '../table/wick.js?v=277';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=175';
+import { createCrowProp } from './render/crow-prop.js?v=267';
+import { LIMITS } from '../table/sitting.js?v=183';
+import { initWick } from '../table/wick.js?v=279';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=6';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=535';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=537';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1494,7 +1494,7 @@ async function initTarotCards() {
       }
       deckMoves += 1;
       if (!arranging && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
-        askPutAway(activeDeckId);
+        putAwayTool(activeDeckId);
         return;
       }
       audio.playCardLand(false);
@@ -1522,7 +1522,7 @@ async function initTarotCards() {
       const shouldPutAway = tableDrawer.finishPutAwayDrag(clientY, { cancelled, toolId: activeDeckId });
       if (cancelled) return;
       if (shouldPutAway) {
-        askPutAway(activeDeckId);
+        putAwayTool(activeDeckId);
         return;
       }
       // Not in the put-away area: set the deck down where it was let go, not back where it started
@@ -2171,7 +2171,7 @@ async function initTarotCards() {
         sim.setDeckHome(c.x, c.y, true);
       }
       if (tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
-        askPutAway(activeDeckId);
+        putAwayTool(activeDeckId);
         return;
       }
       saveTools();
@@ -2598,7 +2598,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=193').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=195').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2707,19 +2707,6 @@ async function initTarotCards() {
     saveTools();
   }
 
-  // Putting away a deck takes its spread off the table, so a deck with cards out is asked about first.
-  function askPutAway(id) {
-    const live = deckOnTable && activeDeckId === id;
-    const out = (live ? model : parked.get(id)?.model)?.tableIds.length || 0;
-    // The twelve nights mat holds on to its cards, so putting a deck away there loses nothing
-    if (!out || guideStep !== 'done' || activeSpreadId === 'twelve-nights') { putAwayTool(id); return; }
-    if (document.querySelector('.ask-sheet')) return;
-    ask({ title: 'Put this deck away?', text: 'Your spread with this deck will be cleared from the table.', keep: 'Keep it out', away: 'Put it away' }, () => putAwayTool(id), () => {
-      // It was likely dragged up to the edge to get here: stand it back where a deck rests
-      if (live && sim.setDeckHome) { const c = deckColumn(id); sim.setDeckHome(c.x, c.y, true); saveTools(); }
-    });
-  }
-
   function putAwayTool(id) {
     if (getToolById(id)?.mat) {
       setAltarMat(null);
@@ -2767,7 +2754,7 @@ async function initTarotCards() {
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
         if (guideLocksDrawer()) return false;
-        if (isOut(id)) { askPutAway(id); return; }
+        if (isOut(id)) { putAwayTool(id); return; }
         if (placeTool(id, opts && (opts.via === 'drag' || opts.focus) ? opts : null) === false) return false;
         if (!tableDrawer?.isOpen) showDrawerTipOnce(); // not over an open drawer, after a mat
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open,
@@ -2784,9 +2771,9 @@ async function initTarotCards() {
           else window.__MM_VOLVELLE__?.place({ openNow: true });
           return;
         }
-        askPutAway(id);
+        putAwayTool(id);
       },
-      onPutAwayDeck: () => { if (!guideLocksDrawer()) askPutAway(activeDeckId); },
+      onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
@@ -5182,7 +5169,7 @@ async function initTarotCards() {
     actions,
     get gestures() { return gestures; },
     get drawer() { return tableDrawer; },
-    placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id), askPutAway: (id) => askPutAway(id),
+    placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id),
     get parked() { return parked; }, get live() { return { id: activeDeckId, model, sim }; },
     motion,
     getCardMeaning,

@@ -9,7 +9,7 @@ Template for seasonal rituals: a story object (`id, season, title, when, object,
 
 ## Dev only, waiting on Matthew's "push" (sky and journal)
 
-- Twelve Nights (Matthew 2026-12-31): the mat holds the nights. Decks that are away show as pictures on their months (tap to keep or remove); decks out lay real cards. Nothing fetches a deck for you. A card sent back to its deck, or a new one on the month, replaces the night, as with the card of the day. No put-away warning on this mat; other spreads ask first.
+- Twelve Nights (Matthew 2026-12-31): the mat holds the nights. Decks that are away show as pictures on their months (tap to keep or remove); decks out lay real cards. Nothing fetches a deck for you. A card sent back to its deck, or a new one on the month, replaces the night, as with the card of the day. No put-away warning anywhere (Matthew 2027-01-01: it breaks the flow).
 
 - Journal order is chart, day check-in, Keep/Toss, Coming up, card of the day, Twelve Nights, entries. Chart starts at the top, lies flat (tilt 0.45), nearly edge to edge, no symbol tags. Card of the day is centered until drawn, then sits left with its words on the right. The state before the reorder is on branch save/journal-before-reorder.
 
