@@ -180,11 +180,11 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 .tile.dash > h3, .tile.dash > .dash-word, .tile.dash > .dash-one { justify-self: center; text-align: center; margin: 0; }
 .tile.dash .dash-word { font: italic 500 28px/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
 .tile.dash > .dash-one { font-size: 14.5px; line-height: 1.45; margin: 2px auto 8px; max-width: 34ch; }
-/* The day's own card stands in the middle of the page, its words under it; once drawn it moves right and its words fill the left */
+/* The day's own card stands in the middle of the page, its words under it; once drawn it moves left and its words fill the right */
 .journal-book .dash-card > .day-card.tile { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; text-align: center; }
 .journal-book .dash-card > .day-card .face { width: 132px; }
 .journal-book .dash-card > .day-card p { max-width: 36ch; margin-inline: auto; }
 .journal-book .dash-card > .day-invite { justify-self: center; }
-.journal-book .dash-card > .day-card.tile.is-drawn { grid-template-columns: minmax(0, 1fr) 132px; gap: 16px; align-items: center; text-align: left; }
-.journal-book .dash-card > .day-card.is-drawn .face { grid-column: 2; grid-row: 1; }
-.journal-book .dash-card > .day-card.is-drawn > span { grid-column: 1; grid-row: 1; }
+.journal-book .dash-card > .day-card.tile.is-drawn { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; }
+.journal-book .dash-card > .day-card.is-drawn .face { grid-column: 1; grid-row: 1; }
+.journal-book .dash-card > .day-card.is-drawn > span { grid-column: 2; grid-row: 1; }
