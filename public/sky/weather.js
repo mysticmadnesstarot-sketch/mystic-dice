@@ -2,8 +2,8 @@
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { ASPECT_DEFS, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=124';
-import { STORY, tone } from './today.js?v=122';
+import { dayStart } from './day.js?v=125';
+import { STORY, tone } from './today.js?v=123';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
@@ -83,7 +83,7 @@ function item(t, turn, i) {
   const scenes = STORY[t.a][rough ? 0 : 1];
   return {
     title: cap(`${the(t.a)} ${GLYPH[t.verb]} ${t.your ? `your ${t.b}` : the(t.b)}`),
-    exact: `${cap(the(t.a))} ${t.verb} ${t.your ? `your ${t.b}` : the(t.b)}`,
+    exact: `${cap(the(t.a))} ${t.verb} ${t.your ? `your ${t.b}` : the(t.b)} (${ASPECT_DEFS.find((d) => d.verb === t.verb).angle}°)`,
     rough, weather: words[rough ? 2 : 0], handle: words[rough ? 3 : 1],
     example: scenes[(turn + i) % scenes.length], size: t.size, touch: t,
   };
