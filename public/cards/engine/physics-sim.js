@@ -1,4 +1,4 @@
-import { CARD_ZONES } from './deck-model.js?v=216';
+import { CARD_ZONES } from './deck-model.js?v=217';
 
 export let CARD_W = 1.4;
 export let CARD_H = 2.4;
