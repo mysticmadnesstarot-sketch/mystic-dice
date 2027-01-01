@@ -4,7 +4,7 @@
 import { createBowlProp, BOWL } from '../cards/render/bowl-prop.js?v=2';
 import { flameZ } from '../cards/render/candle-prop.js?v=7';
 import { spent } from './burn.js?v=2';
-import { WORDS, isClear } from './moon-days.js?v=2';
+import { WORDS, isClear } from './moon-days.js?v=3';
 import { clamp, smooth, mix } from '../sky/look-up.js?v=172';
 
 const HAND = '"Bradley Hand", "Segoe Print", "Dancing Script", "Snell Roundhand", cursive';
