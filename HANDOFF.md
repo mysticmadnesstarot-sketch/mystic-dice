@@ -1,3 +1,7 @@
+# Handoff · Claude · 2026-12-31 late (everything pushed to live)
+- Matthew said "Push all" (23:44 PT). Live (main) is 65421fef, level with test-preview: the "dev only" and "test-preview only" notes below up to this date are now live.
+- Not yet checked: a real AI reply for The bird's telling; censer and smoke on a real iPhone; a real purchase.
+
 # Handoff · Claude · 2026-12-31 (payments are ON, live)
 
 ## Event intros (dev only, 2026-12-31)
