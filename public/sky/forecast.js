@@ -1,10 +1,10 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=69';
-import { dayPage, skyDates } from './today.js?v=127';
-import { dayKey, longDay } from './sky-date.js?v=187';
-import * as reader from '../table/reader.js?v=70';
+import { dayWeather } from './weather.js?v=71';
+import { dayPage, skyDates } from './today.js?v=129';
+import { dayKey, longDay } from './sky-date.js?v=189';
+import * as reader from '../table/reader.js?v=72';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -12,7 +12,7 @@ const node = (tag, text = '', className = '') => Object.assign(document.createEl
 const why = (x) => {
   const b = node('button', `${x.exact} · ${x.when}`, 'sky-forecast-why');
   b.type = 'button';
-  b.addEventListener('click', () => import('../table/bird-book.js?v=1').then((m) => m.showBirdBook()));
+  b.addEventListener('click', () => import('../table/bird-book.js?v=2').then((m) => m.showBirdBook()));
   return b;
 };
 

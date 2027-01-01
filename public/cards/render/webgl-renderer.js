@@ -1,15 +1,15 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { createCenserProp } from './censer-prop.js?v=23';
+import { createCenserProp } from './censer-prop.js?v=25';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=284';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=286';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=251';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=222';
+import { CARD_ZONES } from '../engine/deck-model.js?v=253';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=224';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
