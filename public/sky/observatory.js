@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=140';
+} from './brass.js?v=144';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=139';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=143';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=140';
+} from './sky-date.js?v=144';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=20';
-import { gem, girth } from './gems.js?v=20';
+import { mountForecast } from './forecast.js?v=24';
+import { gem, girth } from './gems.js?v=24';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -427,7 +427,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=158', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=162', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -1250,13 +1250,20 @@ export function initObservatory() {
         inst.S = state.size;
       }
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
-      if (loose) carryTable(deck, box, { x: W / 2, y: H / 2 }, { x: W / 2, y: H / 2 + H * 0.4 * go }, 1); // the table drops away as they look up
+      if (flat) { /* the table stays put; the sky simply closes over it */ }
+      else if (loose) carryTable(deck, box, { x: W / 2, y: H / 2 }, { x: W / 2, y: H / 2 + H * 0.4 * go }, 1); // the table drops away as they look up
       else carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
 
       // Gently lift the sky pitch slightly when in Local Horizon view so the Eastern horizon ridge,
       // compass bearings, and gleaming ASC marker sit cleanly above the Orrery rings.
       const skyPitch = ((state.horizonMode ? 9 : 17) + state.up) * RAD;
-      const { far, settled, horizon } = skyCamera(W, H, skyPitch, tilt);
+      // from the journal chart, the sky that's coming fades in where it will sit, so the rings cross open space
+      state.opened ??= now; // the fade starts with the tap, whether or not the planets are in yet
+      const veil = !flat || still() ? 1 : state.dir < 0 ? smooth(state.t / 0.3) : smooth((now - state.opened) / 260);
+      if (flat?.covered && veil >= 1 && state.dir >= 0) { flat.covered(); flat.covered = null; }
+      // on the way home the journal opens behind the sky, so the fade lands on it and not on the table
+      if (flat && state.dir < 0 && state.t < 0.9) state.backed ??= Promise.resolve(opts.back?.());
+      const { far, settled, horizon } = skyCamera(W, H, skyPitch, flat ? 1 : tilt);
       g.clearRect(0, 0, W, H);
       state.hits = [];
       state.lastHorizonY = null;
@@ -1446,7 +1453,8 @@ export function initObservatory() {
         }
         g.restore();
       }
-      paintCloth(g, W, H, horizon, state.t);
+      paintCloth(g, W, H, horizon, flat ? 1 : state.t);
+      if (veil < 1) { g.save(); g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; g.fillStyle = `rgba(0,0,0,${veil})`; g.fillRect(0, 0, W, H); g.restore(); }
       g.save();
       leanOver(g, (from.lean || 0) * (1 - go), foot);
       const ride = flat ? smooth(state.t) : 1; // 0 on the page, 1 in the sky
@@ -1473,7 +1481,7 @@ export function initObservatory() {
       state.lastInst = { ...inst, dial: made.dial, dw: made.dw };
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(state.sky.bodies.find((b) => b.name === h.b.name)) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => state.sky && showSky() });
-      el.querySelector('.sky-top').style.opacity = String(tilt);
+      el.querySelector('.sky-top').style.opacity = String(flat ? smooth((state.t - 0.6) / 0.4) : tilt);
       card.dataset.state = state.t > 0.94 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';
       state.raf = requestAnimationFrame(frame);
     }
@@ -1492,7 +1500,7 @@ export function initObservatory() {
         Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, pointerEvents: 'none', visibility: 'visible', margin: 0, filter: 'drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35))' });
         document.body.appendChild(flat.canvas);
       }
-      Promise.resolve(opts.back()).finally(() => {
+      Promise.resolve(state.backed || opts.back()).finally(() => {
         if (!flat) return;
         setTimeout(() => flat.canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.then(() => flat.canvas.remove()), 450);
       });
