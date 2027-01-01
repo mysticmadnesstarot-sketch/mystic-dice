@@ -188,3 +188,6 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 .journal-book .dash-card > .day-card.tile.is-drawn { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; }
 .journal-book .dash-card > .day-card.is-drawn .face { grid-column: 1; grid-row: 1; }
 .journal-book .dash-card > .day-card.is-drawn > span { grid-column: 2; grid-row: 1; }
+
+/* The Moon lines sit up under the date and phase, above the chart */
+.journal-book .sky-chart > .dash-moons { margin: 0 0 8px; }
