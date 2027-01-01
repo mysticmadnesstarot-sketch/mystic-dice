@@ -2,6 +2,8 @@
 
 ## Dev only, waiting on Matthew's "push" (sky and journal)
 
+- Journal order is chart, day check-in, Keep/Toss, Coming up, card of the day, Twelve Nights, entries. Chart starts at the top, lies flat (tilt 0.45), nearly edge to edge, no symbol tags. Card of the day is centered until drawn, then sits right with its words on the left. The state before the reorder is on branch save/journal-before-reorder.
+
 - Journal chart tile and orrery are one motion: rings and planets travel between them both ways (`ferry()` in public/sky/observatory.js).
 - The birth chart now lives in the orrery (chart, you today, two charts, edit). The astrolabe tool is still on the table with its own chart screen; whether to retire it is Matthew's call.
 
