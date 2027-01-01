@@ -142,10 +142,10 @@ h1{font-size:clamp(24px,5vw,36px)}
 .embed .sec h3,.embed #readingTitle,.embed .realc h2{font-family:"Cormorant Garamond",Cochin,Baskerville,Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:.01em!important}
 @media not all and (orientation:landscape) and (pointer:coarse){
  .embed .app{--box:min(calc(100vw - 16px),calc(62vh * var(--ar,1.3036)));--gap:max(54px,calc((100vh - var(--box) / var(--ar,1.3036) - 170px) / 2))}
- .embed .fig{width:var(--box);margin:var(--gap) auto 0;border-radius:8px}
- .embed .side{position:relative;width:var(--box);max-width:var(--box);box-sizing:border-box;justify-self:center;align-self:center;margin:max(16px,calc(var(--gap) - 40px)) auto 0;min-height:60vh;padding-top:22px;background:linear-gradient(122deg,rgba(244,248,255,.28) 0%,rgba(244,248,255,.03) 22%,transparent 23%,transparent 56%,rgba(196,214,248,.13) 57%,transparent 66%),linear-gradient(155deg,rgba(31,45,92,.28) 0%,rgba(22,33,70,.26) 52%,rgba(31,45,92,.32) 100%);border:1px solid rgba(238,245,255,.46);border-bottom:0;border-radius:26px 26px 0 0;-webkit-backdrop-filter:blur(20px) saturate(1.85) contrast(1.05);backdrop-filter:blur(20px) saturate(1.85) contrast(1.05);box-shadow:inset 0 1.5px 0 rgba(248,251,255,.82),inset 0 -1px 0 rgba(188,210,246,.28),inset 1px 0 0 rgba(238,245,255,.34),0 20px 44px rgba(8,13,30,.46);color:#f8fbff}
+ .embed .fig{position:sticky;top:var(--gap);z-index:1;width:var(--box);margin:var(--gap) auto 0;border-radius:8px}
+ .embed .side{position:relative;z-index:2;width:var(--box);max-width:var(--box);box-sizing:border-box;justify-self:center;align-self:center;margin:max(16px,calc(var(--gap) - 40px)) auto 0;min-height:60vh;padding-top:22px;background:linear-gradient(122deg,rgba(244,248,255,.28) 0%,rgba(244,248,255,.03) 22%,transparent 23%,transparent 56%,rgba(196,214,248,.13) 57%,transparent 66%),linear-gradient(155deg,rgba(31,45,92,.28) 0%,rgba(22,33,70,.26) 52%,rgba(31,45,92,.32) 100%);border:1px solid rgba(238,245,255,.46);border-bottom:0;border-radius:26px 26px 0 0;-webkit-backdrop-filter:blur(20px) saturate(1.85) contrast(1.05);backdrop-filter:blur(20px) saturate(1.85) contrast(1.05);box-shadow:inset 0 1.5px 0 rgba(248,251,255,.82),inset 0 -1px 0 rgba(188,210,246,.28),inset 1px 0 0 rgba(238,245,255,.34),0 20px 44px rgba(8,13,30,.46);color:#f8fbff}
  .embed .side::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:3px;margin-left:-21px;border-radius:999px;background:linear-gradient(90deg,transparent,#f8fbff,#c8dbff,transparent)}
- .embed body:not(.has-reading) .shop{margin-top:45vh}
+ .embed body:not(.has-reading) .shop{margin-top:28px}
  .embed .shop{margin-bottom:-40px}
 /* same text colours as the app's glass sheets (cards/styles.css), not the old tan */
 html.embed{--ink:#f8fbff;--soft:rgb(230 239 255/.78);--line:rgb(236 244 255/.24)}
@@ -1181,7 +1181,7 @@ if(EMBED&&parent!==window){const bare=t=>t===document.documentElement||t===docum
 // ---------- From the table: the box on the mat comes up as it is, then its clear lid slides off to the right ----------
 if(EMBED){
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=v=>calm?1:v;
- import('/table/wood.js?v=229').then(({getDiceBoxCanvases})=>{
+ import('/table/wood.js?v=230').then(({getDiceBoxCanvases})=>{
   const art=getDiceBoxCanvases(SETID),lid=document.createElement('canvas');lid.id='boxLid';lid.hidden=true;document.body.appendChild(lid);
   const paint=()=>{const g=art.glassCanvas,p=art.pane,w=Math.round(g.width*p.w),h=Math.round(g.height*p.h);lid.width=w;lid.height=h;lid.getContext('2d').drawImage(g,Math.round(g.width*p.x),Math.round(g.height*p.y),w,h,0,0,w,h);};paint();art.onUpdate(paint);
   let running=[];const stop=()=>{running.forEach(a=>a.cancel());running=[];};
