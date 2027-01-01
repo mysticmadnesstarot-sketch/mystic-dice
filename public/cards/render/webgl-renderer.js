@@ -1,14 +1,14 @@
 import { createCandleProp } from './candle-prop.js?v=7';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=250';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=253';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=217';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=190';
+import { CARD_ZONES } from '../engine/deck-model.js?v=220';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=193';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -2100,7 +2100,8 @@ export class WebGLDeckRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
-    if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
+    // The twelve nights mat is laid for the season, not for one deck: it stays while they choose another
+    if (this.mats) this.mats.draw(this.deckVisible || this.sim.activeSpread?.id === 'twelve-nights' ? this.sim.getSpreadRenderState?.()?.slots : null);
     // A fan sweeps right through where the candle stands, so it steps out of the way until the deck is squared again
     const candle = this.sim?.model?.isFanned ? null : this.candle;
     if (candle) this.candleProp.drawBody(candle);

@@ -1,40 +1,40 @@
-import * as reader from '../table/reader.js?v=37';
-import { createDemo } from './demo.js?v=45';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=408';
+import * as reader from '../table/reader.js?v=40';
+import { createDemo } from './demo.js?v=48';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=411';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=150';
-import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=90';
+import { getSpreadById } from './data/spreads.js?v=153';
+import { MONTHS, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveIntro, metTwelve } from '../table/twelve.js?v=93';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=218';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=250';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=221';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=253';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=302';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=305';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=262';
+import { DeckGestureController } from './input/gesture-controller.js?v=265';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=629';
+import { TableDrawerController } from '../table/drawer.js?v=632';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=514';
-import { refreshDiceBox } from '../table/wood.js?v=190';
+import { TABLE_TOOLS } from '../table/tools.js?v=517';
+import { refreshDiceBox } from '../table/wood.js?v=193';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=298';
-import { initShareSpread } from './share-spread.js?v=284';
-import { initJournal } from '../journal/journal.js?v=193';
+import { TableMats } from './render/table-mats.js?v=301';
+import { initShareSpread } from './share-spread.js?v=287';
+import { initJournal } from '../journal/journal.js?v=199';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=155';
-import { createCrowProp } from './render/crow-prop.js?v=245';
-import { LIMITS } from '../table/sitting.js?v=161';
-import { initWick } from '../table/wick.js?v=257';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=158';
+import { createCrowProp } from './render/crow-prop.js?v=248';
+import { LIMITS } from '../table/sitting.js?v=164';
+import { initWick } from '../table/wick.js?v=260';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=4';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=514';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=517';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1323,7 +1323,7 @@ async function initTarotCards() {
       }
       deckMoves += 1;
       if (!arranging && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
-        putAwayTool(activeDeckId);
+        askPutAway(activeDeckId);
         return;
       }
       audio.playCardLand(false);
@@ -1351,7 +1351,7 @@ async function initTarotCards() {
       const shouldPutAway = tableDrawer.finishPutAwayDrag(clientY, { cancelled, toolId: activeDeckId });
       if (cancelled) return;
       if (shouldPutAway) {
-        putAwayDeck();
+        askPutAway(activeDeckId);
         return;
       }
       // Not in the put-away area: set the deck down where it was let go, not back where it started
@@ -1991,7 +1991,7 @@ async function initTarotCards() {
         sim.setDeckHome(c.x, c.y, true);
       }
       if (tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
-        putAwayTool(activeDeckId);
+        askPutAway(activeDeckId);
         return;
       }
       saveTools();
@@ -2418,7 +2418,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=175').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=178').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2498,7 +2498,7 @@ async function initTarotCards() {
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
       // On the twelve nights mat, a new deck must not leave earlier months looking empty: their cards come back with it
-      const relay = !quietTable && activeSpreadId === 'twelve-nights' && Object.values(loadNights(nightNow()?.year).nights).some((n) => n.deck !== id && !isOut(n.deck));
+      const relay = !quietTable && activeSpreadId === 'twelve-nights' && Object.values(loadNights(nightNow()?.year).nights).some((n) => !isOut(n.deck)); // their own deck included, if it was just put away
       const live = makeDeckLive(id, at);
       if (relay) Promise.resolve(live).then(() => { if (activeDeckId === id && activeSpreadId === 'twelve-nights') openTwelve(id); });
       if (stayOnDay) Promise.resolve(live).then(() => {
@@ -2519,6 +2519,31 @@ async function initTarotCards() {
     audio.playWoodSet(tool.kind !== 'deck');
     syncProps();
     saveTools();
+  }
+
+  // Putting away a deck takes its spread off the table, so a deck with cards out is asked about first.
+  function askPutAway(id) {
+    const live = deckOnTable && activeDeckId === id;
+    const out = (live ? model : parked.get(id)?.model)?.tableIds.length || 0;
+    if (!out || guideStep !== 'done') { putAwayTool(id); return; }
+    if (document.querySelector('.ask-sheet')) return;
+    const sheet = document.createElement('dialog');
+    sheet.className = 'ask-sheet';
+    sheet.setAttribute('aria-labelledby', 'ask-title');
+    const nights = activeSpreadId === 'twelve-nights' ? ' The nights you’ve drawn stay saved.' : '';
+    sheet.innerHTML = `<h2 id="ask-title">Put this deck away?</h2><p>Your spread with this deck will be cleared from the table.${nights}</p><div><button type="button" value="keep">Keep it out</button><button type="button" value="away">Put it away</button></div>`;
+    const done = (away) => {
+      sheet.close();
+      sheet.remove();
+      if (away) { putAwayTool(id); return; }
+      // It was likely dragged up to the edge to get here: stand it back where a deck rests
+      if (live && sim.setDeckHome) { const c = deckColumn(id); sim.setDeckHome(c.x, c.y, true); saveTools(); }
+    };
+    sheet.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) done(b.value === 'away'); else if (e.target === sheet) done(false); });
+    sheet.addEventListener('cancel', (e) => { e.preventDefault(); done(false); });
+    for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
+    document.body.appendChild(sheet);
+    sheet.showModal();
   }
 
   function putAwayTool(id) {
@@ -2568,7 +2593,7 @@ async function initTarotCards() {
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
         if (guideLocksDrawer()) return false;
-        if (isOut(id)) { putAwayTool(id); return; }
+        if (isOut(id)) { askPutAway(id); return; }
         if (placeTool(id, opts && (opts.via === 'drag' || opts.focus) ? opts : null) === false) return false;
         if (!tableDrawer?.isOpen) showDrawerTipOnce(); // not over an open drawer, after a mat
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open,
@@ -2585,9 +2610,9 @@ async function initTarotCards() {
           else window.__MM_VOLVELLE__?.place({ openNow: true });
           return;
         }
-        putAwayTool(id);
+        askPutAway(id);
       },
-      onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
+      onPutAwayDeck: () => { if (!guideLocksDrawer()) askPutAway(activeDeckId); },
     });
 
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
@@ -4981,7 +5006,7 @@ async function initTarotCards() {
     actions,
     get gestures() { return gestures; },
     get drawer() { return tableDrawer; },
-    placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id),
+    placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id), askPutAway: (id) => askPutAway(id),
     get parked() { return parked; }, get live() { return { id: activeDeckId, model, sim }; },
     motion,
     getCardMeaning,
