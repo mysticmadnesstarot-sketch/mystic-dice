@@ -33,6 +33,9 @@ export function twelveNudge() {
 }
 
 /** The story told before the first card of the season (table/event-intro.js). */
+// Pictures from two decks already in the app; their rights and sources are in each deck's manifest.
+const art = (deck, file, focus, caption) => ({ src: `/cards/decks/${deck}/cards/${file}.webp`, focus, caption });
+
 export const twelveStory = (season) => ({
   id: 'twelve-nights',
   season,
@@ -40,10 +43,14 @@ export const twelveStory = (season) => ({
   object: '/table/events/smoke-bowl.webp', // what stands on the table once they've joined in
   when: '25 December to 5 January',
   sections: [
-    { heading: 'What it is', text: `A card for each night, and a month for each card. The first night speaks for January ${season}, the second for February, on to December. Together they make a picture of your year.` },
-    { heading: 'Where it comes from', text: 'In Austria and southern Germany these are the Rauhnächte, a name often read as “smoke nights”. Households carry incense through their rooms and stables. The old stories say the Wild Hunt rides the sky now, and in places people still hang no washing out, so it can’t get caught.' },
-    { heading: 'Why a card', text: 'The old year is done and the new one hasn’t quite started. People have long treated that gap as a time to watch for signs, in dreams, weather and lots cast. We believe what you ask with intention gets an answer worth writing down.' },
-    { heading: 'What you do', text: 'Each night, take a quiet minute. Shuffle while you hold that month in mind, draw one card and turn it over. Write what you notice. When that month comes round, read it again.' },
+    { heading: 'What it is', text: `A card for each night, and a month for each card. The first night speaks for January ${season}, the second for February, on to December. Together they make a picture of your year.`,
+      image: art('tres-riches-heures', 'th-02', '50% 76%', 'February, from the Très Riches Heures, France, 1400s') },
+    { heading: 'Where it comes from', text: 'In Austria and southern Germany these are the Rauhnächte, a name often read as “smoke nights”. Households carry incense through their rooms and stables. The old stories say the Wild Hunt rides the sky now, and in places people still hang no washing out, so it can’t get caught.',
+      image: art('svyatki-oracle', 'sv-13-fill', '50% 30%', 'Russia keeps these nights too, as Svyatki. Listening in the snow for what’s coming') },
+    { heading: 'Why a card', text: 'The old year is done and the new one hasn’t quite started. People have long treated that gap as a time to watch for signs, in dreams, weather and lots cast. We believe what you ask with intention gets an answer worth writing down.',
+      image: art('svyatki-oracle', 'sv-05-fill', '50% 22%', 'Svyatki: wax in water, then read the shape') },
+    { heading: 'What you do', text: 'Each night, take a quiet minute. Shuffle while you hold that month in mind, draw one card and turn it over. Write what you notice. When that month comes round, read it again.',
+      image: art('svyatki-oracle', 'sv-03-fill', '50% 35%', 'A Svyatki vigil by candlelight') },
     { heading: 'If you start late', text: 'Draw the nights you missed, in order. Use any deck you like, and change decks whenever you want. Your cards stay on the mat.' },
   ],
   begin: 'Begin',

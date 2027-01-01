@@ -1,6 +1,6 @@
 // The story told before a seasonal ritual begins: what it is, where it comes from, what you do.
 // One shape for every event. A new one needs only its words:
-// { id, season, title, when, sections: [{ heading, text }], begin, resume }
+// { id, season, title, when, sections: [{ heading, text, image?: { src, caption, focus } }], begin, resume }
 // It wears the deck introduction's sheet, which rises from the bottom.
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -25,7 +25,15 @@ export function showEventIntro(story, { onBegin, started = false } = {}) {
   close.setAttribute('aria-label', 'Close');
   close.addEventListener('click', () => dismiss());
   head.append(el('div', 'sheet-handle'), el('h2', '', story.title), close, el('p', '', story.when));
-  for (const part of story.sections) body.append(el('h3', '', part.heading), el('p', '', part.text));
+  for (const part of story.sections) {
+    body.append(el('h3', '', part.heading), el('p', '', part.text));
+    if (!part.image) continue;
+    const figure = el('figure'), img = el('img');
+    img.src = part.image.src; img.alt = part.image.caption; img.loading = 'lazy'; img.decoding = 'async';
+    img.style.objectPosition = part.image.focus || '50% 50%';
+    figure.append(img, el('figcaption', '', part.image.caption));
+    body.append(figure);
+  }
   const go = el('button', 'is-main', onBegin ? (started ? story.resume : story.begin) : 'Done');
   go.type = 'button';
   go.addEventListener('click', () => {

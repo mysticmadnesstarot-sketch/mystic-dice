@@ -1778,3 +1778,6 @@ body:has(#demo) :is(#hsPill, #hsSheet, #hsArrow) { display: none !important; }
 .event-intro .deck-intro-panel { min-height: 70dvh; }
 .event-intro .deck-intro-story h3 { margin: 12px 0 4px; font: italic 600 19px/1.2 var(--font-display, "Cormorant Garamond", Georgia, serif); }
 .event-intro .deck-intro-head { cursor: default; padding-top: 8px; }
+.event-intro figure { margin: 10px 0 18px; }
+.event-intro figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.event-intro figcaption { margin-top: 6px; font-size: 12px; opacity: .72; }
