@@ -342,3 +342,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 
 - 2027-01-01: The sky sheet and journal sheets follow the finger (sky/sheet-drag.js). Aspect replay is steady and to scale (no easing, no stretching near the line). Dev only, not tried on a phone.
 - Under discussion, do not build yet: compact moon lines in the forecast header, clearer Retrogrades / birth chart buttons, wording for “together” (conjunction), book icon on Codex links.
+
+- 2027-01-01: Forecast says “in conjunction with”, not “together with”. Dev only.
+- Matthew 2027-01-01: Sola Busca back should be illustrated in the deck’s own style again (checkered repeats blur together across decks); show options first. Next feature: print-on-demand proof deck. He is on wholesale outreach for ~2 weeks, so the app should run on its own.

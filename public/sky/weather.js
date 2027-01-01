@@ -2,12 +2,12 @@
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { ASPECT_DEFS, SIGNS, signIndex, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=143';
-import { STORY, tone } from './today.js?v=141';
+import { dayStart } from './day.js?v=144';
+import { STORY, tone } from './today.js?v=142';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
-const GLYPH = { meets: 'together with', 'is sextile': 'helping', trines: 'flowing with', squares: 'clashing with', opposes: 'facing off with' };
+const GLYPH = { meets: 'in conjunction with', 'is sextile': 'helping', trines: 'flowing with', squares: 'clashing with', opposes: 'facing off with' };
 
 // Each pair: the easy day, how to use it, the hard day, how to meet it
 const PAIRS = {
