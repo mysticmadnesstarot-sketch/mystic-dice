@@ -1,3 +1,4 @@
+import { nightNow } from './twelve.js?v=109';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=369';
 
 /**
@@ -1214,6 +1215,19 @@ export const TABLE_TOOLS = [
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),
+  // In season only: a ritual's object, kept here for anyone who hasn't joined in yet
+  ...(nightNow() ? [{
+    id: 'twelve-nights',
+    kind: 'ritual',
+    row: 'boxes',
+    label: 'The Twelve Nights',
+    shortLabel: 'Twelve Nights',
+    subtitle: '25 Dec to 5 Jan',
+    dimensionsMm: { width: 90, height: 90, depth: 20 },
+    thumbUrl: '/table/events/smoke-bowl.webp',
+    edgeColor: '#5a4020',
+    shopId: null,
+  }] : []),
   {
     id: 'intention-candle',
     kind: 'ritual',

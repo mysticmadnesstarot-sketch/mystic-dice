@@ -13,7 +13,7 @@ const listed=pages.flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'every tool is listed once');
 assert(toolsPage.sections.map(s=>s.name).join()==='Tarot,Dice & Casting,Ritual,Lenormand,Fortune telling,Oracle,Mats,Astrology','unified sections in order');
 assert(toolsPage.sections.find(s=>s.id==='dice').rows.length===2,'dice boxes and casting sets share Dice & Casting');
-assert(toolsPage.sections.find(s=>s.id==='ritual').rows[0].length===2,'the two candles sit in Ritual');
+assert(toolsPage.sections.find(s=>s.id==='ritual').rows[0].filter(t=>t.id!=='twelve-nights').length===2,'the two candles sit in Ritual, beside a season’s object when one is on');
 assert(toolsPage.sections.find(s=>s.id==='astrology').rows[0].length===3,'the three sky tools share a row');
 const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
 assert(toolsPage.featured.id==='game-of-hope-1799' && toolsPage.label==='Start here' && toolsPage.favorites.length>1,'new visitors get starters where favorites go');

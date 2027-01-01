@@ -1,6 +1,6 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=475';
-import { markTile, offerDeck, bundleList } from './paid-preview.js?v=92';
-import { showDeckIntro } from './deck-intro.js?v=119';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=533';
+import { markTile, offerDeck, bundleList } from './paid-preview.js?v=94';
+import { showDeckIntro } from './deck-intro.js?v=178';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=369';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=31';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
@@ -47,6 +47,7 @@ const sectionKeywords = item => {
   if (isDiceBox(item)) return 'dice casting box';
   if (isCastingSet(item)) return 'tiles runes coins casting';
   if (isSky(item)) return 'astrology sky astronomy brass';
+  if (item.id === 'twelve-nights') return 'twelve nights ritual season incense';
   if (isCandle(item)) return 'candle ritual flame';
   if (isMat(item)) return 'altar mat cloth';
   if (isTarot(item)) return 'tarot deck cards';

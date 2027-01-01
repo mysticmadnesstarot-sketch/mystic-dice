@@ -1,4 +1,5 @@
 import { createCandleProp } from './candle-prop.js?v=7';
+import { createCenserProp } from './censer-prop.js?v=10';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=211';
@@ -7,7 +8,7 @@ import {
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=178';
+import { CARD_ZONES } from '../engine/deck-model.js?v=179';
 import { getDiceBoxCanvases } from '../../table/wood.js?v=151';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
@@ -605,6 +606,11 @@ export class WebGLDeckRenderer {
   setCandle(candle) {
     this.candle = candle || null;
     if (candle && !this.candleProp) this.candleProp = createCandleProp(this);
+  }
+
+  setCenser(censer) {
+    this.censer = censer || null;
+    if (censer && !this.censerProp) this.censerProp = createCenserProp(this);
   }
 
   setRuneBag(bag) {
@@ -2100,10 +2106,13 @@ export class WebGLDeckRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
-    if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
+    // The twelve nights mat is laid for the season, not for one deck: it stays while they choose another
+    if (this.mats) this.mats.draw(this.deckVisible || this.sim.activeSpread?.id === 'twelve-nights' ? this.sim.getSpreadRenderState?.()?.slots : null);
     // A fan sweeps right through where the candle stands, so it steps out of the way until the deck is squared again
     const candle = this.sim?.model?.isFanned ? null : this.candle;
     if (candle) this.candleProp.drawBody(candle);
+    const censer = this.sim?.model?.isFanned ? null : this.censer;
+    if (censer) this.censerProp.drawBody(censer, t);
     if (this.runeBag?.visible) {
       this.runeBagProp.draw(this.runeBag, {
         lit: burning,
@@ -2128,6 +2137,7 @@ export class WebGLDeckRenderer {
       this._drawProps();
       this._drawRestingDecks();
       if (candle) this.candleProp.drawFlame(candle, t);
+      if (censer) this.censerProp.drawSmoke(censer, t);
       return;
     }
 
@@ -2432,5 +2442,6 @@ export class WebGLDeckRenderer {
       gl.depthMask(true);
     }
     if (candle) this.candleProp.drawFlame(candle, t);
+    if (censer) this.censerProp.drawSmoke(censer, t);
   }
 }

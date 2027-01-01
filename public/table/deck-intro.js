@@ -10,7 +10,7 @@ const el = (tag, className = '', text = '') => {
 };
 
 // note: why the sheet is up. actions: [{ label, run, main }]. Close is always offered.
-export function showDeckIntro({ id, name, note = '', actions = [] }) {
+export function showDeckIntro({ id, name, note = '', why = null, actions = [] }) {
   if (document.querySelector('.deck-intro')) return;
   // Shaped like the meaning sheet, with sample cards fanned out from behind its top edge.
   const sheet = el('dialog', 'deck-intro');
@@ -53,7 +53,7 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
     button.addEventListener('click', () => dismiss(run));
     foot.append(button);
   }
-  panel.append(head, story, foot);
+  panel.append(head, ...(why ? [why] : []), story, foot);
   sheet.append(fan, panel);
   // Pull the top up for more of the story; pull it down to shrink, then to close.
   let from = null;

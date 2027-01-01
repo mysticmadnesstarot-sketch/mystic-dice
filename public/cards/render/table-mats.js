@@ -65,7 +65,13 @@ export function paintSpreadMat(slots, box, pair, w = CARD_W, h = CARD_H) {
     g.save();
     g.translate((s.x - box.x + box.w / 2) * px, H - (s.y - box.y + box.h / 2) * px); g.rotate(-(s.rot || 0));
     const cw = w * 1.1 * px, ch = h * 1.07 * px;
-    g.globalAlpha = 0.8; g.lineWidth = 2 * u; round(-cw / 2, -ch / 2, cw, ch, 9 * u); g.stroke();
+    g.globalAlpha = s.locked ? 0.32 : 0.8; g.lineWidth = 2 * u; g.setLineDash(s.locked ? [7 * u, 7 * u] : []);
+    round(-cw / 2, -ch / 2, cw, ch, 9 * u); g.stroke(); g.setLineDash([]);
+    if (s.locked) { // shut for now, and it says until when
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = 0.85;
+      g.font = `500 ${h * px * 0.082}px Figtree, system-ui, sans-serif`;
+      g.fillText('Opens', 0, -h * px * 0.055); g.fillText(s.locked, 0, h * px * 0.055);
+    }
     const crossing = Math.abs(Math.sin(s.rot || 0)) > 0.5;
     if (s.label) {
       let size = h * px * 0.082; g.font = `600 ${size}px Figtree, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -137,7 +143,7 @@ export class TableMats {
   }
   _flats(slots) {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
-    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.slots.size)) return;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.kept?.length && !this.slots.size)) return;
     const list = [];
     const next = this.altar && this._altarTexture(this.altar);
     // The old mat stays whole until the new one has arrived. Then it comes apart into wisps with the new one under it
@@ -156,7 +162,7 @@ export class TableMats {
     }
     if (slots?.length) {
       const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;
-      const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;
+      const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label, s.locked || ''].join()).join('|')}`;
       if (this.spread?.key !== key) {
         const fresh = this.spread?.slots !== slots.length;
         this._dropSpread();
@@ -166,7 +172,9 @@ export class TableMats {
       const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true, 0, 1]);
     } else this._dropSpread();
-    if (!list.length && !this.loose.length && !this.slots.size) return;
+    // Cards the mat holds for itself (the nights whose deck is away) lie on it like anything else on the cloth
+    const lying = slots?.length && this.kept?.length ? [...this.loose, ...this.kept] : this.loose;
+    if (!list.length && !lying.length && !this.slots.size) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted, gone, shade] of list) {
       if (lifted && wisps) { r.matWisps(wisps[0], CENTER.x, CENTER.y, MAT_SIDE, -Math.PI / 4, wisps[1]); wisps = null; } // under the spread's own mat
@@ -180,9 +188,9 @@ export class TableMats {
     if (wisps) r.matWisps(wisps[0], CENTER.x, CENTER.y, MAT_SIDE, -Math.PI / 4, wisps[1]);
     r.useFlat();
     gl.uniform1f(r.cardLocs.uDissolve, 0);
-    for (const [slot, key] of this.slots) if (!this.loose.some((it) => it.slot === slot)) { const e = this.tex.get(key); if (e) gl.deleteTexture(e.tex); this.tex.delete(key); this.slots.delete(slot); }
+    for (const [slot, key] of this.slots) if (!lying.some((it) => it.slot === slot)) { const e = this.tex.get(key); if (e) gl.deleteTexture(e.tex); this.tex.delete(key); this.slots.delete(slot); }
     // Small things lying loose on the cloth, under every card: { slot, key, canvas, x, y, w, h, rot, alpha, thin }
-    for (const it of this.loose) {
+    for (const it of lying) {
       if (!(it.alpha > 0)) continue;
       const old = this.slots.get(it.slot);
       if (old !== it.key) { const e = this.tex.get(old); if (e) { gl.deleteTexture(e.tex); this.tex.delete(old); } this.slots.set(it.slot, it.key); }
