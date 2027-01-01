@@ -2,7 +2,7 @@
 // One shape for every event. A new one needs only its words:
 // { id, season, title, when, sections: [{ heading, text, image?: { src, caption, focus } }], begin, resume }
 // It wears the deck introduction's sheet, which rises from the bottom.
-import * as reader from './reader.js?v=75';
+import * as reader from './reader.js?v=77';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);

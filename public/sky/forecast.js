@@ -1,10 +1,11 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=74';
-import { dayPage, skyDates } from './today.js?v=132';
-import { dayKey, longDay } from './sky-date.js?v=192';
-import * as reader from '../table/reader.js?v=75';
+import { dayWeather } from './weather.js?v=76';
+import { aspectArches } from './arches.js?v=3';
+import { dayPage, skyDates } from './today.js?v=134';
+import { dayKey, longDay } from './sky-date.js?v=194';
+import * as reader from '../table/reader.js?v=77';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -68,7 +69,7 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky', into = n
       hear.addEventListener('click', () => {
         if (hear.textContent === 'Stop') { reader.stop(); return; }
         reader.wake();
-        const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
+        const words = [...sheet.querySelectorAll('h3, h2, h4:not(.sky-arches h4), p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
         reader.read(words, () => { hear.textContent = 'Read it to me'; });
         hear.textContent = 'Stop';
       });
@@ -76,6 +77,12 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky', into = n
       sheet.replaceChildren(hear, node('p', longDay(moment), 'sky-forecast-day'), node('p', `Moon in ${dates.moon.sign}.${back}`, 'sky-forecast-day'),
         // their own day first, so it matches the check-in they tapped from
         ...(w.you ? [part('You', w.you, mine.areas), part('Everyone', w.everyone, null)] : [part('Everyone', w.everyone, mine.areas), node('p', 'Add your birth chart to get your own forecast.')]));
+      // every angle in effect, drawn: the technical view, under the plain words
+      const arches = aspectArches(A, moment), jump = node('button', 'All active aspects ↓', 'sky-back sky-arches-jump');
+      jump.type = 'button';
+      jump.addEventListener('click', () => arches.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      [...sheet.querySelectorAll('.sky-forecast-day')].pop().after(jump);
+      sheet.append(arches);
       sheet.scrollTop = 0;
     }).catch(() => {
       shown = ''; sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });

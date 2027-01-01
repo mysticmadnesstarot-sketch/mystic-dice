@@ -11,19 +11,19 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=194';
+} from './brass.js?v=196';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, restTable,
-} from './look-up.js?v=191';
+} from './look-up.js?v=193';
 import {
   dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=192';
-import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=191';
+} from './sky-date.js?v=194';
+import { drawCase, drawTrain, drawGlass, liftWatch } from './clockwork.js?v=193';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import * as reader from '../table/reader.js?v=75';
-import { gem, girth } from './gems.js?v=73';
-import { mountForecast } from './forecast.js?v=73';
+import * as reader from '../table/reader.js?v=77';
+import { gem, girth } from './gems.js?v=75';
+import { mountForecast } from './forecast.js?v=75';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
 import { buildTimeFlight } from './sky-cinema.js?v=4';
 
