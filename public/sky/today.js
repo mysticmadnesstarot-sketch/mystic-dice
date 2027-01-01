@@ -3,7 +3,7 @@
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=84';
+import { daySky, dayStart } from './day.js?v=87';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];
@@ -229,8 +229,8 @@ export function comingUp(A, day, { natal = null, days = 7, most = 4 } = {}) {
   for (let i = 1; i <= days && out.length < most; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const big = daySky(A, key, { natal: null, now: new Date(0), most: 3 }).sky.find((x) => /Moon in|eclipse|turns|Sun moves/.test(x.text) || (!/Moon moves/.test(x.text) && !out.some((o) => o.text === x.text)));
-    if (big) out.push({ day: key, text: big.text });
+    const big = daySky(A, key, { natal: null, now: new Date(0), most: 3 }).sky.filter((x) => !/^(New|Full) Moon/.test(x.text)).find((x) => /eclipse|turns|Sun moves/.test(x.text) || (!/Moon moves/.test(x.text) && !out.some((o) => o.text === x.text) && !/^(New|Full) Moon/.test(x.text)));
+    if (big) out.push({ day: key, text: big.text, a: big.a, b: big.b, verb: big.verb });
   }
   return out;
 }

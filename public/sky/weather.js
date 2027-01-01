@@ -2,8 +2,8 @@
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=84';
-import { STORY, tone } from './today.js?v=82';
+import { dayStart } from './day.js?v=87';
+import { STORY, tone } from './today.js?v=85';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
@@ -87,6 +87,22 @@ function item(t, turn, i) {
     rough, weather: words[rough ? 2 : 0], handle: words[rough ? 3 : 1],
     example: scenes[(turn + i) % scenes.length], size: t.size,
   };
+}
+
+const SEASON = { Aries: 'push and start things', Taurus: 'slow down and hold on', Gemini: 'talk and look around', Cancer: 'stay close to home', Leo: 'be seen', Virgo: 'sort and fix', Libra: 'make peace and pair up', Scorpio: 'dig deep', Sagittarius: 'roam and aim higher', Capricorn: 'build and get serious', Aquarius: 'do it differently, with your people', Pisces: 'drift, feel and imagine' };
+const RETRO = { Mercury: 'Expect crossed messages and second drafts. Reread before you send.', Venus: 'Old attachments and old tastes may come back around.', Mars: 'Drive can stall or turn inward. Finish things before starting more.' };
+
+/** What one of the coming events may be like to live through. */
+export function toExpect(e) {
+  if (e.a && e.b) { const words = PAIRS[pairKey(e.a, e.b)]; if (words) return words[tone(e) < 0 ? 2 : 0]; }
+  if (/eclipse/i.test(e.text)) return 'Things can turn quickly. Keep plans loose and hold big decisions.';
+  let m = /^(\w+) turns retrograde/.exec(e.text);
+  if (m) return RETRO[m[1]] || 'A slower stretch for what this planet covers. Revisit before you push on.';
+  if (/^First quarter/.test(e.text)) return 'Friction with what you started. Push a little.';
+  if (/^Last quarter/.test(e.text)) return 'A wind-down. Finish, trim and let something go.';
+  if (/turns direct/.test(e.text)) return 'What has been stuck starts to move again.';
+  m = /moves into (\w+)/.exec(e.text);
+  return m && SEASON[m[1]] ? `The mood leans toward wanting to ${SEASON[m[1]]}.` : '';
 }
 
 /** One forecast from a list of aspects, the loudest first. */

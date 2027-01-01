@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=26'), import('../sky/day.js?v=85')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=29'), import('../sky/day.js?v=88')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -534,22 +534,17 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dash = el('div', { className: 'day-dash' }, ...[card, nights].filter(Boolean));
     const row = (name, text, more = '', what = '') => el(what ? 'button' : 'div', { className: 'day-row', ...(what ? { type: 'button', onclick: () => openSky(what, day) } : {}) }, el('span', { textContent: name }), el('span', {}, el('b', { textContent: text }), more ? el('small', { textContent: more }) : ''));
     withDay(day, (d) => {
-      const rows = el('section', { className: 'day-rows tile' }, el('h3', { textContent: 'The Moon ahead' })), soon = el('section', { className: 'day-rows' });
-      // the detail further down opens with its story; the headline is up in the summary
-      page.replaceChildren(el('p', { className: 'day-story', textContent: d.story }), el('p', { className: 'day-behind', textContent: [`${d.behind}.`, d.plain || d.mood].join(' ') }),
-        el('section', { className: 'day-lists' }, list('Keep', d.dos, 'day-do'), list('Toss', d.donts, 'day-dont')),
-        rows, soon);
+      const soon = el('section', { className: 'day-rows' });
+      // what today is about sits up in the summary; down here is only what's ahead
+      page.replaceChildren(soon);
       setTimeout(() => summary(day, d, dash, card, nights).catch(() => dash.replaceChildren(...[card, nights, el('p', { className: 'journal-quiet', textContent: lost })].filter(Boolean))).finally(ready), 60);
       // The dates take a little longer to find, so they come in after the page is up
-      setTimeout(async () => {
+      if (isToday) setTimeout(async () => {
         try {
-          const { t, A } = await skyTables(), k = t.skyDates(A, day), short = { weekday: 'short', month: 'short', day: 'numeric' };
-          rows.append(row('Moonlight', `${k.lit}% lit`, k.waxing ? 'Growing' : 'Shrinking', 'moon'),
-            ...[['New Moon', k.newMoon], ['Full Moon', k.fullMoon]].filter(([, x]) => x).sort((a, b) => a[1] - b[1]).map(([n, x]) => row(n, dateLine(x, short), '', 'moon')));
-          if (!isToday) return;
+          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=28');
           const next = t.comingUp(A, day);
-          if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text))); }
-        } catch { rows.append(el('p', { className: 'journal-quiet', textContent: lost })); }
+          if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up for everyone' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text, toExpect(x)))); }
+        } catch { soon.append(el('p', { className: 'journal-quiet', textContent: lost })); }
       }, 60);
     }, () => { page.replaceChildren(el('p', { className: 'journal-quiet', textContent: lost })); ready(); });
     return [el('div', { className: 'journal-scroll' }, dash, page)];
@@ -561,8 +556,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=25')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=24');
+    const weather = (await import('../sky/weather.js?v=28')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=27');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
@@ -577,15 +572,26 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     face.setAttribute('aria-label', 'Open this day’s sky');
     const report = weather.you || weather.everyone, [first] = report.items;
     const until = dates.moon.until;
-    // The day's card and the twelve nights lead, then the weather in words, then the chart and what's behind it
+    // The day's card and the twelve nights lead, then what today is about in one place, then the sky itself
+    const moonTo = until ? `Moon moves into ${dates.moon.next} ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : `Moon in ${dates.moon.sign}`;
+    const ahead = [['○', 'New', dates.newMoon], ['●', 'Full', dates.fullMoon]].filter(([, , x]) => x).sort((a, b) => a[2] - b[2])
+      .map(([icon, name, x]) => el('span', {}, el('i', { textContent: icon, ariaHidden: 'true' }), `${name} ${dateLine(x, { month: 'short', day: 'numeric' })}`));
     dash.replaceChildren(...[card, nights,
       el('section', { className: 'tile dash' },
-        label(weather.you ? 'Your weather' : 'Everyone’s weather'),
+        label(weather.you ? 'Your day, from your birth chart' : 'Today’s sky, for everyone'),
         el('b', { className: 'dash-word', textContent: report.sky }),
-        el('p', { className: 'dash-one', textContent: first ? first.handle : 'Nothing is pulling hard today. Go at your own pace.' })),
+        ...(first ? [
+          el('p', { className: 'dash-why', textContent: `Strongest today: ${first.exact}` }),
+          el('p', { className: 'dash-one', textContent: first.weather }),
+          el('p', { className: 'dash-scene', textContent: first.example }),
+          el('p', { className: 'dash-one' }, el('b', { textContent: 'Handle it: ' }), first.handle),
+        ] : [el('p', { className: 'dash-one', textContent: 'Nothing is pulling hard today. Go at your own pace.' })])),
+      el('section', { className: 'day-lists' }, list('Keep', mine.dos, 'day-do'), list('Toss', mine.donts, 'day-dont')),
+      el('p', { className: 'dash-from', textContent: `Keep and Toss come from the whole day: the sky, the Moon’s sign${mine.personal ? ' and your birth chart' : ''}.` }),
       el('section', { className: 'tile dash' },
         face,
-        line(`Moon in ${dates.moon.sign}${until ? ` until ${dayOf(until) === day ? clock(until) : dateLine(until, { weekday: 'short', hour: 'numeric' })}` : ''}`, 'moon', '', 'moon'),
+        line(moonTo, 'moon', '', 'moon'),
+        el('p', { className: 'dash-moons' }, ...ahead),
         line('Full forecast ›', 'forecast', 'is-link'),
         ...(weather.you ? [] : [line('Add your birth chart to fill in the middle ›', 'you', 'is-link')]))].filter(Boolean));
   }
