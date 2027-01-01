@@ -34,8 +34,11 @@
 .journal-body::-webkit-scrollbar { display: none; }
 /* One column: the day's line, then your page, then the rest of the sky */
 .journal-body :is(.journal-leaf, .journal-scroll, .day) { display: contents; }
-.journal-body .day-dash { order: 1; } /* the day at a glance leads, right under the date */
-.journal-body .is-yours .journal-scroll > * { order: 5; } .journal-body .is-yours .journal-scroll > :is(.day-lately, .journal-signin) { order: 4; } .journal-body .day > * { order: 4; }
+.journal-body .day-dash { display: contents; }
+/* chart, check-in, keep and toss, what's coming; then the card, the nights and their own pages */
+.journal-body .day-dash > .sky-chart { order: 1; } .journal-body .day-dash > .sky-day { order: 2; } .journal-body .day-dash > .day-lists { order: 3; }
+.journal-body .day-dash > .dash-card { order: 5; } .journal-body .day-dash > .twelve-tile { order: 6; } .journal-body .day-dash > .journal-quiet { order: 2; }
+.journal-body .is-yours .journal-scroll > * { order: 8; } .journal-body .is-yours .journal-scroll > :is(.day-lately, .journal-signin) { order: 7; } .journal-body .day > * { order: 4; }
 .journal-body .is-yours .journal-title { display: none; }
 .is-desk[data-at="day"] .is-contents, .is-desk[data-at="contents"] :is(.is-sky, .is-yours) { display: none !important; }
 
@@ -143,9 +146,9 @@
 .twelve-slot i { font-style: normal; font-size: 11px; opacity: .55; } .twelve-slot.is-drawn i { opacity: 1; }
 
 /* the day comes up in one piece */
-.journal-body.is-arriving :is(.day-dash, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { opacity: 0; pointer-events: none; }
+.journal-body.is-arriving :is(.day-dash > *, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { opacity: 0; pointer-events: none; }
 /* then fades up into place, the way the bird's words do, the top of the page first */
-.journal-body.is-arrived :is(.day-dash, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { animation: journal-in .45s cubic-bezier(.22, 1, .36, 1) backwards; }
+.journal-body.is-arrived :is(.day-dash > *, .day > *, .is-yours .journal-scroll > :not(.journal-dock)) { animation: journal-in .45s cubic-bezier(.22, 1, .36, 1) backwards; }
 .journal-body.is-arrived .day > * { animation-delay: .08s !important; }
 .journal-body.is-arrived .is-yours .journal-scroll > * { animation-delay: .14s !important; }
 @keyframes journal-in { from { opacity: 0; transform: translateY(10px); } }
@@ -167,6 +170,10 @@
 .tile.dash > .dash-scene { justify-self: center; margin: 0 auto 8px; max-width: 34ch; font: italic 400 16px/1.35 var(--font-display, "Cormorant Garamond", Georgia, serif); text-align: center; color: var(--soft); }
 .dash-from { margin: -4px 8px 0; font-size: 12px; text-align: center; color: var(--soft); }
 .dash-moons { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 4px; font-size: 13.5px; font-weight: 300; } .dash-moons i { display: inline-block; width: 18px; margin-right: 8px; font-style: normal; text-align: center; }
+button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } .sky-day > * { pointer-events: none; }
+.tile.dash.sky-day > .dash-one { margin-bottom: 2px; } .tile.dash.sky-day > .dash-why { margin: 2px auto 0; }
+.sky-chart { justify-items: center; } .dash-moons { justify-content: center; align-items: center; }
+.journal-book .dash-moons button { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .tile.dash .dash-wheel { display: grid; place-items: center; width: 100%; padding: 0; margin: 0 0 6px; border: 0; background: none; cursor: pointer; }
 .tile.dash .dash-wheel canvas { max-width: 100%; filter: drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35)); }
 .tile.dash > h3, .tile.dash > .dash-word, .tile.dash > .dash-one { justify-self: center; text-align: center; margin: 0; }

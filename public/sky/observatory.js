@@ -8,20 +8,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=147';
+} from './brass.js?v=149';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=146';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=148';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=147';
+} from './sky-date.js?v=149';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=2';
-import { mountForecast } from './forecast.js?v=27';
-import { gem, girth } from './gems.js?v=27';
+import { mountForecast } from './forecast.js?v=29';
+import { gem, girth } from './gems.js?v=29';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -340,6 +340,8 @@ function zodiacFigures() {
 // Between the journal's flat chart and the orrery: the same rings and planets, travelling. k is 0 on the page, 1 in the sky.
 function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
   const fx = flat.rect.left + flat.rect.width / 2, fy = flat.rect.top + flat.rect.height / 2, R = flat.rect.width * 0.455;
+  g.save(); // it leaves from under the date header, and opens up as it goes
+  g.beginPath(); g.rect(0, (flat.top || 0) * (1 - smooth(k / 0.15)), g.canvas.width, g.canvas.height); g.clip();
   const x0 = mix(fx, cx, k), y0 = mix(fy, cy, k), lay = flat.tilt || 1, sl = mix(lay, slant, k);
   const turn = wrap(90 + az - flat.ref) * RAD * k; // the wheel comes round to face the way the orrery does
   const flatAngle = (lon) => Math.PI - wrap(lon - flat.ref) * RAD;
@@ -403,6 +405,7 @@ function ferry(g, k, flat, made, { cx, cy, S, az, slant }) {
   // the chart exactly as it was on the page, giving way in the first moments
   const page = 1 - smooth(k / 0.18);
   if (page > 0) { g.save(); g.globalAlpha = page; g.drawImage(flat.canvas, flat.rect.left, flat.rect.top, flat.rect.width, flat.rect.height); g.restore(); }
+  g.restore();
 }
 
 export function initObservatory() {
@@ -427,7 +430,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=165', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=167', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -1497,7 +1500,7 @@ export function initObservatory() {
       // the chart stays put where it landed while the journal comes back up behind it
       const flat = loose ? opts.flat : null;
       if (flat) {
-        Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, pointerEvents: 'none', visibility: 'visible', margin: 0, filter: 'drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35))' });
+        Object.assign(flat.canvas.style, { position: 'fixed', left: `${flat.rect.left}px`, top: `${flat.rect.top}px`, width: `${flat.rect.width}px`, height: `${flat.rect.height}px`, zIndex: 200, clipPath: `inset(${Math.max(0, (flat.top || 0) - flat.rect.top)}px -40px -40px -40px)`, pointerEvents: 'none', visibility: 'visible', margin: 0, filter: 'drop-shadow(0 2px 0 #5a4020) drop-shadow(0 2px 0 #35250f) drop-shadow(0 8px 7px rgba(0,0,0,.35))' });
         document.body.appendChild(flat.canvas);
       }
       Promise.resolve(state.backed || opts.back()).finally(() => {

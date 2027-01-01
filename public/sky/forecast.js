@@ -1,10 +1,10 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
-import { dayWeather } from './weather.js?v=28';
-import { dayPage, skyDates } from './today.js?v=85';
-import { dayKey, longDay } from './sky-date.js?v=147';
-import * as reader from '../table/reader.js?v=28';
+import { dayWeather } from './weather.js?v=30';
+import { dayPage, skyDates } from './today.js?v=87';
+import { dayKey, longDay } from './sky-date.js?v=149';
+import * as reader from '../table/reader.js?v=30';
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -66,8 +66,8 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky', into = n
       });
       const back = dates.back.length ? ` Retrograde: ${dates.back.map((x) => x.name).join(', ')}.` : '';
       sheet.replaceChildren(hear, node('p', longDay(moment), 'sky-forecast-day'), node('p', `Moon in ${dates.moon.sign}.${back}`, 'sky-forecast-day'),
-        part('Everyone', w.everyone, w.you ? null : mine.areas),
-        w.you ? part('You', w.you, mine.areas) : node('p', 'Add your birth chart to get your own forecast.'));
+        // their own day first, so it matches the check-in they tapped from
+        ...(w.you ? [part('You', w.you, mine.areas), part('Everyone', w.everyone, null)] : [part('Everyone', w.everyone, mine.areas), node('p', 'Add your birth chart to get your own forecast.')]));
       sheet.scrollTop = 0;
     }).catch(() => {
       shown = ''; sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });
