@@ -1,5 +1,6 @@
 // The twelve nights: an old midwinter custom, 25 December to 5 January, a night for each month of the coming year.
 // The nights drawn are kept here on the device; each card also lands in the journal on the day it was turned.
+import { heardIntro } from './event-intro.js?v=18';
 const KEY = 'mm_twelve_v1', ASKED = 'mm_twelve_asked';
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'last'];
@@ -32,7 +33,10 @@ export function twelveNudge() {
   const s = twelveStatus();
   if (!s?.next) return null;
   try { if (window.localStorage.getItem(ASKED) === today(new Date())) return null; } catch (_) { return null; }
-  return { text: `It’s the ${ORDINALS[s.night - 1]} of the twelve nights. ${s.next < s.night ? `There’s time to catch up. Shall we start with ${MONTHS[s.next - 1]}?` : `Shall we see what ${MONTHS[s.next - 1]} has to say?`}`, seen: () => { try { window.localStorage.setItem(ASKED, today(new Date())); } catch (_) {} } };
+  const seen = () => { try { window.localStorage.setItem(ASKED, today(new Date())); } catch (_) {} };
+  // Someone who hasn't had the story yet is told what this is, and offered the story, never "catch up"
+  if (!heardIntro(twelveStory(s.year))) return { text: `There’s an old midwinter custom called the Twelve Nights. From 25 December to 5 January, each night’s card speaks for one month of the coming year. It’s not too late to start.`, yes: 'Tell me more', seen };
+  return { text: `It’s the ${ORDINALS[s.night - 1]} of the twelve nights. ${s.next < s.night ? `There’s time to catch up. Shall we start with ${MONTHS[s.next - 1]}?` : `Shall we see what ${MONTHS[s.next - 1]} has to say?`}`, yes: 'Draw it', seen };
 }
 
 /** The story told before the first card of the season (table/event-intro.js). */
