@@ -158,7 +158,7 @@
 .sky .sky-forecast-hear { float: right; }
 .sky .sky-forecast .sky-forecast-by { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(238, 245, 255, .16); }
 
-/* The angle line in a forecast opens the bird's book */
+/* The angle line in a forecast opens the almanac */
 .sky-forecast .sky-forecast-why { display: block; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.8em; text-align: left; text-decoration: underline; text-underline-offset: 3px; opacity: 0.8; cursor: pointer; }
 .sky-forecast .sky-forecast-signs { opacity: 0.85; font-style: italic; }
 
@@ -172,3 +172,8 @@
 .sky-forecast .sky-arch-when { font-size: 14px; }
 .sky-forecast .sky-arch-lasts, .sky-forecast .sky-arch-note { font-size: 12.5px; opacity: .6; }
 .sky-forecast .sky-arches-jump { margin: 6px 0; }
+
+/* The forecast sheet takes nearly the whole screen, and the date controls step away behind it (Matthew, 2027-01-01).
+   Lower the sheet and they come back. */
+.sky .sky-card[data-state="expanded"]:has(.sky-forecast:not([hidden])) { max-height: none; height: calc(100% - 56px - env(safe-area-inset-top)); }
+.sky:has(.sky-card[data-state="expanded"] .sky-forecast:not([hidden])) .sky-top { visibility: hidden; }

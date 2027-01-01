@@ -3,7 +3,9 @@
    (tools/art/journal3d). The writing sheet and its quill are in table/table.css. */
 .sheet-backdrop.journal-back { z-index: 80; position: fixed; inset: 0; overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; transition: background .3s ease; }
 .journal-back.is-leaving { background: transparent; pointer-events: none; }
-.meaning-card.journal-sheet { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; height: min(82dvh, 720px); max-height: none; }
+.meaning-card.journal-sheet { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; height: calc(100% - 62px - env(safe-area-inset-top)); max-height: none; }
+/* the sheet takes nearly the whole screen (Matthew, 2027-01-01), so what sits under it steps away */
+body:has(.journal-back:not(.is-leaving):not(.is-tucked) .journal-sheet) :is(#btn-crow, #btn-settings) { display: none; }
 .meaning-card.journal-sheet[data-state="expanded"] { transform: translate3d(-50%, 0, 0); }
 .journal-sheet .meaning-card-title { margin: 0; }
 .journal-sheet .meaning-card-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 8px; } .journal-sheet .meaning-card-head .meaning-card-title { text-align: center; }
@@ -192,5 +194,5 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 /* The Moon lines sit up under the date and phase, above the chart */
 .journal-book .sky-chart > .dash-moons { margin: 0 0 8px; }
 
-/* The angle line opens the bird's book */
+/* The angle line opens the almanac */
 .journal-sheet .dash-why.is-angle { text-wrap: balance; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

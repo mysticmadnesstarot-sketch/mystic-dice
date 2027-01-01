@@ -1,6 +1,6 @@
-// The bird's book: short pages on the things someone meets at the table. It opens from the book by his lantern.
+// The almanac (bird-book.js): short pages on the things someone meets at the table. It opens from the book by his lantern.
 import { retroDiagram } from './retro-diagram.js?v=1';
-import * as reader from './reader.js?v=73';
+import * as reader from './reader.js?v=74';
 
 const el = (tag, className, ...kids) => { const n = document.createElement(tag); if (className) n.className = className; n.append(...kids); return n; };
 
@@ -46,7 +46,7 @@ const PAGES = {
 export function showBirdBook(first = 'angles') {
   if (document.querySelector('.deck-intro')) return;
   const sheet = el('dialog', 'deck-intro event-intro bird-book');
-  sheet.setAttribute('aria-label', 'The bird’s book');
+  sheet.setAttribute('aria-label', 'Almanac');
   const panel = el('div', 'deck-intro-panel'), head = el('div', 'deck-intro-head'), body = el('div', 'deck-intro-story');
   let open = null, shown = null;
   const leave = () => { reader.stop(); shown?.stop?.(); };
@@ -66,7 +66,7 @@ export function showBirdBook(first = 'angles') {
     reader.read(PAGES[open].words(), () => label(false), reader.BIRD);
   });
   const lead = el('p');
-  head.append(el('div', 'sheet-handle'), el('h2', '', 'The bird’s book'), read, close, lead);
+  head.append(el('div', 'sheet-handle'), el('h2', '', 'Almanac'), read, close, lead);
   const link = (className, text, to) => { const b = el('button', className, text); b.type = 'button'; b.addEventListener('click', () => turn(to)); return b; };
   function turn(to) {
     leave();

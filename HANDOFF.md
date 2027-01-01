@@ -331,3 +331,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 2027-01-01 13:40 PT (Claude): **dev only** — the forecast ends with "All active aspects" (public/sky/arches.js): each on a trimmed tilted arc, fine lines at the exact moment opened to the aspect's angle, marbles with tails, plays its last two days when scrolled to the middle (tap replays). Designed with Matthew in chat; his last ask was to match the app's styling, elegant, no red dotted lines. Journal stays summarized. Checked in headless Chromium at phone size; not on a real phone, animation only by code. Next: a new back for Falconnier's Egyptian Arcana (options in chat first).
 
 2027-01-01 13:50 PT (Claude): dev only: the dice box stays put while its sheet slides over it, and the gap above the shop is gone (public/dice.html, boxSeat in cards/app.js). Seen by Matthew on the Twelve Nights: on LIVE the bird's "Read" opens the old panel, because his reading is still gated by window.mmDev; waiting for Matthew before changing that. Falconnier back options A-C shown in chat (/tmp/falc), none in the app yet.
+
+- 2027-01-01: The bird’s book is now called the **Almanac** (Matthew’s pick). Journal and forecast sheets run nearly full height, with the buttons and date controls behind them hidden. On dev.
+- Falconnier back option C applied (dev).

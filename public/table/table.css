@@ -1800,7 +1800,7 @@ body:has(#btn-active-spread:not([hidden])) .toast-hint { bottom: calc(max(16px, 
 .event-intro .event-read svg { width: 18px; height: 18px; }
 .event-intro .event-read.is-on { background: rgba(244, 248, 255, 0.92); color: #1b2447; }
 
-/* The bird's book: the angles, one to a line */
+/* The almanac: the angles, one to a line */
 .bird-book .book-angles { margin: 0 0 18px; }
 .bird-book .book-angles > div { padding: 10px 0; border-top: 1px solid rgba(238, 245, 255, 0.18); }
 .bird-book .book-angles dt { display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
