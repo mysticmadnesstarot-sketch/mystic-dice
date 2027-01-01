@@ -52,7 +52,7 @@ Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/ti
 | `ogham` | 20 | First twenty letters, drawn by MMTC 2026-12-24 (tools/decks/build_sign_sets.py). Original art. | Present. | 20 written from general knowledge; review. | Original: crossed strokes, reversible | Off |
 | `elder-futhark` | 24 | Drawn by MMTC (tools/decks/build_runes.py). Original art. | Present. | 24 written from general knowledge; review. | Plain stone | Off |
 | `french-bonne-aventure` | 30 | Supplied set of BnF scans via Commons, about 1830; queen and ten of hearts missing. Public domain. | Present. | 30 written 2026-12-24; review. | Original: suit marks, reversible | Off |
-| `falconnier-1896` | 22 | Complete 22 from the 1896 book, via Commons. Public domain. | Present. | 22 written 2026-12-24; review. | Original: winged sun, reversible | Off |
+| `falconnier-1896` | 22 | Complete 22 from the 1896 book, via Commons. Public domain. | Present. | 22 written 2026-12-24; review. | Original back-v2 (Matthew chose 2027-01-01): engraved sky, suns and pyramids, reversible | Off |
 | `sibylle-salons` | 47 | BnF scans via Commons, about 1830; a few cards of the full pack missing. Public domain. | Present. | 47 written 2026-12-24; review. | Original: lattice and eye | Off |
 | `grand-lenormand` | 53 | BnF scans via Commons, 19th century; queen of diamonds missing. Public domain. | Present. | 53 written 2026-12-24; myth identifications and text need review. | Original: star chart | Off |
 | `etteilla` | 76 | BnF and other scans via Commons, 19th century; ace of cups and ace of swords missing; Judgment and Mortality from a second printing. Public domain. | Present. | 76 written 2026-12-24; review. | Original: serpent ring and pyramids | Off |

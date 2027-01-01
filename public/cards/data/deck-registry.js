@@ -420,7 +420,7 @@ export const DECK_CATALOG = [
     fullName: 'Falconnier’s Egyptian Arcana (1896)',
     manifestUrl: `${DECKS_ROOT}falconnier-1896/manifest.json`,
     baseUrl: `${DECKS_ROOT}falconnier-1896/`,
-    thumbUrl: `${DECKS_ROOT}falconnier-1896/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}falconnier-1896/back-v2.webp`,
     aspect: 500 / 920,
     edgeColor: '#2b2b2b',
   },

@@ -329,7 +329,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/etteilla-ii-1890/back-v9.webp": "/table/previews/etteilla-ii-1890/back-v9.b09ab326dc8d2f67.webp",
   "/cards/decks/etteilla-iii-1865/back-v9.webp": "/table/previews/etteilla-iii-1865/back-v9.f738973ac41db5f8.webp",
   "/cards/decks/etteilla/back-v4.webp": "/table/previews/etteilla/back-v4.792e2e27a01c3671.webp",
-  "/cards/decks/falconnier-1896/back-v1.webp": "/table/previews/falconnier-1896/back-v1.df21cd065237df50.webp",
+  "/cards/decks/falconnier-1896/back-v2.webp": "/table/previews/falconnier-1896/back-v2.a1e21457f9d6e1ef.webp",
   "/cards/decks/fearsome-creatures/back-v2.webp": "/table/previews/fearsome-creatures/back-v2.aaf935ad6c087797.webp",
   "/cards/decks/french-bonne-aventure/back-v1.webp": "/table/previews/french-bonne-aventure/back-v1.b9cdcf12b4268864.webp",
   "/cards/decks/game-of-hope-1799/back-v2.webp": "/table/previews/game-of-hope-1799/back-v2.f351491f10be855e.webp",

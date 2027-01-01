@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=132';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=450';
+import { nightNow } from './twelve.js?v=133';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=451';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -431,7 +431,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Falconnier',
     subtitle: 'Fortune cards · 1896',
     dimensionsMm: { width: 62, height: 114, depth: 17 },
-    thumbUrl: '/cards/decks/falconnier-1896/back-v1.webp',
+    thumbUrl: '/cards/decks/falconnier-1896/back-v2.webp',
     edgeColor: '#2b2b2b',
     shopId: null,
   },
