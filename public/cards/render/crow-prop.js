@@ -1,14 +1,14 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createBooksProp } from './books-prop.js?v=92';
-import { createLanternProp } from './lantern-prop.js?v=271';
-import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=108';
+import { createBooksProp } from './books-prop.js?v=93';
+import { createLanternProp } from './lantern-prop.js?v=272';
+import { createSeeds, peckAt, SPOTS, FEAST_SECONDS } from './crow-seeds.js?v=109';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const READS_FOR = 25; // seconds with his book before he nods off
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
+export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.85 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
 function reshape(pos, part, lower) {
@@ -39,7 +39,7 @@ function reshape(pos, part, lower) {
     if (z > 0.14 && y > 0.25) z = 0.14 + (z - 0.14) * 1.1; // longer head
     if (part === 'Feather' && z < -0.15 && y < 0.17) { // the tail closes to a raven's soft wedge, not a square paddle
       const t = Math.min(1, (-0.15 - z) / 0.12);
-      z += t * t * Math.abs(x) * 1.1; x *= 1 - 0.45 * t * t;
+      z += t * t * Math.abs(x) * 1.1; x *= 1 - 0.22 * t * t; // fanned a little at the end
     }
     pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
   }
