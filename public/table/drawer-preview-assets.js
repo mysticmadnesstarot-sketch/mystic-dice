@@ -301,7 +301,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/rackham-ink/cards/ri-44.webp": "/table/previews/rackham-ink/ri-44.9b5e55180bba1986.webp",
   "/cards/decks/rackham-ink/cards/ri-01.webp": "/table/previews/rackham-ink/ri-01.1ee723827dd37022.webp",
   "/cards/decks/aesop-fables/back-winter-v1.webp": "/table/previews/aesop-fables/back-winter-v1.6f22cc46ff8fd0f0.webp",
-  "/cards/decks/aldrovandi-monsters/back-v6.webp": "/table/previews/aldrovandi-monsters/back-v6.a455ca9142720535.webp",
+  "/cards/decks/aldrovandi-monsters/back-v7.webp": "/table/previews/aldrovandi-monsters/back-v7.20556a0dbef0f1a4.webp",
   "/cards/decks/animal-arcana/pile4.webp": "/table/previews/animal-arcana/pile4.0cf3c4caccdf8009.webp",
   "/cards/decks/atalanta-fugiens/back-v2.webp": "/table/previews/atalanta-fugiens/back-v2.fade516d622ad479.webp",
   "/cards/decks/audubon-birds/back-v5.webp": "/table/previews/audubon-birds/back-v5.b0774fbaa178111d.webp",

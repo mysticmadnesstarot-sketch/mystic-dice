@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=143';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=461';
+import { nightNow } from './twelve.js?v=144';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=462';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -793,7 +793,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Monsters',
     subtitle: 'Woodcuts, 1642',
     dimensionsMm: { width: 70, height: 94, depth: 20 },
-    thumbUrl: '/cards/decks/aldrovandi-monsters/back-v6.webp',
+    thumbUrl: '/cards/decks/aldrovandi-monsters/back-v7.webp',
     edgeColor: '#5b2b22',
     shopId: null,
   },
