@@ -29,7 +29,7 @@ export function initMembership() {
     $('test').hidden = !state.test;
     $('signin').hidden = state.signedIn;
     $('label').textContent = state.member ? 'Member' : 'Membership';
-    manage.hidden = !(state.member || state.owned.length);
+    manage.hidden = window.mmApp || !(state.member || state.owned.length);
     list.replaceChildren(...state.catalog.map((item) => {
       const el = document.createElement('div');
       el.className = 'pay-item';
@@ -44,7 +44,8 @@ export function initMembership() {
       button.disabled = have || !state.signedIn;
       button.textContent = have ? (item.month ? (state.ending ? 'Ends ' + new Date(state.until * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Active') : 'Yours') : price(item);
       button.addEventListener('click', () => go({ action: 'checkout', item: item.id }));
-      el.append(text, button);
+      el.append(text);
+      if (have || !window.mmApp) el.append(button);
       return el;
     }));
   };
@@ -54,6 +55,8 @@ export function initMembership() {
   window.addEventListener('mm:account', refresh);
   // Asked for from a locked deck.
   window.addEventListener('mm:buy', (e) => {
+    // Nothing is sold inside the store app: show where they stand instead.
+    if (window.mmApp) { window.dispatchEvent(new Event(state?.signedIn ? 'mm:membership' : 'mm:signin')); return; }
     if (state?.signedIn) return go({ action: 'checkout', item: 'member', ...e.detail });
     window.dispatchEvent(new Event('mm:signin'));
   });

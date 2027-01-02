@@ -1,7 +1,7 @@
 // Weekly free draws. Nothing is limited until payments are open (the server's `ready`).
 // Dev and local copies only: ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
-import { showDeckIntro } from './deck-intro.js?v=253';
+import { showDeckIntro } from './deck-intro.js?v=255';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'hilma-af-klint', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'rws-1909', 'tarot']);
@@ -77,9 +77,10 @@ function reasonBlock(a) {
 // Says why a deck is locked and when it returns. open, when given, still lets them see the deck.
 function lockSheet(id, name, open) {
   const a = access(id) || { state: 'used-up', left: 0 }, actions = [];
-  if (pay.signedIn) actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
+  if (window.mmApp) { if (!pay.signedIn) actions.push({ label: 'Sign in', run: () => window.dispatchEvent(new Event('mm:signin')), main: true }); }
+  else if (pay.signedIn) actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
   else actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
-  actions.push(...offers(id, name));
+  if (!window.mmApp) actions.push(...offers(id, name));
   if (open) actions.push({ label: 'Look at deck info', run: open });
   showDeckIntro({ id, name, why: reasonBlock(a), actions });
 }

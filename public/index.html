@@ -32,13 +32,15 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/cards/styles.css?v=313" />
-    <link rel="stylesheet" href="/table/table.css?v=525" />
-    <link rel="stylesheet" href="/journal/journal.css?v=193" />
+    <link rel="stylesheet" href="/cards/styles.css?v=314" />
+    <link rel="stylesheet" href="/table/table.css?v=526" />
+    <link rel="stylesheet" href="/journal/journal.css?v=194" />
     <script>
       // Dev copies only: /?new opens the table as a first-time visitor would find it.
       // Keeps the journal, favorites, birth charts, sign-in and reading counts.
       window.mmDev = /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname);
+  // The Play Store app sells nothing (Matthew, 2027-01-02): members sign in, and no buy button or price shows there. ?app=android tries it in a browser.
+  window.mmApp = (() => { try { if (document.referrer.startsWith('android-app://app.divinary') || new URLSearchParams(location.search).get('app') === 'android') sessionStorage.setItem('mm-app-android', '1'); return sessionStorage.getItem('mm-app-android') === '1'; } catch { return false; } })();
       if (window.mmDev && /[?&]new\b/.test(location.search)) {
         try {
           ['mm_tarot_guide_v7', 'mm_tarot_tips_v1', 'mm_wick_v1', 'mm_table_state_v1', 'mm_table_tools_v1', 'mm_tarot_deck_v1', 'mm_mix_table_v1',
@@ -774,11 +776,11 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9895"></script>
+    <script type="module" src="/cards/app.js?v=9896"></script>
     <script type="module">
-      import { initObservatory } from "/sky/observatory.js?v=250";
-      import { initVolvelle } from "/sky/volvelle.js?v=241";
-      import { initAstrolabe } from "/sky/astrolabe.js?v=241";
+      import { initObservatory } from "/sky/observatory.js?v=251";
+      import { initVolvelle } from "/sky/volvelle.js?v=242";
+      import { initAstrolabe } from "/sky/astrolabe.js?v=242";
       initObservatory();
       initVolvelle();
       initAstrolabe();

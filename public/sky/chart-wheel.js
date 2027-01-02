@@ -1,7 +1,7 @@
 // The small gold chart in the journal.
 import { skySnapshot } from './ephemeris.js?v=2';
 import { loadNatal, chartFor } from './natal.js?v=5';
-import { __draw as drawWheel } from './astrolabe.js?v=241';
+import { __draw as drawWheel } from './astrolabe.js?v=242';
 
 /** Paints the chart on a square canvas: today's sky around the outside, their own chart within. */
 const marbles = (track, hits) => hits.filter((h) => h.kind === 'body' && h.body.track === track).map((h) => ({ name: h.body.name, lon: h.body.lon, x: h.x, y: h.y }));
