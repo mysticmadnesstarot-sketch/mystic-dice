@@ -2,11 +2,11 @@
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
 import { ASPECT_DEFS } from './ephemeris.js?v=2';
-import { dayWeather, ahead } from './weather.js?v=91';
-import { archMaker } from './arches.js?v=18';
-import { dayPage, skyDates } from './today.js?v=149';
-import { dayKey, longDay } from './sky-date.js?v=209';
-import * as reader from '../table/reader.js?v=92';
+import { dayWeather, ahead } from './weather.js?v=92';
+import { archMaker } from './arches.js?v=19';
+import { dayPage, skyDates } from './today.js?v=150';
+import { dayKey, longDay } from './sky-date.js?v=210';
+import * as reader from '../table/reader.js?v=93';
 
 const icon = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const SPEAKER = icon('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'), STOP = icon('<rect x="6" y="6" width="12" height="12" rx="2"/>');

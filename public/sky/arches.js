@@ -3,7 +3,7 @@
 // where they are now, with a tail for the way they are moving. Scrolled to the middle, it plays its last two days.
 // The look was worked out with Matthew in chat, 2027-01-01.
 import { ASPECT_DEFS, bodyLongitude, wrap } from './ephemeris.js?v=2';
-import { gem, girth } from './gems.js?v=90';
+import { gem, girth } from './gems.js?v=91';
 
 const NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const HOUR = 36e5, DAY = 864e5, BACK = 2 * DAY, SAMPLES = 24;
@@ -166,7 +166,10 @@ function cardFor(A, x, now) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `${x.a} and ${x.fixed === null ? '' : 'your '}${x.b}, ${x.angle} degrees, ${x.exact ? 'exact' : 'closest'} ${moment}. Tap to play the last two days.`);
   const lasts = x.start && x.end ? `Lasts ${span(x.end - x.start)} · ${span(now - x.start)} in · ${span(x.end - now)} left` : 'A long one: months either side';
-  box.append(canvas, node('div', `${lead} · ${moment}`, 'sky-arch-when'), node('div', lasts, 'sky-arch-lasts'));
+  // in the empty sky at the picture's upper right: where it is in its life, and the moment under that
+  const peaked = node('div', '', 'sky-arch-when');
+  peaked.append(node('span', lead), node('span', moment));
+  box.append(peaked, canvas, node('div', lasts, 'sky-arch-lasts'));
   const furthest = Math.max(...bodies.flatMap((body) => body.path.map(Math.abs)));
   return { box, canvas, x, bodies, scale: Math.min(MOST, REACH / (furthest || 1)), p: 1, frame: 0, seen: false };
 }
