@@ -115,7 +115,7 @@ const SMOKE_VERT = `
   }`;
 const SMOKE_FRAG = `
   precision mediump float;
-  uniform float uTime, uSeed, uAlpha;
+  uniform float uTime, uSeed, uAlpha, uRisen;
   varying vec2 vAt;
   varying float vH;
   void main() {
@@ -125,7 +125,7 @@ const SMOKE_FRAG = `
     float haze = (1.0 - s * s) * 0.20 * k;
     float wisp = 0.72 + 0.28 * sin(vH * 6.5 - uTime * 3.1 + s * 3.0 + uSeed);
     float fade = smoothstep(0.0, 0.22, vH) * (1.0 - 0.55 * smoothstep(0.1, 1.0, vAt.x));
-    float a = (thread * wisp + haze) * fade * (1.0 - smoothstep(0.75, 1.0, abs(s))) * uAlpha;
+    float a = (thread * wisp + haze) * fade * (1.0 - smoothstep(uRisen - 1.2, uRisen, vH)) * (1.0 - smoothstep(0.75, 1.0, abs(s))) * uAlpha;
     gl_FragColor = vec4(mix(vec3(0.80, 0.79, 0.80), vec3(0.97, 0.95, 0.92), k), clamp(a, 0.0, 0.85));
   }`;
 
@@ -154,7 +154,7 @@ export function createCenserProp(renderer) {
   };
   const body = program(BODY_VERT, BODY_FRAG, ['aPos', 'aNormal', 'aUv'], ['uViewProj', 'uAt', 'uEye', 'uSize', 'uRough', 'uKind', 'uTime', 'uSeed']);
   const flat = program(FLAT_VERT, FLAT_FRAG, ['aPos'], ['uViewProj', 'uBase', 'uRight', 'uUp', 'uColor']);
-  const smoke = program(SMOKE_VERT, SMOKE_FRAG, ['aAt'], ['uViewProj', 'uBase', 'uRight', 'uUp', 'uTime', 'uSeed', 'uTall', 'uAlpha']);
+  const smoke = program(SMOKE_VERT, SMOKE_FRAG, ['aAt'], ['uViewProj', 'uBase', 'uRight', 'uUp', 'uTime', 'uSeed', 'uTall', 'uAlpha', 'uRisen']);
   const buffer = (data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); return b; };
   const mesh = (profile) => { const data = lathe(profile, 0, 60, false); return { vbo: buffer(data), count: data.length / 8 }; };
   const bowl = mesh(BOWL), ash = mesh(ASH), coal = mesh(COAL), bead = mesh(BEAD);
@@ -233,6 +233,9 @@ export function createCenserProp(renderer) {
         gl.uniform3fv(smoke.uBase, base);
         gl.uniform1f(smoke.uTall, Math.max(3, Math.min(40, (1.2 - from) / Math.max(rise, 0.001)))); gl.uniform1f(smoke.uSeed, seed); gl.uniform1f(smoke.uAlpha, alpha);
         gl.uniform1f(smoke.uTime, time);
+        // freshly set down, it climbs from the coals instead of already filling the room
+        c.lit ??= time;
+        gl.uniform1f(smoke.uRisen, Math.max(0, time - c.lit) * 0.9);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, (STEPS + 1) * 2);
       }
       gl.depthMask(true);

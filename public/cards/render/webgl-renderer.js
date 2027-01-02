@@ -1,15 +1,15 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { createCenserProp } from './censer-prop.js?v=49';
+import { createCenserProp } from './censer-prop.js?v=50';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=310';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=311';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=277';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=248';
+import { CARD_ZONES } from '../engine/deck-model.js?v=278';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=249';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -609,6 +609,8 @@ export class WebGLDeckRenderer {
   }
 
   setCenser(censer) {
+    // it is set again on every table change: only a newly placed one starts its smoke over
+    if (censer && this.censer) censer.lit = this.censer.lit;
     this.censer = censer || null;
     if (censer && !this.censerProp) this.censerProp = createCenserProp(this);
   }

@@ -4,12 +4,12 @@ import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=6
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
 import './reading-copy.js?v=1';
-import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=221';
-import * as reader from './reader.js?v=96';
-import { openTelling, tellingText } from './telling.js?v=91';
-import { askCrow, cardsFor } from './talk.js?v=212';
+import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=222';
+import * as reader from './reader.js?v=97';
+import { openTelling, tellingText } from './telling.js?v=92';
+import { askCrow, cardsFor } from './talk.js?v=213';
 import { tablePicture } from './table-picture.js?v=1';
-import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=215';
+import { STUCK, WHAT, QUIET_MS, PAUSE_MS, counting, suggestion, comeback, remember } from './hints.js?v=216';
 
 const KEY = 'mm_wick_v1';
 const SHOWN_MS = 9000;

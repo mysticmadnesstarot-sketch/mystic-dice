@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=150';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=468';
+import { nightNow } from './twelve.js?v=151';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=469';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -407,6 +407,7 @@ export const TABLE_TOOLS = [
     subtitle: '24 rune stones',
     dimensionsMm: { width: 60, height: 110, depth: 30 },
     thumbUrl: '/cards/decks/elder-futhark/pile4.webp',
+    bagUrl: '/table/rune-bag.webp', // what the drawer shows; a tap still lays the runes out
     pile: true,
     edgeColor: '#4a4544',
     shopId: null,
