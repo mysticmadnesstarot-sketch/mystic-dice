@@ -4,7 +4,7 @@ Agreed direction with Matthew and Jerry, 2026-12-27 to 2027-01-02. This is the s
 
 ## Identity
 
-Divinary is its own brand: a personal, tactile space for divination, discovery, ritual and learning. Mystic Madness Tarot Co. is its creator and the source of its spiritual and artistic philosophy, not the personality of the interface or the speaker of every reading. Credit creators, including MMTC, on their own work, in attribution, About, legal and shop contexts. Do not remove real provenance. No company promotion in readings. The tagline is open; do not add one without Matthew's approval.
+Divinary is its own brand: a personal, tactile space for divination, discovery, ritual and learning. Mystic Madness Tarot Co. is its creator and the source of its spiritual and artistic philosophy, not the personality of the interface or the speaker of every reading. Credit creators, including MMTC, on their own work, in attribution, About, legal and shop contexts. Do not remove real provenance. No company promotion in readings. Approved tagline (2027-01-02): **The table is yours.** On the first visit, pair it with the practical introduction: “Explore tarot, divination, astrology and ritual.” Keep the bird’s welcome as its own, conversational voice.
 
 The experience is intelligent, warm, mysterious and occasionally witty. It should feel human without pretending a generated reading is a human or psychic consultation. Aim for the particular image, symbol, placement, history or question in front of us, not stock spiritual phrases.
 
