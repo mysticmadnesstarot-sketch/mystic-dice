@@ -351,3 +351,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 - 2027-01-01: dev only — bird talk now asks "From the pictures, or with the guidebook?". Pictures sends one JPEG of face-up cards (public/table/table-picture.js), no names or meanings. Not yet tried with the real model. Also on dev: drawer holds the 3D table still (stutter fix), Sola Busca back-v12. Open: forecast top, tap-a-word sheet, Sola Busca featured fan shows Three of Swords (Matthew: no negative imagery).
 
 - 2027-01-01: dev — Aldrovandi back-v7 (Matthew chose it). He wants this deck printed: proof deck research in progress.
+
+## 2027-01-01 late: live is eca81e83
+Matthew approved. Drawer scroll fix, straightened Sola Busca back, Aldrovandi's Monsters back-v7, and the picture reading code (still dev hosts only) are live. Picture reading not yet tried with the real model. Monsters print proof waits on his OK for tarot size and title style.
