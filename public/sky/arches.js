@@ -3,7 +3,7 @@
 // where they are now, with a tail for the way they are moving. Scrolled to the middle, it plays its last two days.
 // The look was worked out with Matthew in chat, 2027-01-01.
 import { ASPECT_DEFS, bodyLongitude, wrap } from './ephemeris.js?v=2';
-import { gem, girth } from './gems.js?v=93';
+import { gem, girth } from './gems.js?v=94';
 
 const NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const HOUR = 36e5, DAY = 864e5, BACK = 2 * DAY, SAMPLES = 24;
