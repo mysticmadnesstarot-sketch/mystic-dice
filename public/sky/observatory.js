@@ -10,8 +10,8 @@ import {
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
 } from './brass.js?v=214';
-import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
-import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
+import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=7';
+import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=5';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=211';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
@@ -20,8 +20,8 @@ import {
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
-} from './sky-cinema.js?v=4';
-import { mountForecast } from './forecast.js?v=93';
+} from './sky-cinema.js?v=6';
+import { mountForecast } from './forecast.js?v=94';
 import { gem, girth } from './gems.js?v=93';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];

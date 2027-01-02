@@ -1,9 +1,9 @@
 // The day's weather, read from the planets: what it may feel like, what may happen, and how to meet it.
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { ASPECT_DEFS, SIGNS, signIndex, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
-import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=154';
-import { STORY, tone } from './today.js?v=152';
+import { chartFor, transits } from './natal.js?v=7';
+import { dayStart } from './day.js?v=155';
+import { STORY, tone } from './today.js?v=153';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);

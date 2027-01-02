@@ -1,6 +1,6 @@
 // Brings the birth chart into a card reading. Everything is worked out here on the device; only the resulting
 // signs and contacts go out with the cards. The birth date, time and town never do.
-import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=5';
+import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=7';
 
 const CHOICE = 'mmtc-chart-reading';
 export const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -101,7 +101,7 @@ export function initChartRow(row) {
     text.textContent = 'Read with my birth chart';
     label.append(text, box);
     box.addEventListener('change', () => { setWantsChart(box.checked); });
-    small.textContent = 'Your signs and houses go with the cards. Your birth date, time and town stay on this device.';
+    small.textContent = 'Calculated placements and relevant astrological contacts go with the cards. Your birth date, time and town are not sent with the reading.';
     row.append(label, small);
     try { const { line } = chartFacts(await loadLib(), record); if (line) small.textContent = `${line}. ${small.textContent}`; } catch { /* the switch still works */ }
   };

@@ -5,7 +5,7 @@
 
 // DRAFT: names and prices are placeholders until Matthew approves them.
 const CATALOG = {
-  member: { name: 'Divinary membership', blurb: 'Everything in Divinary, for as long as you’re a member.', cents: 499, month: true, tax: 'txcd_10103000' },
+  member: { name: 'Divinary membership', blurb: 'Access to included decks and tools, plus 10 AI readings a day.', cents: 499, month: true, tax: 'txcd_10103000' },
 };
 // Decks sold together, offered under the single-deck price on each deck they hold.
 // DRAFT: the grouping and price are stand-ins until Matthew approves them.

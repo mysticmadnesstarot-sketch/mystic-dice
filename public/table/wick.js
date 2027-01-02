@@ -1,8 +1,9 @@
-import { loadNatal } from '../sky/natal.js?v=5';
-import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=4';
+import { loadNatal } from '../sky/natal.js?v=7';
+import { wantsChart, setWantsChart, addChart } from '../sky/chart-reading.js?v=6';
 // Wick, the table's crow. He sits down with the reader (sitting.js says what, talk.js fetches the AI
 // conversation), and otherwise keeps quiet unless he can help (hints.js). This file is how he speaks.
 
+import './reading-copy.js?v=1';
 import { sitDown, whereAt, value, talkLines, options, chartLabel } from './sitting.js?v=220';
 import * as reader from './reader.js?v=95';
 import { openTelling, tellingText } from './telling.js?v=90';
@@ -120,12 +121,12 @@ const CSS = `
 export function refusal(j, pay) {
   const rest = [['book', 'Show the meanings'], ['end', 'Done']];
   if (j.reason !== 'limit') return { text: 'I can’t talk this one through right now. You can still read their meanings.', ask: rest };
-  if (j.signin) return { text: 'That’s all the talking I have in me for now.', note: 'That was your free reading. A free account gets 3 a day.', ask: [['join', 'Create a free account'], ...rest] };
-  const offer = Boolean(pay?.ready && !pay.member);
-  const used = j.limit > 1 ? `Today’s ${j.limit} readings are used.` : 'Today’s reading is used.';
+  if (j.signin) return { text: 'That’s all the talking I have in me for now.', note: 'That was your free AI reading. A free account gets 3 a day.', ask: [['join', 'Create a free account'], ...rest] };
+  const offer = Boolean(pay?.ready && !pay.member && !globalThis.mmApp);
+  const used = j.limit > 1 ? `You’ve used your ${j.limit} daily AI readings.` : 'You’ve used your daily AI reading.';
   return {
     text: 'That’s all the talking I have in me today.',
-    note: [used, offer && 'Members get 10 a day.', 'More tomorrow.'].filter(Boolean).join(' '),
+    note: [used, offer && 'Members get 10 a day.', mmReadingCopy.resetLabel(j) + '.'].filter(Boolean).join(' '),
     ask: offer ? [['member', 'See membership'], ...rest] : rest,
   };
 }

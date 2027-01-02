@@ -60,7 +60,7 @@ export function markTile(tile, item, featured) {
 
 // The reason, said first and in plain words: what ran out, and the day it comes back.
 function reason(a) {
-  if (a.state === 'sign-in') return { title: 'Sign in to draw from this deck', text: 'A free account gets ' + WEEKLY_FREE_DRAWS + ' cards a week with it.' };
+  if (a.state === 'sign-in') return { title: 'Sign in to draw from this deck', text: 'Sign in with a free account for ' + WEEKLY_FREE_DRAWS + ' draws each week from this deck.' };
   const d = new Date();
   d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
   const back = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
@@ -78,10 +78,14 @@ function reasonBlock(a) {
 function lockSheet(id, name, open) {
   const a = access(id) || { state: 'used-up', left: 0 }, actions = [];
   if (window.mmApp) { if (!pay.signedIn) actions.push({ label: 'Sign in', run: () => window.dispatchEvent(new Event('mm:signin')), main: true }); }
-  else if (pay.signedIn) actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
+  else if (pay.signedIn) {
+    const item = pay.catalog?.find((x) => x.id === 'member');
+    const cost = item && Number.isFinite(item.cents) ? '$' + (item.cents / 100).toFixed(2) + ' a month' : '';
+    actions.push({ label: cost ? 'Join · ' + cost : 'See membership options', run: () => window.dispatchEvent(new Event(cost ? 'mm:buy' : 'mm:membership')), main: true });
+  }
   else actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   if (!window.mmApp) actions.push(...offers(id, name));
-  if (open) actions.push({ label: 'Look at deck info', run: open });
+  if (open) actions.push({ label: 'About this deck', run: open });
   showDeckIntro({ id, name, why: reasonBlock(a), actions });
 }
 

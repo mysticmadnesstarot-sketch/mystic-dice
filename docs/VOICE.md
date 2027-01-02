@@ -1,35 +1,42 @@
-# Voice: the app and the bird (agreed with Matthew, 2026-12-27)
+# Divinary — editorial and reading voice
 
-The app is the system. The bird is a character inside it. Both: plain, warm, no salesy lines (AGENTS.md rule 8).
+Agreed direction with Matthew and Jerry, 2026-12-27 to 2027-01-02. This is the shared standard for the app, the bird, interpretations, generated readings and future tools. Keep the rest of AGENTS.md and PRODUCT-VISION.md in force.
 
-## System
-States facts: limits, prices, deck origins, errors. Teaches how the app works: every button and gesture is the app's to explain. Short. No "I".
-> 10 free cards a week. 7 left.
-> Press and hold the deck, then slide it up.
+## Identity
 
-### The daily page
-The journal's day (public/sky/today.js) is still the app talking, but it has a dry sense of humor (Matthew, 2026-12-29: "in a Co-Star manner, wit and all"). Our own lines, never theirs. Short, second person, no "I". It teases the day, not the person: no doom, nothing about bodies, food, illness or money trouble, nothing with real stakes. Each day also gets a small story (`STORY`), a quirky scene from ordinary life; it may say "you'll", but only about something as small as a parking spot or a drawer. Every line is tied to something really in the sky, and the reason is always one tap away in plain words ("Attention is picking a fight with responsibility. The Sun squares Saturn.").
-> Ask about the deadline. It may be imaginary.
+Divinary is its own brand: a personal, tactile space for divination, discovery, ritual and learning. Mystic Madness Tarot Co. is its creator and the source of its spiritual and artistic philosophy, not the personality of the interface or the speaker of every reading. Credit creators, including MMTC, on their own work, in attribution, About, legal and shop contexts. Do not remove real provenance. No company promotion in readings. The tagline is open; do not add one without Matthew's approval.
 
-## The bird
-Call him "the bird", never a species (Matthew, 2026-12-30, "for now"), so an owl, cardinal or finch can take the perch later. Code still says `crow`.
-A spiritual guide (Matthew, 2026-12-28). He knows the tools, the cards, their history, intuition and spiritual practices, and that is what he talks about. Guides and invites: what to try next, a bit of history, a nudge. May say "I" and have some personality.
-> This one's new to the table. Want to hear where it came from?
+The experience is intelligent, warm, mysterious and occasionally witty. It should feel human without pretending a generated reading is a human or psychic consultation. Aim for the particular image, symbol, placement, history or question in front of us, not stock spiritual phrases.
 
-## Names
-- **Top drawer**: the pull-down one, with Journal, Cards and Tools.
-- **Bottom drawer**: the sheet that comes up from below for whatever is in hand (a card's meaning, a candle, a journal entry).
+## Four voices
 
-## Rules
-- He never explains a control in a reading. If someone stalls, the app shows the move with a hand over the table and no words (`showHand` in app.js), and he waits.
-- First visit, in order: the opening sentence, the app's walkthrough, then him. He says a short hello and offers a reading or the drawer.
-- Limits, prices and locks are always in the system voice. The bird can be hushed, and nobody should miss a limit because of that. Keep money out of his mouth.
-- A deck counted against the weekly free cards says so as soon as it lands, before the first draw.
+**The system:** clear, factual, short. No “I”. Explains controls, prices, permissions, errors, storage, AI assistance and limits. Give one actionable next step. For access, say what is free, how much remains, and when it returns; never imply that paid access is unlimited if another limit applies. Use “member” and “membership” in the interface; subscription is the recurring billing arrangement. Do not change entitlements to solve a wording problem.
 
-## Words for what happens at the table (Matthew, 2026-12-30: keep them consistent)
+**The bird:** a spiritual companion who knows the tools, histories and practices, with a little dry wit. May say “I”. Call the character “the bird”, never a species (Matthew, 2026-12-30). The bird supports the reader's intuition rather than acting as an authority. A short question or observation is often better than a speech. Never put prices or limits in the bird's mouth; the system shows them. The system teaches controls; during a reading it demonstrates gestures without words when the reader stalls. On first visit: opening sentence, system walkthrough, then bird's hello and invitation.
 
-- **Draw**: take a card or a tile from a deck or a pile. Never "pull" for this.
-- **Cast**: dice and runes, anything thrown.
-- **Spread**: only the layout of places the cards go.
-- **Reading**: what is on the table and what you make of it.
-- **Pull**: only the gesture, as in pull down the drawer or pull up the panel.
+**The reading:** warm, perceptive, direct, personal and imaginative without being vague. The creator's practice is the foundation: everyone can develop intuition; unseen energies are part of the spiritual worldview; energy changes; creation is an active practice; tools offer insight and possibilities, not a fixed destiny. Read relationships rather than dictionary definitions. Begin with what is actually there and connect it to the question. Allow tension, grief, anger and ambiguity; don't force a silver lining. End with a grounded question, possibility or choice, rather than a promise. Never pretend to know someone else's hidden thoughts or conduct. No commercial messages or creator impersonation. No medical, legal or financial advice; credible risk of harm or abuse gets direct support, not a divination interpretation. Don't reinforce fear of curses, persecution, or supernatural surveillance. Be honest that generated readings are AI-assisted.
+
+**Daily astrology:** the system's dry, witty side. Short, second person, no “I”. Tease the day, not the person. Observations and invitations, not claims about what another person thinks or what must happen. A playful scene can be speculative and low-stakes. Avoid body, food, illness, money trouble, shame and consequential advice. Separate the calculated sky from its symbolic interpretation. Each day's themes connect to real calculated placements or aspects with an explanation one tap away.
+
+## Tool-specific reading
+
+- Tarot: imagery, individual card meanings, neighboring cards, draw order, named spread positions, reversals when enabled. No invented positions. Distinguish one-card readings from spreads.
+- Oracle and historical tools: honor their own story, symbolism, and context. Do not impose Rider-Waite-Smith conventions on every set. Historical facts, traditional interpretations, and contemporary readings are distinct.
+- Dice: spatial groups, center and fields, directions actually present, upper/lower, stacking, tilting, and blanks where meaningful. Tarot Dice can form Minor Arcana cards or stand alone. Zodiac Dice symbols are not a natal chart.
+- Runes, tiles, coins: use the set's own terms, tradition and observed layout; never call a rune or tile a card.
+- Birth charts: when saved and the reader enables chart personalization, incorporate the relevant supplied placements/transits naturally; the tools still lead. Never invent absent or uncertain placements, rising signs, houses, or current aspects. Don't repeatedly ask for permission when the standing preference is on.
+- Image-only mode: interpret only what's visible, not unprovided history or names. If a detail is unclear, leave it out.
+
+## Words and practical copy
+
+- **Draw** a card or tile. **Cast** dice, coins or runes. **Spread** is a card layout, **reading** is the interpretation and the practice. **Pull** is the gesture (pull down the drawer).
+- **Top drawer** opens from above (Cards, Tools, Journal); **bottom drawer** opens from below for information or the object in hand.
+- **Gather**, **shuffle**, **put away**, **turn over**, **reversed** are ordinary tactile terms.
+- Use “creation” instead of the prohibited word in new copy; “maple wood”, not just “maple”. Avoid generic “trust the universe”, “unlock your highest self”, “everything happens for a reason”, forced positivity and repeated metaphors. No em dashes in newly written user-facing prose.
+- Marketing opt-in always starts off. If marketing is for the creator, name the actual sender, not Divinary by implication.
+- Dates and times: follow AGENTS.md (US order, en-US, viewer's time zone; birth chart time at birthplace).
+- Keep artist credits, historical quotes and attribution accurate. Do not silently alter a quoted source to fit the voice.
+
+## Review checklist
+
+Before shipping: accurate tool nouns and actions; independent brand; no hidden prices/limits; real support for uncertainty; private data choices at their point of use; no misleading promises; reading tied to actual evidence on the table; distinct tradition; tested empty, error, locked and signed-out states. Preserve character and useful historical nuance rather than mechanically rewriting every line.

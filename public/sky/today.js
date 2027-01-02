@@ -2,8 +2,8 @@
 // chart when there is one), a do and a don't, and what is behind it all. Pure: the same day always reads the same.
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
-import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=154';
+import { chartFor, transits } from './natal.js?v=7';
+import { daySky, dayStart } from './day.js?v=155';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];
@@ -31,9 +31,9 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 const LINES = {
   Love: {
-    low: ['Nobody’s mad at you. They’re tired. Ask tomorrow.', 'Say what you want before you’re annoyed you didn’t get it.', 'You’re keeping score. Put the pencil down.', 'Half of this argument is about dinner.', 'Don’t test people who don’t know there’s a test.', 'They can’t hear your tone over text.', 'Give it a night before you decide what it meant.', 'You want reassurance. Ask for that, by name.'],
-    mid: ['Nothing dramatic. Enjoy it for once.', 'A normal day with people you like is the whole point.', 'Reply to the friend you’ve been meaning to reply to.', 'A small kindness, no audience.', 'Be as nice to them as you are to their dog.', 'Ask a second question. People light up.', 'Fine is fine. Not everything needs a talk.', 'Someone likes you more than you’ve noticed.'],
-    high: ['Say the nice thing out loud. It’s free.', 'People want to be near you today. Let them.', 'Good day to go first.', 'Make the plan. With a time and everything.', 'You’re charming today. Use it for good.', 'Tell them. Worst case, it’s a great story.', 'Let someone do something for you without apologizing.', 'Wear the good one. Someone will notice.'],
+    low: ['A short reply can mean many things. Ask rather than assume.', 'Say what you want before you’re annoyed you didn’t get it.', 'Notice whether keeping score is helping you get what you need.', 'Even a small frustration can carry more weight when you’re tired.', 'Don’t test people who don’t know there’s a test.', 'They can’t hear your tone over text.', 'Give it a night before you decide what it meant.', 'You want reassurance. Ask for that, by name.'],
+    mid: ['Nothing dramatic. Enjoy it for once.', 'A normal day with people you like is the whole point.', 'Reply to the friend you’ve been meaning to reply to.', 'A small kindness, no audience.', 'Be as nice to them as you are to their dog.', 'Ask a second question. People light up.', 'Fine is fine. Not everything needs a talk.', 'Notice the small kindnesses you receive.'],
+    high: ['Say the nice thing out loud. It’s free.', 'Leave a little room for connection today.', 'Good day to go first.', 'Make the plan. With a time and everything.', 'Let your warmth do some of the talking.', 'Tell them. Worst case, it’s a great story.', 'Let someone do something for you without apologizing.', 'Wear the good one, just because you like it.'],
   },
   Work: {
     low: ['Do the boring one first. It’s the one bothering you.', 'Not your best work. Finished still beats perfect.', 'Everything’s taking longer. That’s the job, not you.', 'Read the email again before you answer the email.', 'You said yes to too much. Start with one no.', 'Someone will move the goalposts. Write down where they were.', 'It’s a slog. Slogs end.', 'Ask about the deadline. It may be imaginary.'],
@@ -47,23 +47,23 @@ const LINES = {
   },
   Energy: {
     low: ['Low battery. Stop running the big apps.', 'You’re not lazy. It’s {weekday}.', 'Pick two things. The rest can be sad about it.', 'Short fuse. Walk it off before you talk it out.', 'Rest counts even when you didn’t earn it.', 'Cancel one thing. Feel the relief. Remember that.', 'Don’t start a project at 10 PM.', 'Your body has sent several emails about this. Open one.'],
-    mid: ['Enough in the tank for what matters. Not for a detour.', 'Go outside. It’s still there.', 'Move a little. Nobody’s timing you.', 'Pace yourself. The day’s longer than it looks.', 'Do it now, while you still feel like it.', 'Water, then coffee. In that order.', 'Save a little for tonight.', 'Stretch. You’ve been shaped like a chair for hours.'],
+    mid: ['Enough in the tank for what matters. Not for a detour.', 'Go outside. It’s still there.', 'Move a little. Nobody’s timing you.', 'Pace yourself. The day’s longer than it looks.', 'Do it now, while you still feel like it.', 'Make room for a quiet moment before the next task.', 'Save a little for tonight.', 'Stretch. You’ve been shaped like a chair for hours.'],
     high: ['Lots of fuel. Point it at something.', 'Do the hard one. You’ve got it in you today.', 'Move first, plan second.', 'Take the stairs, start the thing, call them back.', 'You could clean the whole house. You could also have fun.', 'Go. You can be sensible tomorrow.', 'Say yes to whatever involves shoes.', 'Race someone. Win quietly.'],
   },
   Intuition: {
     low: ['That’s not a sign. That’s nerves in a nice coat.', 'Your gut’s loud and a little wrong. Check the facts.', 'Foggy in there. Don’t make it mean something.', 'Not everything’s a message. Some things are just {weekday}.', 'Ask the cards one question, not the same one five times.', 'You’re picking up everyone’s mood. Put some of it back.', 'Wait for the second feeling. The first one’s tired.', 'If you’re unsure, that’s your answer for now.'],
     mid: ['You’ll know. Give it a minute.', 'Notice what you keep noticing.', 'Draw one card. One.', 'Quiet in there, in a good way.', 'Your dreams are doing paperwork. Let them.', 'Trust it a little. Check it a little.', 'Something’s forming. No need to poke it.', 'Write down the odd detail.'],
-    high: ['You already know. That’s why you keep asking.', 'Go with the first answer.', 'You’ll hear what they’re not saying.', 'Good day to draw cards. Ask something real.', 'The hunch is right. The timing’s up to you.', 'Pay attention to what shows up twice.', 'Your dreams are being unusually direct.', 'You’re reading the room before you’re in it.'],
+    high: ['Notice what keeps drawing your attention.', 'Consider your first instinct alongside what you know.', 'Listen closely without assuming what someone means.', 'Good day to draw cards. Ask something real.', 'A hunch can be worth exploring. You choose the next step.', 'Pay attention to what shows up twice.', 'If a dream stays with you, explore what it brings up.', 'Notice what you bring into a room as well as what you pick up.'],
   },
 };
 
 const HEADS = {
   Sun: [['Not everyone has to get it.', 'You’re allowed to be seen trying.', 'Being right isn’t the same as being done.', 'Stop auditioning for people who hired you.'], ['Take up the whole chair.', 'You look like you know what you’re doing. Go with it.', 'Good light today. Stand in it.', 'Be obvious about what you like.']],
   Moon: [['It’s a mood. It isn’t a prophecy.', 'Feel it. Don’t reply-all with it.', 'You’re not over it. That’s allowed.', 'Big feelings, small room.'], ['Soft day. Don’t toughen it up.', 'Go where you don’t have to explain yourself.', 'Call whoever feels like home.', 'You’re easier to be around than you think.']],
-  Mercury: [['Say it plainly or say it later.', 'That text can stay a draft.', 'You’re explaining it to the wrong person.', 'Read it twice. Then once more, slower.'], ['Ask the question. The answer’s in a good mood.', 'You’ve got the words today. Spend them well.', 'Someone needs to hear how you see it.', 'Small talk will turn into the other kind.']],
-  Venus: [['Wanting it isn’t the same as needing it.', 'Don’t buy your way out of a feeling.', 'You can like them and still leave on time.', 'Love isn’t a group project you do alone.'], ['Let it be nice.', 'Buy the flowers. You’re someone.', 'Someone’s glad you exist. Act casual.', 'Make one thing beautiful on purpose.']],
+  Mercury: [['Say it plainly or say it later.', 'That text can stay a draft.', 'You’re explaining it to the wrong person.', 'Read it twice. Then once more, slower.'], ['Ask the question. Leave room for an honest answer.', 'You’ve got the words today. Spend them well.', 'Someone needs to hear how you see it.', 'Small talk can open into something deeper.']],
+  Venus: [['Wanting it isn’t the same as needing it.', 'Notice the feeling before reaching for something new.', 'You can like them and still leave on time.', 'Love isn’t a group project you do alone.'], ['Let it be nice.', 'Enjoy something beautiful, just for yourself.', 'Make room to appreciate the people who matter to you.', 'Make one thing beautiful on purpose.']],
   Mars: [['Pick one fight. Preferably none.', 'You’re not mad about the dishes.', 'Slow down. Nobody’s chasing you.', 'Unclench your jaw. Yes, now.'], ['Do it before you talk yourself out of it.', 'Go first.', 'Less planning. More shoes.', 'Finish what you keep describing.']],
-  Jupiter: [['You promised a lot. Check the calendar.', 'Bigger isn’t the plan. It’s just bigger.', 'Enough is a real amount.', 'You’re being generous with time you don’t have.'], ['Say yes to the one that scares you a little.', 'Luck’s around. Leave the door open.', 'Think larger. No, larger.', 'Something wants to go right. Don’t supervise it.']],
+  Jupiter: [['You promised a lot. Check the calendar.', 'Bigger isn’t the plan. It’s just bigger.', 'Enough is a real amount.', 'You’re being generous with time you don’t have.'], ['Consider the opportunity that stretches you.', 'Stay open to unexpected possibilities.', 'Think larger. No, larger.', 'Leave room for a good surprise.']],
   Saturn: [['It’s not personal. It’s paperwork.', 'You can’t skip this part. You can do it badly once.', 'The rule is annoying and also correct.', 'Carry one thing at a time.'], ['Boring habits are about to look like talent.', 'Do the grown-up thing. Get a little prize.', 'Slow is working.', 'Keep the promise you made to yourself.']],
   Uranus: [['Plans are a suggestion today.', 'Don’t cut your own bangs.', 'Change something small before you change everything.'], ['Take the odd way home.', 'Do it differently and don’t explain why.', 'Surprise yourself. Nobody else is looking.']],
   Neptune: [['If it’s vague, it’s not a yes.', 'You’re filling in the blanks. Ask instead.', 'Romantic. Also, read the terms.'], ['Stare out a window. It counts.', 'Make something useless and lovely.', 'Let the song play to the end.']],

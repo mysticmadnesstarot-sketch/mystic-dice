@@ -1,10 +1,10 @@
 // The day's forecast in plain words, laid over whichever sky instrument is open.
 import { loadAstronomy } from './ephemeris.js?v=2';
-import { loadNatal } from './natal.js?v=5';
+import { loadNatal } from './natal.js?v=7';
 import { ASPECT_DEFS } from './ephemeris.js?v=2';
-import { dayWeather, ahead } from './weather.js?v=94';
+import { dayWeather, ahead } from './weather.js?v=95';
 import { archMaker } from './arches.js?v=21';
-import { dayPage, skyDates } from './today.js?v=152';
+import { dayPage, skyDates } from './today.js?v=153';
 import { dayKey, longDay } from './sky-date.js?v=212';
 import * as reader from '../table/reader.js?v=95';
 

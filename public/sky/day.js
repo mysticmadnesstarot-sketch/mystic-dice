@@ -1,7 +1,7 @@
 // What one day's sky was doing, in a few plain lines: the left-hand page of the journal. Pure, so any date works,
 // including days before someone had a journal.
 import { DAY_MS, SIGNS, signIndex, bodyLongitude, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
-import { chartFor, transits } from './natal.js?v=5';
+import { chartFor, transits } from './natal.js?v=7';
 
 const PHASES = [[0, 'New Moon'], [90, 'First quarter Moon'], [180, 'Full Moon'], [270, 'Last quarter Moon']];
 const MOVERS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];

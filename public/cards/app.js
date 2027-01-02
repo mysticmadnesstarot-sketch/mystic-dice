@@ -1,4 +1,5 @@
 import { openBookSpot } from './render/books-prop.js?v=113';
+import '../table/reading-copy.js?v=1';
 import * as reader from '../table/reader.js?v=95';
 import { createDemo } from './demo.js?v=104';
 import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=467';
@@ -16,25 +17,25 @@ import { createRuneCast } from '../table/runes.js?v=27';
 import { DeckGestureController } from './input/gesture-controller.js?v=321';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
-import { initAccount } from '../table/account.js?v=48';
-import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=689';
+import { initAccount } from '../table/account.js?v=50';
+import { initMembership } from '../table/membership.js?v=7';
+import { TableDrawerController } from '../table/drawer.js?v=690';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
 import { TABLE_TOOLS } from '../table/tools.js?v=574';
 import { refreshDiceBox } from '../table/wood.js?v=247';
-import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
+import { addChart, initChartRow } from '../sky/chart-reading.js?v=6';
 import { TableMats } from './render/table-mats.js?v=358';
 import { initShareSpread } from './share-spread.js?v=341';
-import { initJournal } from '../journal/journal.js?v=309';
+import { initJournal } from '../journal/journal.js?v=310';
 import { initJournalSync } from '../journal/sync.js?v=2';
 import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=212';
 import { createCrowProp } from './render/crow-prop.js?v=304';
 import { LIMITS } from '../table/sitting.js?v=220';
-import { initWick } from '../table/wick.js?v=316';
+import { initWick } from '../table/wick.js?v=317';
 import { initMakeRoom } from '../table/make-room.js?v=4';
-import { initMoonRitual } from '../ritual/moon.js?v=6';
+import { initMoonRitual } from '../ritual/moon.js?v=8';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=574';
 
@@ -4272,12 +4273,12 @@ async function initTarotCards() {
     'Reading the cards…',
     'Listening to the pattern…',
     'Gathering the threads…',
-    'Letting the energies settle…',
-    'The cards are speaking…',
+    'Noticing the connections…',
+    'Looking at the cards together…',
   ];
 
   function aiOut(set) {
-    const today = new Date().toDateString();
+    const today = new Date().toISOString().slice(0, 10);
     try {
       if (set === true) window.localStorage.setItem('mmtc-ai-out', today);
       if (set === false) window.localStorage.removeItem('mmtc-ai-out');
@@ -4292,7 +4293,7 @@ async function initTarotCards() {
     const out = !join && ((readingBudget && readingBudget.left <= 0) || aiOut());
     const empty = cardsOnTable() === 0;
     readBtn.disabled = empty || Boolean(out);
-    readBtn.textContent = empty ? 'Draw a card to begin' : join ? 'Create a free account' : out ? 'Readings return tomorrow' : 'Read my cards';
+    readBtn.textContent = empty ? 'Draw a card to begin' : join ? 'Create a free account' : out ? 'Daily reading limit reached' : 'Read my cards';
   }
 
   function paintBudget(j) {
@@ -4304,18 +4305,8 @@ async function initTarotCards() {
     }
     const b = readingBudget;
     const out = b && b.left <= 0;
-    if (!b) {
-      readingBudgetEl.textContent = 'Reading count unavailable. Please refresh to check.';
-    } else if (b.signin) {
-      readingBudgetEl.textContent = out ? 'Create a free account for 3 readings a day.' : 'One free reading to try.';
-      aiOut(false);
-    } else if (out) {
-      readingBudgetEl.textContent = `0 of ${b.limit} deep readings left today · More tomorrow.`;
-      aiOut(true);
-    } else {
-      readingBudgetEl.textContent = `${b.left} of ${b.limit} deep readings left today · Resets daily`;
-      aiOut(false);
-    }
+    readingBudgetEl.textContent = mmReadingCopy.allowanceText(b);
+    if (b) aiOut(Boolean(out && !b.signin));
     syncReadButton();
   }
 
@@ -4405,7 +4396,7 @@ async function initTarotCards() {
       code === 'signin'
         ? '<p class="outmsg"><b>That was your free reading.</b> Create a free account for 3 readings a day. You can keep shuffling and exploring card meanings without one.</p>'
         : code === 'limit'
-        ? `<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cards, so they're limited to ${limit} a day across dice and cards. Readings return tomorrow, and you can keep shuffling and exploring card meanings anytime.</p>`
+        ? `<p class="outmsg"><b>You’ve used your ${limit} daily AI readings.</b> ${mmReadingCopy.resetLabel(readingBudget)}. You can keep shuffling and exploring card meanings anytime.</p>`
         : `<p class="outmsg"><b>The reading didn't come through.</b> The reading service may be temporarily unavailable. Give it a moment, then try again.</p>`;
   }
 
@@ -4507,7 +4498,7 @@ async function initTarotCards() {
       if (tableDrawer?.isOpen) tableDrawer.close();
     },
     twelve: () => { const s = twelveStatus(); if (!s) return null; const { deck, nights } = loadNights(s.year); return { ...s, months: MONTHS, deck, nights }; },
-    keeping: () => ({ who: journalSync.state.who, offered: Boolean(account?.offered) }),
+    keeping: () => ({ who: journalSync.state.who, able: journalSync.state.able, saved: journalSync.state.saved, offered: Boolean(account?.offered) }),
     dayCard: () => { const c = dayCard(); return c && { ...c, image: c.image ? `/cards/decks/${c.deck}/${c.image}` : '' }; },
     // The words for a card opened from the journal, whichever deck it came from
     async dayMeaning(deck, id) { const found = (await loadDeckManifest(deck)).cards.find((c) => c.id === id); return found ? getCardMeaning(found) : null; },
@@ -5024,6 +5015,22 @@ async function initTarotCards() {
       const v = j.reading;
       setReadingLoading(false);
 
+      if (v.care) {
+        readingTitleEl.textContent = 'A moment to pause';
+        readingTitleEl.hidden = false;
+        readingLensEl.classList.add('is-complete');
+        meaningSummaryBox.hidden = true;
+        voiceBarEl.hidden = true;
+        const shop = document.getElementById('reading-shop');
+        if (shop) shop.hidden = true;
+        const message = document.createElement('p');
+        message.className = 'outmsg';
+        message.textContent = String(v.care);
+        storyBodyEl.replaceChildren(message);
+        storyBodyEl.hidden = false;
+        storyEl.hidden = false;
+        return;
+      }
       readingTitleEl.textContent = built.title;
       readingTitleEl.hidden = false;
       readingLensEl.classList.add('is-complete');

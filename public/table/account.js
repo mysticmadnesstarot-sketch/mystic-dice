@@ -23,7 +23,7 @@ export function initAccount(items, { beforeSignOut = async () => {} } = {}) {
     $('toggle').textContent = email ? 'Manage' : 'Sign in';
     // The draw and reading limits start when payments open.
     $('sub').textContent = email ? 'Signed in' : limits
-      ? 'Free: 10 draws a week in more decks, plus 3 AI readings a day' : 'Keep your Recent tools on any device';
+      ? 'Free: 3 AI readings a day and 10 weekly draws per limited deck' : 'Keep your recently used tools across devices';
     row.classList.toggle('is-in', Boolean(email));
     emailForm.hidden = !codes || Boolean(email) || Boolean(pending);
     $('google').hidden = !googleId || Boolean(email) || Boolean(pending);

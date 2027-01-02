@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=574';
-import { markTile, offerDeck, bundleList } from './paid-preview.js?v=135';
+import { markTile, offerDeck, bundleList } from './paid-preview.js?v=136';
 import { showDeckIntro } from './deck-intro.js?v=255';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=467';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=33';

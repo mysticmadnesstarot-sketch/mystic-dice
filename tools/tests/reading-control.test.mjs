@@ -28,7 +28,7 @@ const aiOut=()=>exhausted;
 const sync=()=>eval(source.slice(source.indexOf('  function syncReadButton()'),source.indexOf('  function paintBudget('))+';syncReadButton()');
 model.tableIds=[];sync();assert(readBtn.disabled&&readBtn.textContent==='Draw a card to begin','empty hint');
 model.tableIds=['a'];sync();assert(!readBtn.disabled&&readBtn.textContent==='Read my cards','one card enables reading');
-readingBudget.left=0;sync();assert(readBtn.disabled&&readBtn.textContent==='Readings return tomorrow','quota preserved');
+readingBudget.left=0;sync();assert(readBtn.disabled&&readBtn.textContent==='Daily reading limit reached','quota preserved');
 const entries=[{card:{id:'a',name:'The Fool'},faceUp:true,x:-4,y:0,reversed:true,jumperOrigin:true},{card:{id:'b',name:'The Star'},faceUp:true,x:-3,y:0},{card:{id:'c',name:'The Moon'},faceUp:false,x:5,y:0}];
 const one=buildCardReadingRequest({entries:entries.slice(0,1)});
 assert(one.revealedCount===1&&one.title==='General'&&one.payload.sections.length===1,'one-card General default');

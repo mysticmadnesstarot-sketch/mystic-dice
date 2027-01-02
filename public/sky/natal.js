@@ -90,13 +90,13 @@ export function birthForm(host, { record, onSave, onForget, other = null, forRea
   box.noValidate = true; box.tabIndex = -1;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', other?.title || 'Your birth details');
   box.innerHTML = `<div class="sky-birth-head"><h2>Your birth details</h2><button type="button" data-x aria-label="Close">×</button></div>
-    <p>Your birth details stay on this device. Only the town name is sent out, to find it on the map.</p>
+    <p>Your birth date and time stay on this device. Your birthplace search goes to a location service. If you enable chart readings, calculated chart placements go with your reading.</p>
     <label>Date<input name="date" type="date" min="1900-01-01" max="2100-12-31"></label>
     <label>Time<input name="time" type="time"></label>
-    <label class="sky-check"><input name="unknown" type="checkbox"> I don’t know my birth time</label>
+    <label class="sky-check"><input name="unknown" type="checkbox"> I don’t know my birth time (rising sign and houses won’t be calculated)</label>
     <label>Town you were born in<span class="sky-find"><input name="town" autocomplete="off" placeholder="City or town"><button type="button" data-find>Find</button></span></label>
     <div class="sky-places"></div>
-    <label class="sky-check"><input name="readings" type="checkbox"> Use my chart in my card readings. Your signs and houses go with the cards, not your birth date, time or town.</label>
+    <label class="sky-check"><input name="readings" type="checkbox"> Use my chart in my card readings. Your calculated placements and relevant astrological contacts go with the cards, not your birth date, time or town.</label>
     <p class="sky-error" role="alert"></p>
     <button type="submit" class="sky-main">Show my chart</button>
     <button type="button" data-forget hidden>Remove my birth details</button>`;

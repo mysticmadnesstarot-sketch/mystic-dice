@@ -83,7 +83,7 @@ export function initMembership() {
     api({ action: 'confirm', session: paid }).then(async ({ done }) => {
       await refresh();
       panel.hidden = false;
-      say(done ? 'Thank you. It’s on your account now.' : 'Your payment is still processing.');
+      say(done ? 'Your purchase is available on your account.' : 'Your payment is still processing.');
       document.querySelector('#btn-settings')?.click();
     }).catch(() => refresh());
   } else refresh();

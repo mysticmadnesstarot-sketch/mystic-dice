@@ -17,8 +17,8 @@ import {
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
 } from './sky-date.js?v=212';
 import { drawCase, drawTrain, drawBalance, drawGlass, liftWatch } from './clockwork.js?v=211';
-import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import { buildTimeFlight } from './sky-cinema.js?v=4';
+import { loadNatal, chartFor, birthForm } from './natal.js?v=7';
+import { buildTimeFlight } from './sky-cinema.js?v=6';
 
 const WORLD_R = 0.56; // a pocket watch: about as wide as a card with its case on
 const still = () => isReducedMotion();
