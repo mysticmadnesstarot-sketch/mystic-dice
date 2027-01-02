@@ -1,5 +1,5 @@
-import { nightNow } from './twelve.js?v=151';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=469';
+import { nightNow } from './twelve.js?v=152';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=470';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -45,6 +45,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Maple wood tiles',
     dimensionsMm: { width: 70, height: 120, depth: 30 },
     thumbUrl: '/cards/decks/celestial-tiles/pile4.webp',
+    bagUrl: '/table/celestial-tiles-bag.webp',
     pile: true, // shown as a small heap of face-down tiles in the drawer
     edgeColor: '#c9925a',
     shopId: 'celestial',
@@ -58,6 +59,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Maple wood tiles',
     dimensionsMm: { width: 70, height: 120, depth: 30 },
     thumbUrl: '/cards/decks/animal-arcana/pile4.webp',
+    bagUrl: '/table/animal-arcana-bag.webp',
     pile: true, // shown as a small heap of face-down tiles in the drawer
     edgeColor: '#c98f52',
     shopId: 'animal',

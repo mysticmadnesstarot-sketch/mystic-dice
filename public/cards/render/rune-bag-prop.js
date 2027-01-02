@@ -8,7 +8,11 @@
 // Texture u = (t / 2pi + 0.5) wraps the seam to the back (t = +-pi, +Y) and
 // puts u = 0.5 dead front for the tooled Othala rune, knot, and swinging tassels.
 
+import { BAGS } from '../../table/bags.js';
+
 export const RUNE_BAG = { r: 0.90, h: 1.56 };
+// The printed linen bags are the leather pouch drawn narrower, flatter and taller.
+const shapeOf = (kind) => (BAGS[kind]?.label ? [0.82, 0.56, 1.3] : [1, 1, 1]);
 const PIVOT_Z = 0.72;
 const MOUTH_Z = 1.44;
 const POUR_LIFT = 0.34;
@@ -728,11 +732,12 @@ function buildModelMatrix(bag) {
   const ry = bag.tiltY || 0;
   const rz = bag.rotZ || 0;
   const liftZ = (bag.liftZ || 0) + pourAmt * POUR_LIFT;
-  const sx = 1 + sq;
-  const sy = 1 + sq;
-  const sz = 1 - sq * 0.85;
+  const [vx, vy, vz] = shapeOf(bag.kind);
+  const sx = (1 + sq) * vx;
+  const sy = (1 + sq) * vy;
+  const sz = (1 - sq * 0.85) * vz;
 
-  let m = matTranslate(bag.x || 0, bag.y || 0, liftZ + PIVOT_Z);
+  let m = matTranslate(bag.x || 0, bag.y || 0, liftZ + PIVOT_Z * vz);
   if (pourAmt > 0.0005) {
     const px = bag.pourDirX ?? 1;
     const py = bag.pourDirY ?? 0;
@@ -746,6 +751,12 @@ function buildModelMatrix(bag) {
   m = mul4(m, matScale(sx, sy, sz));
   m = mul4(m, matTranslate(0, 0, -PIVOT_Z));
   return m;
+}
+
+// A stretched bag needs its normals stretched the other way.
+function normalFix(mat, kind) {
+  const s = shapeOf(kind);
+  return mat.map((v, i) => v / (s[Math.floor(i / 3)] ** 2));
 }
 
 function upperLeftMat3(m) {
@@ -786,6 +797,75 @@ export function getBagWorldCorners(bagState) {
     [tr, tr, RUNE_BAG.h],
   ].map((p) => transformPoint(m, p));
   return { corners, center: transformPoint(m, [0, 0, PIVOT_Z]) };
+}
+
+// Linen bags wear their label flat on the front: the picture is laid straight through the pouch, and
+// the back, sides and inside take the plain cloth at the picture's edges.
+function frontProjected(data) {
+  const out = data.slice();
+  for (let i = 0; i < out.length; i += 9) {
+    const x = out[i], y = out[i + 1], z = out[i + 2];
+    const inside = Math.hypot(x, y) < 0.42 && z > 1.1;
+    out[i + 6] = inside ? 0.01 : y > 0.02 ? (x < 0 ? 0.01 : 0.99) : 0.5 + x / 1.84;
+    out[i + 7] = 1 - z / 1.6;
+  }
+  return out;
+}
+
+function clothCanvas(base, thread, size = 1024) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.strokeStyle = thread;
+  for (let i = 0; i < size * 6; i++) {
+    const x = rnd() * size, y = rnd() * size, len = 4 + rnd() * 22, across = i % 2;
+    g.globalAlpha = 0.08 + rnd() * 0.22; g.lineWidth = 0.6 + rnd() * 1.4;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (across ? len : 0), y + (across ? 0 : len)); g.stroke();
+  }
+  g.globalAlpha = 1;
+  return c;
+}
+
+// the label printed into the weave; the picture maps 1.84 wide by 1.6 tall before the bag is reshaped
+function labelCanvas(img) {
+  const c = clothCanvas('#e2d6bb', '#8d7a58');
+  const g = c.getContext('2d');
+  const tall = 1.3, wide = tall * (img.width / img.height);
+  const w = (wide / (1.84 * 0.82)) * 1024, h = (tall / (1.6 * 1.3)) * 1024;
+  g.globalCompositeOperation = 'multiply';
+  g.drawImage(img, 512 - w / 2, (1 - 1.45 / (1.6 * 1.3)) * 1024, w, h);
+  return c;
+}
+
+function tagCanvas(mark) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#c0996a'; g.fillRect(0, 0, 256, 256);
+  if (mark) g.drawImage(mark, 44, 44, 168, 168);
+  return c;
+}
+
+// A kraft swing tag, a rounded diamond hung out to the side on its own cord so it never covers the label.
+const TAG_AT = [-0.98, -0.58, 0.46];
+function tagData(kind) {
+  const [vx, , vz] = shapeOf(kind), R = 0.27, out = [];
+  const ring = Array.from({ length: 40 }, (_, i) => {
+    const a = (i / 40) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = (Math.abs(c) ** 1.25 + Math.abs(s) ** 1.25) ** -0.8;
+    return [c * k, s * k];
+  });
+  const push = ([dx, dz]) => out.push(TAG_AT[0] + (dx * R) / vx, TAG_AT[1], TAG_AT[2] - (R * 0.85 - dz * R) / vz,
+    0, -1, 0.25, 0.5 + dx * 0.5, 0.5 - dz * 0.5, 1);
+  ring.forEach((p, i) => { push([0, 0]); push(p); push(ring[(i + 1) % ring.length]); });
+  return new Float32Array(out);
+}
+function tagCord() {
+  const out = [];
+  pushTube(out, [[-0.06, -0.52, 1.19], [-0.34, -0.66, 1.08], [-0.62, -0.74, 0.86], [-0.84, -0.7, 0.64], TAG_AT], () => 0.018, 8, false, 4, () => 0.95);
+  return new Float32Array(out);
 }
 
 export function createRuneBagProp(renderer) {
@@ -842,6 +922,24 @@ export function createRuneBagProp(renderer) {
   const cordMesh = makeDynamicVbo();
   const beadMesh = makeDynamicVbo();
   const tuftMesh = makeDynamicVbo();
+  let tagMesh = null, tagString = null;
+  let linenMesh = null, cotton = null, tagTex = null;
+  const labels = new Map(); // kind -> texture, once its picture has arrived
+  const load = (url, then) => { const img = new Image(); img.onload = () => then(img); img.src = url; };
+  const linen = (kind) => {
+    if (!linenMesh) {
+      linenMesh = makeStaticVbo(frontProjected(buildPouchGeometry()));
+      cotton = renderer._createTextureFromCanvas(clothCanvas('#efe7d4', '#a8987a', 256), { repeat: true });
+      tagTex = renderer._createTextureFromCanvas(tagCanvas(null));
+      tagString = makeStaticVbo(tagCord());
+      load('/table/tag-mark.webp', (img) => { tagTex = renderer._createTextureFromCanvas(tagCanvas(img)); });
+    }
+    if (!labels.has(kind)) {
+      labels.set(kind, renderer._createTextureFromCanvas(clothCanvas('#e2d6bb', '#8d7a58')));
+      load(BAGS[kind].label, (img) => labels.set(kind, renderer._createTextureFromCanvas(labelCanvas(img))));
+    }
+    return labels.get(kind);
+  };
 
   const leatherTex = renderer._createTextureFromCanvas(leatherCanvas(), { repeat: false });
   const hempTex = renderer._createTextureFromCanvas(hempCanvas(), { repeat: true });
@@ -910,7 +1008,7 @@ export function createRuneBagProp(renderer) {
 
       // 2. Sculpted 3D leather pouch, collar, knot, and live swinging tassels
       const model = buildModelMatrix(bag);
-      const normalMat = upperLeftMat3(model);
+      const normalMat = normalFix(upperLeftMat3(model), bag.kind);
       const td = buildTasselData(bag.tasselL, bag.tasselR, pourAmt);
       uploadDynamic(cordMesh, td.cords);
       uploadDynamic(beadMesh, td.beads);
@@ -929,30 +1027,38 @@ export function createRuneBagProp(renderer) {
       gl.uniform1i(at.uTex, 0);
       gl.activeTexture(gl.TEXTURE0);
 
-      // Leather body
-      gl.bindTexture(gl.TEXTURE_2D, leatherTex);
-      gl.uniform1f(at.uSpec, 0.78);
-      gl.uniform1f(at.uRim, 0.34);
-      bindMesh(pouchMesh);
+      const cloth = BAGS[bag.kind]?.label ? linen(bag.kind) : null;
+      // Leather body, or printed linen
+      gl.bindTexture(gl.TEXTURE_2D, cloth || leatherTex);
+      gl.uniform1f(at.uSpec, cloth ? 0.08 : 0.78);
+      gl.uniform1f(at.uRim, cloth ? 0.06 : 0.34);
+      bindMesh(cloth ? linenMesh : pouchMesh);
 
       // Braided collar + front knot + swinging hanging cords
-      gl.bindTexture(gl.TEXTURE_2D, hempTex);
+      gl.bindTexture(gl.TEXTURE_2D, cloth ? cotton : hempTex);
       gl.uniform1f(at.uSpec, 0.22);
       gl.uniform1f(at.uRim, 0.20);
       bindMesh(collarMesh);
-      bindMesh(cordMesh);
+      if (!cloth) bindMesh(cordMesh); // hanging cords would cross a printed label
 
       // Turned walnut toggle beads
-      gl.bindTexture(gl.TEXTURE_2D, beadTex);
+      gl.bindTexture(gl.TEXTURE_2D, cloth ? cotton : beadTex);
       gl.uniform1f(at.uSpec, 1.35);
       gl.uniform1f(at.uRim, 0.28);
-      bindMesh(beadMesh);
+      if (!cloth) bindMesh(beadMesh);
 
       // Flared frayed hemp tassel tufts
-      gl.bindTexture(gl.TEXTURE_2D, tuftTex);
+      gl.bindTexture(gl.TEXTURE_2D, cloth ? cotton : tuftTex);
       gl.uniform1f(at.uSpec, 0.14);
       gl.uniform1f(at.uRim, 0.24);
-      bindMesh(tuftMesh);
+      if (!cloth) bindMesh(tuftMesh);
+
+      if (cloth) {
+        tagMesh ||= makeStaticVbo(tagData('celestial-tiles')); // both linen bags are cut the same
+        bindMesh(tagString);
+        gl.bindTexture(gl.TEXTURE_2D, tagTex);
+        bindMesh(tagMesh);
+      }
 
       // Restore clean GL state for subsequent card/prop draws
       gl.disableVertexAttribArray(at.aAo);

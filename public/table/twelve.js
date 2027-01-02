@@ -1,6 +1,6 @@
 // The twelve nights: an old midwinter custom, December 25 to January 5, a night for each month of the coming year.
 // The nights drawn are kept here on the device; each card also lands in the journal on the day it was turned.
-import { heardIntro } from './event-intro.js?v=56';
+import { heardIntro } from './event-intro.js?v=57';
 const KEY = 'mm_twelve_v1', ASKED = 'mm_twelve_asked';
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'last'];

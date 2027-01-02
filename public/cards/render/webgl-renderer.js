@@ -1,15 +1,16 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { createCenserProp } from './censer-prop.js?v=50';
+import { createCenserProp } from './censer-prop.js?v=51';
 import { createRuneBagProp } from './rune-bag-prop.js?v=6';
+import { isBag } from '../../table/bags.js';
 import { DISSOLVE_GLSL, MatWisps } from './mat-dissolve.js?v=1';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=311';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=312';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=278';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=249';
+import { CARD_ZONES } from '../engine/deck-model.js?v=279';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=250';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -615,8 +616,9 @@ export class WebGLDeckRenderer {
     if (censer && !this.censerProp) this.censerProp = createCenserProp(this);
   }
 
-  setRuneBag(bag) {
-    this.runeBag = bag || null;
+  setRuneBag(bag, kind = 'elder-futhark') {
+    this.bags ||= new Map(); // one pouch for each set that's out
+    if (bag) this.bags.set(kind, { ...bag, kind }); else this.bags.delete(kind);
     if (bag && !this.runeBagProp) this.runeBagProp = createRuneBagProp(this);
   }
 
@@ -792,7 +794,7 @@ export class WebGLDeckRenderer {
       gl.enableVertexAttribArray(this.shadowLocs.aPos);
       gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
-      const bagged = entry.deckId === 'elder-futhark' || model.manifest?.id === 'elder-futhark';
+      const bagged = isBag(entry.deckId) || isBag(model.manifest?.id);
       const bottom = sim.bodies.get(model.deckIds[0]);
       const top = sim.bodies.get(model.deckIds[model.deckIds.length - 1]);
       if (!bagged && bottom && top) this._drawShadowQuad(bottom.x, bottom.y, Math.max(0.08, top.z) * 0.55, bottom.rz, w * 1.06, h * 1.06, 0.52);
@@ -1857,7 +1859,7 @@ export class WebGLDeckRenderer {
     let bestHit = null;
     let bestT = Infinity;
 
-    const bagged = this.model.manifest?.id === 'elder-futhark';
+    const bagged = isBag(this.model.manifest?.id);
     for (const body of this.sim.bodies.values()) {
       if (bagged && this.model.getCard(body.id)?.zone === CARD_ZONES.IN_DECK) continue;
       const m = buildCardModelMatrixFromBody(body, this.tempModelMat);
@@ -2115,8 +2117,8 @@ export class WebGLDeckRenderer {
     if (candle) this.candleProp.drawBody(candle);
     const censer = this.sim?.model?.isFanned ? null : this.censer;
     if (censer) this.censerProp.drawBody(censer, t);
-    if (this.runeBag?.visible) {
-      this.runeBagProp.draw(this.runeBag, {
+    for (const bag of this.bags?.values() || []) {
+      this.runeBagProp.draw(bag, {
         lit: burning,
         lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9],
       });
@@ -2187,7 +2189,7 @@ export class WebGLDeckRenderer {
 
     // Grounded stack shadows for main deck & cut pile
     // Runes not yet cast are inside their bag: nothing of them is on the table
-    const bagged = this.model.manifest?.id === 'elder-futhark';
+    const bagged = isBag(this.model.manifest?.id);
     if (!bagged && this.deckVisible && this.model.deckIds.length > 0) {
       const topDeckBody = this.sim.bodies.get(this.model.deckIds[this.model.deckIds.length - 1]);
       const botDeckBody = this.sim.bodies.get(this.model.deckIds[0]);

@@ -1,14 +1,14 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=576';
-import { markTile, offerDeck, bundleList } from './paid-preview.js?v=138';
-import { showDeckIntro } from './deck-intro.js?v=259';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=469';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=577';
+import { markTile, offerDeck, bundleList } from './paid-preview.js?v=139';
+import { showDeckIntro } from './deck-intro.js?v=261';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=470';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=33';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=69';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=287';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=288';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey } from './daily.js?v=121';
 import { readFavorites, isFavorite, toggleFavorite } from './favorites.js?v=2';
-import { getDiceBoxCanvases } from './wood.js?v=249';
+import { getDiceBoxCanvases } from './wood.js?v=250';
 
 /**
  * The top drawer: Cards and Tools. Only their names switch between them. Sideways swipes are left to what is
@@ -401,6 +401,7 @@ export class TableDrawerController {
         return label;
       };
       const makeTile = (item, grow = 1) => {
+        if (item.bagUrl) grow *= 1.4; // a bag is mostly its label, which wants the room
         // The small pieces keep their own height; only the Astrology brass instruments stand tall.
         const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, item.id === 'orrery' ? 200 : 165) : shelfSize(item.dimensionsMm);
         const w = Math.round(dm.width * pxPerMm * grow);

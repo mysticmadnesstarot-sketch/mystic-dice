@@ -4,14 +4,15 @@
 // - Drag a cast stone back onto the pouch, or tap Gather to sweep them all back in.
 // The pouch itself is rendered in WebGL (rune-bag-prop.js) with the table's exact camera & lighting;
 // `.rune-bag` is a transparent projected hit target carrying the accessibility label and count badge.
+import { BAGS } from './bags.js';
 import { RUNE_BAG, getMouthWorld, getBagWorldCorners } from '../cards/render/rune-bag-prop.js?v=6';
 
-const RUNES = 'elder-futhark';
 const MAX_HANDFUL = 9;
 const KNOT_L = { rest: -0.46, omega: 11.5 };
 const KNOT_R = { rest: 0.42, omega: 13.2 };
 
 export function createRuneCast({
+  kind = 'elder-futhark',
   state,
   renderer,
   audio,
@@ -41,7 +42,7 @@ export function createRuneCast({
   const bag = document.createElement('button');
   bag.type = 'button';
   bag.className = 'rune-bag';
-  bag.setAttribute('aria-label', 'Rune bag. Tap to inspect and pick up, double-tap to mix, slide back and forth to cast, or hold still to move.');
+  bag.setAttribute('aria-label', `${BAGS[kind].name}. Tap to inspect and pick up, double-tap to mix, slide back and forth to cast, or hold still to move.`);
   bag.innerHTML = '<span class="rune-count" hidden></span>';
   bag.hidden = true;
   const note = document.createElement('div');
@@ -184,7 +185,7 @@ export function createRuneCast({
 
   function activeRunesEntry() {
     const s = state();
-    if (s.active && s.model?.manifest?.id === RUNES) return { model: s.model, sim: s.sim, isParked: false };
+    if (s.active && s.model?.manifest?.id === kind) return { model: s.model, sim: s.sim, isParked: false };
     if (s.parkedRunes) return { model: s.parkedRunes.model, sim: s.parkedRunes.sim, isParked: true };
     return null;
   }
@@ -771,7 +772,7 @@ export function createRuneCast({
       prevBx = prevRotZ = prevVx = 0;
       jiggle.vlift = jiggle.vbx = jiggle.vby = jiggle.vrotZ = jiggle.vsq = 0;
       tilt.x = 0; tilt.y = 0;
-      renderer.setRuneBag?.(null);
+      renderer.setRuneBag?.(null, kind);
       return drop();
     }
     if (!uiLive && held) drop();
@@ -918,6 +919,7 @@ export function createRuneCast({
     const shadowFade = Math.max(0, 1 - hl * 1.15);
 
     const bagState = {
+      kind,
       visible: true,
       x: renderX,
       y: renderY,
@@ -935,7 +937,7 @@ export function createRuneCast({
       tasselL: { a: tasselL.a, v: tasselL.v },
       tasselR: { a: tasselR.a, v: tasselR.v },
     };
-    renderer.setRuneBag?.(bagState);
+    renderer.setRuneBag?.(bagState, kind);
 
     // Project the transformed 3D pouch bounding box to align the hit target & hint pill
     const wb = getBagWorldCorners(bagState);

@@ -1,43 +1,44 @@
-import { openBookSpot } from './render/books-prop.js?v=115';
+import { openBookSpot } from './render/books-prop.js?v=116';
 import '../table/reading-copy.js?v=1';
-import * as reader from '../table/reader.js?v=97';
-import { createDemo } from './demo.js?v=106';
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=469';
+import * as reader from '../table/reader.js?v=98';
+import { createDemo } from './demo.js?v=107';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=470';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=209';
-import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=151';
-import { showEventIntro, heardIntro } from '../table/event-intro.js?v=56';
+import { getSpreadById } from './data/spreads.js?v=210';
+import { MONTHS, opensOn, nightNow, loadNights, saveNights, twelveStatus, twelveNudge, twelveStory } from '../table/twelve.js?v=152';
+import { showEventIntro, heardIntro } from '../table/event-intro.js?v=57';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=66';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=278';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=311';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=279';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H, CARD_T } from './engine/physics-sim.js?v=312';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=66';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=364';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=365';
 import { createRuneCast } from '../table/runes.js?v=27';
-import { DeckGestureController } from './input/gesture-controller.js?v=323';
+import { BAGS, isBag } from '../table/bags.js';
+import { DeckGestureController } from './input/gesture-controller.js?v=324';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=63';
 import { initAccount } from '../table/account.js?v=50';
 import { initMembership } from '../table/membership.js?v=7';
-import { TableDrawerController } from '../table/drawer.js?v=692';
+import { TableDrawerController } from '../table/drawer.js?v=693';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=2';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=121';
-import { TABLE_TOOLS } from '../table/tools.js?v=576';
-import { refreshDiceBox } from '../table/wood.js?v=249';
+import { TABLE_TOOLS } from '../table/tools.js?v=577';
+import { refreshDiceBox } from '../table/wood.js?v=250';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=6';
-import { TableMats } from './render/table-mats.js?v=360';
-import { initShareSpread } from './share-spread.js?v=343';
-import { initJournal } from '../journal/journal.js?v=314';
+import { TableMats } from './render/table-mats.js?v=361';
+import { initShareSpread } from './share-spread.js?v=344';
+import { initJournal } from '../journal/journal.js?v=316';
 import { initJournalSync } from '../journal/sync.js?v=2';
-import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=214';
-import { createCrowProp } from './render/crow-prop.js?v=306';
-import { LIMITS } from '../table/sitting.js?v=222';
-import { initWick } from '../table/wick.js?v=319';
+import { setSkyMoment, resetSkyMoment } from '../sky/sky-date.js?v=215';
+import { createCrowProp } from './render/crow-prop.js?v=307';
+import { LIMITS } from '../table/sitting.js?v=223';
+import { initWick } from '../table/wick.js?v=320';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=8';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=95';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=576';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=577';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -686,13 +687,13 @@ async function initTarotCards() {
     const tableCount = model.tableIds.length;
     const remaining = model.getRemainingDeckCount();
     if (tableCount >= 10 || remaining <= 5) {
-      if (showOneTimeTip('manyCards', bagged() ? 'Tap Gather to return the runes to the bag.' : 'Tap Gather to restack the deck.', 4200)) return;
+      if (showOneTimeTip('manyCards', bagged() ? `Tap Gather to return the ${noun()} to the bag.` : 'Tap Gather to restack the deck.', 4200)) return;
     }
     if (tableCount >= 3) {
-      if (showOneTimeTip('thirdCard', bagged() ? 'Ready? Read your runes.' : 'Ready? Read your cards.', 4200)) return;
+      if (showOneTimeTip('thirdCard', bagged() ? `Ready? Read your ${noun()}.` : 'Ready? Read your cards.', 4200)) return;
     }
     if (tableCount >= 2) {
-      showOneTimeTip('secondCard', bagged() ? 'Drag runes to arrange them however you like.' : 'Drag cards to arrange them however you like.', 4200);
+      showOneTimeTip('secondCard', bagged() ? `Drag ${noun()} to arrange them however you like.` : 'Drag cards to arrange them however you like.', 4200);
     }
   }
 
@@ -1416,7 +1417,7 @@ async function initTarotCards() {
     for (const d of parked.values()) {
       d.sim.restingSpots = laidBy(d.sim);
       d.sim.reservedSlots = takenByOthers(d.sim);
-      if (d.model.manifest?.id === 'elder-futhark') continue;
+      if (isBag(d.model.manifest?.id)) continue;
       const card = d.model.drawTopCard({ fromCutPile: d.model.isCutOpen, faceUp: false });
       if (card) d.sim.placeDrawnCard(card.id);
     }
@@ -1457,8 +1458,10 @@ async function initTarotCards() {
     settleResting(1600);
   }
 
-  const bagged = () => model.manifest?.id === 'elder-futhark';
-  let runeCast = null;
+  const bagged = () => isBag(model.manifest?.id);
+  const noun = () => BAGS[model.manifest?.id]?.noun || 'runes';
+  const casts = new Map(); // set id -> its pouch
+  const castNow = () => casts.get(model.manifest?.id);
   const actions = {
     switchDeck,
     putAwayDeck,
@@ -1657,8 +1660,8 @@ async function initTarotCards() {
 
     gentleShuffle({ silent = false, live = false, axisX = null, axisY = null } = {}) {
       model.shuffleDeck({ allowReversals: true });
-      if (bagged() && runeCast) {
-        if (!silent) runeCast.shakeBag?.();
+      if (bagged() && castNow()) {
+        if (!silent) castNow().shakeBag?.();
         updateHud();
         return;
       }
@@ -1671,9 +1674,9 @@ async function initTarotCards() {
     },
 
     bridgeShuffle() {
-      if (bagged() && runeCast) {
+      if (bagged() && castNow()) {
         model.shuffleDeck({ allowReversals: true });
-        runeCast.shakeBag?.();
+        castNow().shakeBag?.();
         updateHud();
         return;
       }
@@ -1686,9 +1689,9 @@ async function initTarotCards() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
-      if (bagged() && runeCast) {
+      if (bagged() && castNow()) {
         model.shuffleDeck({ allowReversals: true });
-        runeCast.shakeBag?.();
+        castNow().shakeBag?.();
         updateHud();
         return;
       }
@@ -1785,11 +1788,11 @@ async function initTarotCards() {
     },
 
     drawTopCard() {
-      if (bagged() && runeCast) {
-        if (model.deckIds.length > 0) runeCast.spill?.(1);
+      if (bagged() && castNow()) {
+        if (model.deckIds.length > 0) castNow().spill?.(1);
         else {
-          runeCast.poke?.();
-          showToast('All 24 runes are on the mat.', 2000);
+          castNow().poke?.();
+          showToast(`All ${model.tableIds.length} ${noun()} are on the mat.`, 2000);
         }
         return;
       }
@@ -1865,7 +1868,7 @@ async function initTarotCards() {
       if (model.returnCardToDeck(cardId)) {
         if (bagged()) {
           audio.playStoneClick ? audio.playStoneClick(1.06) : audio.playCardSlide(0.45);
-          runeCast?.catchStone?.();
+          castNow()?.catchStone?.();
         } else {
           audio.playCardSlide(0.45);
         }
@@ -1877,9 +1880,9 @@ async function initTarotCards() {
       if (journalReady) readingJournal.settle(); // whatever is on the table lands in the journal before it goes
       // The nights are already kept; gathering puts their mat away.
       if (activeSpreadId === 'twelve-nights') setTimeout(() => { if (activeSpreadId === 'twelve-nights' && !model.tableIds.length) actions.selectSpread('free'); }, 0);
-      if (bagged() && runeCast) {
+      if (bagged() && castNow()) {
         if (model.tableIds.length || model.jumperAirIds.length) {
-          runeCast.gather();
+          castNow().gather();
           resetReadingView();
           return;
         }
@@ -2124,12 +2127,13 @@ async function initTarotCards() {
   });
 
   gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
-  runeCast = createRuneCast({
+  for (const kind of Object.keys(BAGS)) casts.set(kind, createRuneCast({
+    kind,
     state: () => ({
       model,
       sim,
-      active: deckOnTable && activeDeckId === 'elder-futhark',
-      parkedRunes: parked.get('elder-futhark') || null,
+      active: deckOnTable && activeDeckId === kind,
+      parkedRunes: parked.get(kind) || null,
     }),
     renderer,
     audio,
@@ -2138,7 +2142,7 @@ async function initTarotCards() {
       const out = [];
       for (const b of boxesOut()) out.push({ x: b.x, y: b.y, r: Math.max(b.w || 1.3, b.h || 1.3) * 0.62 });
       for (const d of parked.values()) {
-        if (d.model.manifest?.id === 'elder-futhark') continue;
+        if (d.model.manifest?.id === kind) continue;
         const a = d.sim.getDeckAnchor();
         if (d.model.deckIds.length) out.push({ x: a.x, y: a.y, r: 1.38 });
         for (const id of d.model.tableIds) {
@@ -2180,7 +2184,7 @@ async function initTarotCards() {
       updateHud();
     },
     activateBag() {
-      if (parked.has('elder-futhark')) activateParked('elder-futhark');
+      if (parked.has(kind)) activateParked(kind);
     },
     setFocus(mode) {
       actions.setViewMode(mode);
@@ -2189,7 +2193,7 @@ async function initTarotCards() {
       actions.bridgeShuffle();
     },
     isOverlayOpen: () => Boolean(tableDrawer?.isOpen || document.querySelector('.sheet-backdrop.is-open, .journal-book:not([hidden]), dialog[open], .meaning-card[data-state="expanded"]')),
-  });
+  }));
 
   canvas.addEventListener('pointerdown', () => {
     pointerDownOnCanvas = true;
@@ -2600,7 +2604,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=234').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=235').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3671,7 +3675,7 @@ async function initTarotCards() {
     meaningTitleEl.textContent = deckManifest.name || 'This deck';
     meaningOrientTagEl.hidden = true;
     meaningPosTagEl.hidden = true;
-    meaningKeywordsEl.textContent = [bagged() ? 'About these runes' : 'About this deck', about.byline].filter(Boolean).join(' · ');
+    meaningKeywordsEl.textContent = [bagged() ? `About these ${noun()}` : 'About this deck', about.byline].filter(Boolean).join(' · ');
     const srcEl = document.getElementById('meaning-source');
     const quoteEl = document.getElementById('meaning-quote');
     srcEl.hidden = true;
@@ -3683,7 +3687,7 @@ async function initTarotCards() {
     meaningAdviceEl.textContent = '';
     meaningAdviceEl.hidden = true;
     const n = (deckManifest.cards || []).length;
-    meaningSubtitleEl.textContent = [n ? `${n} ${bagged() ? 'runes' : 'cards'}` : '', deckManifest.artworkLicense || ''].filter(Boolean).join(' · ');
+    meaningSubtitleEl.textContent = [n ? `${n} ${bagged() ? noun() : 'cards'}` : '', deckManifest.artworkLicense || ''].filter(Boolean).join(' · ');
     renderDeckShop(document.getElementById('meaning-shop'), activeDeckId, './decks/' + activeDeckId + '/');
     return true;
   }
