@@ -155,7 +155,9 @@
 .sky .sky-forecast small { opacity: .6; }
 .sky .sky-forecast .sky-forecast-scene { font-style: italic; opacity: .82; }
 .sky .sky-forecast-day { opacity: .7; }
-.sky .sky-forecast-hear { float: right; }
+.sky .sky-forecast-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sky .sky-forecast .sky-forecast-hear { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin: 0; }
+.sky .sky-me.is-wide button { flex: 1 1 100%; }
 .sky .sky-forecast .sky-forecast-by { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(238, 245, 255, .16); }
 
 /* The angle line in a forecast opens the Codex */
@@ -178,3 +180,5 @@
 .sky .sky-card.is-dragging, .sky .sky-card.is-settling { max-height: none !important; overflow: hidden; }
 .sky .sky-card.is-dragging { transition: none; }
 .sky .sky-card.is-settling { transition: height .22s cubic-bezier(.2, .8, .3, 1); }
+/* Opened on the forecast, its own date-and-Moon line says it once; the card's summary returns when half shut */
+.sky .sky-card[data-state="expanded"]:has(.sky-forecast:not([hidden])) :is(.meaning-keywords-line, .sky-blurb) { display: none; }

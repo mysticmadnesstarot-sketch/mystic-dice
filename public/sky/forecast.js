@@ -2,11 +2,14 @@
 import { loadAstronomy } from './ephemeris.js?v=2';
 import { loadNatal } from './natal.js?v=5';
 import { ASPECT_DEFS } from './ephemeris.js?v=2';
-import { dayWeather } from './weather.js?v=89';
-import { archMaker } from './arches.js?v=16';
-import { dayPage, skyDates } from './today.js?v=147';
-import { dayKey, longDay } from './sky-date.js?v=207';
-import * as reader from '../table/reader.js?v=90';
+import { dayWeather } from './weather.js?v=90';
+import { archMaker } from './arches.js?v=17';
+import { dayPage, skyDates } from './today.js?v=148';
+import { dayKey, longDay } from './sky-date.js?v=208';
+import * as reader from '../table/reader.js?v=91';
+
+const icon = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SPEAKER = icon('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'), STOP = icon('<rect x="6" y="6" width="12" height="12" rx="2"/>');
 
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -65,21 +68,26 @@ export function mountForecast(el, { card, getMoment, chartName = 'sky', into = n
     loadAstronomy().then((A) => {
       const moment = getMoment(), day = dayKey(moment), natal = loadNatal();
       const w = dayWeather(A, day, { natal }), mine = dayPage(A, day, { natal }), dates = skyDates(A, day);
-      const hear = node('button', 'Read it to me', 'sky-back sky-forecast-hear');
+      // A speaker beside the date; it turns into a stop square while he reads
+      const hear = node('button', '', 'sky-back sky-forecast-hear');
       hear.type = 'button';
+      const saying = (on) => { hear.innerHTML = on ? STOP : SPEAKER; hear.dataset.on = on ? '1' : ''; hear.setAttribute('aria-label', on ? 'Stop reading' : 'Read it to me'); };
+      saying(false);
       hear.addEventListener('click', () => {
-        if (hear.textContent === 'Stop') { reader.stop(); return; }
+        if (hear.dataset.on) { reader.stop(); return; }
         reader.wake();
         const words = [...sheet.querySelectorAll('h3, h2, h4, p')].map((n) => n.textContent.trim().replace(/([^.!?”"])$/, '$1.')).join(' ');
-        reader.read(words, () => { hear.textContent = 'Read it to me'; });
-        hear.textContent = 'Stop';
+        reader.read(words, () => saying(false));
+        saying(true);
       });
-      const back = dates.back.length ? ` Retrograde: ${dates.back.map((x) => x.name).join(', ')}.` : '';
       const draw = archMaker(A, moment);
-      sheet.replaceChildren(hear, node('p', longDay(moment), 'sky-forecast-day'), node('p', `Moon in ${dates.moon.sign}.${back}`, 'sky-forecast-day'),
-        node('div', 'The fine lines mark the exact moment. Tap a picture to replay its last two days.', 'sky-arch-note'),
+      const top = node('div', '', 'sky-forecast-top');
+      top.append(node('p', `${longDay(moment)} · Moon in ${dates.moon.sign}`, 'sky-forecast-day'), hear);
+      sheet.replaceChildren(top,
         // their own day first, so it matches the check-in they tapped from
         ...(w.you ? [part('You', w.you, mine.areas, draw), part('Everyone', w.everyone, null, draw)] : [part('Everyone', w.everyone, mine.areas, draw), node('p', 'Add your birth chart to get your own forecast.')]));
+      // how to use the pictures belongs with the pictures, under the first one
+      sheet.querySelector('.sky-arch')?.after(node('div', 'The fine lines mark the exact moment. Tap a picture to replay its last two days.', 'sky-arch-note'));
       sheet.scrollTop = 0;
     }).catch(() => {
       shown = ''; sheet.replaceChildren(node('p', 'The sky couldn’t be worked out just now. Try again in a moment.')); });

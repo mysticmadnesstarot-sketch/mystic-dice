@@ -9,20 +9,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=209';
+} from './brass.js?v=210';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=206';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=207';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=207';
+} from './sky-date.js?v=208';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=4';
-import { mountForecast } from './forecast.js?v=88';
-import { gem, girth } from './gems.js?v=88';
+import { mountForecast } from './forecast.js?v=89';
+import { gem, girth } from './gems.js?v=89';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -431,7 +431,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=227', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=228', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -842,10 +842,14 @@ export function initObservatory() {
       updateHoursBar();
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
-      button('Retrogrades', showing === 'retro', () => { if (showing === 'retro') { setTall(false); showSky(); } else { showRetrogrades(); setTall(true); } });
+      // On the forecast the two buttons say what you get, one to a line
+      const wide = showing === 'sky', when = isToday() ? 'today' : 'that day';
+      me.classList.toggle('is-wide', wide);
+      button(wide ? (isToday() ? 'What’s retrograde now' : 'What’s retrograde that day') : 'Retrogrades', showing === 'retro', () => { if (showing === 'retro') { setTall(false); showSky(); } else { showRetrogrades(); setTall(true); } });
       const mine = ['chart', 'you', 'pair'].includes(showing);
-      button('Your birth chart', showing === 'chart', () => {
+      button(wide ? `Your birth chart: how ${when} meets it` : 'Your birth chart', showing === 'chart', () => {
         if (!chart) editBirth();
+        else if (wide) { setTall(false); showYou(); }
         else { setTall(false); if (showing === 'chart') showSky(); else showChart(); }
       });
       if (mine && chart) {
@@ -1001,7 +1005,7 @@ export function initObservatory() {
         keys: `${state.sky.phaseName} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}${rx.length ? ` · ℞ ${rx.length}` : ''}`,
         blurb: `The Moon is in ${sign(moon.lon)[0]}, a mood of ${sign(moon.lon)[2]}. ${cap(moonDates())}.`,
         copy: 'This is an orrery, a model of the planets on turning brass rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Drag the outer engraved zodiac rim to scrub through time, or drag the sky to look around.',
-        ask: 'Turn the rings to bring a planet to the middle, tap one, or tap Retrogrades for station dates.',
+        ask: 'Turn the rings to bring a planet to the middle, tap one, or see what’s retrograde for station dates.',
         note: 'The faint star figures are the real constellations. Over about two thousand years they have drifted roughly one place from the signs that share their names. The orrery is named for the 4th Earl of Orrery, who had one made in the early 1700s.',
         meta: `${shownDay()} · Tropical zodiac · Ring sizes are not real distances`,
       });
