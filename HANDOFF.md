@@ -354,3 +354,6 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 
 ## 2027-01-01 late: live is eca81e83
 Matthew approved. Drawer scroll fix, straightened Sola Busca back, Aldrovandi's Monsters back-v7, and the picture reading code (still dev hosts only) are live. Picture reading not yet tried with the real model. Monsters print proof waits on his OK for tarot size and title style.
+
+## 2027-01-01 night (dev, not live)
+Forecast top tidied; Week/Month ahead tabs (members; Today free); birth rings on the orrery are tappable; journal "Lately" keeps its place and free lines, adds a members "Your last 30 days"; table mentions a card drawn 3+ times in 30 days. Matthew has not yet looked; not approved for main.

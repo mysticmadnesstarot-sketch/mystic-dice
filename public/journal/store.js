@@ -139,6 +139,41 @@ export function searchEntries(entries, text) {
   });
 }
 
+/** Cards drawn more than once in the last 30 days, most often first: { name, draws: [{ at, question, reversed }] }. */
+export function comebacks(entries, now = Date.now()) {
+  const seen = new Set(), by = new Map();
+  for (const e of [...entries].sort((a, b) => b.at - a.at)) {
+    if (e.at > now || e.at <= now - 30 * 864e5) continue;
+    for (const c of e.cards) {
+      const draw = c.drawn ? drawKey(c) : `${e.id}/${c.deck}/${c.id}`;
+      if (seen.has(draw)) continue; // one draw kept in two entries came up once
+      seen.add(draw);
+      const k = plain(c.name);
+      if (!by.has(k)) by.set(k, { name: c.name, draws: [] });
+      by.get(k).draws.push({ at: e.at, question: e.question || '', reversed: Boolean(c.reversed) });
+    }
+  }
+  return [...by.values()].filter((x) => x.draws.length > 1).sort((a, b) => b.draws.length - a.draws.length || b.draws[0].at - a.draws[0].at);
+}
+
+/** The last 30 days in numbers: { cards, days, turned, deck, suits: [[name, n]] }, or null with nothing drawn. */
+export function tally(entries, now = Date.now()) {
+  const seen = new Set(), draws = [], days = new Set(), decks = new Map();
+  for (const e of [...entries].sort((a, b) => b.at - a.at)) {
+    if (e.at > now || e.at <= now - 30 * 864e5) continue;
+    for (const c of e.cards) {
+      const draw = c.drawn ? drawKey(c) : `${e.id}/${c.deck}/${c.id}`;
+      if (seen.has(draw)) continue;
+      seen.add(draw); draws.push(c); days.add(dayOf(e.at));
+      const deck = e.decks.find((d) => d.id === c.deck)?.name;
+      if (deck) decks.set(deck, (decks.get(deck) || 0) + 1);
+    }
+  }
+  if (!draws.length) return null;
+  const suits = SUITS.map(([re, name]) => [name, draws.filter((c) => re.test(c.name)).length]).filter(([, n]) => n);
+  return { cards: draws.length, days: days.size, turned: draws.filter((c) => c.reversed).length, deck: [...decks].sort((a, b) => b[1] - a[1])[0]?.[0] || '', suits };
+}
+
 /** "The Tower has come up 3 times this month", or '' when nothing has. A count, and nothing about what it means. */
 export function repeatLine(entries, now = Date.now(), atLeast = 3) {
   const newest = [...entries].sort((a, b) => b.at - a.at), names = new Map();

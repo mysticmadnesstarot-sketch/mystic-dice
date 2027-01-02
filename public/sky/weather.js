@@ -2,8 +2,8 @@
 // One forecast for everyone, and one from a birth chart. Pure: the same day always reads the same.
 import { ASPECT_DEFS, SIGNS, signIndex, bodyLongitude, skySnapshot, findAspects } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { dayStart } from './day.js?v=150';
-import { STORY, tone } from './today.js?v=148';
+import { dayStart } from './day.js?v=151';
+import { STORY, tone } from './today.js?v=149';
 
 const ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']);
@@ -160,8 +160,8 @@ export function signsLine({ a, b, verb, your, fixed = null }, bodies) {
   return `${head} ${who(a).replace(/^t/, 'T')} may lean toward ${first.theme}; ${other}, toward ${second.theme}.`;
 }
 
-/** day: 'YYYY-MM-DD'. natal: a saved birth record, or null. you is null without one. */
-export function dayWeather(A, day, { natal = null } = {}) {
+/** The angles in play at noon on a day: everyone's, and against a birth chart when there is one. */
+function touchesOn(A, day, natal) {
   const start = dayStart(day), noon = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12);
   const turn = Math.round(Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()) / 864e5);
   const bodies = skySnapshot(A, noon, { includeOuter: true }).bodies.filter((b) => ORDER.includes(b.name));
@@ -183,6 +183,12 @@ export function dayWeather(A, day, { natal = null } = {}) {
     if (t.off > reach || !ORDER.includes(t.then)) continue;
     own.push({ a: t.now, b: t.then, verb: t.verb, your: true, reach, fixed: chart.bodies.find((x) => x.name === t.then).lon, size: (1 - t.off / reach) * (SLOW.has(t.now) && SLOW.has(t.then) ? 0.35 : 1.5) });
   }
+  return { noon, turn, bodies, shared, own, chart };
+}
+
+/** day: 'YYYY-MM-DD'. natal: a saved birth record, or null. you is null without one. */
+export function dayWeather(A, day, { natal = null } = {}) {
+  const { noon, turn, bodies, shared, own, chart } = touchesOn(A, day, natal);
   const dated = (report) => {
     for (const it of report.items) {
       it.when = timingLine(timing(A, it.touch, noon), noon);
@@ -191,4 +197,23 @@ export function dayWeather(A, day, { natal = null } = {}) {
     return report;
   };
   return { everyone: dated(forecast(shared, turn)), you: chart ? dated(forecast(own, turn, CUTS.you)) : null };
+}
+
+/** The days ahead with something peaking, one line each: { day, title, weather }. From the chart when there is one.
+ *  The Moon is left out: it touches something most days. */
+export function ahead(A, days, { natal = null } = {}) {
+  const dayAfter = (d, n) => { const [y, m, x] = d.split('-').map(Number), t = new Date(y, m - 1, x + n, 12); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+  const walk = [dayAfter(days[0], -1), ...days, dayAfter(days.at(-1), 1)].map((day) => {
+    const { turn, own, shared, chart } = touchesOn(A, day, natal);
+    const list = (chart ? own : shared).filter((t) => t.a !== 'Moon' && t.b !== 'Moon');
+    return { day, turn, mine: Boolean(chart), by: new Map(list.map((t) => [`${t.a} ${t.verb} ${t.b}`, t])) };
+  });
+  const out = [];
+  for (let i = 1; i < walk.length - 1; i++) {
+    const peaking = [...walk[i].by].filter(([k, t]) => t.size >= 0.25 && t.size >= (walk[i - 1].by.get(k)?.size ?? 0) && t.size > (walk[i + 1].by.get(k)?.size ?? 0))
+      .map(([, t]) => t).sort((x, y) => y.size - x.size);
+    const line = peaking.length ? forecast([peaking[0]], walk[i].turn, walk[i].mine ? CUTS.you : CUTS.sky).items[0] : null;
+    if (line) out.push({ day: walk[i].day, title: line.title, weather: line.weather });
+  }
+  return out;
 }

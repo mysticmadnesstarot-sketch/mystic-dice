@@ -182,3 +182,6 @@
 .sky .sky-card.is-settling { transition: height .22s cubic-bezier(.2, .8, .3, 1); }
 /* Opened on the forecast, its own date-and-Moon line says it once; the card's summary returns when half shut */
 .sky .sky-card[data-state="expanded"]:has(.sky-forecast:not([hidden])) :is(.meaning-keywords-line, .sky-blurb) { display: none; }
+.sky .sky-forecast-spans { display: flex; gap: 8px; margin: 0 0 10px; }
+.sky .sky-forecast-spans button { flex: 1; margin: 0; }
+.sky .sky-forecast-spans button[aria-pressed="true"] { border-color: var(--ui-cta-border, rgba(255,255,255,.7)); background: rgba(240,246,255,.22); }

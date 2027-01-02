@@ -9,20 +9,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=210';
+} from './brass.js?v=211';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=207';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=208';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=208';
+} from './sky-date.js?v=209';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=4';
-import { mountForecast } from './forecast.js?v=89';
-import { gem, girth } from './gems.js?v=89';
+import { mountForecast } from './forecast.js?v=90';
+import { gem, girth } from './gems.js?v=90';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -117,6 +117,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
     ring(radius(i), S * (showOuter ? 0.023 : 0.028), i >= 7);
   }
 
+  const born = []; // where each birth ring sits, so it can be tapped
   // Birth-chart markers left as small golden rings on each track (bloom in during Act II of birth sequence)
   if (!pair && natal?.length && natalAlpha > 0.01) {
     g.save();
@@ -124,6 +125,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
       const idx = order.indexOf(b.name);
       if (idx < 0) continue;
       const q = on(b.lon, radius(idx)), size = S * 0.024;
+      born.push({ x: q.x, y: q.y, r: Math.max(18, size * 1.8), name: b.name });
       if (natalPulse > 0.01) {
         const pr = size * (1.2 + natalPulse * 2.2);
         const halo = g.createRadialGradient(q.x, q.y, size * 0.4, q.x, q.y, pr);
@@ -190,7 +192,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
   }
   g.globalAlpha = 1;
   g.textBaseline = 'alphabetic';
-  return { hits, earth, dial, dw };
+  return { hits, born: natalAlpha > 0.5 ? born : [], earth, dial, dw };
 }
 
 // Shear about the foot, so the foot stays planted and the top follows the table's perspective.
@@ -431,7 +433,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=228', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=229', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -1011,6 +1013,19 @@ export function initObservatory() {
       });
     };
     let read = null;
+    const showBorn = (name) => {
+      const b = chart?.bodies.find((n) => n.name === name);
+      if (!b) return;
+      showing = 'born'; tabs();
+      const [signName] = sign(b.lon), house = houseOf(b.lon, chart.asc);
+      say({
+        title: `Your birth ${name}`,
+        keys: `${signName} ${Math.floor(b.lon % 30)}°${house ? ` · your house of ${HOUSES[house - 1]}` : ''}`,
+        blurb: `This ring marks where ${name === 'Sun' || name === 'Moon' ? `the ${name}` : name} stood when you were born. The planet on the same track shows where it is ${isToday() ? 'now' : 'that day'}.`,
+        copy: name === 'Moon' && chart.moonUnsure ? 'Without a birth time, the Moon may have been in the sign beside this one.' : '',
+        ask: '', note: '', meta: 'From your birth chart',
+      });
+    };
     const showBody = (b, turn = true) => {
       showing = 'planet'; read = b.name; tabs();
       const born = chart && !(b.name === 'Moon' && chart.moonUnsure) ? chart.bodies.find((n) => n.name === b.name) : null;
@@ -1143,7 +1158,7 @@ export function initObservatory() {
       drag = null;
       state.scrubActive = false;
       if (!was.moved) {
-        const hit = state.hits.filter((h) => Math.hypot(h.x - e.clientX, h.y - e.clientY) < h.r).sort((a, b) => a.p - b.p)[0];
+        const hit = state.hits.filter((h) => Math.hypot(h.x - e.clientX, h.y - e.clientY) < h.r).sort((a, b) => a.p - b.p || Math.hypot(a.x - e.clientX, a.y - e.clientY) - Math.hypot(b.x - e.clientX, b.y - e.clientY))[0];
         if (state.tall) setTall(false);
         else hit?.go();
       } else if (was.kind === 'scrub' || was.kind === 'hours') {
@@ -1482,6 +1497,7 @@ export function initObservatory() {
       g.restore();
       state.lastInst = { ...inst, dial: made.dial, dw: made.dw };
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(state.sky.bodies.find((b) => b.name === h.b.name)) });
+      for (const h of made.born) state.hits.push({ x: h.x, y: h.y, r: h.r, p: 0, go: () => showBorn(h.name) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => state.sky && showSky() });
       el.querySelector('.sky-top').style.opacity = String(flat ? smooth((state.t - 0.6) / 0.4) : tilt);
       card.dataset.state = state.t > 0.94 && state.dir >= 0 ? (state.tall || card.matches('.is-dragging, .is-settling') ? 'expanded' : 'peek') : 'hidden';

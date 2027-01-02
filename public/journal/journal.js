@@ -4,7 +4,7 @@
 // meaning (writeSheet), and lands on the day's page. Readings land there by themselves (watch).
 // Nothing in this file makes a request: entries are kept on the device (store.js) and, once someone signs in, with
 // their account (sync.js). No tracking calls.
-import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
+import { journal, makeEntry, readingFrom, tableKey, findKept, mergeEntry, growEntry, isNewAsk, groupByMonth, searchEntries, repeatLine, comebacks, tally, entryText, journalText, fileName, trouble, longDate, shortDate, clock, deckNames, dayOf, dayFrom, momentOn, entriesOn, daysIn, dayNumber, patterns } from './store.js?v=4';
 import { loadNatal } from '../sky/natal.js?v=5';
 
 const newId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=148'), import('../sky/day.js?v=150')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=149'), import('../sky/day.js?v=151')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -274,7 +274,18 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       const kept = old && !isNewAsk(old, d) ? await journal.change(old.id, (e) => growEntry(e, d)) : await journal.add(d).then(() => d);
       mine.id = kept?.id || '';
       landed();
+      mention(d);
     } catch { /* storage is off here: they are told if they try to write */ }
+  }
+  // A card that keeps turning up is said once at the table, so the journal's count doesn't go unnoticed
+  const mentioned = new Set();
+  async function mention(d) {
+    try {
+      const back = comebacks(await journal.all()).find((x) => x.draws.length >= 3 && !mentioned.has(x.name) && d.cards.some((c) => c.name === x.name));
+      if (!back) return;
+      mentioned.add(back.name);
+      notify(`${back.name}: ${back.draws.length} times in 30 days. Your journal is keeping count.`);
+    } catch { /* storage is off here */ }
   }
   /** A draw that is its own entry, such as one of the twelve nights: kept at once, apart from the table's. */
   async function record({ entries, spread }) {
@@ -546,7 +557,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       // The dates take a little longer to find, so they come in after the page is up
       if (isToday) setTimeout(async () => {
         try {
-          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=90');
+          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=91');
           const next = t.comingUp(A, day, { most: 3 });
           if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up for everyone' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text, toExpect(x)))); }
         } catch { soon.append(el('p', { className: 'journal-quiet', textContent: lost })); }
@@ -561,8 +572,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=90')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=89');
+    const weather = (await import('../sky/weather.js?v=91')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=90');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
@@ -599,9 +610,31 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   }
 
   /** What keeps coming up, from their own pages. */
+  /** Members also see when each repeat fell and what was asked; everyone else sees that it is there. */
+  function fell(all) {
+    const back = comebacks(all).slice(0, 5), t = tally(all);
+    if (!t) return [];
+    const head = el('h4', { textContent: 'Your last 30 days' });
+    if (window.mmPay?.ready && !window.mmPay.member) {
+      return [head, el('p', {}, el('small', { textContent: 'Members see the suits that lead, how often cards land upside down, and when each repeat card fell and what you asked.' })),
+        el('button', { type: 'button', className: 'journal-invite', textContent: 'Membership ›', onclick: () => dispatchEvent(new CustomEvent('mm:buy')) })];
+    }
+    const most = Math.max(1, ...t.suits.map(([, n]) => n));
+    const bars = t.suits.sort((a, b) => b[1] - a[1]).map(([name, n]) => {
+      const bar = el('i', { ariaHidden: 'true' });
+      bar.style.width = `${(n / most) * 100}%`;
+      return el('p', { className: 'lately-suit' }, el('span', { textContent: name }), el('span', {}, bar), el('span', { textContent: String(n) }));
+    });
+    const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    return [head, el('p', {}, el('small', { textContent: `${many(t.cards, 'card')} over ${many(t.days, 'day')}. ${t.turned} upside down.${t.deck ? ` You reach for ${t.deck} most.` : ''}` })), ...bars,
+      ...(back.length ? [el('h4', { textContent: 'When the repeats fell' })] : []), ...back.map((x) => el('details', {}, el('summary', { textContent: `${x.name} · ${x.draws.length}` }),
+      ...x.draws.map((d) => el('p', {}, el('small', { textContent: [shortDate(d.at), d.reversed ? 'reversed' : '', d.question].filter(Boolean).join(' · ') })))))];
+  }
   function lately(all) {
     const found = patterns(all).slice(0, 4), n = all.length;
-    return el('section', { className: 'day-lately tile' }, el('h3', { textContent: 'Lately' }), ...(found.length ? found.map((x) => el('p', {}, el('b', { textContent: x.text }), el('small', { textContent: x.more }))) : [el('p', {}, el('small', { textContent: n ? `Patterns show up after a few readings. You’ve kept ${n}.` : 'Keep a few days here and your patterns show up: cards that repeat, suits that follow you around, when you come here.' }))]));
+    const box = el('section', { className: 'day-lately tile' }, el('h3', { textContent: 'Lately' }), ...(found.length ? found.map((x) => el('p', {}, el('b', { textContent: x.text }), el('small', { textContent: x.more }))) : [el('p', {}, el('small', { textContent: n ? `Patterns show up after a few readings. You’ve kept ${n}.` : 'Keep a few days here and your patterns show up: cards that repeat, suits that follow you around, when you come here.' }))]));
+    box.append(...fell(all));
+    return box;
   }
 
   /** Right: theirs. Every reading and note from the day, and room for more. */

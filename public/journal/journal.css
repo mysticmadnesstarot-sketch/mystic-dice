@@ -196,3 +196,7 @@ button.sky-day { width: 100%; font: inherit; color: inherit; cursor: pointer; } 
 
 /* The angle line opens the Codex */
 .journal-sheet .dash-why.is-angle { text-wrap: balance; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.day-lately h4 { margin: 14px 0 0; font-size: 13.5px; color: var(--soft); }
+.day-lately summary { margin-top: 8px; min-height: 32px; font-size: 15px; cursor: pointer; }
+.day-lately .lately-suit { display: grid; grid-template-columns: 5.5em 1fr 2em; align-items: center; gap: 8px; margin-top: 6px; font-size: 13.5px; }
+.day-lately .lately-suit i { display: block; height: 8px; border-radius: 4px; background: currentColor; opacity: .45; }
