@@ -9,20 +9,20 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=212';
+} from './brass.js?v=213';
 import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
-import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=209';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=210';
 import {
   dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=210';
+} from './sky-date.js?v=211';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, forgetSkyPlace, buildTimeFlight,
 } from './sky-cinema.js?v=4';
-import { mountForecast } from './forecast.js?v=91';
-import { gem, girth } from './gems.js?v=91';
+import { mountForecast } from './forecast.js?v=92';
+import { gem, girth } from './gems.js?v=92';
 
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
 const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
@@ -433,7 +433,7 @@ export function initObservatory() {
     history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
   }
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=230', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=231', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -635,11 +635,11 @@ export function initObservatory() {
     const activePlace = () => ((showing === 'chart' || Boolean(state.seq)) && record?.place) ? record.place : (skyPlace || record?.place || null);
     const fmtClock = (date, place) => {
       try {
-        return new Intl.DateTimeFormat(undefined, { timeZone: place?.zone || undefined, hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }).format(date);
+        return new Intl.DateTimeFormat('en-US', { timeZone: place?.zone || undefined, hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }).format(date);
       } catch { return longDay(date); }
     };
     const fmtMonthYear = (date) => {
-      try { return new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(date); }
+      try { return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(date); }
       catch { return longDay(date); }
     };
     const updateHoursBar = (simDate = state.moment) => {
@@ -996,7 +996,7 @@ export function initObservatory() {
       tabs();
     };
     const moonDates = () => nextMoons(Aref, state.day)
-      .map((m) => `the next ${m.name} Moon is ${m.at.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}`).join(' and ');
+      .map((m) => `the next ${m.name} Moon is ${m.at.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`).join(' and ');
     const showSky = () => {
       showing = 'sky'; tabs();
       forecast.show(true);

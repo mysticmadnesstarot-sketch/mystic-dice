@@ -3,7 +3,7 @@
 // The voice is the app's, with a dry sense of humor (docs/VOICE.md, "The daily page").
 import { SIGNS, signIndex, skySnapshot, nextStation, nextMoonIngress, findAspects, phaseNameFromAngle, norm } from './ephemeris.js?v=2';
 import { chartFor, transits } from './natal.js?v=5';
-import { daySky, dayStart } from './day.js?v=152';
+import { daySky, dayStart } from './day.js?v=153';
 
 export const AREAS = ['Love', 'Work', 'Mind', 'Energy', 'Intuition'];
 export const LEVELS = ['', 'Rough', 'Touchy', 'Steady', 'Good', 'Wide open'];
@@ -165,7 +165,7 @@ export function dayPage(A, day, { natal = null, now = new Date() } = {}) {
   }
 
   const back = bodies.filter((b) => b.retro).map((b) => b.name);
-  const weekday = start.toLocaleDateString(undefined, { weekday: 'long' });
+  const weekday = start.toLocaleDateString('en-US', { weekday: 'long' });
   const waxing = s.moon.angle < 180;
   const areas = AREAS.map((name, i) => {
     const speaks = SPEAKS[name];

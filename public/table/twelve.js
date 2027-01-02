@@ -1,6 +1,6 @@
-// The twelve nights: an old midwinter custom, 25 December to 5 January, a night for each month of the coming year.
+// The twelve nights: an old midwinter custom, December 25 to January 5, a night for each month of the coming year.
 // The nights drawn are kept here on the device; each card also lands in the journal on the day it was turned.
-import { heardIntro } from './event-intro.js?v=52';
+import { heardIntro } from './event-intro.js?v=53';
 const KEY = 'mm_twelve_v1', ASKED = 'mm_twelve_asked';
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'last'];
@@ -17,7 +17,7 @@ export function loadNights(year) {
   return { year, deck: null, nights: {} };
 }
 export function saveNights(s) { try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (_) {} }
-/** The evening a month's place opens: night 1 is 25 December, night 8 is 1 January. */
+/** The evening a month's place opens: night 1 is December 25, night 8 is January 1. */
 export const opensOn = (night) => (night <= 7 ? `Dec ${24 + night}` : `Jan ${night - 7}`);
 
 /** Tonight, how far they've got, and which month is drawn next (0 when they're caught up). */
@@ -35,7 +35,7 @@ export function twelveNudge() {
   try { if (window.localStorage.getItem(ASKED) === today(new Date())) return null; } catch (_) { return null; }
   const seen = () => { try { window.localStorage.setItem(ASKED, today(new Date())); } catch (_) {} };
   // Someone who hasn't had the story yet is told what this is, and offered the story, never "catch up"
-  if (!heardIntro(twelveStory(s.year))) return { text: `There’s an old midwinter custom called the Twelve Nights. From 25 December to 5 January, each night’s card speaks for one month of the coming year. It’s not too late to start.`, yes: 'Tell me more', seen };
+  if (!heardIntro(twelveStory(s.year))) return { text: `There’s an old midwinter custom called the Twelve Nights. From December 25 to January 5, each night’s card speaks for one month of the coming year. It’s not too late to start.`, yes: 'Tell me more', seen };
   return { text: `It’s the ${ORDINALS[s.night - 1]} of the twelve nights. ${s.next < s.night ? `There’s time to catch up. Shall we start with ${MONTHS[s.next - 1]}?` : `Shall we see what ${MONTHS[s.next - 1]} has to say?`}`, yes: 'Draw it', seen };
 }
 
@@ -48,7 +48,7 @@ export const twelveStory = (season) => ({
   season,
   title: 'The Twelve Nights',
   object: 'censer', // what stands on the table once they've joined in (cards/render/censer-prop.js)
-  when: '25 December to 5 January',
+  when: 'December 25 to January 5',
   sections: [
     { heading: 'What it is', text: `A card for each night, and a month for each card. The first night speaks for January ${season}, the second for February, on to December. Together they make a picture of your year.`,
       image: art('tres-riches-heures', 'th-02', '50% 76%', 'February, from the Très Riches Heures, France, 1400s') },

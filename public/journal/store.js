@@ -11,9 +11,9 @@ const drawKey = (c) => `${c.deck}/${c.id}/${c.drawn || 0}`;
 /** The local day a moment falls on, 'YYYY-MM-DD'. A day is one spread of the journal. */
 export const dayOf = (at) => { const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const monthOf = (at) => dayOf(at).slice(0, 7);
-export const longDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-export const shortDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-export const clock = (at) => new Date(at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+export const longDate = (at) => new Date(at).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+export const shortDate = (at) => new Date(at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+export const clock = (at) => new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 export const deckNames = (entry) => entry.decks.map((d) => d.name).join(' and ');
 
 /** A finished AI reading as the journal keeps it. The chart's own line of placements is left behind. */
@@ -119,7 +119,7 @@ export function groupByMonth(entries) {
   const months = new Map();
   for (const e of [...entries].sort((a, b) => b.at - a.at)) {
     const k = monthOf(e.at);
-    if (!months.has(k)) months.set(k, { key: k, label: new Date(e.at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), entries: [] });
+    if (!months.has(k)) months.set(k, { key: k, label: new Date(e.at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), entries: [] });
     months.get(k).entries.push(e);
   }
   return [...months.values()];

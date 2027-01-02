@@ -42,7 +42,7 @@ export function initMembership() {
       button.type = 'button';
       button.className = 'util-btn';
       button.disabled = have || !state.signedIn;
-      button.textContent = have ? (item.month ? (state.ending ? 'Ends ' + new Date(state.until * 1000).toLocaleDateString() : 'Active') : 'Yours') : price(item);
+      button.textContent = have ? (item.month ? (state.ending ? 'Ends ' + new Date(state.until * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Active') : 'Yours') : price(item);
       button.addEventListener('click', () => go({ action: 'checkout', item: item.id }));
       el.append(text, button);
       return el;

@@ -54,8 +54,8 @@ export function isReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 }
 
-export const longDay = (date) => date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-export const shortDateTime = (date) => date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+export const longDay = (date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...(date.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) });
+export const shortDateTime = (date) => date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // ---- Shared session sky moment across Orrery, Lunar Volvelle, and Brass Astrolabe.
 const MIN_MS = new Date(1900, 0, 1, 0, 0, 0).getTime();

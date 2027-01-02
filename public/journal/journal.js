@@ -70,7 +70,7 @@ const moonPic = (angle) => `<span class="moon-pic" aria-hidden="true" style="bac
 const AREA_ICON = Object.fromEntries(['Love', 'Work', 'Mind', 'Energy', 'Intuition'].map((k) => [k, `<img src="/journal/charms/${k.toLowerCase()}.webp" alt="" draggable="false">`]));
 const CARD_BACK = '<span class="card-back"><svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg></span>';
 let sky = null;
-const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=150'), import('../sky/day.js?v=152')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
+const skyTables = () => (sky ||= Promise.all([import('../sky/ephemeris.js?v=2'), import('../sky/today.js?v=151'), import('../sky/day.js?v=153')]).then(async ([m, t, k]) => ({ m, t, k, A: await m.loadAstronomy() })).catch((err) => { sky = null; throw err; }));
 /** Where the Moon was at a moment, or null if the planet tables can't be reached. Worked out here; nothing is sent. */
 async function moonOn(at) {
   try {
@@ -437,7 +437,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
   const bubble = (name) => el('span', { className: 'area-icon', innerHTML: AREA_ICON[name] });
   const list = (title, kids, className) => el('div', { className }, el('h3', { textContent: title }), el('ul', {}, ...kids.map((k) => el('li', { textContent: k }))));
   const lost = 'The sky can’t be worked out just now.';
-  const dateLine = (at, opts) => new Date(at).toLocaleDateString(undefined, opts);
+  const dateLine = (at, opts) => new Date(at).toLocaleDateString('en-US', opts);
 
   /** The day's own card: today's from the table, an earlier day's from what was kept. */
   function cardOf(day, all) {
@@ -557,7 +557,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       // The dates take a little longer to find, so they come in after the page is up
       if (isToday) setTimeout(async () => {
         try {
-          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=92');
+          const { t, A } = await skyTables(), { toExpect } = await import('../sky/weather.js?v=93');
           const next = t.comingUp(A, day, { most: 3 });
           if (next.length) { soon.classList.add('tile'); soon.append(el('h3', { textContent: 'Coming up for everyone' }), ...next.map((x) => row(dateLine(momentOn(x.day), { weekday: 'short', day: 'numeric' }), x.text, toExpect(x)))); }
         } catch { soon.append(el('p', { className: 'journal-quiet', textContent: lost })); }
@@ -572,8 +572,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const dates = t.skyDates(A, day);
     const line = (text, what, className = '', kind = '') => el('button', { type: 'button', className: `dash-line ${className}`, onclick: () => openSky(what, day) }, kind ? mark(kind) : '', el('span', { textContent: text }));
     const label = (text) => el('h3', { textContent: text });
-    const weather = (await import('../sky/weather.js?v=92')).dayWeather(A, day, { natal });
-    const chart = await import('../sky/chart-wheel.js?v=91');
+    const weather = (await import('../sky/weather.js?v=93')).dayWeather(A, day, { natal });
+    const chart = await import('../sky/chart-wheel.js?v=92');
     const moment = isToday ? new Date() : momentOn(day);
     // High level only: the chart, the day's word and one thing to do. The rest is in the orrery.
     const canvas = el('canvas');
@@ -763,7 +763,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       b.toggleAttribute('aria-current', d === day);
       const glyph = el('span', { className: 'journal-moon' });
       moonOn(date).then((m) => { if (m) glyph.innerHTML = moonPic(m.angle); });
-      b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: date.getDate() }), date.toLocaleDateString(undefined, { weekday: 'short' })),
+      b.append(glyph, el('span', { className: 'journal-day' }, el('b', { textContent: date.getDate() }), date.toLocaleDateString('en-US', { weekday: 'short' })),
         el('span', { className: 'journal-what' }, el('span', { textContent: what }), el('small', { textContent: sub })));
       return b;
     };

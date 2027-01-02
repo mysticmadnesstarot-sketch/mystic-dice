@@ -7,7 +7,7 @@ const PHASES = [[0, 'New Moon'], [90, 'First quarter Moon'], [180, 'Full Moon'],
 const MOVERS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const named = (n) => (n === 'Sun' || n === 'Moon' ? `The ${n}` : n);
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const clock = (d) => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+const clock = (d) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const sentence = (s) => `${cap(s)}.`;
 
 /** Midnight at the start of a 'YYYY-MM-DD' day, where the reader is. */

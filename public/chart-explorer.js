@@ -182,7 +182,7 @@ function contextZone() {return state.mode==='collective'?'UTC':natalReference()?
 function updateHeading() {
  if(document.activeElement!==$('time-scrub')){$('time-scrub').value=0;$('time-offset').textContent='±12 hours';timeAnchor=state.time.getTime();}
  const zone=contextZone();
- $('moment-label').textContent=new Intl.DateTimeFormat(undefined,{timeZone:zone,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(state.time);
+ $('moment-label').textContent=new Intl.DateTimeFormat('en-US', {timeZone:zone,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(state.time);
  $('context-label').textContent=state.mode==='collective'?'The shared sky':state.mode==='local'?'The sky at this place':isBirthMoment()?'Your birth moment':'Your birth chart + moving sky';
  $('place-label').textContent=(state.mode==='collective'?'Earth-centered · UTC':state.mode==='local'?state.place.name:state.natal.name+' · '+state.natal.place.name)+' · Tropical · Whole Sign';
  $('birth-actions').hidden=!natalReference();

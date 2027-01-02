@@ -1,5 +1,5 @@
 // When the small Moon waits on the table, and what it says. No drawing here, so it can be tested on its own.
-import { dayKey, nextMoons } from '../sky/sky-date.js?v=210';
+import { dayKey, nextMoons } from '../sky/sky-date.js?v=211';
 
 const DAY = 864e5;
 const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -33,7 +33,7 @@ export function previewTime(A, value, now = new Date()) {
 
 export const previewHost = (host) => /(^|\.)test-preview\.|^localhost$|^127\./.test(host);
 
-export function exactLine(moon, now = new Date(), locale) {
+export function exactLine(moon, now = new Date(), locale = 'en-US') {
   const time = moon.at.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
   const when = dayKey(moon.at) === dayKey(now) ? 'today' : 'tomorrow';
   const date = moon.at.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' });
