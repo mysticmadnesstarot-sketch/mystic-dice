@@ -4863,7 +4863,7 @@ async function initTarotCards() {
       const words = document.createElement('div');
       words.className = 'arrival';
       words.setAttribute('role', 'status');
-      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead">An open table for tarot, runes and dice. Read however you like.</p>';
+      words.innerHTML = '<img src="/logo.svg?v=tile1" alt="Divinary"><p class="is-lead"><em>The table is yours.</em></p><p>Explore tarot, divination, astrology and ritual.</p>';
       document.body.append(words);
       requestAnimationFrame(() => requestAnimationFrame(() => words.classList.add('is-in')));
       let gone = false;
