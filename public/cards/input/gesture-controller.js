@@ -1,6 +1,6 @@
 import { isBag } from '../../table/bags.js';
-import { CARD_ZONES } from '../engine/deck-model.js?v=279';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=312';
+import { CARD_ZONES } from '../engine/deck-model.js?v=280';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=313';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:

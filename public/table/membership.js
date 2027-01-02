@@ -29,7 +29,7 @@ export function initMembership() {
     $('test').hidden = !state.test;
     $('signin').hidden = state.signedIn;
     $('label').textContent = state.member ? 'Member' : 'Membership';
-    manage.hidden = window.mmApp || !(state.member || state.owned.length);
+    manage.hidden = window.mmApp || !((state.member && !state.comp) || state.owned.length);
     list.replaceChildren(...state.catalog.map((item) => {
       const el = document.createElement('div');
       el.className = 'pay-item';

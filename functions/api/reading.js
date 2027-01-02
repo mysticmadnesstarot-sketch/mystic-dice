@@ -319,7 +319,8 @@ async function signedIn(req) {
   if (!user || user.id !== s.id) return null;
   // Same rule as tools/pay.src.mjs: three days' grace past the paid period.
   const sub = await get('sub:' + s.u);
-  const member = Boolean(sub && ['active', 'trialing', 'past_due'].includes(sub.status) && sub.until > Date.now() / 1000 - 3 * 86400);
+  const free = String(ENV.MEMBER_EMAILS || '').toLowerCase().split(/[\s,;]+/).includes(user.email); // testers, as in tools/pay.src.mjs
+  const member = free || Boolean(sub && ['active', 'trialing', 'past_due'].includes(sub.status) && sub.until > Date.now() / 1000 - 3 * 86400);
   return { id: s.u, member };
 }
 async function allowance(store, k, fixed) {

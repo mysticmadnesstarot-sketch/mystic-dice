@@ -108,6 +108,8 @@ export default async (req) => {
     const r = await db.prepare('SELECT key FROM counters WHERE key >= ? AND key < ? AND expires > ?').bind(from, from + '~', now).all();
     return r.results.map((x) => x.key.slice(from.length));
   };
+  // Free members (testers): addresses listed in the MEMBER_EMAILS setting in Cloudflare, never in this repo.
+  const comped = (email) => Boolean(email) && String(ENV.MEMBER_EMAILS || '').toLowerCase().split(/[\s,;]+/).includes(email);
   const isMember = (sub) => Boolean(sub && ['active', 'trialing', 'past_due'].includes(sub.status) && sub.until > now - 3 * 86400);
 
   // Stripe's notices. Trusted only when signed with our webhook secret.
@@ -145,7 +147,7 @@ export default async (req) => {
   const catalog = Object.entries(CATALOG).filter(([, x]) => singles || x.month).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
   if (req.method === 'GET') {
     const sub = me && await get('sub:' + me.key);
-    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: singles ? DECK_CENTS : 0, bundles: Object.entries(singles ? BUNDLES : {}).map(([id, x]) => ({ id, name: x.name, cents: x.cents, decks: x.decks })), owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
+    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: singles ? DECK_CENTS : 0, bundles: Object.entries(singles ? BUNDLES : {}).map(([id, x]) => ({ id, name: x.name, cents: x.cents, decks: x.decks })), owned: me ? await owned(me.key) : [], member: isMember(sub) || comped(me?.email), comp: !isMember(sub) && comped(me?.email), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = new URL(req.url).origin;

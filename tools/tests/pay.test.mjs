@@ -71,6 +71,14 @@ assert((await allow('test-preview.x.pages.dev', true)).limit === 10, 'member get
 assert((await allow('divinary.app', true)).limit === 3, 'live unchanged for members');
 const account = (await import('../../functions/api/account.js')).onRequest;
 const remove = async () => (await account({ env, request: new Request('https://t.dev/api/account', { method: 'POST', headers: { cookie: 'mm_session=' + token, 'content-type': 'application/json' }, body: '{"action":"delete"}' }) })).status;
+// Testers on the free list are members without paying, and only they are.
+reply['subscriptions/sub_1'].status = 'canceled';
+await hook({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_1' } } });
+const listed = { ...env, MEMBER_EMAILS: 'x@y.co, A@B.co' }, free = (await call(null, { e: listed })).j;
+assert(free.member === true && free.comp === true, 'listed address is a member');
+assert((await call(null, { e: { ...env, MEMBER_EMAILS: 'x@y.co' } })).j.member === false, 'unlisted address is not');
+const freeReads = await (await reading({ env: listed, request: new Request('https://test-preview.x.pages.dev/api/account/reading', { headers: { cookie: 'mm_session=' + token } }) })).json();
+assert(freeReads.limit === 10, 'listed address gets the member readings');
 reply['subscriptions/sub_2'] = { id: 'sub_2', status: 'active', customer: 'cus_1', metadata: { user: 'U' }, current_period_end: Date.now() / 1000 + 86400 };
 await hook({ type: 'customer.subscription.created', data: { object: { id: 'sub_2' } } });
 assert((await remove()) === 409, 'no delete while still billing');
